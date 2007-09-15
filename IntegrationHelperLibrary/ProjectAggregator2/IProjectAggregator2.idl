@@ -1,0 +1,51 @@
+/***************************************************************************
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+This code is licensed under the Visual Studio SDK license terms.
+THIS CODE IS PROVIDED *AS IS* WITHOUT WARRANTY OF
+ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING ANY
+IMPLIED WARRANTIES OF FITNESS FOR A PARTICULAR
+PURPOSE, MERCHANTABILITY, OR NON-INFRINGEMENT.
+
+This code is a part of the Visual Studio Library.
+
+***************************************************************************/
+
+#include "guids.h"
+
+[
+   uuid(LIBRARYID_ProjectAggregator2),
+   version(8.0),
+   helpstring("Vs ProjectAggregator2 Type Library")
+]
+library ProjectAggregator2
+{
+    importlib("stdole32.tlb");
+    importlib("stdole2.tlb");
+
+
+    // Helper interface to allow managed project implementation to do the dynamic aggregation
+    // setting the inner object after creation.
+    [
+        uuid(IID_IVsProjectAggregator2),
+        version(8.0),
+    ]
+    interface IVsProjectAggregator2 : IUnknown
+    {
+        HRESULT SetInner([in] IUnknown *punkInner);
+        HRESULT SetMyProject([in] IUnknown *punkProject);
+    }
+
+
+	[
+      uuid(CLSID_ProjectAggregator2),
+      helpstring("CProjectAggregator2"),
+      hidden
+    ]
+    coclass CProjectAggregator2
+    {
+        [default] interface IVsProjectAggregator2;
+    };
+
+
+};

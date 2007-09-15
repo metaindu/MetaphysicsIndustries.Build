@@ -1,0 +1,1 @@
+path to .vsz file | package guid | number indicating name | ? | ? | package guid again? | number indicating icon | 4096? | ? 

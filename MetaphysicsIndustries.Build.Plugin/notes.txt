@@ -1,0 +1,58 @@
+to-do:
+  ---finish TypeSelectionForm
+  ---replace TypeSelectionEditor.GetProject(object) with a ParentProject
+  ---  property on each class
+  ---ordered interlinking (in buildinterlinking.pl)
+  ---method/constructor/etc. parameters in property browser
+  ---new serializer
+  ---  new deserializer
+  ---  how to serialize ITypes
+  ---method/constructor/etc. statements ???
+  ---events/properties/accessors/wrappers, esp. in property browser (e.g. user changes "HasGetAccessor" to false...)
+  delete
+  IsDirty
+  display method parameters in the tree
+  improve NodeComparer, so that nodes are also sorted alphabetically and
+    methods' sorting takes parameters into account
+  value types
+  enum types
+    enum field?
+  delegates?
+  nested types
+  generics
+  statements
+    IStatementContainer
+  expressions
+    IExpressionContainer ?
+  statement editor(s)
+  code regions? named container statements?
+  controllers, controllees
+  property --> populate, changing-event, changed-event
+  event --> On{event name}( ... )
+  references? usings?
+  indexed properties
+  interrelations and interlinkings
+  keyboard input
+  name-checker when name of a class (and therefore a file) is changed.
+    make sure wrappers' properties have a XxxChanging event with a
+    CancelEventArgs param or similar
+  remove files from the project (*.mibuild) node if there is no data type
+    associated with them in the Build project
+  add-new-file dialog box (need a *.mibuild option)
+  separate files for types in different namespaces into different folders?
+    allow user to specify location of a file? with 2 defaults, all-in-one
+    or separate-by-namespace?
+  the editor (and/or pane) code mentions something about file formats
+  magic nodes! (use Statement builder in treeview?)
+    
+  clean up unused code left by the vspackage wizard
+  deployment project? PLK?
+  
+  use CrystallineControl instead of TreeView
+  
+bugs:
+  TypeByNameSorter only sorts by name and namespace. Therefore, it
+    doesn't correctly sort types that are nested within other types.
+    We might just chalk this up to the fact that the MI::Build system
+    doesn't yet account for nested types.
+  Nodes for source files aren't showing up in the treeview after load.

@@ -1,0 +1,134 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  ArrayElementAccessExpression.cs                                          *
+ *  12 April 2007                                                            *
+ *  Date Generated: 13 September 2007                                        *
+ *  Project: MetaphysicsIndustries.Build                                     *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries, Inc.                            *
+ *                                                                           *
+ *  A class that represents an "array element access expression              *
+ *    expression".                                                           *
+ *                                                                           *
+ *****************************************************************************/
+
+
+
+using System;
+using System.Collections.Generic;
+using MetaphysicsIndustries.Serialization;
+
+
+
+namespace MetaphysicsIndustries.Build
+{
+
+	public class ArrayElementAccessExpression : Expression
+	{
+		public ArrayElementAccessExpression()
+		{
+		}
+
+		public ArrayElementAccessExpression(Expression initialValue, Expression initialIndex)
+		{
+			_value = initialValue;
+			_index = initialIndex;
+		}
+
+		public override void Dispose()
+		{
+		}
+
+		public virtual Expression Value
+		{
+			get
+			{
+				return _value;
+			}
+
+			set
+			{
+				if (_value != value)
+				{
+					OnValueChanging(new EventArgs());
+
+					_value = value;
+
+					OnValueChanged(new EventArgs());
+				}
+			}
+		}
+		public virtual Expression Index
+		{
+			get
+			{
+				return _index;
+			}
+
+			set
+			{
+				if (_index != value)
+				{
+					OnIndexChanging(new EventArgs());
+
+					_index = value;
+
+					OnIndexChanged(new EventArgs());
+				}
+			}
+		}
+
+		public virtual event EventHandler ValueChanging;
+		public virtual event EventHandler ValueChanged;
+		public virtual event EventHandler IndexChanging;
+		public virtual event EventHandler IndexChanged;
+
+		protected override void InternalSerialize(SerializationContext ser)
+		{
+			ser.WriteLine(ser.GetIdFromObject(this.Value).ToString());
+			ser.WriteLine(ser.GetIdFromObject(this.Index).ToString());
+		}
+
+		protected override void InternalDeserialize(DeserializationContext des)
+		{
+			StringEnumerator lines = des.GetLines();
+			Value = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
+			Index = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected virtual void OnValueChanging(EventArgs e)
+		{
+			if (ValueChanging != null)
+			{
+				ValueChanging(this, e);
+			}
+		}
+		protected virtual void OnValueChanged(EventArgs e)
+		{
+			if (ValueChanged != null)
+			{
+				ValueChanged(this, e);
+			}
+		}
+		protected virtual void OnIndexChanging(EventArgs e)
+		{
+			if (IndexChanging != null)
+			{
+				IndexChanging(this, e);
+			}
+		}
+		protected virtual void OnIndexChanged(EventArgs e)
+		{
+			if (IndexChanged != null)
+			{
+				IndexChanged(this, e);
+			}
+		}
+		private Expression _value;
+		private Expression _index;
+
+	}
+}
+
+

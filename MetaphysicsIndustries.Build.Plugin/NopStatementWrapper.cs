@@ -1,0 +1,53 @@
+/*****************************************************************************
+ *                                                                           *
+ *  NopStatementWrapper.cs                                                   *
+ *  17 February 2007                                                         *
+ *  Date Generated: 13 September 2007                                        *
+ *  Project: MetaphysicsIndustries.Build.Plugin                              *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries                                  *
+ *                                                                           *
+ *  A wrapper class for NopStatement objects that exposes useful             *
+ *    properties to the component model and the Property Browser window.     *
+ *                                                                           *
+ *****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+using MetaphysicsIndustries.Build;
+using System.ComponentModel;
+using System.Windows.Forms;
+
+namespace MetaphysicsIndustries.Build.Plugin
+{
+    public class NopStatementWrapper : ObjectWrapper
+    {
+        protected Build.NopStatement _nopstatement;
+        [BrowsableAttribute(false)]
+        public override object Object
+        {
+            get { return NopStatement; }
+        }
+        [BrowsableAttribute(false)]
+        public Build.NopStatement NopStatement
+        {
+            get { return _nopstatement; }
+        }
+        public NopStatementWrapper(Build.NopStatement __nopstatement, TreeNode node)
+        {
+            if (__nopstatement == null) { throw new ArgumentNullException("__nopstatement"); }
+            _nopstatement = __nopstatement;
+            Node = node;
+            InitExtraNodes(node);
+        }
+        public NopStatementWrapper()
+        {
+            _nopstatement = new Build.NopStatement();
+        }
+
+    }
+}
+
+
+

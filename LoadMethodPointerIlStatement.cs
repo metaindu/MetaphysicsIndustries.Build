@@ -1,0 +1,91 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  LoadMethodPointerIlStatement.cs                                          *
+ *  12 April 2007                                                            *
+ *  Date Generated: 13 September 2007                                        *
+ *  Project: MetaphysicsIndustries.Build                                     *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries, Inc.                            *
+ *                                                                           *
+ *  A class that represents a "load method pointer il il".                   *
+ *                                                                           *
+ *****************************************************************************/
+
+
+
+using System;
+using System.Collections.Generic;
+using MetaphysicsIndustries.Serialization;
+
+
+
+namespace MetaphysicsIndustries.Build
+{
+
+	public abstract class LoadMethodPointerIlStatement : IlStatement
+	{
+		public LoadMethodPointerIlStatement()
+		{
+		}
+
+		public LoadMethodPointerIlStatement(Method initialMethod)
+		{
+			_method = initialMethod;
+		}
+
+
+		public virtual Method Method
+		{
+			get
+			{
+				return _method;
+			}
+
+			set
+			{
+				if (_method != value)
+				{
+					OnMethodChanging(new EventArgs());
+
+					_method = value;
+
+					OnMethodChanged(new EventArgs());
+				}
+			}
+		}
+
+		public virtual event EventHandler MethodChanging;
+		public virtual event EventHandler MethodChanged;
+
+		protected override void InternalSerialize(SerializationContext ser)
+		{
+			ser.WriteLine(ser.GetIdFromObject(this.Method).ToString());
+		}
+
+		protected override void InternalDeserialize(DeserializationContext des)
+		{
+			StringEnumerator lines = des.GetLines();
+			Method = (Method)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected virtual void OnMethodChanging(EventArgs e)
+		{
+			if (MethodChanging != null)
+			{
+				MethodChanging(this, e);
+			}
+		}
+		protected virtual void OnMethodChanged(EventArgs e)
+		{
+			if (MethodChanged != null)
+			{
+				MethodChanged(this, e);
+			}
+		}
+		private Method _method;
+
+	}
+}
+
+

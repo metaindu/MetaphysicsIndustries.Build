@@ -1,0 +1,42 @@
+
+HKCR
+{
+	TypeLib
+	{
+		%LIBRARYID_ProjectAggregator2%
+		{
+			8.0 = s 'VisualStudio ProjectAggregator2 Type Library'
+			{
+				0
+				{
+					win32 = s '%MODULE%'
+				}
+				FLAGS = s '0'
+				HELPDIR = s '%MODULE_DIR%'
+			}
+		}
+	}
+	CLSID
+	{
+		%CLSID_ProjectAggregator2% = s 'VisualStudio ProjectAggregator2'
+		{
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			ProgID = s 'VisualStudio.ProjectAggregator2.8.0'
+			TypeLib = s '%LIBRARYID_ProjectAggregator2%'
+			VersionIndependentProgID = s 'VisualStudio.ProjectAggregator2'
+		}
+	}
+	VisualStudio.ProjectAggregator2 = s 'VisualStudio ProjectAggregator2'
+	{
+		CLSID = s '%CLSID_ProjectAggregator2%'
+		CurVer = s 'VisualStudio.ProjectAggregator2.8.0'
+	}
+	VisualStudio.ProjectAggregator2.8.0 = s 'VisualStudio ProjectAggregator2'
+	{
+		CLSID = s '%CLSID_ProjectAggregator2%'
+	}
+}
+

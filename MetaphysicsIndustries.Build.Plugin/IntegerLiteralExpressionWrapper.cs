@@ -1,0 +1,76 @@
+/*****************************************************************************
+ *                                                                           *
+ *  IntegerLiteralExpressionWrapper.cs                                       *
+ *  17 February 2007                                                         *
+ *  Date Generated: 13 September 2007                                        *
+ *  Project: MetaphysicsIndustries.Build.Plugin                              *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries                                  *
+ *                                                                           *
+ *  A wrapper class for IntegerLiteralExpression objects that exposes        *
+ *    useful properties to the component model and the Property Browser      *
+ *    window.                                                                *
+ *                                                                           *
+ *****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+using MetaphysicsIndustries.Build;
+using System.ComponentModel;
+using System.Windows.Forms;
+
+namespace MetaphysicsIndustries.Build.Plugin
+{
+    public class IntegerLiteralExpressionWrapper : ObjectWrapper
+    {
+        protected Build.IntegerLiteralExpression _integerliteralexpression;
+        [BrowsableAttribute(false)]
+        public override object Object
+        {
+            get { return IntegerLiteralExpression; }
+        }
+        [BrowsableAttribute(false)]
+        public Build.IntegerLiteralExpression IntegerLiteralExpression
+        {
+            get { return _integerliteralexpression; }
+        }
+        public IntegerLiteralExpressionWrapper(Build.IntegerLiteralExpression __integerliteralexpression, TreeNode node)
+        {
+            if (__integerliteralexpression == null) { throw new ArgumentNullException("__integerliteralexpression"); }
+            _integerliteralexpression = __integerliteralexpression;
+            Node = node;
+            InitExtraNodes(node);
+        }
+        public IntegerLiteralExpressionWrapper()
+        {
+            _integerliteralexpression = new Build.IntegerLiteralExpression();
+        }
+
+
+        public virtual long Value
+        {
+            get { return IntegerLiteralExpression.Value; }
+            set
+            {
+                if (IntegerLiteralExpression.Value != value)
+                {
+                    IntegerLiteralExpression.Value = value;
+
+                    OnValueChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnValueChanged(EventArgs e)
+        {
+            if (ValueChanged != null)
+            {
+                ValueChanged(this, e);
+            }
+        }
+        public virtual event EventHandler ValueChanged;
+    }
+}
+
+
+
