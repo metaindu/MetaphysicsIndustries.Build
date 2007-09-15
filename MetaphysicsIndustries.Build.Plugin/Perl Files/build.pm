@@ -2925,7 +2925,12 @@ sub buildclass2_cs_constructoutputs
 
           $header .= "\t$type\t$name2;\n";
           $type =~ s/\^//g;
-          $cssource .= "\t\tprivate $type $name2;\n";
+          $cssource .= "\t\tprivate $type $name2";
+          if ($flags =~ /i/)
+          {
+            $cssource .= " = new $type()";
+          }
+          $cssource .= ";\n";
           $processed++;
         }
       }
