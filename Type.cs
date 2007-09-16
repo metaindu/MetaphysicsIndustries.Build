@@ -287,6 +287,11 @@ namespace MetaphysicsIndustries.Build
             {
                 return _fields;
             }
+            protected set
+            {
+                _fields = value;
+            }
+
         }
 
         public virtual TypeMethodChildrenCollection Methods
@@ -294,6 +299,10 @@ namespace MetaphysicsIndustries.Build
             get
             {
                 return _methods;
+            }
+            protected set
+            {
+                _methods = value;
             }
         }
 
@@ -303,6 +312,10 @@ namespace MetaphysicsIndustries.Build
             {
                 return _events;
             }
+            protected set
+            {
+                _events = value;
+            }
         }
 
         public virtual TypePropertyChildrenCollection Properties
@@ -310,6 +323,10 @@ namespace MetaphysicsIndustries.Build
             get
             {
                 return _properties;
+            }
+            protected set
+            {
+                _properties = value;
             }
         }
 

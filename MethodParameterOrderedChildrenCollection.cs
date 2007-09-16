@@ -23,23 +23,23 @@ namespace MetaphysicsIndustries.Build
 	{
 		public MethodParameterOrderedChildrenCollection(Method method)
 		{
-			parent = method;
-			list = new List<Parameter>();
+			_parent = method;
+			_list = new List<Parameter>();
 		}
 
 		public  void Dispose()
 		{
 			this.Clear();
-			list = null;
+			_list = null;
 		}
 
 		public virtual void Add(Parameter parameter)
 		{
-			if (!this.Contains(parameter))
+			if (!this.Contains(parameter) && parameter.ParentMethod != _parent)
 			{
 				parameter.ParentMethod = null;
-				list.Add(parameter);
-				parameter.ParentMethod = parent;
+				_list.Add(parameter);
+				parameter.ParentMethod = _parent;
 			}
 		}
 
@@ -54,8 +54,8 @@ namespace MetaphysicsIndustries.Build
 				this.Remove(parameter);
 			}
 			parameter.ParentMethod = null;
-			list.Insert(index, parameter);
-			parameter.ParentMethod = parent;
+			_list.Insert(index, parameter);
+			parameter.ParentMethod = _parent;
 		}
 
 		public virtual void Clear()
@@ -70,19 +70,19 @@ namespace MetaphysicsIndustries.Build
 			{
 				this.Remove(parameter);
 			}
-			list.Clear();
+			_list.Clear();
 		}
 
 		public virtual bool Contains(Parameter parameter)
 		{
-			return list.Contains(parameter);
+			return _list.Contains(parameter);
 		}
 
 		public virtual bool Remove(Parameter parameter)
 		{
 			bool	b;
-			b = list.Remove(parameter);
-			if (b && parameter.ParentMethod == parent)
+			b = _list.Remove(parameter);
+			if (b && parameter.ParentMethod == _parent)
 			{
 				parameter.ParentMethod = null;
 			}
@@ -91,12 +91,12 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void CopyTo(Parameter[] r, int i)
 		{
-			list.CopyTo(r, i);
+			_list.CopyTo(r, i);
 		}
 
 		public virtual IEnumerator<Parameter> GetEnumerator()
 		{
-			return list.GetEnumerator();
+			return _list.GetEnumerator();
 		}
 
 		public virtual void RemoveAt(int index)
@@ -106,14 +106,14 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual int IndexOf(Parameter parameter)
 		{
-			return list.IndexOf(parameter);
+			return _list.IndexOf(parameter);
 		}
 
 		public virtual bool IsReadOnly
 		{
 			get
 			{
-				return ((ICollection<Parameter>)(list)).IsReadOnly;
+				return ((ICollection<Parameter>)(_list)).IsReadOnly;
 			}
 		}
 
@@ -121,7 +121,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return list.Count;
+				return _list.Count;
 			}
 		}
 
@@ -129,7 +129,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return list[index];
+				return _list[index];
 			}
 			set
 			{
@@ -143,7 +143,7 @@ namespace MetaphysicsIndustries.Build
             return GetEnumerator();
 		}
 
-		protected  Method          parent;
-		protected  List<Parameter> list;
+		protected  Method          _parent;
+		protected  List<Parameter> _list;
 	}
 }

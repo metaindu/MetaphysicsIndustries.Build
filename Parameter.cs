@@ -19,7 +19,7 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class Parameter : LocalVar
+	public class Parameter : Variable
 	{
 		public Parameter()
 		{
@@ -39,7 +39,7 @@ namespace MetaphysicsIndustries.Build
                     {
                         ParentMethod.Parameters.Remove(this);
                     }
-                    ParentMethod = value;
+                    base.ParentMethod = value;
                     if (ParentMethod != null)
                     {
                         ParentMethod.Parameters.Add(this);
@@ -47,6 +47,5 @@ namespace MetaphysicsIndustries.Build
                 }
             }
         }
-
 	}
 }

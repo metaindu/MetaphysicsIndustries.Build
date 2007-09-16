@@ -15,7 +15,7 @@
 
 BEGIN
 {
-  push @INC, 'C:\\Program Files\\Sambar63\\docs\\';
+  push @INC, 'PerlModules';
 }
 
 use izrik;
@@ -41,7 +41,7 @@ $autogentime = (-e 'autogen.pl' ? (stat 'autogen.pl')[9] : 0);
 print "ok\n";
 print "$infile\n";
 
-open FILE, $infile or print "Can't open \"$infile\": $!\n" && die;
+open FILE, $infile or (print "Can't open \"$infile\": $!\n", die "Can't open \"$infile\": $!\n");
 $lines = join '',(<FILE>);
 close FILE;
 

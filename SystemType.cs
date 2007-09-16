@@ -17,6 +17,7 @@ using System;
 using System.Collections.Generic;
 using MetaphysicsIndustries.Collections;
 using MetaphysicsIndustries.Serialization;
+using System.Reflection;
 
 namespace MetaphysicsIndustries.Build
 {
@@ -58,6 +59,11 @@ namespace MetaphysicsIndustries.Build
 
 		protected SystemType(System.Type internalType)
 		{
+            Methods = null;
+            Properties = null;
+            Events = null;
+            Fields = null;
+
 			if (internalType == null) { throw new ArgumentNullException("type"); }
 			_internalType = internalType;
 		}
@@ -140,6 +146,39 @@ namespace MetaphysicsIndustries.Build
 				}
 			}
 		}
+
+        public override TypeMethodChildrenCollection  Methods
+        {
+	        get 
+	        {
+                if (base.Methods == null)
+                {
+                    TypeMethodChildrenCollection methods = new TypeMethodChildrenCollection(this);
+
+                    base.Methods = methods;
+
+                    MethodInfo[] systemMethods = _internalType.GetMethods();
+                    foreach (MethodInfo mi in systemMethods)
+                    {
+                        Method m = new Method();
+                        m.Name = mi.Name;
+                        m.ReturnType = SystemType.GetSystemType(mi.ReturnType);
+
+                        ParameterInfo[] systemParams = mi.GetParameters();
+                        foreach (ParameterInfo pi in systemParams)
+                        {
+                            Parameter p = new Parameter(SystemType.GetSystemType(pi.ParameterType), pi.Name);
+                            m.Parameters.Add(p);
+                        }
+
+                        methods.Add(m);
+                    }
+                }
+
+                return base.Methods;
+	        }
+        }
+
 
         //protected override void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
         //{

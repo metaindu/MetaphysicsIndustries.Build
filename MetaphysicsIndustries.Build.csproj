@@ -339,6 +339,7 @@
     <Compile Include="UnboxAnyIlStatement.cs" />
     <Compile Include="UnboxIlStatement.cs" />
     <Compile Include="ValueType.cs" />
+    <Compile Include="Variable.cs" />
     <Compile Include="VerificationReport.cs" />
     <Compile Include="VerificationReportEntry.cs" />
     <Compile Include="Verifier.cs" />

@@ -133,20 +133,31 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
+        public virtual void VerifyVariable(Variable variable, VerificationReport report)
+        {
+            VerifyName(variable.Name, variable, report);
+
+            if (variable.Type == null)
+            {
+                report.Add(new VerificationReportEntry("LocalVar lacks a type", variable));
+            }
+
+            if (variable is Parameter)
+            {
+                VerifyParameter(variable as Parameter, report);
+            }
+            else if (variable is LocalVar)
+            {
+                VerifyLocalVar(variable as LocalVar, report);
+            }
+            else
+            {
+                throw new InvalidOperationException("Unknown kind of Variable: " + variable.ToString());
+            }
+        }
 
         public virtual void VerifyLocalVar(LocalVar localVar, VerificationReport report)
         {
-            VerifyName(localVar.Name, localVar, report);
-
-            if (localVar.Type == null)
-            {
-                report.Add(new VerificationReportEntry("LocalVar lacks a type", localVar));
-            }
-
-            if (localVar is Parameter)
-            {
-                VerifyParameter(localVar as Parameter, report);
-            }
         }
 
 
@@ -156,12 +167,12 @@ namespace MetaphysicsIndustries.Build
 
             foreach (LocalVar localVar in method.LocalVars)
             {
-                VerifyLocalVar(localVar, report);
+                VerifyVariable(localVar, report);
             }
 
             foreach (Parameter parameter in method.Parameters)
             {
-                VerifyLocalVar(parameter, report);
+                VerifyVariable(parameter, report);
             }
 
             VerifyStatementContainer(method, report);

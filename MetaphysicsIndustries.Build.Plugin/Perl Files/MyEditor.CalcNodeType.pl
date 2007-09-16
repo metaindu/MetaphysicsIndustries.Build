@@ -4,7 +4,7 @@
 
 BEGIN
 {
-	push @INC, 'C:\\Program Files\\Sambar63\\docs\\';
+	push @INC, '..\\..\\..\\PerlModules';
 }
 
 use build;

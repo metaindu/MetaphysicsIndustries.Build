@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Resources;
 using MetaphysicsIndustries.Serialization;
+using System.Text;
 
 namespace MetaphysicsIndustries.Build.Plugin
 {
@@ -239,6 +240,35 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
 
+        public class PropertyRepMenuItemResponse
+        {
+            private object _obj;
+            private TreeView _treeView;
+            public PropertyRepMenuItemResponse(object obj, TreeView treeView)
+            {
+                if (obj == null) { throw new ArgumentNullException("obj"); }
+                if (treeView == null) { throw new ArgumentNullException("treeView"); }
+                _obj = obj;
+                _treeView = treeView;
+            }
+
+            public void PropertyRepMethodMenuHandler_Click(object sender, EventArgs e)
+            {
+                (_treeView.SelectedNode.Tag as PropertyRepWrapperBase).PropertyBase = (_obj as Method);
+
+
+//                rep.PropertyBase = child;
+//                treeView1_AfterSelect(this, new TreeViewEventArgs(treeView1.SelectedNode));
+
+                //TreeNode tn2 = GenerateAdditionAssignmentExpressionNode(child);
+                //tn.Nodes.Add(tn2);
+                //tn.Expand();
+                //SortNodes(tn);
+
+            }
+
+        }
+
         private void PropertyRepMethodMenuHandler_DropDownOpening(object sender, EventArgs e)
         {
             ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
@@ -246,23 +276,68 @@ namespace MetaphysicsIndustries.Build.Plugin
             
             root.DropDownItems.Clear();
 
-            item = new ToolStripMenuItem("bool Equals(Object)");
-            root.DropDownItems.Add(item);
+            object obj = treeView1.SelectedNode.Tag;
 
-            item = new ToolStripMenuItem("static bool Equals(Object, Object)");
-            root.DropDownItems.Add(item);
+            obj = UnwrapObject(obj);
 
-            item = new ToolStripMenuItem("int GetHashCode()");
-            root.DropDownItems.Add(item);
+            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
 
-            item = new ToolStripMenuItem("Type GetType()");
-            root.DropDownItems.Add(item);
+            object parent = UnwrapObject(rep.ParentObject);
 
-            item = new ToolStripMenuItem("static bool ReferenceEquals(Object, Object)");
-            root.DropDownItems.Add(item);
+            MethodCallExpression mce = parent as MethodCallExpression;
 
-            item = new ToolStripMenuItem("string ToString()");
-            root.DropDownItems.Add(item);
+            CSharpVerifier verifier = new CSharpVerifier();
+            CSharpRenderer renderer = new CSharpRenderer();
+
+            Build.Type type = verifier.GetExpressionType(mce.Value);
+
+            StringBuilder sb = new StringBuilder();
+            foreach (Method m in type.Methods)
+            {
+                sb.Length = 0;
+
+                sb.Append(m.ReturnType.Name);
+                sb.Append(" ");
+                sb.Append(m.Name);
+                sb.Append("(");
+                int i = m.Parameters.Count;
+                foreach (Parameter parameter in m.Parameters)
+                {
+                    sb.Append(parameter.Type.Name);
+                    sb.Append(" ");
+                    sb.Append(parameter.Name);
+                    i--;
+                    if (i > 1)
+                    {
+                        sb.Append(", ");
+                    }
+                }
+                sb.Append(")");
+
+                item = new ToolStripMenuItem(sb.ToString());
+                item.Click += new EventHandler((new PropertyRepMenuItemResponse(m, treeView1)).PropertyRepMethodMenuHandler_Click);
+                root.DropDownItems.Add(item);
+            }
+
+
+        }
+
+        private static object UnwrapObject(object obj)
+        {
+            while (obj is ObjectWrapper)
+            {
+                object obj2 = (obj as ObjectWrapper).Object;
+
+                if (obj != obj2)
+                {
+                    obj = obj2;
+                }
+                else
+                {
+                    break;
+                }
+            }
+            return obj;
         }
 
         private void PropertyRepPropertyMenuHandler_DropDownOpening(object sender, EventArgs e)

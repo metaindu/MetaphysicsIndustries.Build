@@ -3,7 +3,7 @@
  *                                                                           *
  *  MethodCallExpression.cs                                                  *
  *  12 April 2007                                                            *
- *  Date Generated: 13 September 2007                                        *
+ *  Date Generated: 15 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -135,7 +135,7 @@ namespace MetaphysicsIndustries.Build
 		}
 		private Expression _value;
 		private Method _memberMethod;
-		private List<Expression> _arguments;
+		private List<Expression> _arguments = new List<Expression>();
 
 	}
 }

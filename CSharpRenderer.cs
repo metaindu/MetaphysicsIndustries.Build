@@ -738,16 +738,20 @@ namespace MetaphysicsIndustries.Build
             sb.AppendLine("}");
         }
 
-        private string RenderLocalVar(LocalVar localVar)
+        private string RenderVariable(Variable variable)
         {
             StringBuilder sb = new StringBuilder();
 
-            RenderTypeReference(localVar.Type, localVar.ParentMethod.ParentType.ParentNamespace, sb);
+            RenderTypeReference(variable.Type, variable.ParentMethod.ParentType.ParentNamespace, sb);
 
             sb.Append(" ");
-            sb.Append(localVar.Name);
+            sb.Append(variable.Name);
 
             return sb.ToString();
+        }
+        private string RenderLocalVar(LocalVar localVar)
+        {
+            return RenderVariable(localVar);
         }
 
         private void RenderExpressionStatement(ExpressionStatement expressionStatement, StringBuilder sb, string indent)
@@ -1045,7 +1049,7 @@ namespace MetaphysicsIndustries.Build
 
         private string RenderParameter(Parameter param)
         {
-            return RenderLocalVar(param);
+            return RenderVariable(param);
         }
 
         private Set<Type> GatherTypes(Namespace ns)
