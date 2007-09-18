@@ -1,0 +1,104 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using MetaphysicsIndustries.Serialization;
+
+namespace MetaphysicsIndustries.Build
+{
+    public abstract class Variable : ISerializable
+    {
+        public Variable()
+        {
+        }
+
+        public Variable(Type type, string name)
+        {
+            _type = type;
+            _name = name;
+        }
+
+
+        public virtual void Serialize(SerializationContext tw)
+        {
+            tw.WriteLine(Name);
+            tw.WriteLine(tw.GetIdFromObject(Type).ToString());
+
+            InternalSerialize(tw);
+        }
+
+        public virtual void Deserialize(DeserializationContext tr)
+        {
+            StringEnumerator lines = tr.GetLines();
+            Name = lines.GetNext();
+            Type = (Build.Type)tr.GetObjectFromId(int.Parse(lines.GetNext()));
+
+            InternalDeserialize(tr);
+        }
+
+        public virtual Method ParentMethod
+        {
+            get
+            {
+                return _parentMethod;
+            }
+            set
+            {
+                _parentMethod = value;
+            }
+        }
+
+
+        public virtual Build.Type Type
+        {
+            get
+            {
+                return _type;
+            }
+            set
+            {
+                if (_type != value)
+                {
+                    _type = value;
+                }
+            }
+        }
+
+        public virtual string Name
+        {
+            get
+            {
+                return _name;
+            }
+            set
+            {
+                if (_name != value)
+                {
+                    _name = value;
+                }
+            }
+        }
+
+        public virtual Project ParentProject
+        {
+            get
+            {
+                return ParentMethod.ParentProject;
+            }
+        }
+
+
+        protected virtual void InternalSerialize(SerializationContext ser)
+        {
+        }
+
+        protected virtual void InternalDeserialize(DeserializationContext des)
+        {
+        }
+
+        private string _name;
+        private Build.Type _type;
+        private Method _parentMethod;
+
+
+    }
+}

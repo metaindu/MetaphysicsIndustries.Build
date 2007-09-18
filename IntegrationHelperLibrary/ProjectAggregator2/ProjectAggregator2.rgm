@@ -1,0 +1,3 @@
+MODULE_NAME=[#FileName]
+MODULE=[#FilePath]
+MODULE_DIR=[$ComponentPath]

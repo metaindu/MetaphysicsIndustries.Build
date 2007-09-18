@@ -1,0 +1,55 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  BranchOnGreaterEqualIlStatement.cs                                       *
+ *  12 April 2007                                                            *
+ *  Date Generated: 15 September 2007                                        *
+ *  Project: MetaphysicsIndustries.Build                                     *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries, Inc.                            *
+ *                                                                           *
+ *  A class that represents a "branch on greater equal il branch il".        *
+ *                                                                           *
+ *****************************************************************************/
+
+
+
+using System;
+using System.Collections.Generic;
+using MetaphysicsIndustries.Serialization;
+
+
+
+namespace MetaphysicsIndustries.Build
+{
+
+	public class BranchOnGreaterEqualIlStatement : BranchIlStatement
+	{
+		public BranchOnGreaterEqualIlStatement()
+		{
+		}
+
+		public BranchOnGreaterEqualIlStatement(IlStatement initialTarget) : base(initialTarget)
+		{
+		}
+
+
+		public override byte ShortIlByte
+		{
+			get
+			{
+				return 0x2F;
+			}
+		}
+		public override byte LongIlByte
+		{
+			get
+			{
+				return 0x3C;
+			}
+		}
+
+	}
+}
+
+

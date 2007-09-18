@@ -1,0 +1,295 @@
+#
+# Statements.pl.txt - class descriptions for automated class generator
+# 19 May 2007
+# by Richard Sartor
+# Copyright © 2007 Metaphysics Industries, Inc.
+#
+# See build::buildclass2_getformat for a description of the input format.
+# See AutoClasses.pl for additional flags.
+#
+
+
+#### Statements ####
+
+MetaphysicsIndustries.Build`a?Statement:ISerializable, IDisposable`v?void:Serialize(SerializationContext:ser){InternalSerialize(ser)}@v?void:Deserialize(DeserializationContext:des){InternalDeserialize(des)}@vpa?void:InternalSerialize(SerializationContext:ser){}@vpa?void:InternalDeserialize(DeserializationContext:des){}`GSQCD?IStatementContainer:ParentStatementContainer
+MetaphysicsIndustries.Build`DoWhileStatement:WhileStatement
+MetaphysicsIndustries.Build`ExpressionStatement:Statement``vGSQCDu?Expression:Expression
+MetaphysicsIndustries.Build`ForeachStatement:Statement``vGSQCDu?LocalVar:Variable@vGSQCDu?Expression:Collection@vGSQCD?Statement:Block
+MetaphysicsIndustries.Build`ForStatement:Statement``vGSQCDuV?Expression:Initialization@vGSQCDV?Expression:Condition@vGSQCDV?Expression:Iteration@vGSQCD?Statement:Block
+MetaphysicsIndustries.Build`IfStatement:Statement``vGSQCDu?Expression:Condition@vGSQCD?Statement:Block@vGSQCDW?Statement:ElseBlock
+MetaphysicsIndustries.Build`NopStatement:Statement`vop?void:InternalSerialize(SerializationContext:ser){}@vop?void:InternalDeserialize(DeserializationContext:des){}`
+MetaphysicsIndustries.Build`WhileStatement:Statement``vGSQCDu?Expression:Condition@vGSQCD?Statement:Block
+MetaphysicsIndustries.Build`h?StatementList:Statement
+MetaphysicsIndustries.Build`ReturnStatement:Statement``vGSQCDV?Expression:Value
+
+
+
+
+
+#### Expressions ####
+
+
+####MetaphysicsIndustries.Build`ThisExpressionExpression:Expression`vo?void:Serialize(SerializationContext:ser){}@vo?void:Deserialize(Deserializer:des){}
+####MetaphysicsIndustries.Build`a?BinaryOperationExpression:Expression`vo?void:Serialize(SerializationContext^:ser){ser->WriteLine(ser->GetIdFromObject(this->LeftOperand).ToString());ser->WriteLine(ser->GetIdFromObject(this->RightOperand).ToString())}@vo?void:Deserialize(Deserializer:des){this->LeftOperand = (Expression^)des->GetObjectFromId(int::Parse(des->ReadLine()));this->RightOperand = (Expression^)des->GetObjectFromId(int::Parse(des->ReadLine()))}`vGSQCD?Expression:LeftOperand@vGSQCD?Expression:RightOperand@vapG?String^:Symbol
+####MetaphysicsIndustries.Build`a?UnaryOperationExpression:Expression`vo?void:Serialize(SerializationContext:ser){ser->WriteLine(ser->GetIdFromObject(this->Operand).ToString())}@vo?void:Deserialize(Deserializer:des){this->Operand = (Expression^)des->GetObjectFromId(int::Parse(des->ReadLine()))}`vGSQCD?Expression:Operand@vapG?bool:IsPrefix@vapG?String^:Symbol
+#MetaphysicsIndustries.Build`CastExpression
+#MetaphysicsIndustries.Build`LocalVarAccessExpression
+#MetaphysicsIndustries.Build`NewObjectExpression
+
+MetaphysicsIndustries.Build`AdditionAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "+="}}
+MetaphysicsIndustries.Build`AdditionExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "+"}}
+MetaphysicsIndustries.Build`ArrayElementAccessExpression:Expression``vQGSCD?Expression:Value@vQGSCD?Expression:Index
+MetaphysicsIndustries.Build`AssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "="}}
+MetaphysicsIndustries.Build`BitshiftLeftAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "<<="}}
+MetaphysicsIndustries.Build`BitshiftLeftExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "<<"}}
+MetaphysicsIndustries.Build`BitshiftRightAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return ">>="}}
+MetaphysicsIndustries.Build`BitshiftRightExpression:BinaryOperationExpression``voGh?string:Symbol{get{return ">>"}}
+MetaphysicsIndustries.Build`BitwiseAndAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "&="}}
+MetaphysicsIndustries.Build`BitwiseAndExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "&"}}
+MetaphysicsIndustries.Build`BitwiseNotExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "~"}}@voGh?bool:IsPrefix{get{return true}}
+MetaphysicsIndustries.Build`BitwiseOrAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "|="}}
+MetaphysicsIndustries.Build`BitwiseOrExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "|"}}
+MetaphysicsIndustries.Build`BitwiseXorAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "^="}}
+MetaphysicsIndustries.Build`BitwiseXorExpression:BinaryOperationExpression``voG?string:Symbol{get{return "^"}}
+MetaphysicsIndustries.Build`BooleanLiteralExpression:Expression``vQGSCD?bool:Value
+MetaphysicsIndustries.Build`CharLiteralExpression:Expression``vQGSCD?char:Value
+MetaphysicsIndustries.Build`DivisionAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "/="}}
+MetaphysicsIndustries.Build`DivisionExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "/"}}
+MetaphysicsIndustries.Build`DoubleLiteralExpression:Expression``vQGSCD?double:Value
+MetaphysicsIndustries.Build`EqualExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "=="}}
+MetaphysicsIndustries.Build`EventAccessExpression:Expression``vQGSCD?Expression:Value@vQGSCDu?Event:MemberEvent
+MetaphysicsIndustries.Build`FieldAccessExpression:Expression``vQGSCD?Expression:Value@vQGSCDu?Field:MemberField
+MetaphysicsIndustries.Build`GreaterOrEqualExpression:BinaryOperationExpression``voGh?string:Symbol{get{return ">="}}
+MetaphysicsIndustries.Build`GreaterThanExpression:BinaryOperationExpression``voGh?string:Symbol{get{return ">"}}
+MetaphysicsIndustries.Build`IntegerLiteralExpression:Expression``vQGSCD?long:Value
+MetaphysicsIndustries.Build`LessOrEqualExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "<="}}
+MetaphysicsIndustries.Build`LessThanExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "<"}}
+MetaphysicsIndustries.Build`LocalVarAccessExpression:Expression``vQGSCDu?LocalVar:Variable
+MetaphysicsIndustries.Build`LogicalAndExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "&&"}}
+MetaphysicsIndustries.Build`LogicalNotExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "!"}}@voGh?bool:IsPrefix{get{return true}}
+MetaphysicsIndustries.Build`LogicalOrExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "||"}}
+MetaphysicsIndustries.Build`MethodCallExpression:Expression``vQGSCD?Expression:Value@vQGSCDu?Method:MemberMethod@vQGiLl?List<Expression>:Arguments
+MetaphysicsIndustries.Build`ModAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "%="}}
+MetaphysicsIndustries.Build`ModExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "%"}}
+MetaphysicsIndustries.Build`MultiplicationAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "*="}}
+MetaphysicsIndustries.Build`MultiplicationExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "*"}}
+MetaphysicsIndustries.Build`NotEqualExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "!="}}`
+MetaphysicsIndustries.Build`ParameterAccessExpression:Expression``vQGSCDu?Parameter:Param
+MetaphysicsIndustries.Build`PropertyAccessExpression:Expression``vQGSCD?Expression:Value@vQGSCDu?Property:MemberProperty
+MetaphysicsIndustries.Build`SingleLiteralExpression:Expression``vQGSCD?float:Value
+MetaphysicsIndustries.Build`StringLiteralExpression:Expression``vQGSCD?string:Value
+MetaphysicsIndustries.Build`SubtractionAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "-="}}
+MetaphysicsIndustries.Build`SubtractionExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "-"}}
+MetaphysicsIndustries.Build`TernaryConditionalExpression:Expression``vQGSCD?Expression:Conditional@vQGSCD?Expression:TrueExpression@vQGSCD?Expression:FalseExpression
+MetaphysicsIndustries.Build`ThisExpression:Expression`po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
+MetaphysicsIndustries.Build`TypeOfExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "typeof"}}@voGh?bool:IsPrefix{get{return true}}
+MetaphysicsIndustries.Build`a?BinaryOperationExpression:Expression``vGSQCD?Expression:LeftOperand@vGSQCD?Expression:RightOperand@vaG?string:Symbol
+MetaphysicsIndustries.Build`a?UnaryOperationExpression:Expression``vGSQCD?Expression:Operand@vaG?bool:IsPrefix@vaG?string:Symbol
+MetaphysicsIndustries.Build`NullExpression:Expression`po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
+
+
+
+#### IL Statements ####
+
+MetaphysicsIndustries.Build`a?IlStatement:ISerializable, IDisposable`v?Byte[]:GetBytes(CilRenderingManager:man){if (GetHasExtraBytes(man)){List<byte> bytes = new List<byte>();if (GetIsExtended(man)){bytes.Add(ExtendedByte);}bytes.Add(GetIlByte(man));bytes.AddRange(GetExtraBytes(man));return bytes.ToArray();}else{if (IsExtended){return new byte[] { ExtendedByte, GetIlByte(man) };}else{return new byte[] { GetIlByte(man) };}}}@v?bool:GetHasExtraBytes(CilRenderingManager:man){return HasExtraBytes}@v?byte:GetIlByte(CilRenderingManager:man){return IlByte}@v?void:Serialize(SerializationContext:ser){InternalSerialize(ser)}@v?void:Deserialize(DeserializationContext:des){InternalDeserialize(des)}@vp?void:InternalSerialize(SerializationContext:ser){}@vp?void:InternalDeserialize(DeserializationContext:des){}@v?byte[]:GetExtraBytes(CilRenderingManager:man){return new byte[]{0x00}}@v?bool:GetIsExtended(CilRenderingManager:man){return IsExtended}`vG?bool:HasExtraBytes{get{return false}}@vG?bool:IsExtended{get{return false}}@vG?byte:ExtendedByte{get{return 0xFE}}@aG?byte:IlByte
+MetaphysicsIndustries.Build`x?AddIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}
+MetaphysicsIndustries.Build`x?AddOverflowIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}
+MetaphysicsIndustries.Build`x?AddOverflowUnsignedIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}
+MetaphysicsIndustries.Build`x?AndIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}
+MetaphysicsIndustries.Build`x?ArgListIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}@oG?bool:IsExtended{get{return true}}
+MetaphysicsIndustries.Build`x?BranchIlStatement:IlStatement`o?byte:GetIlByte(CilRenderingManager:man){return GetIsShort(man) ? ShortIlByte : LongIlByte;}@v?bool:GetIsShort(CilRenderingManager:man){if (Target == null){return false;}int dist;dist = man.GetStatementLocation(Target) - man.GetStatementLocation(this);return (dist <= 127 && dist >= -128)}@o?byte[]:GetExtraBytes(CilRenderingManager:man){int dist;dist = man.GetStatementLocation(Target) - man.GetStatementLocation(this);if (GetIsShort(man)){return man.RenderInt8(dist);}else{return man.RenderInt32(dist);}}`vGSQCD?IlStatement:Target@vG?byte:ShortIlByte{get{return 0x2B}}@vG?byte:LongIlByte{get{return 0x38}}@oG?byte:IlByte{get{return LongIlByte}}@oG?bool:HasExtraBytes{get{return true}}
+MetaphysicsIndustries.Build`x?BranchOnEqualIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x2E}}@oG?byte:LongIlByte{get{return 0x3B}}
+MetaphysicsIndustries.Build`x?BranchOnGreaterEqualIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x2F}}@oG?byte:LongIlByte{get{return 0x3C}}
+MetaphysicsIndustries.Build`x?BranchOnGreaterEqualUnsignedIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x34}}@oG?byte:LongIlByte{get{return 0x41}}
+MetaphysicsIndustries.Build`x?BranchOnGreaterIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x30}}@oG?byte:LongIlByte{get{return 0x3D}}
+MetaphysicsIndustries.Build`x?BranchOnGreaterUnsignedIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x35}}@oG?byte:LongIlByte{get{return 0x42}}
+MetaphysicsIndustries.Build`x?BranchOnLessEqualIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x31}}@oG?byte:LongIlByte{get{return 0x3E}}
+MetaphysicsIndustries.Build`x?BranchOnLessEqualUnsignedIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x36}}@oG?byte:LongIlByte{get{return 0x43}}
+MetaphysicsIndustries.Build`x?BranchOnLessIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x32}}@oG?byte:LongIlByte{get{return 0x3F}}
+MetaphysicsIndustries.Build`x?BranchOnLessUnsignedIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x37}}@oG?byte:LongIlByte{get{return 0x44}}
+MetaphysicsIndustries.Build`x?BranchOnNotEqualUnsignedIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x33}}@oG?byte:LongIlByte{get{return 0x40}}
+MetaphysicsIndustries.Build`x?BranchOnFalseIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x2C}}@oG?byte:LongIlByte{get{return 0x39}}
+MetaphysicsIndustries.Build`x?BranchOnTrueIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x2D}}@oG?byte:LongIlByte{get{return 0x3A}}
+MetaphysicsIndustries.Build`x?BreakIlStatement:IlStatement``oG?byte:IlByte{get{return 0x01}}
+MetaphysicsIndustries.Build`x?CallMethodIlStatement:IlStatement``vGSQCD?Method:Method@oG?byte:IlByte{get{return 0x28}}
+MetaphysicsIndustries.Build`x?CallMethodIndirectIlStatement:IlStatement``vGSQCD?Method:Method@oG?byte:IlByte{get{return 0x29}}
+MetaphysicsIndustries.Build`x?CompareEqualIlStatement:IlStatement``oG?byte:IlByte{get{return 0x01}}@oG?bool:IsExtended{get{return true}}
+MetaphysicsIndustries.Build`x?CompareGreaterIlStatement:IlStatement``oG?byte:IlByte{get{return 0x02}}@oG?bool:IsExtended{get{return true}}
+MetaphysicsIndustries.Build`x?CompareGreaterUnsignedIlStatement:IlStatement``oG?bool:IsExtended{get{return true}}@oG?byte:IlByte{get{return 0x03}}
+MetaphysicsIndustries.Build`x?CompareLessIlStatement:IlStatement``oG?bool:IsExtended{get{return true}}@oG?byte:IlByte{get{return 0x04}}
+MetaphysicsIndustries.Build`x?CompareLessUnsignedIlStatement:IlStatement``oG?bool:IsExtended{get{return true}}@oG?byte:IlByte{get{return 0x05}}
+MetaphysicsIndustries.Build`x?CheckFiniteIlStatement:IlStatement``oG?byte:IlByte{get{return 0xC3}}
+MetaphysicsIndustries.Build`ax?ConvertIlStatement:IlStatement
+MetaphysicsIndustries.Build`x?ConvertInt8IlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0x67}}
+MetaphysicsIndustries.Build`x?ConvertInt16IlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0x68}}
+MetaphysicsIndustries.Build`x?ConvertInt32IlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0x69}}
+MetaphysicsIndustries.Build`x?ConvertInt64IlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0x6A}}
+MetaphysicsIndustries.Build`x?ConvertFloat32IlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0x6B}}
+MetaphysicsIndustries.Build`x?ConvertFloat64IlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0x6C}}
+MetaphysicsIndustries.Build`x?ConvertUInt8IlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0xD2}}
+MetaphysicsIndustries.Build`x?ConvertUInt16IlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0xD1}}
+MetaphysicsIndustries.Build`x?ConvertUInt32IlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0x6D}}
+MetaphysicsIndustries.Build`x?ConvertUInt64IlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0x6E}}
+MetaphysicsIndustries.Build`x?ConvertNativeIntIlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0xD3}}
+MetaphysicsIndustries.Build`x?ConvertNativeUIntIlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0xE0}}
+MetaphysicsIndustries.Build`x?ConvertUIntToFloatIlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0x76}}
+MetaphysicsIndustries.Build`ax?ConvertOverflowIlStatement:ConvertIlStatement
+MetaphysicsIndustries.Build`x?ConvertInt8OverflowIlStatement:ConvertOverflowIlStatement``oG?Byte:IlByte{get{return 0xB3}}
+MetaphysicsIndustries.Build`x?ConvertInt16OverflowIlStatement:ConvertOverflowIlStatement``oG?Byte:IlByte{get{return 0xB5}}
+MetaphysicsIndustries.Build`x?ConvertInt32OverflowIlStatement:ConvertOverflowIlStatement``oG?Byte:IlByte{get{return 0xB7}}
+MetaphysicsIndustries.Build`x?ConvertInt64OverflowIlStatement:ConvertOverflowIlStatement``oG?Byte:IlByte{get{return 0xB9}}
+MetaphysicsIndustries.Build`x?ConvertUInt8OverflowIlStatement:ConvertOverflowIlStatement``oG?Byte:IlByte{get{return 0xB4}}
+MetaphysicsIndustries.Build`x?ConvertUInt16OverflowIlStatement:ConvertOverflowIlStatement``oG?Byte:IlByte{get{return 0xB6}}
+MetaphysicsIndustries.Build`x?ConvertUInt32OverflowIlStatement:ConvertOverflowIlStatement``oG?Byte:IlByte{get{return 0xB8}}
+MetaphysicsIndustries.Build`x?ConvertUInt64OverflowIlStatement:ConvertOverflowIlStatement``oG?Byte:IlByte{get{return 0xBA}}
+MetaphysicsIndustries.Build`x?ConvertNativeIntOverflowIlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0xD4}}
+MetaphysicsIndustries.Build`x?ConvertNativeUIntOverflowIlStatement:ConvertIlStatement``oG?Byte:IlByte{get{return 0xD5}}
+MetaphysicsIndustries.Build`ax?ConvertOverFlowUnisgnedIlStatement:ConvertOverflowIlStatement
+MetaphysicsIndustries.Build`x?ConvertInt8OverflowUnisgnedIlStatement:ConvertOverFlowUnisgnedIlStatement``oG?Byte:IlByte{get{return 0x82}}
+MetaphysicsIndustries.Build`x?ConvertInt16OverflowUnisgnedIlStatement:ConvertOverFlowUnisgnedIlStatement``oG?Byte:IlByte{get{return 0x83}}
+MetaphysicsIndustries.Build`x?ConvertInt32OverflowUnisgnedIlStatement:ConvertOverFlowUnisgnedIlStatement``oG?Byte:IlByte{get{return 0x84}}
+MetaphysicsIndustries.Build`x?ConvertInt64OverflowUnisgnedIlStatement:ConvertOverFlowUnisgnedIlStatement``oG?Byte:IlByte{get{return 0x85}}
+MetaphysicsIndustries.Build`x?ConvertUInt8OverflowUnisgnedIlStatement:ConvertOverFlowUnisgnedIlStatement``oG?Byte:IlByte{get{return 0x86}}
+MetaphysicsIndustries.Build`x?ConvertUInt16OverflowUnisgnedIlStatement:ConvertOverFlowUnisgnedIlStatement``oG?Byte:IlByte{get{return 0x87}}
+MetaphysicsIndustries.Build`x?ConvertUInt32OverflowUnisgnedIlStatement:ConvertOverFlowUnisgnedIlStatement``oG?Byte:IlByte{get{return 0x88}}
+MetaphysicsIndustries.Build`x?ConvertUInt64OverflowUnisgnedIlStatement:ConvertOverFlowUnisgnedIlStatement``oG?Byte:IlByte{get{return 0x89}}
+MetaphysicsIndustries.Build`x?ConvertNativeIntOverflowUnisgnedIlStatement:ConvertOverFlowUnisgnedIlStatement``oG?Byte:IlByte{get{return 0x8A}}
+MetaphysicsIndustries.Build`x?ConvertNativeUIntOverflowUnisgnedIlStatement:ConvertOverFlowUnisgnedIlStatement``oG?Byte:IlByte{get{return 0x8B}}
+MetaphysicsIndustries.Build`x?CopyBlockIlStatement:IlStatement``oG?bool:IsExtended{get{return true}}@oG?byte:IlByte{get{return 0x17}}
+MetaphysicsIndustries.Build`x?DivIlStatement:IlStatement``oG?byte:IlByte{get{return 0x5B}}
+MetaphysicsIndustries.Build`x?DivUnsignedIlStatement:IlStatement``oG?byte:IlByte{get{return 0x5C}}
+MetaphysicsIndustries.Build`x?DupIlStatement:IlStatement``oG?byte:IlByte{get{return 0x25}}
+#MetaphysicsIndustries.Build`end filter?
+#MetaphysicsIndustries.Build`end finally?
+MetaphysicsIndustries.Build`x?InitBlockIlStatement:IlStatement``oG?bool:IsExtended{get{return true}}@oG?byte:IlByte{get{return 0x18}}
+MetaphysicsIndustries.Build`x?JumpIlStatement:IlStatement``vGSQCD?Method:Method@oG?byte:IlByte{get{return 0x27}}
+MetaphysicsIndustries.Build`x?LoadArgumentIlStatement:IlStatement`o?byte[]:GetExtraBytes(CilRenderingManager:man){if (Argument < 256){return man.RenderUInt8(Argument);}else{return man.RenderUInt16(Argument);}}`vGSQCD?ushort:Argument@oG?byte:IlByte{get{if (Argument == 0) { return 0x02; }else if (Argument == 1) { return 0x03; }else if (Argument == 1) { return 0x03; }else if (Argument == 1) { return 0x03; }else if (Argument < 256) { return 0x0E; }else { return 0x09; }}}@oG?bool:IsExtended{get{return (Argument > 255)}}@oG?bool:HasExtraBytes{get { return (Argument > 3)}}
+MetaphysicsIndustries.Build`x?LoadArgumentAddressIlStatement:IlStatement`o?bool:GetIsExtended(CilRenderingManager:man){return !IsShort}@o?byte[]:GetExtraBytes(CilRenderingManager:man){return IsShort ? man.RenderUInt8(Argument) : man.RenderUInt16(Argument)}`vGSQCD?ushort:Argument@vG?bool:IsShort{get{return (Argument < 256)}}@oG?byte:IlByte{get{if(IsShort){return 0x0F;}else{return 0x0A;}}}
+MetaphysicsIndustries.Build`x?LoadIntNumericConstantIlStatement:IlStatement`o?byte[]:GetExtraBytes(CilRenderingManager:man){if (Value <= 8 && Value >= -1){return new byte[]{};}else if (Value <= sbyte.MaxValue && Value >= sbyte.MinValue){return man.RenderInt8((int)Value);}else if (Value <= int.MaxValue && Value >= int.MinValue){return man.RenderInt32((int)Value);}else{return man.RenderInt64(Value);}}`vGSQCD?long:Value@oG?byte:IlByte{get{if (Value == -1) { return 0x15; }else if (Value == 0)  { return 0x16; }else if (Value == 1)  { return 0x17; }else if (Value == 2)  { return 0x18; }else if (Value == 3)  { return 0x19; }else if (Value == 4)  { return 0x1A; }else if (Value == 5)  { return 0x1B; }else if (Value == 6)  { return 0x1C; }else if (Value == 7)  { return 0x1D; }else if (Value == 8)  { return 0x1E; }else if (Value <= sbyte.MaxValue && Value >= sbyte.MinValue){return 0x1F;}else if (Value <= int.MaxValue && Value >= int.MinValue){return 0x20;}else{return 0x21;}}}@oG?bool:HasExtraBytes{get { return (Value < -1 || Value > 8);}}
+MetaphysicsIndustries.Build`ax?LoadFloat32NumericConstantIlStatement:IlStatement``vGSQCD?float:Value
+MetaphysicsIndustries.Build`ax?LoadFloat64NumericConstantIlStatement:IlStatement``vGSQCD?double:Value
+MetaphysicsIndustries.Build`ax?LoadMethodPointerIlStatement:IlStatement``vGSQCD?Method:Method
+MetaphysicsIndustries.Build`ax?LoadIndirectIlStatement:IlStatement
+MetaphysicsIndustries.Build`x?LoadIndirectInt8IlStatement:LoadIndirectIlStatement``oG?Byte:IlByte{get{return 0x46}}
+MetaphysicsIndustries.Build`x?LoadIndirectInt16IlStatement:LoadIndirectIlStatement``oG?Byte:IlByte{get{return 0x48}}
+MetaphysicsIndustries.Build`x?LoadIndirectInt32IlStatement:LoadIndirectIlStatement``oG?Byte:IlByte{get{return 0x4A}}
+MetaphysicsIndustries.Build`x?LoadIndirectInt64IlStatement:LoadIndirectIlStatement``oG?Byte:IlByte{get{return 0x4C}}
+MetaphysicsIndustries.Build`x?LoadIndirectUInt8IlStatement:LoadIndirectIlStatement``oG?Byte:IlByte{get{return 0x47}}
+MetaphysicsIndustries.Build`x?LoadIndirectUInt16IlStatement:LoadIndirectIlStatement``oG?Byte:IlByte{get{return 0x49}}
+MetaphysicsIndustries.Build`x?LoadIndirectUInt32IlStatement:LoadIndirectIlStatement``oG?Byte:IlByte{get{return 0x4B}}
+MetaphysicsIndustries.Build`x?LoadIndirectFloat32IlStatement:LoadIndirectIlStatement``oG?Byte:IlByte{get{return 0x4E}}
+MetaphysicsIndustries.Build`x?LoadIndirectFloat64IlStatement:LoadIndirectIlStatement``oG?Byte:IlByte{get{return 0x4F}}
+MetaphysicsIndustries.Build`x?LoadIndirectNativeIntIlStatement:LoadIndirectIlStatement``oG?Byte:IlByte{get{return 0x4D}}
+MetaphysicsIndustries.Build`x?LoadIndirectObjectRefIlStatement:LoadIndirectIlStatement``oG?Byte:IlByte{get{return 0x50}}
+MetaphysicsIndustries.Build`x?LoadLocalVarIlStatement:IlStatement`o?byte[]:GetExtraBytes(CilRenderingManager:man){if (Index > 255){return man.RenderUInt16(Index);}else{return man.RenderUInt8(Index);}}`vGSQCD?ushort:Index@oG?bool:IsExtended{get { return (Index > 255)}}@oG?bool:HasExtraBytes{get { return (Index > 3)}}@oG?byte:IlByte{get{if (Index == 0) { return 0x06; }else if (Index == 1) { return 0x07; }else if (Index == 2) { return 0x08; }else if (Index == 3) { return 0x09; }else if (Index < 256) { return 0x11; }else { return 0x0C; }}}
+MetaphysicsIndustries.Build`x?LoadLocalVarAddressIlStatement:IlStatement`o?byte[]:GetExtraBytes(CilRenderingManager:man){if (Index > 255){return man.RenderUInt16(Index);}else{return man.RenderUInt8(Index);}}`vGSQCD?ushort:Index@oG?bool:HasExtraBytes{get { return true}}@oG?bool:IsExtended{get { return (Index > 255)}}@oG?byte:IlByte{get {if (Index > 255){return 0x0D;}else{return 0x12;}}}
+MetaphysicsIndustries.Build`x?LoadNullIlStatement:IlStatement``oG?byte:IlByte{get{return 0x14}}
+#MetaphysicsIndustries.Build`leave ?
+#MetaphysicsIndustries.Build`localloc
+MetaphysicsIndustries.Build`x?MulIlStatement:IlStatement``oG?byte:IlByte{get{return 0x5A}}
+MetaphysicsIndustries.Build`x?MulOverflowIlStatement:IlStatement``oG?byte:IlByte{get{return 0xD8}}
+MetaphysicsIndustries.Build`x?MulOverflowUnsignedIlStatement:IlStatement``oG?byte:IlByte{get{return 0xD9}}
+MetaphysicsIndustries.Build`x?NegateIlStatement:IlStatement``oG?byte:IlByte{get{return 0x65}}
+MetaphysicsIndustries.Build`x?NopIlStatement:IlStatement``oG?byte:IlByte{get{return 0x00}}
+MetaphysicsIndustries.Build`x?NotIlStatement:IlStatement``oG?byte:IlByte{get{return 0x66}}
+MetaphysicsIndustries.Build`x?OrIlStatement:IlStatement``oG?byte:IlByte{get{return 0x60}}
+MetaphysicsIndustries.Build`x?PopIlStatement:IlStatement``oG?byte:IlByte{get{return 0x26}}
+MetaphysicsIndustries.Build`x?RemIlStatement:IlStatement``oG?byte:IlByte{get{return 0x5D}}
+MetaphysicsIndustries.Build`x?RemUnsignedIlStatement:IlStatement``oG?byte:IlByte{get{return 0x5E}}
+MetaphysicsIndustries.Build`x?ReturnIlStatement:IlStatement``oG?byte:IlByte{get{return 0x2A}}
+MetaphysicsIndustries.Build`x?ShiftLeftIlStatement:IlStatement``oG?byte:IlByte{get{return 0x62}}
+MetaphysicsIndustries.Build`x?ShiftRightIlStatement:IlStatement``oG?byte:IlByte{get{return 0x63}}
+MetaphysicsIndustries.Build`x?ShiftRightUnsignedIlStatement:IlStatement``oG?byte:IlByte{get{return 0x64}}
+MetaphysicsIndustries.Build`x?StoreArgumentIlStatement:IlStatement`o?byte[]:GetExtraBytes(CilRenderingManager:man){if (Index > 255){return man.RenderUInt16(Index);}else{return man.RenderUInt8(Index);}}`vGSQCD?ushort:Index@oG?byte:IlByte{get{if (Index > 255){return 0x0B;}else{return 0x10;}}}@oG?bool:IsExtended{get { return (Index > 255)}}@oG?bool:HasExtraBytes{get { return true}}
+MetaphysicsIndustries.Build`ax?StoreIndirectIlStatement:IlStatement
+MetaphysicsIndustries.Build`x?StoreIndirectInt8IlStatement:StoreIndirectIlStatement``oG?Byte:IlByte{get{return 0x52}}
+MetaphysicsIndustries.Build`x?StoreIndirectInt16IlStatement:StoreIndirectIlStatement``oG?Byte:IlByte{get{return 0x53}}
+MetaphysicsIndustries.Build`x?StoreIndirectInt32IlStatement:StoreIndirectIlStatement``oG?Byte:IlByte{get{return 0x54}}
+MetaphysicsIndustries.Build`x?StoreIndirectInt64IlStatement:StoreIndirectIlStatement``oG?Byte:IlByte{get{return 0x55}}
+MetaphysicsIndustries.Build`x?StoreIndirectFloat32IlStatement:StoreIndirectIlStatement``oG?Byte:IlByte{get{return 0x56}}
+MetaphysicsIndustries.Build`x?StoreIndirectFloat64IlStatement:StoreIndirectIlStatement``oG?Byte:IlByte{get{return 0x57}}
+MetaphysicsIndustries.Build`x?StoreIndirectNativeIntIlStatement:StoreIndirectIlStatement``oG?Byte:IlByte{get{return 0xDF}}
+MetaphysicsIndustries.Build`x?StoreIndirectObjectRefIlStatement:StoreIndirectIlStatement``oG?Byte:IlByte{get{return 0x51}}
+MetaphysicsIndustries.Build`x?StoreLocalVarIlStatement:IlStatement`o?byte[]:GetExtraBytes(CilRenderingManager:man){if (Index > 255){return man.RenderUInt16(Index);}else{return man.RenderUInt8(Index);}}`vGSQCD?ushort:Index@oG?byte:IlByte{get { if (Index == 0) { return 0x0A; }else if (Index == 1) { return 0x0B; }else if (Index == 2) { return 0x0C; }else if (Index == 3) { return 0x0D; }else if (Index < 256) { return 0x13; }else { return 0x0E; }}}@oG?bool:IsExtended{get { return (Index > 255)}}@oG?bool:HasExtraBytes{get { return (Index > 3)}}
+MetaphysicsIndustries.Build`x?SubIlStatement:IlStatement``oG?byte:IlByte{get{return 0x59}}
+MetaphysicsIndustries.Build`x?SubOverflowIlStatement:IlStatement``oG?byte:IlByte{get{return 0xDA}}
+MetaphysicsIndustries.Build`x?SubOverflowUnsignedIlStatement:IlStatement``oG?byte:IlByte{get{return 0xDB}}
+#MetaphysicsIndustries.Build`switch
+MetaphysicsIndustries.Build`x?XorIlStatement:IlStatement``oG?byte:IlByte{get{return 0x61}}
+MetaphysicsIndustries.Build`x?BoxIlStatement:IlStatement``oG?byte:IlByte{get{return 0x8C}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`x?CallVirtualIlStatement:IlStatement``oG?byte:IlByte{get{return 0x6F}}@vGSQCD?Method:Method
+MetaphysicsIndustries.Build`x?CastClassIlStatement:IlStatement``oG?byte:IlByte{get{return 0x74}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`x?CopyObjectIlStatement:IlStatement``oG?byte:IlByte{get{return 0x70}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`x?InitializeObjectIlStatement:IlStatement``oG?bool:IsExtended{get{return true}}@oG?byte:IlByte{get{return 0x15}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`x?IsInstanceIlStatement:IlStatement``oG?byte:IlByte{get{return 0x75}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`x?LoadElementIlStatement:IlStatement``oG?byte:IlByte{get{return 0xA3}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`x?LoadElementInt8IlStatement:IlStatement``oG?byte:IlByte{get{return 0x90}}
+MetaphysicsIndustries.Build`x?LoadElementInt16IlStatement:IlStatement``oG?byte:IlByte{get{return 0x92}}
+MetaphysicsIndustries.Build`x?LoadElementInt32IlStatement:IlStatement``oG?byte:IlByte{get{return 0x94}}
+MetaphysicsIndustries.Build`x?LoadElementInt64IlStatement:IlStatement``oG?byte:IlByte{get{return 0x96}}
+MetaphysicsIndustries.Build`x?LoadElementUInt8IlStatement:IlStatement``oG?byte:IlByte{get{return 0x91}}
+MetaphysicsIndustries.Build`x?LoadElementUInt16IlStatement:IlStatement``oG?byte:IlByte{get{return 0x93}}
+MetaphysicsIndustries.Build`x?LoadElementUInt32IlStatement:IlStatement``oG?byte:IlByte{get{return 0x95}}
+MetaphysicsIndustries.Build`x?LoadElementFloat32IlStatement:IlStatement``oG?byte:IlByte{get{return 0x98}}
+MetaphysicsIndustries.Build`x?LoadElementFloat64IlStatement:IlStatement``oG?byte:IlByte{get{return 0x99}}
+MetaphysicsIndustries.Build`x?LoadElementNativeIntIlStatement:IlStatement``oG?byte:IlByte{get{return 0x97}}
+MetaphysicsIndustries.Build`x?LoadElementObjectRefIlStatement:IlStatement``oG?byte:IlByte{get{return 0x9A}}
+MetaphysicsIndustries.Build`x?LoadElementAddressIlStatement:IlStatement``vGSQCD?Type:Type@oG?byte:IlByte{get{return 0x8F}}
+MetaphysicsIndustries.Build`x?LoadFieldIlStatement:IlStatement``oG?byte:IlByte{get{return 0x7B}}@vGSQCD?Field:Field
+MetaphysicsIndustries.Build`x?LoadFieldAddressIlStatement:IlStatement``oG?byte:IlByte{get{return 0x7C}}@vGSQCD?Field:Field
+MetaphysicsIndustries.Build`x?LoadArrayLengthIlStatement:IlStatement``oG?byte:IlByte{get{return 0x8E}}
+MetaphysicsIndustries.Build`x?LoadObjectIlStatement:IlStatement``oG?byte:IlByte{get{return 0x71}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`x?LoadStaticFieldIlStatement:IlStatement``oG?byte:IlByte{get{return 0x7E}}@vGSQCD?Field:Field
+MetaphysicsIndustries.Build`x?LoadStaticFieldAddressIlStatement:IlStatement``oG?byte:IlByte{get{return 0x7F}}@vGSQCD?Field:Field
+MetaphysicsIndustries.Build`x?LoadStringIlStatement:IlStatement``oG?byte:IlByte{get{return 0x72}}@vGSQCD?string:String
+#MetaphysicsIndustries.Build`x?LoadTokenIlStatement:IlStatement`o?Byte[]:GetBytes(CilRenderingManager:man){throw new NotImplementedException("How do we represent a token?");return new Byte[]{0xD0}}
+MetaphysicsIndustries.Build`x?LoadVirtualMethodPointerIlStatement:IlStatement``oG?byte:IlByte{get{return 0x6F}}@vGSQCD?Method:Method
+#MetaphysicsIndustries.Build`x?MakeRefAnyIlStatement:IlStatement``oG?byte:IlByte{get{return 0xC6}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`x?NewArrayIlStatement:IlStatement``oG?byte:IlByte{get{return 0x8D}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`x?NewObjectIlStatement:IlStatement``oG?byte:IlByte{get{return 0x73}}@vGSQCD?Type:Type
+#MetaphysicsIndustries.Build`x?RefAnyType
+#MetaphysicsIndustries.Build`x?RefAnyVal
+MetaphysicsIndustries.Build`x?RethrowIlStatement:IlStatement``oG?bool:IsExtended{get{return true}}@oG?byte:IlByte{get{return 0x1A}}
+MetaphysicsIndustries.Build`x?SizeOfIlStatement:IlStatement``oG?bool:IsExtended{get{return true}}@oG?byte:IlByte{get{return 0x1C}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`x?StoreElementIlStatement:IlStatement``oG?byte:IlByte{get{return 0xA4}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`x?StoreElementInt8IlStatement:IlStatement``oG?byte:IlByte{get{return 0x9C}}
+MetaphysicsIndustries.Build`x?StoreElementInt16IlStatement:IlStatement``oG?byte:IlByte{get{return 0x9D}}
+MetaphysicsIndustries.Build`x?StoreElementInt32IlStatement:IlStatement``oG?byte:IlByte{get{return 0x9E}}
+MetaphysicsIndustries.Build`x?StoreElementInt64IlStatement:IlStatement``oG?byte:IlByte{get{return 0x9F}}
+MetaphysicsIndustries.Build`x?StoreElementFloat32IlStatement:IlStatement``oG?byte:IlByte{get{return 0xA0}}
+MetaphysicsIndustries.Build`x?StoreElementFloat64IlStatement:IlStatement``oG?byte:IlByte{get{return 0xA1}}
+MetaphysicsIndustries.Build`x?StoreElementNativeIntIlStatement:IlStatement``oG?byte:IlByte{get{return 0x9B}}
+MetaphysicsIndustries.Build`x?StoreElementObjectRefIlStatement:IlStatement``oG?byte:IlByte{get{return 0xA2}}
+MetaphysicsIndustries.Build`x?StoreFieldIlStatement:IlStatement``oG?byte:IlByte{get{return 0x7D}}@vGSQCD?Field:Field
+MetaphysicsIndustries.Build`x?StoreObjectIlStatement:IlStatement``oG?byte:IlByte{get{return 0x81}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`x?StoreStaticFieldIlStatement:IlStatement``oG?byte:IlByte{get{return 0x00}}@vGSQCD?Field:Field
+MetaphysicsIndustries.Build`x?ThrowIlStatement:IlStatement``oG?byte:IlByte{get{return 0x7A}}
+MetaphysicsIndustries.Build`x?UnboxIlStatement:IlStatement``oG?byte:IlByte{get{return 0x79}}
+MetaphysicsIndustries.Build`x?UnboxAnyIlStatement:IlStatement``oG?byte:IlByte{get{return 0x79}}@vGSQCD?Type:Type
+MetaphysicsIndustries.Build`ax?PrefixIlStatement:IlStatement``oG?bool:IsExtended{get{return true}}
+#MetaphysicsIndustries.Build`x?ConstrainedPrefixIlStatement:PrefixIlStatement``oG?byte:IlByte{get{return 0x16}}
+#MetaphysicsIndustries.Build`x?NoPrefixIlStatement:PrefixIlStatement`
+#MetaphysicsIndustries.Build`x?ReadOnlyPrefixIlStatement:PrefixIlStatement``@oG?byte:IlByte{get{return 0x1E}}
+#MetaphysicsIndustries.Build`x?TailPrefixIlStatement:PrefixIlStatement``oG?byte:IlByte{get{return 0x14}}
+#MetaphysicsIndustries.Build`x?UnalignedPrefixIlStatement:PrefixIlStatement``oG?byte:IlByte{get{return 0x12}}
+#MetaphysicsIndustries.Build`x?VolatilePrefixIlStatement:PrefixIlStatement``oG?byte:IlByte{get{return 0x13}}
+#MetaphysicsIndustries.Build`x?
+
+
+
+
+
+
+#
+#to-do:
+#
+#DynamicCast
+#StaticCast
+#SafeCast
+#ReinterpretCast
+#	multi-dim array access
+#	indexed property access
+#	non-virtual method call
+#	static method call
+#	local-var access needs LocalVariable instead of Parameter
+#	  maybe make Parameter inherit from LocalVariable

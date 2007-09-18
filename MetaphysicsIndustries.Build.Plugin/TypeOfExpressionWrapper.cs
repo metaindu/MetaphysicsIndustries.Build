@@ -1,0 +1,94 @@
+/*****************************************************************************
+ *                                                                           *
+ *  TypeOfExpressionWrapper.cs                                               *
+ *  17 February 2007                                                         *
+ *  Date Generated: 15 September 2007                                        *
+ *  Project: MetaphysicsIndustries.Build.Plugin                              *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries                                  *
+ *                                                                           *
+ *  A wrapper class for TypeOfExpression objects that exposes useful         *
+ *    properties to the component model and the Property Browser window.     *
+ *                                                                           *
+ *****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+using MetaphysicsIndustries.Build;
+using System.ComponentModel;
+using System.Windows.Forms;
+
+namespace MetaphysicsIndustries.Build.Plugin
+{
+    public class TypeOfExpressionWrapper : ObjectWrapper,
+        IPropertyRep<Expression, TypeOfExpressionWrapper.OperandDummyType>
+    {
+        protected Build.TypeOfExpression _typeofexpression;
+        [BrowsableAttribute(false)]
+        public override object Object
+        {
+            get { return TypeOfExpression; }
+        }
+        [BrowsableAttribute(false)]
+        public Build.TypeOfExpression TypeOfExpression
+        {
+            get { return _typeofexpression; }
+        }
+        public TypeOfExpressionWrapper(Build.TypeOfExpression __typeofexpression, TreeNode node)
+        {
+            if (__typeofexpression == null) { throw new ArgumentNullException("__typeofexpression"); }
+            _typeofexpression = __typeofexpression;
+            Node = node;
+            InitExtraNodes(node);
+        }
+        public TypeOfExpressionWrapper()
+        {
+            _typeofexpression = new Build.TypeOfExpression();
+        }
+
+
+        public virtual Expression Operand
+        {
+            get { return TypeOfExpression.Operand; }
+            set
+            {
+                if (TypeOfExpression.Operand != value)
+                {
+                    TypeOfExpression.Operand = value;
+
+                    OnOperandChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnOperandChanged(EventArgs e)
+        {
+            if (OperandChanged != null)
+            {
+                OperandChanged(this, e);
+            }
+        }
+        public virtual event EventHandler OperandChanged;
+
+        private TreeNode _operandNode;
+        public class OperandDummyType { }
+        Expression IPropertyRep<Expression, TypeOfExpressionWrapper.OperandDummyType>.Property
+        {
+            get { return Operand; }
+            set { Operand = value; }
+        }
+        private PropertyRepWrapper<Expression, TypeOfExpressionWrapper.OperandDummyType> _operandRepWrapper;
+
+        public override void InitExtraNodes(TreeNode parentNode)
+        {
+            _operandNode = GetNewTreeNode("Operand");
+            _operandRepWrapper = new PropertyRepWrapper<Expression, TypeOfExpressionWrapper.OperandDummyType>(this);
+            _operandNode.Tag = _operandRepWrapper;
+            parentNode.Nodes.Add(_operandNode);
+
+        }
+    }
+}
+
+
+

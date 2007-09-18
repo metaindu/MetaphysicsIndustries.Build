@@ -1,0 +1,20 @@
+#
+# autogen - automated source code generation utility
+# by Richard Sartor
+# Copyright © 2007 
+#
+# This data file lists all of the perl scripts that are run by autogen.pl
+#
+# It has the following format:
+#
+# script_filename.pl`input_filename1.txt|input_filename2.txt|...`output_filename1.txt|output_filename2.txt|...
+#
+# autogen.pl checks the timestamps on the script, the input files, and the output files; if
+#  the timestamps on all of the output files are greater than or equal to those of the 
+#  script file and the input files, that script is skipped. Otherwise, autogen.pl loads
+#  the script and input files into pre-defeined variables and eval()s the script contents.
+#
+
+
+
+AutoClasses.pl`AutoClasses.pl.txt

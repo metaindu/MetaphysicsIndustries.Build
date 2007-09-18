@@ -1,0 +1,89 @@
+#
+# Expressions.pl.txt - class descriptions for automated class generator
+# 13 April 2007
+# by Richard Sartor
+# Copyright © 2007 Metaphysics Industries, Inc.
+#
+# See build::buildclass2_getformat for a description of the input format.
+#
+
+
+MetaphysicsIndustries.Build`MethodCallExpression:Expression``vQGSCD?Expression:Value@vQGSCDu?Method:MemberMethod@vQGiLl?List<Expression^>:Arguments
+
+MetaphysicsIndustries.Build`PropertyAccessExpression:Expression``vQGSCD?Expression:Value@vQGSCDu?Property:MemberProperty
+MetaphysicsIndustries.Build`EventAccessExpression:Expression``vQGSCD?Expression:Value@vQGSCDu?Event:MemberEvent
+MetaphysicsIndustries.Build`FieldAccessExpression:Expression``vQGSCD?Expression:Value@vQGSCDu?Field:MemberField
+
+MetaphysicsIndustries.Build`ArrayElementAccessExpression:Expression``vQGSCD?Expression:Value@vQGSCD?Expression:Index
+
+MetaphysicsIndustries.Build`IntegerLiteralExpression:Expression``vQGSCD?__int64:Value
+MetaphysicsIndustries.Build`DoubleLiteralExpression:Expression``vQGSCD?double:Value
+MetaphysicsIndustries.Build`SingleLiteralExpression:Expression``vQGSCD?float:Value
+MetaphysicsIndustries.Build`CharLiteralExpression:Expression``vQGSCD?wchar_t:Value
+MetaphysicsIndustries.Build`StringLiteralExpression:Expression``vQGSCD?String^:Value
+MetaphysicsIndustries.Build`BooleanLiteralExpression:Expression``vQGSCD?bool:Value
+
+#MetaphysicsIndustries.Build`LocalVarAccessExpression
+MetaphysicsIndustries.Build`ParameterAccessExpression:Expression``vQGSCDu?Parameter^:Param
+
+MetaphysicsIndustries.Build`TernaryConditionalExpression:Expression``vQGSCD?Expression:Conditional@vQGSCD?Expression:TrueExpression@vQGSCD?Expression:FalseExpression
+#MetaphysicsIndustries.Build`CastExpression
+#MetaphysicsIndustries.Build`NewObjectExpression
+MetaphysicsIndustries.Build`ThisExpression:Expression
+####MetaphysicsIndustries.Build`ThisExpressionExpression:Expression`vo?void:Serialize(SerializationContext:ser){}@vo?void:Deserialize(Deserializer:des){}
+
+MetaphysicsIndustries.Build`a?BinaryOperationExpression:Expression``vGSQCD?Expression:LeftOperand@vGSQCD?Expression:RightOperand@vapG?String^:Symbol
+####MetaphysicsIndustries.Build`a?BinaryOperationExpression:Expression`vo?void:Serialize(SerializationContext^:ser){ser->WriteLine(ser->GetIdFromObject(this->LeftOperand).ToString());ser->WriteLine(ser->GetIdFromObject(this->RightOperand).ToString())}@vo?void:Deserialize(Deserializer:des){this->LeftOperand = (Expression^)des->GetObjectFromId(int::Parse(des->ReadLine()));this->RightOperand = (Expression^)des->GetObjectFromId(int::Parse(des->ReadLine()))}`vGSQCD?Expression:LeftOperand@vGSQCD?Expression:RightOperand@vapG?String^:Symbol
+
+MetaphysicsIndustries.Build`AdditionExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "+"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`LogicalAndExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "&&"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`LogicalOrExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "||"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`LessThanExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "<"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`LessOrEqualExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "<="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`GreaterThanExpression:BinaryOperationExpression`h?String^:Symbol::get(){return ">"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`GreaterOrEqualExpression:BinaryOperationExpression`h?String^:Symbol::get(){return ">="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`NotEqualExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "!="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`EqualExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "=="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`AssignmentExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`AdditionAssignmentExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "+="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`SubtractionExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "-"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`SubtractionAssignmentExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "-="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`MultiplicationExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "*"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`MultiplicationAssignmentExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "*="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`DivisionExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "/"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`DivisionAssignmentExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "/="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`ModExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "%"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`ModAssignmentExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "%="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`BitwiseXorExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "^"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`BitwiseXorAssignmentExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "^="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`BitwiseAndExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "&"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`BitwiseAndAssignmentExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "&="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`BitwiseOrExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "|"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`BitwiseOrAssignmentExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "|="}`vopGh?String^:Symbol\
+MetaphysicsIndustries.Build`BitshiftLeftExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "<<"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`BitshiftLeftAssignmentExpression:BinaryOperationExpression`h?String^:Symbol::get(){return "<<="}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`BitshiftRightExpression:BinaryOperationExpression`h?String^:Symbol::get(){return ">>"}`vopGh?String^:Symbol
+MetaphysicsIndustries.Build`BitshiftRightAssignmentExpression:BinaryOperationExpression`h?String^:Symbol::get(){return ">>="}`vopGh?String^:Symbol
+
+MetaphysicsIndustries.Build`a?UnaryOperationExpression:Expression``vGSQCD?Expression:Operand@vapG?bool:IsPrefix@vapG?String^:Symbol
+####MetaphysicsIndustries.Build`a?UnaryOperationExpression:Expression`vo?void:Serialize(SerializationContext:ser){ser->WriteLine(ser->GetIdFromObject(this->Operand).ToString())}@vo?void:Deserialize(Deserializer:des){this->Operand = (Expression^)des->GetObjectFromId(int::Parse(des->ReadLine()))}`vGSQCD?Expression:Operand@vapG?bool:IsPrefix@vapG?String^:Symbol
+
+MetaphysicsIndustries.Build`LogicalNotExpression:UnaryOperationExpression`h?String^:Symbol::get(){return "!";}@h?bool:IsPrefix::get(){return true}`vopGh?String^:Symbol@vopGh?bool:IsPrefix`
+MetaphysicsIndustries.Build`BitwiseNotExpression:UnaryOperationExpression`h?String^:Symbol::get(){return "~";}@h?bool:IsPrefix::get(){return true}`vopGh?String^:Symbol@vopGh?bool:IsPrefix`
+
+MetaphysicsIndustries.Build`TypeOfExpression:UnaryOperationExpression`h?String:Symbol::get(){return "::typeid";}@h?bool:IsPrefix::get(){return false}`vopGh?String^:Symbol@vopGh?bool:IsPrefix
+
+
+#
+#to-do:
+#
+#DynamicCast
+#StaticCast
+#SafeCast
+#ReinterpretCast
+#	multi-dim array access
+#	indexed property access
+#	non-virtual method call
+#	static method call
+#	local-var access needs LocalVariable instead of Parameter
+#	  maybe make Parameter inherit from LocalVariable

@@ -1,0 +1,45 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  ConvertInt8OverflowUnisgnedIlStatement.cs                                *
+ *  12 April 2007                                                            *
+ *  Date Generated: 15 September 2007                                        *
+ *  Project: MetaphysicsIndustries.Build                                     *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries, Inc.                            *
+ *                                                                           *
+ *  A class that represents a "convert int8 overflow unisgned il convert     *
+ *    over flow unisgned il".                                                *
+ *                                                                           *
+ *****************************************************************************/
+
+
+
+using System;
+using System.Collections.Generic;
+using MetaphysicsIndustries.Serialization;
+
+
+
+namespace MetaphysicsIndustries.Build
+{
+
+	public class ConvertInt8OverflowUnisgnedIlStatement : ConvertOverFlowUnisgnedIlStatement
+	{
+		public ConvertInt8OverflowUnisgnedIlStatement()
+		{
+		}
+
+
+		public override Byte IlByte
+		{
+			get
+			{
+				return 0x82;
+			}
+		}
+
+	}
+}
+
+

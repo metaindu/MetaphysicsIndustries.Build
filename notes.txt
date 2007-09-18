@@ -1,0 +1,25 @@
+Events/EventAccessors (esp. EventAccessor::ParentEvent vs. Event::(Add|Remove|Raise)Accessor properties)
+Properties/PropertyAccessors (esp. PropertyAccessor::ParentProperty vs. Property::(Get|Set)Accessor properties)
+maybe move ElseBlock out of IfStatement and make it its own class. then 
+  several statements' Block properties could be removed and the statement
+  be made to inherit from IStatementContainer. this is a cleaner, simpler
+  design.
+
+Todo:
+	Pattern of inherited deserialization.
+	  probably virtual void ClassName::InternalDeserialize(DeserializationContext^, IEnumerator<String^>^)
+		in every class that can be overridden as needed
+	  Maybe we should just make a Serializable base class? No, 
+	    because that cuts off other features, as we don't have 
+	    multiple inheritance.
+	  So I guess we'll just have to make 
+	    "Deserialize(DesCon) { IEnum lines = des->Lines; 
+	     this->InternalDeserialize(des, lines) }"
+	    in every class
+	Combine the functionality of Expressions.pl and 
+	  Statements.pl so that we don't have two bodies of code 
+	  that need to be identically updated 
+	Double-check all serialization and deserialization code.
+	AutoEnumerator<T> generic class
+	
+	

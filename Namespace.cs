@@ -1,0 +1,196 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  Namespace.cs                                                             *
+ *  24 October 2006                                                          *
+ *  Project: MetaphysicsIndustries.Build                                     *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2006 Metaphysics Industries, Inc.                            *
+ *                                                                           *
+ *  Converted from C++ to C# on 4 August 2007                                *
+ *                                                                           *
+ *  A class representing a namespace.                                        *
+ *                                                                           *
+ *****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using MetaphysicsIndustries.Collections;
+using System.Text;
+using MetaphysicsIndustries.Serialization;
+
+namespace MetaphysicsIndustries.Build
+{
+	public class Namespace : ISerializable
+	{
+		public Namespace()
+		{
+			_namespaces = new NamespaceNamespaceChildrenCollection(this);
+			_types = new NamespaceTypeChildrenCollection(this);
+		}
+
+		public  void Dispose()
+		{
+            _namespaces.Clear();
+			_namespaces.Dispose();
+			_namespaces = null;
+
+            _types.Clear();
+			_types.Dispose();
+			_types = null;
+		}
+
+		public virtual void Serialize(SerializationContext ser)
+		{
+			ser.WriteLine(Name);
+
+            SerializeNamespaces(ser);
+            SerializeTypes(ser);
+		}
+
+		public virtual void Deserialize(DeserializationContext des)
+		{
+			StringEnumerator	lines = des.GetLines();
+
+			Namespaces.Clear();
+			Types.Clear();
+
+			Name = lines.GetNext();
+
+            DeserializeNamespaces(des, lines);
+            DeserializeTypes(des, lines);
+		}
+
+        public string CalcExpression()
+        {
+            Namespace n;
+            List<string> list = new List<string>();
+
+            n = this;
+            while (n != null)
+            {
+                if (string.IsNullOrEmpty(n.Name)) { break; }
+                list.Add(n.Name);
+                n = n.ParentNamespace;
+            }
+
+            return string.Join(".", list.ToArray());
+        }
+
+        public virtual Namespace ParentNamespace
+		{
+			get
+			{
+				return _parentNamespace;
+			}
+			set
+			{
+				if (_parentNamespace != value)
+				{
+					if (_parentNamespace != null)
+					{
+						_parentNamespace.Namespaces.Remove(this);
+					}
+                    _parentNamespace = value;
+					if (_parentNamespace != null)
+					{
+						_parentNamespace.Namespaces.Add(this);
+					}
+				}
+			}
+		}
+
+		public virtual NamespaceNamespaceChildrenCollection Namespaces
+		{
+			get
+			{
+				return _namespaces;
+			}
+		}
+
+		public virtual NamespaceTypeChildrenCollection Types
+		{
+			get
+			{
+				return _types;
+			}
+		}
+
+		public virtual string Name
+		{
+			get
+			{
+				return _name;
+			}
+			set
+			{
+                if (Name != value)
+				{
+                    _name = value;
+				}
+			}
+		}
+
+		public virtual Project ParentProject
+		{
+			get
+			{
+				if (ParentNamespace != null)
+				{
+					return ParentNamespace.ParentProject;
+				}
+				else
+				{
+					return _parentProject;
+				}
+			}
+			set
+			{
+                if (_parentProject != value)
+				{
+                    _parentProject = value;
+				}
+			}
+		}
+
+        protected virtual void SerializeTypes(SerializationContext ser)
+        {
+            ser.WriteCollection(Types);
+        }
+
+        protected virtual void SerializeNamespaces(SerializationContext ser)
+        {
+            ser.WriteCollection(Namespaces);
+        }
+
+        protected virtual void DeserializeNamespaces(DeserializationContext tr, StringEnumerator lines)
+        {
+            int i;
+            int j;
+
+            j = int.Parse(lines.GetNext());
+            for (i = 0; i < j; i++)
+            {
+                Namespaces.Add((Namespace)tr.GetObjectFromId(int.Parse(lines.GetNext())));
+            }
+        }
+
+        protected virtual void DeserializeTypes(DeserializationContext tr, StringEnumerator lines)
+        {
+            int i;
+            int j;
+
+            j = int.Parse(lines.GetNext());
+            for (i = 0; i < j; i++)
+            {
+                Types.Add((Type)(tr.GetObjectFromId(int.Parse(lines.GetNext()))));
+            }
+        }
+
+        private Namespace                               _parentNamespace;
+        private Project                                 _parentProject;
+        private NamespaceTypeChildrenCollection         _types;
+        private string                                  _name;
+        private NamespaceNamespaceChildrenCollection    _namespaces;
+	}
+}

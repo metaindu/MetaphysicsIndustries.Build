@@ -1,0 +1,59 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  TypeOfExpression.cs                                                      *
+ *  12 April 2007                                                            *
+ *  Date Generated: 15 September 2007                                        *
+ *  Project: MetaphysicsIndustries.Build                                     *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries, Inc.                            *
+ *                                                                           *
+ *  A class that represents a "type of expression unary operation            *
+ *    expression".                                                           *
+ *                                                                           *
+ *****************************************************************************/
+
+
+
+using System;
+using System.Collections.Generic;
+using MetaphysicsIndustries.Serialization;
+
+
+
+namespace MetaphysicsIndustries.Build
+{
+
+	public class TypeOfExpression : UnaryOperationExpression
+	{
+		public TypeOfExpression()
+		{
+		}
+
+		public TypeOfExpression(Expression initialOperand) : base(initialOperand)
+		{
+		}
+
+		public override void Dispose()
+		{
+		}
+
+		public override string Symbol
+		{
+			get
+			{
+				return "typeof";
+			}
+		}
+		public override bool IsPrefix
+		{
+			get
+			{
+				return true;
+			}
+		}
+
+	}
+}
+
+

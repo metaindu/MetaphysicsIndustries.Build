@@ -1,0 +1,94 @@
+/*****************************************************************************
+ *                                                                           *
+ *  LogicalNotExpressionWrapper.cs                                           *
+ *  17 February 2007                                                         *
+ *  Date Generated: 15 September 2007                                        *
+ *  Project: MetaphysicsIndustries.Build.Plugin                              *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries                                  *
+ *                                                                           *
+ *  A wrapper class for LogicalNotExpression objects that exposes useful     *
+ *    properties to the component model and the Property Browser window.     *
+ *                                                                           *
+ *****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+using MetaphysicsIndustries.Build;
+using System.ComponentModel;
+using System.Windows.Forms;
+
+namespace MetaphysicsIndustries.Build.Plugin
+{
+    public class LogicalNotExpressionWrapper : ObjectWrapper,
+        IPropertyRep<Expression, LogicalNotExpressionWrapper.OperandDummyType>
+    {
+        protected Build.LogicalNotExpression _logicalnotexpression;
+        [BrowsableAttribute(false)]
+        public override object Object
+        {
+            get { return LogicalNotExpression; }
+        }
+        [BrowsableAttribute(false)]
+        public Build.LogicalNotExpression LogicalNotExpression
+        {
+            get { return _logicalnotexpression; }
+        }
+        public LogicalNotExpressionWrapper(Build.LogicalNotExpression __logicalnotexpression, TreeNode node)
+        {
+            if (__logicalnotexpression == null) { throw new ArgumentNullException("__logicalnotexpression"); }
+            _logicalnotexpression = __logicalnotexpression;
+            Node = node;
+            InitExtraNodes(node);
+        }
+        public LogicalNotExpressionWrapper()
+        {
+            _logicalnotexpression = new Build.LogicalNotExpression();
+        }
+
+
+        public virtual Expression Operand
+        {
+            get { return LogicalNotExpression.Operand; }
+            set
+            {
+                if (LogicalNotExpression.Operand != value)
+                {
+                    LogicalNotExpression.Operand = value;
+
+                    OnOperandChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnOperandChanged(EventArgs e)
+        {
+            if (OperandChanged != null)
+            {
+                OperandChanged(this, e);
+            }
+        }
+        public virtual event EventHandler OperandChanged;
+
+        private TreeNode _operandNode;
+        public class OperandDummyType { }
+        Expression IPropertyRep<Expression, LogicalNotExpressionWrapper.OperandDummyType>.Property
+        {
+            get { return Operand; }
+            set { Operand = value; }
+        }
+        private PropertyRepWrapper<Expression, LogicalNotExpressionWrapper.OperandDummyType> _operandRepWrapper;
+
+        public override void InitExtraNodes(TreeNode parentNode)
+        {
+            _operandNode = GetNewTreeNode("Operand");
+            _operandRepWrapper = new PropertyRepWrapper<Expression, LogicalNotExpressionWrapper.OperandDummyType>(this);
+            _operandNode.Tag = _operandRepWrapper;
+            parentNode.Nodes.Add(_operandNode);
+
+        }
+    }
+}
+
+
+

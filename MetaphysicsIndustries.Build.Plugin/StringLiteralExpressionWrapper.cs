@@ -1,0 +1,76 @@
+/*****************************************************************************
+ *                                                                           *
+ *  StringLiteralExpressionWrapper.cs                                        *
+ *  17 February 2007                                                         *
+ *  Date Generated: 15 September 2007                                        *
+ *  Project: MetaphysicsIndustries.Build.Plugin                              *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries                                  *
+ *                                                                           *
+ *  A wrapper class for StringLiteralExpression objects that exposes         *
+ *    useful properties to the component model and the Property Browser      *
+ *    window.                                                                *
+ *                                                                           *
+ *****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+using MetaphysicsIndustries.Build;
+using System.ComponentModel;
+using System.Windows.Forms;
+
+namespace MetaphysicsIndustries.Build.Plugin
+{
+    public class StringLiteralExpressionWrapper : ObjectWrapper
+    {
+        protected Build.StringLiteralExpression _stringliteralexpression;
+        [BrowsableAttribute(false)]
+        public override object Object
+        {
+            get { return StringLiteralExpression; }
+        }
+        [BrowsableAttribute(false)]
+        public Build.StringLiteralExpression StringLiteralExpression
+        {
+            get { return _stringliteralexpression; }
+        }
+        public StringLiteralExpressionWrapper(Build.StringLiteralExpression __stringliteralexpression, TreeNode node)
+        {
+            if (__stringliteralexpression == null) { throw new ArgumentNullException("__stringliteralexpression"); }
+            _stringliteralexpression = __stringliteralexpression;
+            Node = node;
+            InitExtraNodes(node);
+        }
+        public StringLiteralExpressionWrapper()
+        {
+            _stringliteralexpression = new Build.StringLiteralExpression();
+        }
+
+
+        public virtual string Value
+        {
+            get { return StringLiteralExpression.Value; }
+            set
+            {
+                if (StringLiteralExpression.Value != value)
+                {
+                    StringLiteralExpression.Value = value;
+
+                    OnValueChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnValueChanged(EventArgs e)
+        {
+            if (ValueChanged != null)
+            {
+                ValueChanged(this, e);
+            }
+        }
+        public virtual event EventHandler ValueChanged;
+    }
+}
+
+
+

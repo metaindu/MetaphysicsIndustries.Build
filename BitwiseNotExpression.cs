@@ -1,0 +1,59 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  BitwiseNotExpression.cs                                                  *
+ *  12 April 2007                                                            *
+ *  Date Generated: 15 September 2007                                        *
+ *  Project: MetaphysicsIndustries.Build                                     *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries, Inc.                            *
+ *                                                                           *
+ *  A class that represents a "bitwise not expression unary operation        *
+ *    expression".                                                           *
+ *                                                                           *
+ *****************************************************************************/
+
+
+
+using System;
+using System.Collections.Generic;
+using MetaphysicsIndustries.Serialization;
+
+
+
+namespace MetaphysicsIndustries.Build
+{
+
+	public class BitwiseNotExpression : UnaryOperationExpression
+	{
+		public BitwiseNotExpression()
+		{
+		}
+
+		public BitwiseNotExpression(Expression initialOperand) : base(initialOperand)
+		{
+		}
+
+		public override void Dispose()
+		{
+		}
+
+		public override string Symbol
+		{
+			get
+			{
+				return "~";
+			}
+		}
+		public override bool IsPrefix
+		{
+			get
+			{
+				return true;
+			}
+		}
+
+	}
+}
+
+
