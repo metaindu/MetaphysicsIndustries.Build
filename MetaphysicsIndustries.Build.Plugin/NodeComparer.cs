@@ -31,6 +31,8 @@ namespace MetaphysicsIndustries.Build.Plugin
 			nodetyperank[NodeType.Property] = 100;
 			nodetyperank[NodeType.Event] = 90;
 			nodetyperank[NodeType.Field] = 80;
+			nodetyperank[NodeType.Parameter] = 77;
+			nodetyperank[NodeType.LocalVar] = 75;
 			nodetyperank[NodeType.BaseClassInheritance] = 70;
 			nodetyperank[NodeType.InterfaceInheritance] = 60;
 			nodetyperank[NodeType.Automator] = 50;

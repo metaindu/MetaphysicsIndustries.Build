@@ -3,12 +3,12 @@
  *                                                                           *
  *  Statement.cs                                                             *
  *  12 April 2007                                                            *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 19 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
  *                                                                           *
- *  A class that represents an "i serializable, i disposable".               *
+ *  A class that represents a "".                                            *
  *                                                                           *
  *****************************************************************************/
 
@@ -23,7 +23,7 @@ using MetaphysicsIndustries.Serialization;
 namespace MetaphysicsIndustries.Build
 {
 
-	public abstract class Statement : ISerializable, IDisposable
+	public abstract partial class Statement : ISerializable, IDisposable, IProjectElement
 	{
 		public Statement()
 		{
@@ -62,6 +62,21 @@ namespace MetaphysicsIndustries.Build
 				}
 			}
 		}
+		public IStatementContainerBase ParentStatementContainerBase
+		{
+			get
+			{
+				return _parentStatementContainerBase;
+			}
+
+			set
+			{
+				if (_parentStatementContainerBase != value)
+				{
+					_parentStatementContainerBase = value;
+				}
+			}
+		}
 
 		public event EventHandler ParentStatementContainerChanging;
 		public event EventHandler ParentStatementContainerChanged;
@@ -83,6 +98,7 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 		private IStatementContainer _parentStatementContainer;
+		private IStatementContainerBase _parentStatementContainerBase;
 
 	}
 }

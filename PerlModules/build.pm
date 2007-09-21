@@ -2,7 +2,7 @@
 # by Richard Sartor
 
 use CGI;
-#use izrik;
+use izrik;
 
 package build;
 
@@ -1932,6 +1932,10 @@ sub buildclass2_cs_parselines
   my @namespaces;
   #my @usings = ();
   
+  my $interfaces = '';
+  my %interfaces = ();
+  my @interfaces = ();
+  
   my $ret;
 
 #  warn "namespace should impact classname lookups. \n";
@@ -1945,12 +1949,14 @@ sub buildclass2_cs_parselines
     
     ($namespaces, $class, $methods, $properties, $events, $fields) = ((split /\`/,$line), '', '', '', '', '', '');
 
-    $class =~ /^(?:(.*)\?)?\s*(.*?)\s*(?:\:\s*(.+))?$/;
+    $class =~ /^(?:(.*)\?)?\s*([^\:]*?)\s*(?:\:\s*([^\:]*)(?:\:([^\:]*))?)?$/;
     $classflags = $1 || '';
-    $classname = $2 || '';
-    $baseclass = $3 || '';
+    $classname  = $2 || '';
+    $baseclass  = $3 || '';
+    $interfaces = $4 || '';
 
     $baseclasses{$classname} = $baseclass;
+    $interfaces{$classname} = $interfaces;
     
     push @classnames, $classname;
     
@@ -1964,10 +1970,13 @@ sub buildclass2_cs_parselines
     ($namespaces, $class, $methods, $properties, $events, $fields) = ((split /\`/,$line), '', '', '', '', '', '');
     die "No class specified at " unless defined $class and length $class;
     
-    $class =~ /^(?:(.*)\?)?\s*(.*?)\s*(?:\:\s*(.+))?$/;
+    $class =~ /^(?:(.*)\?)?\s*([^\:]*?)\s*(?:\:\s*([^\:]*)(?:\:([^\:]*))?)?$/;
     $classflags = $1 || '';
     $classname = $2 || '';
     $baseclass = $3 || '';
+    $interfaces = $4 || '';
+    
+    @interfaces = split/\s*\,\s*/, $interfaces;
     
     #$classdesc = $classname;
     #$classdesc =~ s/([A-Z])/' '.lc($1)/ge;
@@ -2118,6 +2127,7 @@ sub buildclass2_cs_parselines
                                headerheader => '',
                                sourceheader => '',
                                usings => '',
+                               interfaces => [ @interfaces ],
                                
                               };
   }
@@ -2231,6 +2241,8 @@ sub buildclass2_cs_constructoutputs
   my @virtualprops;
   my $namespace;
   my @namespaces;
+  
+  my @interfaces;
 
   for $classname (@classnames)
   {
@@ -2247,6 +2259,7 @@ sub buildclass2_cs_constructoutputs
     $baseclass = $baseclasses{$classname} || '';
     $filename = $data->{'filename'};
     $usings = $data->{'usings'} || '';
+    @interfaces = @{$data->{'interfaces'}};
     
 #    %h = build::buildheader_initclass;
 
@@ -2289,7 +2302,7 @@ sub buildclass2_cs_constructoutputs
     
     $cssource .= "namespace ";
     $cssource .= join'.',@namespaces;
-    $cssource .= "\n{\n\n";
+    $cssource .= "\n{\n";
     
     $cssource .= "\tpublic ";
     if ($classflags =~ /a/)
@@ -2301,10 +2314,24 @@ sub buildclass2_cs_constructoutputs
       $cssource .= 'partial ';
     }
     $cssource .= "class $classname";
+    
+    if (length $baseclass or @interfaces > 0)
+    {
+      $cssource .= " : ";
+    }
     if (length $baseclass)
     {
-      $cssource .= " : $baseclass";
+      $cssource .= "$baseclass";
     }
+    if (length $baseclass and @interfaces > 0)
+    {
+      $cssource .= ", ";
+    }
+    if (@interfaces > 0)
+    {
+      $cssource .= join ', ', @interfaces;
+    }
+    
     $cssource .= "\n\t{\n";
 
 ########
@@ -2773,18 +2800,25 @@ sub buildclass2_cs_constructoutputs
             else
             {
               $cssource .= "\n\t\t\t{\n";
-              if (exists $accessors->{'set'})
-              {
-                $cssource .= "\t\t\t\t".(join";\n\t\t\t\t",(split/\s*\;\s*/,$accessors->{'set'})).";\n";
-              }
-              elsif ($flags =~ /Q/)
+              if ($flags =~ /Q/)
               {
                 $cssource .= "\t\t\t\tif ($name2 != value)\n";
                 $cssource .= "\t\t\t\t{\n";
                 $cssource .= "\t\t\t\t\tOn${name}Changing(new EventArgs());\n\n" if $flags =~ /C/;
+                if (exists $accessors->{'set'})
+                {
+                  $cssource .= join'', map { "\t\t\t\t\t$_;\n" } split/\s*\;\s*/,$accessors->{'set'};
+                }
+#                $cssource .= "//accessors = $accessors\n";
+#                my $x = izrik::output_tree2( { 'accessors' => $accessors } );
+#                $cssource .= $x;#join'', map { "//$_\n" } split/[\r\n]+/,$x;
                 $cssource .= "\t\t\t\t\t$name2 = value;\n";
                 $cssource .= "\n\t\t\t\t\tOn${name}Changed(new EventArgs());\n" if $flags =~ /D/;
                 $cssource .= "\t\t\t\t}\n";
+              }
+              elsif (exists $accessors->{'set'})
+              {
+                $cssource .= "\t\t\t\t".(join";\n\t\t\t\t",(split/\s*\;\s*/,$accessors->{'set'})).";\n";
               }
               $cssource .= "\t\t\t}\n";
             }

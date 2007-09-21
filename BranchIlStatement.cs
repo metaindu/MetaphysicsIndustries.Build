@@ -3,7 +3,7 @@
  *                                                                           *
  *  BranchIlStatement.cs                                                     *
  *  12 April 2007                                                            *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -22,8 +22,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-
-	public class BranchIlStatement : IlStatement
+	public partial class BranchIlStatement : IlStatement
 	{
 		public BranchIlStatement()
 		{
@@ -38,23 +37,6 @@ namespace MetaphysicsIndustries.Build
 		public override byte GetIlByte(CilRenderingManager man)
 		{
 			return GetIsShort(man) ? ShortIlByte : LongIlByte;
-		}
-
-		public virtual bool GetIsShort(CilRenderingManager man)
-		{
-			if (Target == null){return false;
-			}int dist;
-			dist = man.GetStatementLocation(Target) - man.GetStatementLocation(this);
-			return (dist <= 127 && dist >= -128);
-		}
-
-		public override byte[] GetExtraBytes(CilRenderingManager man)
-		{
-			int dist;
-			dist = man.GetStatementLocation(Target) - man.GetStatementLocation(this);
-			if (GetIsShort(man)){return man.RenderInt8(dist);
-			}else{return man.RenderInt32(dist);
-			};
 		}
 
 		public virtual IlStatement Target

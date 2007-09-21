@@ -2,7 +2,7 @@
  *                                                                           *
  *  FieldAccessExpressionWrapper.cs                                          *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -27,7 +27,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.FieldAccessExpression _fieldaccessexpression;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return FieldAccessExpression; }
         }
@@ -94,6 +94,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         public virtual event EventHandler MemberFieldChanged;
 
         private TreeNode _valueNode;
+        public TreeNode ValueNode
+        {
+            get { return _valueNode; }
+        }
         public class ValueDummyType { }
         Expression IPropertyRep<Expression, FieldAccessExpressionWrapper.ValueDummyType>.Property
         {
@@ -103,6 +107,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Expression, FieldAccessExpressionWrapper.ValueDummyType> _valueRepWrapper;
 
         private TreeNode _memberFieldNode;
+        public TreeNode MemberFieldNode
+        {
+            get { return _memberFieldNode; }
+        }
         public class MemberFieldDummyType { }
         Field IPropertyRep<Field, FieldAccessExpressionWrapper.MemberFieldDummyType>.Property
         {

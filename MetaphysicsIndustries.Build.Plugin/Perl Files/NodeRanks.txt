@@ -16,6 +16,9 @@ Property`100
 Event`90
 Field`80
 
+Parameter`77
+LocalVar`75
+
 PropertyAccessor`106
 EventAccessor`103
 

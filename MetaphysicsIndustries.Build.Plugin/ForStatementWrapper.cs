@@ -2,7 +2,7 @@
  *                                                                           *
  *  ForStatementWrapper.cs                                                   *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -29,7 +29,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.ForStatement _forstatement;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return ForStatement; }
         }
@@ -50,6 +50,50 @@ namespace MetaphysicsIndustries.Build.Plugin
             _forstatement = new Build.ForStatement();
         }
 
+
+        public virtual Statement Block
+        {
+            get { return ForStatement.Block; }
+            set
+            {
+                if (ForStatement.Block != value)
+                {
+                    ForStatement.Block = value;
+
+                    OnBlockChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnBlockChanged(EventArgs e)
+        {
+            if (BlockChanged != null)
+            {
+                BlockChanged(this, e);
+            }
+        }
+        public virtual event EventHandler BlockChanged;
+
+        public virtual Expression Iteration
+        {
+            get { return ForStatement.Iteration; }
+            set
+            {
+                if (ForStatement.Iteration != value)
+                {
+                    ForStatement.Iteration = value;
+
+                    OnIterationChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnIterationChanged(EventArgs e)
+        {
+            if (IterationChanged != null)
+            {
+                IterationChanged(this, e);
+            }
+        }
+        public virtual event EventHandler IterationChanged;
 
         public virtual Expression Initialization
         {
@@ -95,51 +139,11 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler ConditionChanged;
 
-        public virtual Expression Iteration
-        {
-            get { return ForStatement.Iteration; }
-            set
-            {
-                if (ForStatement.Iteration != value)
-                {
-                    ForStatement.Iteration = value;
-
-                    OnIterationChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnIterationChanged(EventArgs e)
-        {
-            if (IterationChanged != null)
-            {
-                IterationChanged(this, e);
-            }
-        }
-        public virtual event EventHandler IterationChanged;
-
-        public virtual Statement Block
-        {
-            get { return ForStatement.Block; }
-            set
-            {
-                if (ForStatement.Block != value)
-                {
-                    ForStatement.Block = value;
-
-                    OnBlockChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnBlockChanged(EventArgs e)
-        {
-            if (BlockChanged != null)
-            {
-                BlockChanged(this, e);
-            }
-        }
-        public virtual event EventHandler BlockChanged;
-
         private TreeNode _initializationNode;
+        public TreeNode InitializationNode
+        {
+            get { return _initializationNode; }
+        }
         public class InitializationDummyType { }
         Expression IPropertyRep<Expression, ForStatementWrapper.InitializationDummyType>.Property
         {
@@ -149,6 +153,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Expression, ForStatementWrapper.InitializationDummyType> _initializationRepWrapper;
 
         private TreeNode _conditionNode;
+        public TreeNode ConditionNode
+        {
+            get { return _conditionNode; }
+        }
         public class ConditionDummyType { }
         Expression IPropertyRep<Expression, ForStatementWrapper.ConditionDummyType>.Property
         {
@@ -158,6 +166,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Expression, ForStatementWrapper.ConditionDummyType> _conditionRepWrapper;
 
         private TreeNode _iterationNode;
+        public TreeNode IterationNode
+        {
+            get { return _iterationNode; }
+        }
         public class IterationDummyType { }
         Expression IPropertyRep<Expression, ForStatementWrapper.IterationDummyType>.Property
         {
@@ -167,6 +179,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Expression, ForStatementWrapper.IterationDummyType> _iterationRepWrapper;
 
         private TreeNode _blockNode;
+        public TreeNode BlockNode
+        {
+            get { return _blockNode; }
+        }
         public class BlockDummyType { }
         Statement IPropertyRep<Statement, ForStatementWrapper.BlockDummyType>.Property
         {

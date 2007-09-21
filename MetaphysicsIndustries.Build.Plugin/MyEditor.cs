@@ -19,17 +19,18 @@ namespace MetaphysicsIndustries.Build.Plugin
     /// </summary>
     public partial class MyEditor : UserControl//RichTextBox
     {
-        private TreeView treeView1;
-        private Random r;
+        //private TreeView treeView1;
+        private Random _random;
         private uint itemid;
         internal MetaphysicsIndustries.Build.Project Project;
         private EditorPane ParentPane;
+        private TreeView treeView1;
         //private ResourceManager NodeImagesResMan;
         private Dictionary<NodeType, int> NodeImageIndex;
 
         public MyEditor()
         {
-            r = new Random();
+            _random = new Random();
 
             Project = new MetaphysicsIndustries.Build.Project();
             NodeTags = new Dictionary<object, TreeNode>();
@@ -64,7 +65,18 @@ namespace MetaphysicsIndustries.Build.Plugin
             this.ResumeLayout(false);
 
         }
+        //this.treeView1 = new System.Windows.Forms.TreeView();
 
+        //this.treeView1.Dock = System.Windows.Forms.DockStyle.Fill;
+        //this.treeView1.LabelEdit = true;
+        //this.treeView1.Location = new System.Drawing.Point(0, 0);
+        //this.treeView1.Name = "treeView1";
+        //this.treeView1.Size = new System.Drawing.Size(150, 150);
+        //this.treeView1.TabIndex = 0;
+        //this.treeView1.NodeMouseClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this.treeView1_NodeMouseClick);
+        //this.treeView1.KeyDown += new System.Windows.Forms.KeyEventHandler(this.treeView1_KeyDown);
+
+        //this.Controls.Add(this.treeView1);
         private void treeView1_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
         {
             //e.Location
@@ -242,31 +254,34 @@ namespace MetaphysicsIndustries.Build.Plugin
 
         public class PropertyRepMenuItemResponse
         {
+            private MyEditor _editor;
             private object _obj;
-            private TreeView _treeView;
-            public PropertyRepMenuItemResponse(object obj, TreeView treeView)
+            public PropertyRepMenuItemResponse(MyEditor editor, object obj)
             {
+                if (editor == null) { throw new ArgumentNullException("treeView"); }
                 if (obj == null) { throw new ArgumentNullException("obj"); }
-                if (treeView == null) { throw new ArgumentNullException("treeView"); }
+                _editor = editor;
                 _obj = obj;
-                _treeView = treeView;
             }
 
-            public void PropertyRepMethodMenuHandler_Click(object sender, EventArgs e)
+            public void PropertyRepMenuHandler_Click(object sender, EventArgs e)
             {
-                (_treeView.SelectedNode.Tag as PropertyRepWrapperBase).PropertyBase = (_obj as Method);
-
-
-//                rep.PropertyBase = child;
-//                treeView1_AfterSelect(this, new TreeViewEventArgs(treeView1.SelectedNode));
-
-                //TreeNode tn2 = GenerateAdditionAssignmentExpressionNode(child);
-                //tn.Nodes.Add(tn2);
-                //tn.Expand();
-                //SortNodes(tn);
-
+                PropertyRepWrapperBase rep = (_editor.TreeView.SelectedNode.Tag as PropertyRepWrapperBase);
+                if (rep.PropertyBase != _obj)
+                {
+                    rep.PropertyBase = _obj;
+                    _editor.MarkAsDirty();
+                }
             }
 
+        }
+
+        public TreeView TreeView
+        {
+            get
+            {
+                return treeView1;
+            }
         }
 
         private void PropertyRepMethodMenuHandler_DropDownOpening(object sender, EventArgs e)
@@ -291,42 +306,321 @@ namespace MetaphysicsIndustries.Build.Plugin
 
             Build.Type type = verifier.GetExpressionType(mce.Value);
 
-            StringBuilder sb = new StringBuilder();
-            foreach (Method m in type.Methods)
+            if (type.Methods.Count > 0)
             {
-                sb.Length = 0;
-
-                sb.Append(m.ReturnType.Name);
-                sb.Append(" ");
-                sb.Append(m.Name);
-                sb.Append("(");
-                int i = m.Parameters.Count;
-                foreach (Parameter parameter in m.Parameters)
+                StringBuilder sb = new StringBuilder();
+                foreach (Method m in type.Methods)
                 {
+                    sb.Length = 0;
+
+                    sb.Append(m.ReturnType.Name);
+                    sb.Append(" ");
+                    sb.Append(m.Name);
+                    sb.Append("(");
+                    int i = m.Parameters.Count;
+                    foreach (Parameter parameter in m.Parameters)
+                    {
+                        sb.Append(parameter.Type.Name);
+                        sb.Append(" ");
+                        sb.Append(parameter.Name);
+                        i--;
+                        if (i > 0)
+                        {
+                            sb.Append(", ");
+                        }
+                    }
+                    sb.Append(")");
+
+                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
+                    if (rep.PropertyBase == m)
+                    {
+                        item.Checked = true;
+                    }
+                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, m)).PropertyRepMenuHandler_Click);
+                    root.DropDownItems.Add(item);
+                }
+            }
+            else
+            {
+                item = new ToolStripMenuItem("No methods available");
+                item.Enabled = false;
+                root.DropDownItems.Add(item);
+            }
+        }
+
+        private void PropertyRepPropertyMenuHandler_DropDownOpening(object sender, EventArgs e)
+        {
+            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
+            ToolStripMenuItem item;
+
+            root.DropDownItems.Clear();
+
+            object obj = treeView1.SelectedNode.Tag;
+
+            obj = UnwrapObject(obj);
+
+            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
+
+            object parent = UnwrapObject(rep.ParentObject);
+
+            PropertyAccessExpression pae = parent as PropertyAccessExpression;
+
+            CSharpVerifier verifier = new CSharpVerifier();
+            CSharpRenderer renderer = new CSharpRenderer();
+
+            Build.Type type = verifier.GetExpressionType(pae.Value);
+
+            if (type.Properties.Count > 0)
+            {
+                StringBuilder sb = new StringBuilder();
+                foreach (Property prop in type.Properties)
+                {
+                    sb.Length = 0;
+
+                    //sb.Append(prop.PropertyType.Name);
+                    //sb.Append(" ");
+                    sb.Append(prop.Name);
+
+                    //int i = prop.Parameters.Count;
+                    //if (i > 0)
+                    //{
+                    //    sb.Append("[");
+                    //    foreach (Parameter parameter in prop.Parameters)
+                    //    {
+                    //        sb.Append(parameter.Type.Name);
+                    //        sb.Append(" ");
+                    //        sb.Append(parameter.Name);
+                    //        i--;
+                    //        if (i > 0)
+                    //        {
+                    //            sb.Append(", ");
+                    //        }
+                    //    }
+                    //    sb.Append("]");
+                    //}
+
+                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
+                    if (rep.PropertyBase == prop)
+                    {
+                        item.Checked = true;
+                    }
+                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, prop)).PropertyRepMenuHandler_Click);
+                    root.DropDownItems.Add(item);
+                }
+            }
+            else
+            {
+                item = new ToolStripMenuItem("No properties available");
+                item.Enabled = false;
+                root.DropDownItems.Add(item);
+            }
+        }
+        private void PropertyRepEventMenuHandler_DropDownOpening(object sender, EventArgs e)
+        {
+            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
+            ToolStripMenuItem item;
+
+            root.DropDownItems.Clear();
+
+            object obj = treeView1.SelectedNode.Tag;
+
+            obj = UnwrapObject(obj);
+
+            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
+
+            object parent = UnwrapObject(rep.ParentObject);
+
+            EventAccessExpression eae = parent as EventAccessExpression;
+
+            CSharpVerifier verifier = new CSharpVerifier();
+            CSharpRenderer renderer = new CSharpRenderer();
+
+            Build.Type type = verifier.GetExpressionType(eae.Value);
+
+            if (type.Events.Count > 0)
+            {
+                StringBuilder sb = new StringBuilder();
+                foreach (Event ev in type.Events)
+                {
+                    sb.Length = 0;
+
+                    //sb.Append(prop.EventType.Name);
+                    //sb.Append(" ");
+                    sb.Append(ev.Name);
+
+                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
+                    if (rep.PropertyBase == ev)
+                    {
+                        item.Checked = true;
+                    }
+                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, ev)).PropertyRepMenuHandler_Click);
+                    root.DropDownItems.Add(item);
+                }
+            }
+            else
+            {
+                item = new ToolStripMenuItem("No events available");
+                item.Enabled = false;
+                root.DropDownItems.Add(item);
+            }
+        }
+        private void PropertyRepFieldMenuHandler_DropDownOpening(object sender, EventArgs e)
+        {
+            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
+            ToolStripMenuItem item;
+
+            root.DropDownItems.Clear();
+
+            object obj = treeView1.SelectedNode.Tag;
+
+            obj = UnwrapObject(obj);
+
+            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
+
+            object parent = UnwrapObject(rep.ParentObject);
+
+            FieldAccessExpression fae = parent as FieldAccessExpression;
+
+            CSharpVerifier verifier = new CSharpVerifier();
+            CSharpRenderer renderer = new CSharpRenderer();
+
+            Build.Type type = verifier.GetExpressionType(fae.Value);
+
+            if (type.Fields.Count > 0)
+            {
+                StringBuilder sb = new StringBuilder();
+                foreach (Field field in type.Fields)
+                {
+                    sb.Length = 0;
+
+                    //sb.Append(prop.FieldType.Name);
+                    //sb.Append(" ");
+                    sb.Append(field.Name);
+
+                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
+                    if (rep.PropertyBase == field)
+                    {
+                        item.Checked = true;
+                    }
+                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, field)).PropertyRepMenuHandler_Click);
+                    root.DropDownItems.Add(item);
+                }
+            }
+            else
+            {
+                item = new ToolStripMenuItem("No fields available");
+                item.Enabled = false;
+                root.DropDownItems.Add(item);
+            }
+        }
+
+        private void PropertyRepLocalVarMenuHandler_DropDownOpening(object sender, EventArgs e)
+        {
+            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
+            ToolStripMenuItem item;
+
+            root.DropDownItems.Clear();
+
+            object obj = treeView1.SelectedNode.Tag;
+
+            obj = UnwrapObject(obj);
+
+            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
+
+            object parent = UnwrapObject(rep.ParentObject);
+
+            LocalVarAccessExpression lvae = parent as LocalVarAccessExpression;
+
+            CSharpVerifier verifier = new CSharpVerifier();
+            CSharpRenderer renderer = new CSharpRenderer();
+
+            Method parentMethod = lvae.ParentStatement.ParentMethod;
+            //Build.Type type = verifier.GetExpressionType(pae.Value);
+
+            if (parentMethod.LocalVars.Count > 0)
+            {
+                StringBuilder sb = new StringBuilder();
+                foreach (LocalVar localVar in parentMethod.LocalVars)
+                {
+                    sb.Length = 0;
+
+                    sb.Append(localVar.Type.Name);
+                    sb.Append(" ");
+                    sb.Append(localVar.Name);
+
+                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
+                    if (rep.PropertyBase == localVar)
+                    {
+                        item.Checked = true;
+                    }
+                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, localVar)).PropertyRepMenuHandler_Click);
+                    root.DropDownItems.Add(item);
+                }
+            }
+            else
+            {
+                item = new ToolStripMenuItem("No local variables available");
+                item.Enabled = false;
+                root.DropDownItems.Add(item);
+            }
+        }
+        private void PropertyRepParameterMenuHandler_DropDownOpening(object sender, EventArgs e)
+        {
+            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
+            ToolStripMenuItem item;
+
+            root.DropDownItems.Clear();
+
+            object obj = treeView1.SelectedNode.Tag;
+
+            obj = UnwrapObject(obj);
+
+            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
+
+            object parent = UnwrapObject(rep.ParentObject);
+
+            ParameterAccessExpression lvae = parent as ParameterAccessExpression;
+
+            CSharpVerifier verifier = new CSharpVerifier();
+            CSharpRenderer renderer = new CSharpRenderer();
+
+            Method parentMethod = lvae.ParentStatement.ParentMethod;
+            //Build.Type type = verifier.GetExpressionType(pae.Value);
+
+            if (parentMethod.Parameters.Count > 0)
+            {
+                StringBuilder sb = new StringBuilder();
+                foreach (Parameter parameter in parentMethod.Parameters)
+                {
+                    sb.Length = 0;
+
                     sb.Append(parameter.Type.Name);
                     sb.Append(" ");
                     sb.Append(parameter.Name);
-                    i--;
-                    if (i > 1)
-                    {
-                        sb.Append(", ");
-                    }
-                }
-                sb.Append(")");
 
-                item = new ToolStripMenuItem(sb.ToString());
-                item.Click += new EventHandler((new PropertyRepMenuItemResponse(m, treeView1)).PropertyRepMethodMenuHandler_Click);
+                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
+                    if (rep.PropertyBase == parameter)
+                    {
+                        item.Checked = true;
+                    }
+                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, parameter)).PropertyRepMenuHandler_Click);
+                    root.DropDownItems.Add(item);
+                }
+            }
+            else
+            {
+                item = new ToolStripMenuItem("No local variables available");
+                item.Enabled = false;
                 root.DropDownItems.Add(item);
             }
-
-
         }
+
 
         private static object UnwrapObject(object obj)
         {
             while (obj is ObjectWrapper)
             {
-                object obj2 = (obj as ObjectWrapper).Object;
+                object obj2 = (obj as ObjectWrapper).ProjectElement;
 
                 if (obj != obj2)
                 {
@@ -339,22 +633,5 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
             return obj;
         }
-
-        private void PropertyRepPropertyMenuHandler_DropDownOpening(object sender, EventArgs e)
-        {
-        }
-        private void PropertyRepEventMenuHandler_DropDownOpening(object sender, EventArgs e)
-        {
-        }
-        private void PropertyRepFieldMenuHandler_DropDownOpening(object sender, EventArgs e)
-        {
-        }
-        private void PropertyRepLocalVarMenuHandler_DropDownOpening(object sender, EventArgs e)
-        {
-        }
-        private void PropertyRepParameterMenuHandler_DropDownOpening(object sender, EventArgs e)
-        {
-        }
-
     }
 }

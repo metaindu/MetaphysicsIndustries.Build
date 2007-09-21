@@ -2,7 +2,7 @@
  *                                                                           *
  *  TypeWrapper.cs                                                           *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.Type _type;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return Type; }
         }

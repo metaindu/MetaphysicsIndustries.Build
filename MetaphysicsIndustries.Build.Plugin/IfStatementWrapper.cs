@@ -2,7 +2,7 @@
  *                                                                           *
  *  IfStatementWrapper.cs                                                    *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -28,7 +28,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.IfStatement _ifstatement;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return IfStatement; }
         }
@@ -49,50 +49,6 @@ namespace MetaphysicsIndustries.Build.Plugin
             _ifstatement = new Build.IfStatement();
         }
 
-
-        public virtual Expression Condition
-        {
-            get { return IfStatement.Condition; }
-            set
-            {
-                if (IfStatement.Condition != value)
-                {
-                    IfStatement.Condition = value;
-
-                    OnConditionChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnConditionChanged(EventArgs e)
-        {
-            if (ConditionChanged != null)
-            {
-                ConditionChanged(this, e);
-            }
-        }
-        public virtual event EventHandler ConditionChanged;
-
-        public virtual Statement Block
-        {
-            get { return IfStatement.Block; }
-            set
-            {
-                if (IfStatement.Block != value)
-                {
-                    IfStatement.Block = value;
-
-                    OnBlockChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnBlockChanged(EventArgs e)
-        {
-            if (BlockChanged != null)
-            {
-                BlockChanged(this, e);
-            }
-        }
-        public virtual event EventHandler BlockChanged;
 
         public virtual Statement ElseBlock
         {
@@ -116,7 +72,55 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler ElseBlockChanged;
 
+        public virtual Statement Block
+        {
+            get { return IfStatement.Block; }
+            set
+            {
+                if (IfStatement.Block != value)
+                {
+                    IfStatement.Block = value;
+
+                    OnBlockChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnBlockChanged(EventArgs e)
+        {
+            if (BlockChanged != null)
+            {
+                BlockChanged(this, e);
+            }
+        }
+        public virtual event EventHandler BlockChanged;
+
+        public virtual Expression Condition
+        {
+            get { return IfStatement.Condition; }
+            set
+            {
+                if (IfStatement.Condition != value)
+                {
+                    IfStatement.Condition = value;
+
+                    OnConditionChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnConditionChanged(EventArgs e)
+        {
+            if (ConditionChanged != null)
+            {
+                ConditionChanged(this, e);
+            }
+        }
+        public virtual event EventHandler ConditionChanged;
+
         private TreeNode _conditionNode;
+        public TreeNode ConditionNode
+        {
+            get { return _conditionNode; }
+        }
         public class ConditionDummyType { }
         Expression IPropertyRep<Expression, IfStatementWrapper.ConditionDummyType>.Property
         {
@@ -126,6 +130,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Expression, IfStatementWrapper.ConditionDummyType> _conditionRepWrapper;
 
         private TreeNode _blockNode;
+        public TreeNode BlockNode
+        {
+            get { return _blockNode; }
+        }
         public class BlockDummyType { }
         Statement IPropertyRep<Statement, IfStatementWrapper.BlockDummyType>.Property
         {
@@ -135,6 +143,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Statement, IfStatementWrapper.BlockDummyType> _blockRepWrapper;
 
         private TreeNode _elseBlockNode;
+        public TreeNode ElseBlockNode
+        {
+            get { return _elseBlockNode; }
+        }
         public class ElseBlockDummyType { }
         Statement IPropertyRep<Statement, IfStatementWrapper.ElseBlockDummyType>.Property
         {

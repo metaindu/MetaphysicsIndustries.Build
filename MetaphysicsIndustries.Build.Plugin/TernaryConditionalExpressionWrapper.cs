@@ -2,7 +2,7 @@
  *                                                                           *
  *  TernaryConditionalExpressionWrapper.cs                                   *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -29,7 +29,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.TernaryConditionalExpression _ternaryconditionalexpression;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return TernaryConditionalExpression; }
         }
@@ -50,28 +50,6 @@ namespace MetaphysicsIndustries.Build.Plugin
             _ternaryconditionalexpression = new Build.TernaryConditionalExpression();
         }
 
-
-        public virtual Expression Conditional
-        {
-            get { return TernaryConditionalExpression.Conditional; }
-            set
-            {
-                if (TernaryConditionalExpression.Conditional != value)
-                {
-                    TernaryConditionalExpression.Conditional = value;
-
-                    OnConditionalChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnConditionalChanged(EventArgs e)
-        {
-            if (ConditionalChanged != null)
-            {
-                ConditionalChanged(this, e);
-            }
-        }
-        public virtual event EventHandler ConditionalChanged;
 
         public virtual Expression TrueExpression
         {
@@ -94,6 +72,28 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
         public virtual event EventHandler TrueExpressionChanged;
+
+        public virtual Expression Conditional
+        {
+            get { return TernaryConditionalExpression.Conditional; }
+            set
+            {
+                if (TernaryConditionalExpression.Conditional != value)
+                {
+                    TernaryConditionalExpression.Conditional = value;
+
+                    OnConditionalChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnConditionalChanged(EventArgs e)
+        {
+            if (ConditionalChanged != null)
+            {
+                ConditionalChanged(this, e);
+            }
+        }
+        public virtual event EventHandler ConditionalChanged;
 
         public virtual Expression FalseExpression
         {
@@ -118,6 +118,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         public virtual event EventHandler FalseExpressionChanged;
 
         private TreeNode _conditionalNode;
+        public TreeNode ConditionalNode
+        {
+            get { return _conditionalNode; }
+        }
         public class ConditionalDummyType { }
         Expression IPropertyRep<Expression, TernaryConditionalExpressionWrapper.ConditionalDummyType>.Property
         {
@@ -127,6 +131,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Expression, TernaryConditionalExpressionWrapper.ConditionalDummyType> _conditionalRepWrapper;
 
         private TreeNode _trueExpressionNode;
+        public TreeNode TrueExpressionNode
+        {
+            get { return _trueExpressionNode; }
+        }
         public class TrueExpressionDummyType { }
         Expression IPropertyRep<Expression, TernaryConditionalExpressionWrapper.TrueExpressionDummyType>.Property
         {
@@ -136,6 +144,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Expression, TernaryConditionalExpressionWrapper.TrueExpressionDummyType> _trueExpressionRepWrapper;
 
         private TreeNode _falseExpressionNode;
+        public TreeNode FalseExpressionNode
+        {
+            get { return _falseExpressionNode; }
+        }
         public class FalseExpressionDummyType { }
         Expression IPropertyRep<Expression, TernaryConditionalExpressionWrapper.FalseExpressionDummyType>.Property
         {

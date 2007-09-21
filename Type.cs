@@ -20,10 +20,15 @@ using System;
 using System.Collections.Generic;
 using MetaphysicsIndustries.Collections;
 using MetaphysicsIndustries.Serialization;
+using System.ComponentModel;
 
 namespace MetaphysicsIndustries.Build
 {
-    public abstract class Type : ISerializable, IDisposable
+    [Browsable(true)]
+    [Editor("MetaphysicsIndustries.Build.TypeSelectionEditor",
+                     typeof(System.Drawing.Design.UITypeEditor))]
+    [TypeConverterAttribute("MetaphysicsIndustries.Build.TypeConverter")]
+    public abstract class Type : ProjectElement, ISerializable, IDisposable
 	{
 		public Type()
 		{
@@ -330,7 +335,7 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        public virtual Project ParentProject
+        public override Project ParentProject
         {
             get
             {

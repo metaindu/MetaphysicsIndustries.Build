@@ -1,4 +1,4 @@
-#parentClassName`childClassName`isSingleProperty`displayNamePart`propertyName`methodNamePart`childHasNoNameProperty`nodeText`propertyRepType`breakOutOnSync`propertyRepSubType`propertyRepMenuHandler
+#parentClassName`childClassName`isSingleProperty`displayNamePart`propertyName`methodNamePart`childHasNoNameProperty`nodeText`propertyRepType`breakOutOnSync`propertyRepSubType`propertyRepMenuHandler`useWrapperNode`deleteItem
 
 Namespace`Namespace
 Namespace`Class```Types`````Type
@@ -6,6 +6,9 @@ Namespace`Interface```Types`````Type
 #Namespace`ValueType``Value Type`Types`````Type
 #Namespace`Enum```Types`````Type
 #Namespace`Delegate```Types`````Type
+Namespace`````````````1
+
+
 Class`StaticConstructor`1`Static Constructor
 Class`Constructor
 Class`Destructor`1
@@ -13,10 +16,16 @@ Class`Destructor`1
 #Class`Property
 #Class`Event
 Class`Field
+Class`````````````1
+
+
 #nested types?
+
 #Interface`Method
 #Interface`Property
 #Interface`Event
+Interface`````````````1
+
 Type`Method
 Type`Property
 Type`Event
@@ -26,6 +35,7 @@ Type`Event
 #ValueType`Property
 ##ValueType`Event ?
 #ValueType`Field
+
 ##nested types?
 
 #Enum`Field``Member
@@ -33,7 +43,9 @@ Type`Event
 #Method				don't add statements if in an interface
 #Method`Parameter
 #Method`LocalVar
-
+Method          `Parameter     `                `               `            `              `                      `        `               `              `                  `                      `1
+Method          `LocalVar      `                `               `            `              `                      `        `               `              `                  `                      `1
+Method          `              `                `               `            `              `                      `        `               `              `                  `                      ``1
 #Method`DoWhileStatement``do while`Statements``1
 #Method`ExpressionStatement``Expression Statement`Statements``1
 #Method`ForeachStatement``foreach`Statements``1
@@ -125,10 +137,13 @@ IStatementContainer`ReturnStatement``return`Statements``1`return``Statement
 
 Property`PropertyAccessor`1`get`GetAccessor`GetPropertyAccessor
 Property`PropertyAccessor`1`set`SetAccessor`SetPropertyAccessor
+Property`````````````1
+
 
 Event`EventAccessor`1`add`AddAccessor`AddEventAccessor
 Event`EventAccessor`1`remove`RemoveAccessor`RemoveEventAccessor
 #Event`EventAccessor`1`raise`RaiseAccessor`RaiseEventAccessor
+Event`````````````1
 
 #PropertyAccessor	don't add statements if in a interface
 #EventAccessor		don't add statements if in a interface

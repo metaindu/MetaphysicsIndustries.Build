@@ -80,11 +80,11 @@ for $b (@a)
   {
     $out .= "\t\t\t\t\tMessageBox.Show(\"Can't edit the name of a".(($b=~/^[aeiou]/i)?'n':'')." $b.\");\n";
     $out .= "\t\t\t\t\te.CancelEdit = true;\n";
-    $out .= "\t\t\t\t\t//(tn.Tag as ${b}Wrapper).$b.Name = e.Label;\n";
+    $out .= "\t\t\t\t\t//(tn.Tag as ${b}Wrapper).Name = e.Label;\n";
   }
   else
   {
-    $out .= "\t\t\t\t\t(tn.Tag as ${b}Wrapper).$b.Name = e.Label;\n";
+    $out .= "\t\t\t\t\t(tn.Tag as ${b}Wrapper).Name = e.Label;\n";
   }
   if ($b eq 'Interface')
   {
@@ -128,6 +128,7 @@ $out .= "            {\n";
 $out .= "                IVsUIShell sh;\n";
 $out .= "                sh = (this.Parent as EditorPane).GetVsService(typeof(SVsUIShell)) as IVsUIShell;\n";
 $out .= "                sh.RefreshPropertyBrowser(0);\n";
+$out .= "                MarkAsDirty();\n";
 $out .= "            }\n";
 $out .= "        }\n";
 $out .= "    }\n";

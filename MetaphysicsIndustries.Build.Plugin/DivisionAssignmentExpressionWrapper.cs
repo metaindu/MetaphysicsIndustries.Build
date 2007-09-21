@@ -2,7 +2,7 @@
  *                                                                           *
  *  DivisionAssignmentExpressionWrapper.cs                                   *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -28,7 +28,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.DivisionAssignmentExpression _divisionassignmentexpression;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return DivisionAssignmentExpression; }
         }
@@ -95,6 +95,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         public virtual event EventHandler RightOperandChanged;
 
         private TreeNode _leftOperandNode;
+        public TreeNode LeftOperandNode
+        {
+            get { return _leftOperandNode; }
+        }
         public class LeftOperandDummyType { }
         Expression IPropertyRep<Expression, DivisionAssignmentExpressionWrapper.LeftOperandDummyType>.Property
         {
@@ -104,6 +108,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Expression, DivisionAssignmentExpressionWrapper.LeftOperandDummyType> _leftOperandRepWrapper;
 
         private TreeNode _rightOperandNode;
+        public TreeNode RightOperandNode
+        {
+            get { return _rightOperandNode; }
+        }
         public class RightOperandDummyType { }
         Expression IPropertyRep<Expression, DivisionAssignmentExpressionWrapper.RightOperandDummyType>.Property
         {

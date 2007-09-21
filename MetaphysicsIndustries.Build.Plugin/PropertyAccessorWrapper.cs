@@ -2,7 +2,7 @@
  *                                                                           *
  *  PropertyAccessorWrapper.cs                                               *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.PropertyAccessor _propertyaccessor;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return PropertyAccessor; }
         }
@@ -47,16 +47,98 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
 
 
+        public virtual bool IsStatic
+        {
+            get { return PropertyAccessor.IsStatic; }
+            set
+            {
+                if (PropertyAccessor.IsStatic != value)
+                {
+                    PropertyAccessor.IsStatic = value;
+
+                    OnIsStaticChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnIsStaticChanged(EventArgs e)
+        {
+            if (IsStaticChanged != null)
+            {
+                IsStaticChanged(this, e);
+            }
+        }
+        public virtual event EventHandler IsStaticChanged;
+
+        public virtual bool IsSealed
+        {
+            get { return PropertyAccessor.IsSealed; }
+            set
+            {
+                if (PropertyAccessor.IsSealed != value)
+                {
+                    PropertyAccessor.IsSealed = value;
+
+                    OnIsSealedChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnIsSealedChanged(EventArgs e)
+        {
+            if (IsSealedChanged != null)
+            {
+                IsSealedChanged(this, e);
+            }
+        }
+        public virtual event EventHandler IsSealedChanged;
+
+        public virtual bool IsVirtual
+        {
+            get { return PropertyAccessor.IsVirtual; }
+            set
+            {
+                if (PropertyAccessor.IsVirtual != value)
+                {
+                    PropertyAccessor.IsVirtual = value;
+
+                    OnIsVirtualChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnIsVirtualChanged(EventArgs e)
+        {
+            if (IsVirtualChanged != null)
+            {
+                IsVirtualChanged(this, e);
+            }
+        }
+        public virtual event EventHandler IsVirtualChanged;
+
+        public virtual MemberAccessibility Accessibility
+        {
+            get { return PropertyAccessor.Accessibility; }
+            set
+            {
+                if (PropertyAccessor.Accessibility != value)
+                {
+                    PropertyAccessor.Accessibility = value;
+
+                    OnAccessibilityChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnAccessibilityChanged(EventArgs e)
+        {
+            if (AccessibilityChanged != null)
+            {
+                AccessibilityChanged(this, e);
+            }
+        }
+        public virtual event EventHandler AccessibilityChanged;
+
         [ReadOnlyAttribute(true)]
         public virtual PropertyAccessorType AccessorType
         {
             get { return PropertyAccessor.AccessorType; }
-        }
-
-        [ReadOnlyAttribute(true)]
-        public virtual string Name
-        {
-            get { return PropertyAccessor.Name; }
         }
 
         [ReadOnlyAttribute(true)]
@@ -81,93 +163,11 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
 
-        public virtual MemberAccessibility Accessibility
+        [ReadOnlyAttribute(true)]
+        public virtual string Name
         {
-            get { return PropertyAccessor.Accessibility; }
-            set
-            {
-                if (PropertyAccessor.Accessibility != value)
-                {
-                    PropertyAccessor.Accessibility = value;
-
-                    OnAccessibilityChanged(new EventArgs());
-                }
-            }
+            get { return PropertyAccessor.Name; }
         }
-        protected virtual void OnAccessibilityChanged(EventArgs e)
-        {
-            if (AccessibilityChanged != null)
-            {
-                AccessibilityChanged(this, e);
-            }
-        }
-        public virtual event EventHandler AccessibilityChanged;
-
-        public virtual bool IsVirtual
-        {
-            get { return PropertyAccessor.IsVirtual; }
-            set
-            {
-                if (PropertyAccessor.IsVirtual != value)
-                {
-                    PropertyAccessor.IsVirtual = value;
-
-                    OnIsVirtualChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnIsVirtualChanged(EventArgs e)
-        {
-            if (IsVirtualChanged != null)
-            {
-                IsVirtualChanged(this, e);
-            }
-        }
-        public virtual event EventHandler IsVirtualChanged;
-
-        public virtual bool IsAbstract
-        {
-            get { return PropertyAccessor.IsAbstract; }
-            set
-            {
-                if (PropertyAccessor.IsAbstract != value)
-                {
-                    PropertyAccessor.IsAbstract = value;
-
-                    OnIsAbstractChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnIsAbstractChanged(EventArgs e)
-        {
-            if (IsAbstractChanged != null)
-            {
-                IsAbstractChanged(this, e);
-            }
-        }
-        public virtual event EventHandler IsAbstractChanged;
-
-        public virtual bool IsSealed
-        {
-            get { return PropertyAccessor.IsSealed; }
-            set
-            {
-                if (PropertyAccessor.IsSealed != value)
-                {
-                    PropertyAccessor.IsSealed = value;
-
-                    OnIsSealedChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnIsSealedChanged(EventArgs e)
-        {
-            if (IsSealedChanged != null)
-            {
-                IsSealedChanged(this, e);
-            }
-        }
-        public virtual event EventHandler IsSealedChanged;
 
         public virtual bool IsOverridden
         {
@@ -191,27 +191,27 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler IsOverriddenChanged;
 
-        public virtual bool IsStatic
+        public virtual bool IsAbstract
         {
-            get { return PropertyAccessor.IsStatic; }
+            get { return PropertyAccessor.IsAbstract; }
             set
             {
-                if (PropertyAccessor.IsStatic != value)
+                if (PropertyAccessor.IsAbstract != value)
                 {
-                    PropertyAccessor.IsStatic = value;
+                    PropertyAccessor.IsAbstract = value;
 
-                    OnIsStaticChanged(new EventArgs());
+                    OnIsAbstractChanged(new EventArgs());
                 }
             }
         }
-        protected virtual void OnIsStaticChanged(EventArgs e)
+        protected virtual void OnIsAbstractChanged(EventArgs e)
         {
-            if (IsStaticChanged != null)
+            if (IsAbstractChanged != null)
             {
-                IsStaticChanged(this, e);
+                IsAbstractChanged(this, e);
             }
         }
-        public virtual event EventHandler IsStaticChanged;
+        public virtual event EventHandler IsAbstractChanged;
     }
 }
 

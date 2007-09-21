@@ -11,16 +11,16 @@
 
 #### Statements ####
 
-MetaphysicsIndustries.Build`a?Statement:ISerializable, IDisposable`v?void:Serialize(SerializationContext:ser){InternalSerialize(ser)}@v?void:Deserialize(DeserializationContext:des){InternalDeserialize(des)}@vpa?void:InternalSerialize(SerializationContext:ser){}@vpa?void:InternalDeserialize(DeserializationContext:des){}`GSQCD?IStatementContainer:ParentStatementContainer
+MetaphysicsIndustries.Build`aP?Statement:ProjectElement, :ISerializable,IDisposable`v?void:Serialize(SerializationContext:ser){InternalSerialize(ser)}@v?void:Deserialize(DeserializationContext:des){InternalDeserialize(des)}@vpa?void:InternalSerialize(SerializationContext:ser){}@vpa?void:InternalDeserialize(DeserializationContext:des){}`GSQCD?IStatementContainer:ParentStatementContainer@QGS?IStatementContainerBase:ParentStatementContainerBase
 MetaphysicsIndustries.Build`DoWhileStatement:WhileStatement
-MetaphysicsIndustries.Build`ExpressionStatement:Statement``vGSQCDu?Expression:Expression
-MetaphysicsIndustries.Build`ForeachStatement:Statement``vGSQCDu?LocalVar:Variable@vGSQCDu?Expression:Collection@vGSQCD?Statement:Block
-MetaphysicsIndustries.Build`ForStatement:Statement``vGSQCDuV?Expression:Initialization@vGSQCDV?Expression:Condition@vGSQCDV?Expression:Iteration@vGSQCD?Statement:Block
-MetaphysicsIndustries.Build`IfStatement:Statement``vGSQCDu?Expression:Condition@vGSQCD?Statement:Block@vGSQCDW?Statement:ElseBlock
+MetaphysicsIndustries.Build`ExpressionStatement:Statement:IExpressionContainer``vGSQCDu?Expression:Expression
+MetaphysicsIndustries.Build`ForeachStatement:Statement:IExpressionContainer,IStatementContainerBase``vGSQCDu?LocalVar:Variable@vGSQCDu?Expression:Collection@vGSQCD?Statement:Block
+MetaphysicsIndustries.Build`ForStatement:Statement:IExpressionContainer,IStatementContainerBase``vGSQCDuV?Expression:Initialization@vGSQCDV?Expression:Condition@vGSQCDV?Expression:Iteration@vGSQCD?Statement:Block
+MetaphysicsIndustries.Build`IfStatement:Statement:IExpressionContainer,IStatementContainerBase``vGSQCDu?Expression:Condition@vGSQCD?Statement:Block@vGSQCDW?Statement:ElseBlock
 MetaphysicsIndustries.Build`NopStatement:Statement`vop?void:InternalSerialize(SerializationContext:ser){}@vop?void:InternalDeserialize(DeserializationContext:des){}`
-MetaphysicsIndustries.Build`WhileStatement:Statement``vGSQCDu?Expression:Condition@vGSQCD?Statement:Block
-MetaphysicsIndustries.Build`h?StatementList:Statement
-MetaphysicsIndustries.Build`ReturnStatement:Statement``vGSQCDV?Expression:Value
+MetaphysicsIndustries.Build`WhileStatement:Statement:IExpressionContainer,IStatementContainerBase``vGSQCDu?Expression:Condition@vGSQCD?Statement:Block
+MetaphysicsIndustries.Build`h?StatementList:Statement:IStatementContainer,IStatementContainerBase
+MetaphysicsIndustries.Build`ReturnStatement:Statement:IExpressionContainer``vGSQCDV?Expression:Value
 
 
 
@@ -38,7 +38,7 @@ MetaphysicsIndustries.Build`ReturnStatement:Statement``vGSQCDV?Expression:Value
 
 MetaphysicsIndustries.Build`AdditionAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "+="}}
 MetaphysicsIndustries.Build`AdditionExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "+"}}
-MetaphysicsIndustries.Build`ArrayElementAccessExpression:Expression``vQGSCD?Expression:Value@vQGSCD?Expression:Index
+MetaphysicsIndustries.Build`ArrayElementAccessExpression:Expression:IExpressionContainer``vQGSCD?Expression:Value@vQGSCD?Expression:Index
 MetaphysicsIndustries.Build`AssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "="}}
 MetaphysicsIndustries.Build`BitshiftLeftAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "<<="}}
 MetaphysicsIndustries.Build`BitshiftLeftExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "<<"}}
@@ -57,8 +57,8 @@ MetaphysicsIndustries.Build`DivisionAssignmentExpression:BinaryOperationExpressi
 MetaphysicsIndustries.Build`DivisionExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "/"}}
 MetaphysicsIndustries.Build`DoubleLiteralExpression:Expression``vQGSCD?double:Value
 MetaphysicsIndustries.Build`EqualExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "=="}}
-MetaphysicsIndustries.Build`EventAccessExpression:Expression``vQGSCD?Expression:Value@vQGSCDu?Event:MemberEvent
-MetaphysicsIndustries.Build`FieldAccessExpression:Expression``vQGSCD?Expression:Value@vQGSCDu?Field:MemberField
+MetaphysicsIndustries.Build`EventAccessExpression:Expression:IExpressionContainer``vQGSCD?Expression:Value@vQGSCDu?Event:MemberEvent
+MetaphysicsIndustries.Build`FieldAccessExpression:Expression:IExpressionContainer``vQGSCD?Expression:Value@vQGSCDu?Field:MemberField
 MetaphysicsIndustries.Build`GreaterOrEqualExpression:BinaryOperationExpression``voGh?string:Symbol{get{return ">="}}
 MetaphysicsIndustries.Build`GreaterThanExpression:BinaryOperationExpression``voGh?string:Symbol{get{return ">"}}
 MetaphysicsIndustries.Build`IntegerLiteralExpression:Expression``vQGSCD?long:Value
@@ -68,36 +68,36 @@ MetaphysicsIndustries.Build`LocalVarAccessExpression:Expression``vQGSCDu?LocalVa
 MetaphysicsIndustries.Build`LogicalAndExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "&&"}}
 MetaphysicsIndustries.Build`LogicalNotExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "!"}}@voGh?bool:IsPrefix{get{return true}}
 MetaphysicsIndustries.Build`LogicalOrExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "||"}}
-MetaphysicsIndustries.Build`MethodCallExpression:Expression``vQGSCD?Expression:Value@vQGSCDu?Method:MemberMethod@vQGiLl?List<Expression>:Arguments
+MetaphysicsIndustries.Build`MethodCallExpression:Expression:IExpressionContainer``vQGSCD?Expression:Value@vQGSCDu?Method:MemberMethod@vQGiLl?List<Expression>:Arguments
 MetaphysicsIndustries.Build`ModAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "%="}}
 MetaphysicsIndustries.Build`ModExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "%"}}
 MetaphysicsIndustries.Build`MultiplicationAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "*="}}
 MetaphysicsIndustries.Build`MultiplicationExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "*"}}
 MetaphysicsIndustries.Build`NotEqualExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "!="}}`
 MetaphysicsIndustries.Build`ParameterAccessExpression:Expression``vQGSCDu?Parameter:Param
-MetaphysicsIndustries.Build`PropertyAccessExpression:Expression``vQGSCD?Expression:Value@vQGSCDu?Property:MemberProperty
+MetaphysicsIndustries.Build`PropertyAccessExpression:Expression:IExpressionContainer``vQGSCD?Expression:Value@vQGSCDu?Property:MemberProperty
 MetaphysicsIndustries.Build`SingleLiteralExpression:Expression``vQGSCD?float:Value
 MetaphysicsIndustries.Build`StringLiteralExpression:Expression``vQGSCD?string:Value
 MetaphysicsIndustries.Build`SubtractionAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "-="}}
 MetaphysicsIndustries.Build`SubtractionExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "-"}}
-MetaphysicsIndustries.Build`TernaryConditionalExpression:Expression``vQGSCD?Expression:Conditional@vQGSCD?Expression:TrueExpression@vQGSCD?Expression:FalseExpression
+MetaphysicsIndustries.Build`TernaryConditionalExpression:Expression:IExpressionContainer``vQGSCD?Expression:Conditional@vQGSCD?Expression:TrueExpression@vQGSCD?Expression:FalseExpression
 MetaphysicsIndustries.Build`ThisExpression:Expression`po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
 MetaphysicsIndustries.Build`TypeOfExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "typeof"}}@voGh?bool:IsPrefix{get{return true}}
-MetaphysicsIndustries.Build`a?BinaryOperationExpression:Expression``vGSQCD?Expression:LeftOperand@vGSQCD?Expression:RightOperand@vaG?string:Symbol
-MetaphysicsIndustries.Build`a?UnaryOperationExpression:Expression``vGSQCD?Expression:Operand@vaG?bool:IsPrefix@vaG?string:Symbol
+MetaphysicsIndustries.Build`a?BinaryOperationExpression:Expression:IExpressionContainer``vGSQCD?Expression:LeftOperand@vGSQCD?Expression:RightOperand@vaG?string:Symbol
+MetaphysicsIndustries.Build`a?UnaryOperationExpression:Expression:IExpressionContainer``vGSQCD?Expression:Operand@vaG?bool:IsPrefix@vaG?string:Symbol
 MetaphysicsIndustries.Build`NullExpression:Expression`po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
 
 
 
 #### IL Statements ####
 
-MetaphysicsIndustries.Build`a?IlStatement:ISerializable, IDisposable`v?Byte[]:GetBytes(CilRenderingManager:man){if (GetHasExtraBytes(man)){List<byte> bytes = new List<byte>();if (GetIsExtended(man)){bytes.Add(ExtendedByte);}bytes.Add(GetIlByte(man));bytes.AddRange(GetExtraBytes(man));return bytes.ToArray();}else{if (IsExtended){return new byte[] { ExtendedByte, GetIlByte(man) };}else{return new byte[] { GetIlByte(man) };}}}@v?bool:GetHasExtraBytes(CilRenderingManager:man){return HasExtraBytes}@v?byte:GetIlByte(CilRenderingManager:man){return IlByte}@v?void:Serialize(SerializationContext:ser){InternalSerialize(ser)}@v?void:Deserialize(DeserializationContext:des){InternalDeserialize(des)}@vp?void:InternalSerialize(SerializationContext:ser){}@vp?void:InternalDeserialize(DeserializationContext:des){}@v?byte[]:GetExtraBytes(CilRenderingManager:man){return new byte[]{0x00}}@v?bool:GetIsExtended(CilRenderingManager:man){return IsExtended}`vG?bool:HasExtraBytes{get{return false}}@vG?bool:IsExtended{get{return false}}@vG?byte:ExtendedByte{get{return 0xFE}}@aG?byte:IlByte
+MetaphysicsIndustries.Build`aP?IlStatement::ISerializable, IDisposable`v?void:Serialize(SerializationContext:ser){InternalSerialize(ser)}@v?void:Deserialize(DeserializationContext:des){InternalDeserialize(des)}@vp?void:InternalSerialize(SerializationContext:ser){}@vp?void:InternalDeserialize(DeserializationContext:des){}
 MetaphysicsIndustries.Build`x?AddIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}
 MetaphysicsIndustries.Build`x?AddOverflowIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}
 MetaphysicsIndustries.Build`x?AddOverflowUnsignedIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}
 MetaphysicsIndustries.Build`x?AndIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}
 MetaphysicsIndustries.Build`x?ArgListIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}@oG?bool:IsExtended{get{return true}}
-MetaphysicsIndustries.Build`x?BranchIlStatement:IlStatement`o?byte:GetIlByte(CilRenderingManager:man){return GetIsShort(man) ? ShortIlByte : LongIlByte;}@v?bool:GetIsShort(CilRenderingManager:man){if (Target == null){return false;}int dist;dist = man.GetStatementLocation(Target) - man.GetStatementLocation(this);return (dist <= 127 && dist >= -128)}@o?byte[]:GetExtraBytes(CilRenderingManager:man){int dist;dist = man.GetStatementLocation(Target) - man.GetStatementLocation(this);if (GetIsShort(man)){return man.RenderInt8(dist);}else{return man.RenderInt32(dist);}}`vGSQCD?IlStatement:Target@vG?byte:ShortIlByte{get{return 0x2B}}@vG?byte:LongIlByte{get{return 0x38}}@oG?byte:IlByte{get{return LongIlByte}}@oG?bool:HasExtraBytes{get{return true}}
+MetaphysicsIndustries.Build`xP?BranchIlStatement:IlStatement`o?byte:GetIlByte(CilRenderingManager:man){return GetIsShort(man) ? ShortIlByte : LongIlByte;}`vGSQCD?IlStatement:Target@vG?byte:ShortIlByte{get{return 0x2B}}@vG?byte:LongIlByte{get{return 0x38}}@oG?byte:IlByte{get{return LongIlByte}}@oG?bool:HasExtraBytes{get{return true}}
 MetaphysicsIndustries.Build`x?BranchOnEqualIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x2E}}@oG?byte:LongIlByte{get{return 0x3B}}
 MetaphysicsIndustries.Build`x?BranchOnGreaterEqualIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x2F}}@oG?byte:LongIlByte{get{return 0x3C}}
 MetaphysicsIndustries.Build`x?BranchOnGreaterEqualUnsignedIlStatement:BranchIlStatement``oG?byte:ShortIlByte{get{return 0x34}}@oG?byte:LongIlByte{get{return 0x41}}
@@ -165,7 +165,7 @@ MetaphysicsIndustries.Build`x?InitBlockIlStatement:IlStatement``oG?bool:IsExtend
 MetaphysicsIndustries.Build`x?JumpIlStatement:IlStatement``vGSQCD?Method:Method@oG?byte:IlByte{get{return 0x27}}
 MetaphysicsIndustries.Build`x?LoadArgumentIlStatement:IlStatement`o?byte[]:GetExtraBytes(CilRenderingManager:man){if (Argument < 256){return man.RenderUInt8(Argument);}else{return man.RenderUInt16(Argument);}}`vGSQCD?ushort:Argument@oG?byte:IlByte{get{if (Argument == 0) { return 0x02; }else if (Argument == 1) { return 0x03; }else if (Argument == 1) { return 0x03; }else if (Argument == 1) { return 0x03; }else if (Argument < 256) { return 0x0E; }else { return 0x09; }}}@oG?bool:IsExtended{get{return (Argument > 255)}}@oG?bool:HasExtraBytes{get { return (Argument > 3)}}
 MetaphysicsIndustries.Build`x?LoadArgumentAddressIlStatement:IlStatement`o?bool:GetIsExtended(CilRenderingManager:man){return !IsShort}@o?byte[]:GetExtraBytes(CilRenderingManager:man){return IsShort ? man.RenderUInt8(Argument) : man.RenderUInt16(Argument)}`vGSQCD?ushort:Argument@vG?bool:IsShort{get{return (Argument < 256)}}@oG?byte:IlByte{get{if(IsShort){return 0x0F;}else{return 0x0A;}}}
-MetaphysicsIndustries.Build`x?LoadIntNumericConstantIlStatement:IlStatement`o?byte[]:GetExtraBytes(CilRenderingManager:man){if (Value <= 8 && Value >= -1){return new byte[]{};}else if (Value <= sbyte.MaxValue && Value >= sbyte.MinValue){return man.RenderInt8((int)Value);}else if (Value <= int.MaxValue && Value >= int.MinValue){return man.RenderInt32((int)Value);}else{return man.RenderInt64(Value);}}`vGSQCD?long:Value@oG?byte:IlByte{get{if (Value == -1) { return 0x15; }else if (Value == 0)  { return 0x16; }else if (Value == 1)  { return 0x17; }else if (Value == 2)  { return 0x18; }else if (Value == 3)  { return 0x19; }else if (Value == 4)  { return 0x1A; }else if (Value == 5)  { return 0x1B; }else if (Value == 6)  { return 0x1C; }else if (Value == 7)  { return 0x1D; }else if (Value == 8)  { return 0x1E; }else if (Value <= sbyte.MaxValue && Value >= sbyte.MinValue){return 0x1F;}else if (Value <= int.MaxValue && Value >= int.MinValue){return 0x20;}else{return 0x21;}}}@oG?bool:HasExtraBytes{get { return (Value < -1 || Value > 8);}}
+MetaphysicsIndustries.Build`xP?LoadIntNumericConstantIlStatement:IlStatement``vGSQCD?long:Value@oG?bool:HasExtraBytes{get { return (Value < -1 || Value > 8);}}
 MetaphysicsIndustries.Build`ax?LoadFloat32NumericConstantIlStatement:IlStatement``vGSQCD?float:Value
 MetaphysicsIndustries.Build`ax?LoadFloat64NumericConstantIlStatement:IlStatement``vGSQCD?double:Value
 MetaphysicsIndustries.Build`ax?LoadMethodPointerIlStatement:IlStatement``vGSQCD?Method:Method

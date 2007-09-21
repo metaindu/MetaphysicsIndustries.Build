@@ -95,15 +95,19 @@ for $t (@a)
   for $prop (@keys)
   {
     my $type = $props{$prop};
-    my $fieldname = lc($prop);
+    
+    $flags = $prop;
+    $flags =~ s/\w+//g;
+    $prop =~ s/\W+//g;
+    my $fieldname = lcfirst($prop);
     if ($fieldname eq $prop) { $fieldname = "_$fieldname"; }
     
     my $isCache = 0;
 	my $isType = 0;
     my $isMagicBool = 0;
     my $isNormal = 0;
-      
-    if ($prop =~ s/^\@//)
+          
+    if ($flags =~ s/^\@//)
     {
       $isCache = 1;
     }
@@ -120,7 +124,7 @@ for $t (@a)
 	  $isNormal = 1;
 	  
       my $extraNode = 0;
-      if ($prop =~ s/^\$//)
+      if ($flags =~ s/\$//)
       {
         $extraNode = 1;
       }
@@ -139,6 +143,7 @@ for $t (@a)
 	$hash->{'isType'} = $isType;
     $hash->{'isMagicBool'} = $isMagicBool;
     $hash->{'isNormal'} = $isNormal;
+    $hash->{'flags'} = $flags;
     $prophashes{$prop} = $hash;
   }
   
@@ -167,7 +172,9 @@ for $t (@a)
       $isMagicBool = $hash->{'isMagicBool'};
       $isNormal = $hash->{'isNormal'};
       
-      $out .= ",\n        IPropertyRep<$type, ${class}Wrapper.${prop}DummyType>";
+      my $propout = $prop;
+      $propout =~ s/\W+//g;
+      $out .= ",\n        IPropertyRep<$type, ${class}Wrapper.${propout}DummyType>";
     }
   }
   $out .= "\n";
@@ -175,7 +182,7 @@ for $t (@a)
   $out .= "        protected Build.$class $membername;\n";
 
   $out .= "        [BrowsableAttribute(false)]\n";
-  $out .= "        public override object Object\n";
+  $out .= "        public override ProjectElement ProjectElement\n";
   $out .= "        {\n";
   $out .= "            get { return $class; }\n";
   $out .= "        }\n";
@@ -227,7 +234,7 @@ for $t (@a)
 
 
 
-  for $prop (@keys)
+  for $prop (keys %prophashes)
   {
     $hash = $prophashes{$prop};
     $type = $hash->{'type'};
@@ -237,7 +244,7 @@ for $t (@a)
 	$isType = $hash->{'isType'};
     $isMagicBool = $hash->{'isMagicBool'};
     $isNormal = $hash->{'isNormal'};
-    
+    $flags = $hash->{'flags'};
     
     if ($isCache)
     {
@@ -271,12 +278,12 @@ for $t (@a)
       $out .= "\n";
 
       my $nosetaccessor = 0;
-      if ($prop =~ s/^\#//)
+      if ($flags =~ /\#/)
       {
         $nosetaccessor = 1;
       }
       
-      if ($prop =~ s/^\!// or $nosetaccessor)
+      if ($flags =~ /\!/ or $nosetaccessor)
       {
         $out .= "        [ReadOnlyAttribute(true)]\n";
       }
@@ -349,12 +356,12 @@ for $t (@a)
       $out .= "\n";
 
       my $nosetaccessor = 0;
-      if ($prop =~ s/^\#//)
+      if ($flags =~ /\#/)
       {
         $nosetaccessor = 1;
       }
       
-      if ($prop =~ s/^\!// or $nosetaccessor)
+      if ($flags =~ /\!/ or $nosetaccessor)
       {
         $out .= "        [ReadOnlyAttribute(true)]\n";
       }
@@ -405,18 +412,20 @@ for $t (@a)
       
       $out .= "\n";
 
+      my $flags = $hash->{'flags'};
+
       my $nosetaccessor = 0;
-      if ($prop =~ s/^\#//)
+      if ($flags =~ /\#/)
       {
         $nosetaccessor = 1;
       }
       my $propiswrapped = 0;
-      if ($prop =~ s/^\&//)
+      if ($flags =~ /\&/)
       {
         $propiswrapped = 1;
       }
       my $extraNode = 0;
-      if ($prop =~ s/^\$//)
+      if ($flags =~ /\$/)
       {
         $extraNode = 1;
       }
@@ -426,7 +435,7 @@ for $t (@a)
       #  push @extraNodes, $prop;
       #}
       
-      if ($prop =~ s/^\!// or $nosetaccessor)
+      if ($flags =~ /\!/ or $nosetaccessor)
       {
         $out .= "        [ReadOnlyAttribute(true)]\n";
       }
@@ -481,14 +490,34 @@ for $t (@a)
       $isType = $hash->{'isType'};
       $isMagicBool = $hash->{'isMagicBool'};
       $isNormal = $hash->{'isNormal'};
+      $flags = $hash->{'flags'};
+
+      my $nosetaccessor = 0;
+      if ($flags =~ /\#/)
+      {
+        $nosetaccessor = 1;
+      }
 
       $name = '_'.lcfirst($prop);
+
       $out .= "        private TreeNode ${name}Node;\n";
+      $out .= "        public TreeNode ${prop}Node\n";
+      $out .= "        {\n";
+      $out .= "            get { return ${name}Node; }\n";
+      $out .= "        }\n";
       $out .= "        public class ${prop}DummyType { }\n";
       $out .= "        $type IPropertyRep<$type, ${class}Wrapper.${prop}DummyType>.Property\n";
       $out .= "        {\n";
       $out .= "            get { return $prop; }\n";
-      $out .= "            set { $prop = value; }\n";
+      $out .= "            set { ";
+      if ($nosetaccessor)
+      {
+      }
+      else
+      {
+        $out .= "$prop = value;";
+      }
+      $out .= " }\n";
       $out .= "        }\n";
       $out .= "        private PropertyRepWrapper<$type, ${class}Wrapper.${prop}DummyType> ${name}RepWrapper;\n";
 
@@ -507,6 +536,8 @@ for $t (@a)
       $isType = $hash->{'isType'};
       $isMagicBool = $hash->{'isMagicBool'};
       $isNormal = $hash->{'isNormal'};
+      
+      #$prop =~ s/\W+//g;
 
       $name = '_'.lcfirst($prop);
       $out .= "            ${name}Node = GetNewTreeNode(\"$prop\");\n";

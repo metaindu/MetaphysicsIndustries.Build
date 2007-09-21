@@ -2,7 +2,7 @@
  *                                                                           *
  *  StaticConstructorWrapper.cs                                              *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.StaticConstructor _staticconstructor;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return StaticConstructor; }
         }
@@ -48,9 +48,9 @@ namespace MetaphysicsIndustries.Build.Plugin
 
 
         [ReadOnlyAttribute(true)]
-        public virtual string Name
+        public virtual bool IsStatic
         {
-            get { return StaticConstructor.Name; }
+            get { return StaticConstructor.IsStatic; }
         }
 
         [ReadOnlyAttribute(true)]
@@ -60,9 +60,9 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
 
         [ReadOnlyAttribute(true)]
-        public virtual bool IsStatic
+        public virtual string Name
         {
-            get { return StaticConstructor.IsStatic; }
+            get { return StaticConstructor.Name; }
         }
     }
 }

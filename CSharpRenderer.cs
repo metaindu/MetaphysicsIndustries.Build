@@ -440,6 +440,18 @@ namespace MetaphysicsIndustries.Build
                 sb.AppendLine();
                 sb.AppendLine("\t\t{");
 
+                foreach (LocalVar localVar in method.LocalVars)
+                {
+                    sb.Append("\t\t\t");
+                    sb.Append(RenderLocalVar(localVar));
+                    sb.AppendLine(";");
+                }
+
+                if (method.LocalVars.Count > 0)
+                {
+                    sb.AppendLine();
+                }
+
                 foreach (Statement statement in method.Statements)
                 {
                     RenderStatement(method, statement, sb, "\t\t\t");
@@ -880,6 +892,12 @@ namespace MetaphysicsIndustries.Build
 
                 sb.Append(ile.Value);
             }
+            else if (expression is LocalVarAccessExpression)
+            {
+                LocalVarAccessExpression lvae = expression as LocalVarAccessExpression;
+
+                sb.Append(lvae.Variable.Name);
+            }
             else if (expression is MethodCallExpression)
             {
                 MethodCallExpression mce = expression as MethodCallExpression;
@@ -1082,7 +1100,10 @@ namespace MetaphysicsIndustries.Build
                 expression is SingleLiteralExpression ||
                 expression is StringLiteralExpression ||
                 expression is ThisExpression ||
-                expression is NullExpression)
+                expression is NullExpression ||
+                expression is ParameterAccessExpression ||
+                expression is LocalVarAccessExpression ||
+                false)
             {
                 return 1600;
             }

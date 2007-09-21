@@ -47,7 +47,10 @@ namespace MetaphysicsIndustries.Build
 
             if (expression is ThisExpression)
             {
-                return SystemType.GetSystemType(typeof(object));
+                Statement parentStatement = expression.ParentStatement;
+                Method parentMethod = parentStatement.ParentMethod;
+                Type parentType = parentMethod.ParentType;
+                return parentType;
             }
 
             if (expression is BooleanLiteralExpression)
@@ -118,6 +121,54 @@ namespace MetaphysicsIndustries.Build
                 {
                     return null;
                 }
+            }
+
+            if (expression is MethodCallExpression)
+            {
+                MethodCallExpression mce = (expression as MethodCallExpression);
+
+                if (mce.MemberMethod != null && mce.MemberMethod.ReturnType != null)
+                {
+                    return mce.MemberMethod.ReturnType;
+                }
+                
+                return SystemType.GetSystemType(typeof(void));
+            }
+
+            if (expression is PropertyAccessExpression)
+            {
+                PropertyAccessExpression pae = expression as PropertyAccessExpression;
+
+                if (pae.MemberProperty != null && pae.MemberProperty.PropertyType != null)
+                {
+                    return pae.MemberProperty.PropertyType;
+                }
+
+                return SystemType.GetSystemType(typeof(void));
+            }
+
+            if (expression is ParameterAccessExpression)
+            {
+                ParameterAccessExpression pae = expression as ParameterAccessExpression;
+
+                if (pae.Param != null && pae.Param.Type != null)
+                {
+                    return pae.Param.Type;
+                }
+
+                return SystemType.GetSystemType(typeof(void));
+            }
+
+            if (expression is LocalVarAccessExpression)
+            {
+                LocalVarAccessExpression lvae = expression as LocalVarAccessExpression;
+
+                if (lvae.Variable != null && lvae.Variable.Type != null)
+                {
+                    return lvae.Variable.Type;
+                }
+
+                return SystemType.GetSystemType(typeof(void));
             }
 
             return SystemType.GetSystemType(typeof(object));

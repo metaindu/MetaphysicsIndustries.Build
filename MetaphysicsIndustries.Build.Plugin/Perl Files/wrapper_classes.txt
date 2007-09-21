@@ -6,6 +6,7 @@
 #	# - no set-accessor
 #	! - adds "[ReadOnlyAttribute(true)]"
 #	? - don't initialize the wrapper's ref to the other type
+#	& - the property is wrapped
 #	$ - property is represented by an extra node in the tree
 #	note: a bool property with a name that starts with "Has" is magical
 #	note: a property of type System.Type or Build.Type is magical
@@ -22,7 +23,7 @@ Event`string`Name`MemberAccessibility`Accessibility`Build.Type`EventType`bool`Ha
 EventAccessor`EventAccessorType`#AccessorType`string`#Name`Build.Type`#ReturnType`MemberAccessibility`Accessibility`bool`IsVirtual`bool`IsAbstract`bool`IsSealed`bool`IsOverridden`bool`IsStatic
 #Expression
 Field`string`Name`Type`FieldType`bool`IsLiteral`bool`IsInitOnly`bool`IsStatic`MemberAccessibility`Accessibility
-HeaderFile`string`!Filename`string`#Extension
+#HeaderFile`string`!Filename`string`#Extension
 #HeaderInclude
 
 Interface`string`Name`string`Description`TypeVisibility`Visibility
@@ -31,14 +32,14 @@ Interface`string`Name`string`Description`TypeVisibility`Visibility
 #InterfaceInheritance
 #Interlinking
 #Interrelation
-Method`string`Name`MemberAccessibility`Accessibility`Type`ReturnType`ParameterWrapperList`#&Parameters`bool`IsVirtual`bool`IsAbstract`bool`IsSealed`bool`IsOverridden`bool`IsStatic`IStatementContainerStatementOrderedChildrenCollection`#Statements
+Method`string`Name`MemberAccessibility`Accessibility`Type`ReturnType`ParameterWrapperList`#&$Parameters`LocalVarWrapperList`#&$LocalVars`bool`IsVirtual`bool`IsAbstract`bool`IsSealed`bool`IsOverridden`bool`IsStatic`IStatementContainerStatementOrderedChildrenCollection`#Statements
 Namespace`string`Name
 LocalVar`Type`Type`string`Name
 Parameter`Type`Type`string`Name
 #Project
 Property`string`Name`MemberAccessibility`Accessibility`Type`PropertyType`bool`HasGetAccessor`bool`HasSetAccessor`PropertyAccessor`@GetAccessorCache`PropertyAccessor`@SetAccessorCache`bool`IsVirtual`bool`IsStatic
 PropertyAccessor`PropertyAccessorType`#AccessorType`string`#Name`Type`#ReturnType`MemberAccessibility`Accessibility`bool`IsVirtual`bool`IsAbstract`bool`IsSealed`bool`IsOverridden`bool`IsStatic
-SourceFile`string`!Filename`string`#Extension
+#SourceFile`string`!Filename`string`#Extension
 #Statement
 StaticConstructor`string`#Name`MemberAccessibility`#Accessibility`bool`#IsStatic
 

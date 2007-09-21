@@ -73,7 +73,7 @@ for $line (@lines)
   $line =~ s/^\s+//;
   next if $line =~ /^\#/;
   
-  @parts = split/`/, $line;
+  @parts = split/\s*`\s*/, $line;
   
   $parentClassName =        $parts[ 0] || next;
   $childClassName =         $parts[ 1] || next;
@@ -88,6 +88,7 @@ for $line (@lines)
   $breakOutOnSync =         $parts[ 9] || 0;
   $propertyRepSubType =     $parts[10] || '';
   $propertyRepMenuHandler = $parts[11] || '';
+  $useWrapperNode =         $parts[12] || '';
   
   if ($parentClassName ne 'PropertyRepWrapperBase' ||
       !(exists $childClasses{$childClassName}) )
@@ -110,6 +111,7 @@ for $line (@lines)
                  breakOutOnSync         => $breakOutOnSync,
                  propertyRepSubType     => $propertyRepSubType,
                  propertyRepMenuHandler => $propertyRepMenuHandler,
+                 useWrapperNode         => $useWrapperNode,
 
                };
 }
@@ -128,6 +130,7 @@ sub GetItemInfo
   $breakOutOnSync         = $item->{'breakOutOnSync'};
   $propertyRepSubType     = $item->{'propertyRepSubType'};
   $propertyRepMenuHandler = $item->{'propertyRepMenuHandler'};
+  $useWrapperNode         = $item->{'useWrapperNode'};
 }					     
 
 %itemsByParent = ();
@@ -204,10 +207,11 @@ for $item (@items)
       $out .= "\t\t\t}\n";
       $out .= "\n";
       $out .= "\t\t\tobject obj = tn.Tag;\n";
-      $out .= "\t\t\tif (obj is ObjectWrapper)\n";
-      $out .= "\t\t\t{\n";
-      $out .= "\t\t\t\tobj = (obj as ObjectWrapper).Object;\n";
-      $out .= "\t\t\t}\n";
+      $out .= "\t\t\tobj = UnwrapObject(obj);\n";
+#      $out .= "\t\t\tif (obj is ObjectWrapper)\n";
+#      $out .= "\t\t\t{\n";
+#      $out .= "\t\t\t\tobj = (obj as ObjectWrapper).Object;\n";
+#      $out .= "\t\t\t}\n";
       $out .= "\n";
       $out .= "\t\t\tif (!(obj is $parentClassName))\n";
       $out .= "\t\t\t{\n";
@@ -263,7 +267,14 @@ for $item (@items)
 #      {
 #        $out .= "\t\t\ttn2.Text = \"$nodeText\";\n";
 #      }
-      $out .= "\t\t\ttn.Nodes.Add(tn2);\n";
+      if ($useWrapperNode)
+      {
+        $out .= "\t\t\t(tn.Tag as ${parentClassName}Wrapper).${propertyName}Node.Nodes.Add(tn2);\n";
+      }
+      else
+      {
+        $out .= "\t\t\ttn.Nodes.Add(tn2);\n";
+      }
       $out .= "\t\t\ttn.Expand();\n";
       $out .= "\t\t\tSortNodes(tn);\n";
       $out .= "\t\t}\n";
@@ -513,10 +524,11 @@ $out .= "            {\n";
 #$out .= "                syncNode.Nodes.Clear();\n";
 #$out .= "\n";
 $out .= "                object obj = syncNode.Tag;\n";
-$out .= "                if (obj is ObjectWrapper)\n";
-$out .= "                {\n";
-$out .= "                    obj = (obj as ObjectWrapper).Object;\n";
-$out .= "                }\n";
+#$out .= "                if (obj is ObjectWrapper)\n";
+#$out .= "                {\n";
+#$out .= "                    obj = (obj as ObjectWrapper).Object;\n";
+#$out .= "                }\n";
+$out .= "                obj = UnwrapObject(obj);\n";
 $out .= "\n";
 
 for $parentClassName (keys %itemsByParent)
@@ -540,6 +552,8 @@ for $parentClassName (keys %itemsByParent)
     for $item (@{$itemsByParent{$parentClassName}})
     {
       GetItemInfo();
+      
+      next if length $propertyRepMenuHandler;
       
       $out .= "\t\t\t\t\t\t";
       
@@ -601,7 +615,14 @@ for $parentClassName (keys %itemsByParent)
         $out .= "                    foreach ($childClassName child in parent.$propertyName)\n";
         $out .= "                    {\n";
         $out .= "                        node2 = Generate${childClassName}Node(child);\n";
-        $out .= "                        syncNode.Nodes.Add(node2);\n";
+        if ($useWrapperNode)
+        {
+          $out .= "                        (syncNode.Tag as ${parentClassName}Wrapper).${propertyName}Node.Nodes.Add(node2);\n";
+        }
+        else
+        {
+          $out .= "                        syncNode.Nodes.Add(node2);\n";
+        }
         $out .= "                        SyncTreeToProject(node2);\n";
         $out .= "                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);\n";
         $out .= "                    }\n";

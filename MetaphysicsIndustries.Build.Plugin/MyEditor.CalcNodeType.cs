@@ -129,7 +129,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (tt == typeof(EventWrapper)) return NodeType.Event;
 			if (tt == typeof(EventAccessorWrapper)) return NodeType.EventAccessor;
 			if (tt == typeof(FieldWrapper)) return NodeType.Field;
-			if (tt == typeof(HeaderFileWrapper)) return NodeType.HeaderFile;
 			if (tt == typeof(InterfaceWrapper)) return NodeType.Interface;
 			if (tt == typeof(MethodWrapper)) return NodeType.Method;
 			if (tt == typeof(NamespaceWrapper)) return NodeType.Namespace;
@@ -137,7 +136,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (tt == typeof(ParameterWrapper)) return NodeType.Parameter;
 			if (tt == typeof(PropertyWrapper)) return NodeType.Property;
 			if (tt == typeof(PropertyAccessorWrapper)) return NodeType.PropertyAccessor;
-			if (tt == typeof(SourceFileWrapper)) return NodeType.SourceFile;
 			if (tt == typeof(StaticConstructorWrapper)) return NodeType.StaticConstructor;
 			if (tt == typeof(TypeWrapper)) return NodeType.Type;
 			if (tt == typeof(DoWhileStatementWrapper)) return NodeType.DoWhileStatement;

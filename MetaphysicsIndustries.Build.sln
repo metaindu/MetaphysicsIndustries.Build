@@ -6,6 +6,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaphysicsIndustries.Build.Plugin", "MetaphysicsIndustries.Build.Plugin\MetaphysicsIndustries.Build.Plugin.csproj", "{49CAB068-44C5-446A-971C-B44ABBB7B5A4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaphysicsIndustries.Build.DiamondControl", "MetaphysicsIndustries.Build.DiamondControl\MetaphysicsIndustries.Build.DiamondControl.csproj", "{B548F821-93FD-49B0-A7FA-E85A9D71C2F5}"
+	ProjectSection(ProjectDependencies) = postProject
+		{81E21BB7-DD6A-49AC-93DD-D53F55CF7C60} = {81E21BB7-DD6A-49AC-93DD-D53F55CF7C60}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaphysicsIndustries.Build", "MetaphysicsIndustries.Build.csproj", "{81E21BB7-DD6A-49AC-93DD-D53F55CF7C60}"
 EndProject

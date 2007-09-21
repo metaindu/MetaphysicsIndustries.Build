@@ -10,7 +10,7 @@ to-do:
   ---method/constructor/etc. statements ???
   ---events/properties/accessors/wrappers, esp. in property browser (e.g. user changes "HasGetAccessor" to false...)
   delete
-  IsDirty
+  ---IsDirty
   display method parameters in the tree
   improve NodeComparer, so that nodes are also sorted alphabetically and
     methods' sorting takes parameters into account
@@ -20,16 +20,16 @@ to-do:
   delegates?
   nested types
   generics
-  statements
-    IStatementContainer
-  expressions
-    IExpressionContainer ?
+  ---statements
+  ---  IStatementContainer
+  ---expressions
+  ---  IExpressionContainer ?
   statement editor(s)
   code regions? named container statements?
   controllers, controllees
   property --> populate, changing-event, changed-event
   event --> On{event name}( ... )
-  references? usings?
+  assembly references? usings?
   indexed properties
   interrelations and interlinkings
   keyboard input
@@ -51,8 +51,8 @@ to-do:
   use CrystallineControl instead of TreeView
   
 bugs:
-  TypeByNameSorter only sorts by name and namespace. Therefore, it
-    doesn't correctly sort types that are nested within other types.
-    We might just chalk this up to the fact that the MI::Build system
-    doesn't yet account for nested types.
-  Nodes for source files aren't showing up in the treeview after load.
+  ---TypeByNameSorter only sorts by name and namespace. Therefore, it
+  ---  doesn't correctly sort types that are nested within other types.
+  ---  We might just chalk this up to the fact that the MI::Build system
+  ---  doesn't yet account for nested types.
+  ---Nodes for source files aren't showing up in the treeview after load.

@@ -32,10 +32,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Namespace))
 			{
@@ -69,10 +66,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Namespace))
 			{
@@ -106,10 +100,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Namespace))
 			{
@@ -143,10 +134,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Class))
 			{
@@ -180,10 +168,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Class))
 			{
@@ -215,10 +200,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Class))
 			{
@@ -252,10 +234,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Class))
 			{
@@ -289,10 +268,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Type))
 			{
@@ -326,10 +302,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Type))
 			{
@@ -363,10 +336,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Type))
 			{
@@ -388,6 +358,74 @@ namespace MetaphysicsIndustries.Build.Plugin
 			SortNodes(tn);
 		}
 
+		private void AddParameterToMethod_Click(object sender, EventArgs e)
+		{
+			MarkAsDirty();
+
+			TreeNode tn = treeView1.SelectedNode;
+
+			if (tn == null)
+			{
+				return;
+			}
+
+			object obj = tn.Tag;
+			obj = UnwrapObject(obj);
+
+			if (!(obj is Method))
+			{
+				Debug.Fail("Selected node's tag is not a Method object");
+				return;
+			}
+
+			Parameter child;
+			child = new Parameter();
+
+			child.Name = "UnnamedParameter";
+
+			(obj as Method).Parameters.Add(child);
+			treeView1_AfterSelect(this, new TreeViewEventArgs(treeView1.SelectedNode));
+
+			TreeNode tn2 = GenerateParameterNode(child);
+			(tn.Tag as MethodWrapper).ParametersNode.Nodes.Add(tn2);
+			tn.Expand();
+			SortNodes(tn);
+		}
+
+		private void AddLocalVarToMethod_Click(object sender, EventArgs e)
+		{
+			MarkAsDirty();
+
+			TreeNode tn = treeView1.SelectedNode;
+
+			if (tn == null)
+			{
+				return;
+			}
+
+			object obj = tn.Tag;
+			obj = UnwrapObject(obj);
+
+			if (!(obj is Method))
+			{
+				Debug.Fail("Selected node's tag is not a Method object");
+				return;
+			}
+
+			LocalVar child;
+			child = new LocalVar();
+
+			child.Name = "UnnamedLocalVar";
+
+			(obj as Method).LocalVars.Add(child);
+			treeView1_AfterSelect(this, new TreeViewEventArgs(treeView1.SelectedNode));
+
+			TreeNode tn2 = GenerateLocalVarNode(child);
+			(tn.Tag as MethodWrapper).LocalVarsNode.Nodes.Add(tn2);
+			tn.Expand();
+			SortNodes(tn);
+		}
+
 		private void SetPropertyRepWrapperBaseToDoWhileStatement_Click(object sender, EventArgs e)
 		{
 			MarkAsDirty();
@@ -400,10 +438,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -445,10 +480,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -490,10 +522,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -535,10 +564,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -580,10 +606,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -625,10 +648,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -670,10 +690,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -715,10 +732,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -760,10 +774,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -805,10 +816,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -850,10 +858,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -895,10 +900,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -940,10 +942,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -985,10 +984,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1030,10 +1026,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1075,10 +1068,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1120,10 +1110,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1165,10 +1152,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1210,10 +1194,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1255,10 +1236,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1300,10 +1278,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1345,10 +1320,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1390,10 +1362,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1435,10 +1404,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1480,10 +1446,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1525,10 +1488,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1570,10 +1530,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1615,10 +1572,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1660,10 +1614,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1705,10 +1656,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1750,10 +1698,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1795,10 +1740,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1840,10 +1782,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1885,10 +1824,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1930,10 +1866,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -1975,10 +1908,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2020,10 +1950,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2065,10 +1992,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2110,10 +2034,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2155,10 +2076,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2200,10 +2118,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2245,10 +2160,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2290,10 +2202,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2335,10 +2244,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2380,10 +2286,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2425,10 +2328,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2470,10 +2370,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2515,10 +2412,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2560,10 +2454,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2605,10 +2496,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2650,10 +2538,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2695,10 +2580,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2740,10 +2622,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2785,10 +2664,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2830,10 +2706,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2875,10 +2748,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -2920,10 +2790,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is PropertyRepWrapperBase))
 			{
@@ -3013,10 +2880,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is IStatementContainer))
 			{
@@ -3048,10 +2912,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is IStatementContainer))
 			{
@@ -3083,10 +2944,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is IStatementContainer))
 			{
@@ -3118,10 +2976,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is IStatementContainer))
 			{
@@ -3153,10 +3008,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is IStatementContainer))
 			{
@@ -3188,10 +3040,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is IStatementContainer))
 			{
@@ -3223,10 +3072,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is IStatementContainer))
 			{
@@ -3258,10 +3104,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is IStatementContainer))
 			{
@@ -3293,10 +3136,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is IStatementContainer))
 			{
@@ -3328,10 +3168,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Property))
 			{
@@ -3365,10 +3202,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Property))
 			{
@@ -3402,10 +3236,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Event))
 			{
@@ -3439,10 +3270,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			}
 
 			object obj = tn.Tag;
-			if (obj is ObjectWrapper)
-			{
-				obj = (obj as ObjectWrapper).Object;
-			}
+			obj = UnwrapObject(obj);
 
 			if (!(obj is Event))
 			{
@@ -4039,29 +3867,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 			return node;
 		}
 
-		public TreeNode GenerateParameterNode(MetaphysicsIndustries.Build.Parameter parameter)
-		{
-			TreeNode	node;
-
-			if (parameter == null) { throw new ArgumentNullException("parameter"); }
-
-			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ParameterWrapper(parameter, node);
-			//objectWrapper.Node = node;
-			//objectWrapper.InitExtraNodes(node);
-			NodeTags[parameter] = node;
-			node.Text = "parameter";
-			if (NodeImageIndex.ContainsKey(NodeType.Parameter))
-			{
-				node.ImageIndex = NodeImageIndex[NodeType.Parameter];
-				node.SelectedImageIndex = NodeImageIndex[NodeType.Parameter];
-			}
-
-			node.ExpandAll();
-
-			return node;
-		}
-
 		public TreeNode GenerateStaticConstructorNode(MetaphysicsIndustries.Build.StaticConstructor sc)
 		{
 			TreeNode	node;
@@ -4078,6 +3883,29 @@ namespace MetaphysicsIndustries.Build.Plugin
 			{
 				node.ImageIndex = NodeImageIndex[NodeType.StaticConstructor];
 				node.SelectedImageIndex = NodeImageIndex[NodeType.StaticConstructor];
+			}
+
+			node.ExpandAll();
+
+			return node;
+		}
+
+		public TreeNode GenerateParameterNode(MetaphysicsIndustries.Build.Parameter parameter)
+		{
+			TreeNode	node;
+
+			if (parameter == null) { throw new ArgumentNullException("parameter"); }
+
+			node = new TreeNode();
+			ObjectWrapper objectWrapper = new ParameterWrapper(parameter, node);
+			//objectWrapper.Node = node;
+			//objectWrapper.InitExtraNodes(node);
+			NodeTags[parameter] = node;
+			node.Text = parameter.Name;
+			if (NodeImageIndex.ContainsKey(NodeType.Parameter))
+			{
+				node.ImageIndex = NodeImageIndex[NodeType.Parameter];
+				node.SelectedImageIndex = NodeImageIndex[NodeType.Parameter];
 			}
 
 			node.ExpandAll();
@@ -4510,7 +4338,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[lv] = node;
-			node.Text = "localvar";
+			node.Text = lv.Name;
 			if (NodeImageIndex.ContainsKey(NodeType.LocalVar))
 			{
 				node.ImageIndex = NodeImageIndex[NodeType.LocalVar];
@@ -5148,6 +4976,62 @@ namespace MetaphysicsIndustries.Build.Plugin
 			ContextMenuStrip menu = new ContextMenuStrip();
 			ToolStripMenuItem item;
 
+			if (obj is Event)
+			{
+				item = new ToolStripMenuItem("Add add");
+				item.Click += new EventHandler(this.AddAddEventAccessorToEvent_Click);
+				menu.Items.Add(item);
+				item.Enabled = ((obj as Event).AddAccessor == null);
+
+				item = new ToolStripMenuItem("Add remove");
+				item.Click += new EventHandler(this.AddRemoveEventAccessorToEvent_Click);
+				menu.Items.Add(item);
+				item.Enabled = ((obj as Event).RemoveAccessor == null);
+
+			}
+
+			if (obj is Method)
+			{
+				item = new ToolStripMenuItem("Add Parameter");
+				item.Click += new EventHandler(this.AddParameterToMethod_Click);
+				menu.Items.Add(item);
+
+				item = new ToolStripMenuItem("Add LocalVar");
+				item.Click += new EventHandler(this.AddLocalVarToMethod_Click);
+				menu.Items.Add(item);
+
+			}
+
+			if (obj is Property)
+			{
+				item = new ToolStripMenuItem("Add get");
+				item.Click += new EventHandler(this.AddGetPropertyAccessorToProperty_Click);
+				menu.Items.Add(item);
+				item.Enabled = ((obj as Property).GetAccessor == null);
+
+				item = new ToolStripMenuItem("Add set");
+				item.Click += new EventHandler(this.AddSetPropertyAccessorToProperty_Click);
+				menu.Items.Add(item);
+				item.Enabled = ((obj as Property).SetAccessor == null);
+
+			}
+
+			if (obj is Type)
+			{
+				item = new ToolStripMenuItem("Add Method");
+				item.Click += new EventHandler(this.AddMethodToType_Click);
+				menu.Items.Add(item);
+
+				item = new ToolStripMenuItem("Add Property");
+				item.Click += new EventHandler(this.AddPropertyToType_Click);
+				menu.Items.Add(item);
+
+				item = new ToolStripMenuItem("Add Event");
+				item.Click += new EventHandler(this.AddEventToType_Click);
+				menu.Items.Add(item);
+
+			}
+
 			if (obj is IStatementContainer)
 			{
 				item = new ToolStripMenuItem("Add do while loop");
@@ -5188,36 +5072,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 
 			}
 
-			if (obj is Type)
-			{
-				item = new ToolStripMenuItem("Add Method");
-				item.Click += new EventHandler(this.AddMethodToType_Click);
-				menu.Items.Add(item);
-
-				item = new ToolStripMenuItem("Add Property");
-				item.Click += new EventHandler(this.AddPropertyToType_Click);
-				menu.Items.Add(item);
-
-				item = new ToolStripMenuItem("Add Event");
-				item.Click += new EventHandler(this.AddEventToType_Click);
-				menu.Items.Add(item);
-
-			}
-
-			if (obj is Event)
-			{
-				item = new ToolStripMenuItem("Add add");
-				item.Click += new EventHandler(this.AddAddEventAccessorToEvent_Click);
-				menu.Items.Add(item);
-				item.Enabled = ((obj as Event).AddAccessor == null);
-
-				item = new ToolStripMenuItem("Add remove");
-				item.Click += new EventHandler(this.AddRemoveEventAccessorToEvent_Click);
-				menu.Items.Add(item);
-				item.Enabled = ((obj as Event).RemoveAccessor == null);
-
-			}
-
 			if (obj is Namespace)
 			{
 				item = new ToolStripMenuItem("Add Namespace");
@@ -5253,20 +5107,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 				item = new ToolStripMenuItem("Add Field");
 				item.Click += new EventHandler(this.AddFieldToClass_Click);
 				menu.Items.Add(item);
-
-			}
-
-			if (obj is Property)
-			{
-				item = new ToolStripMenuItem("Add get");
-				item.Click += new EventHandler(this.AddGetPropertyAccessorToProperty_Click);
-				menu.Items.Add(item);
-				item.Enabled = ((obj as Property).GetAccessor == null);
-
-				item = new ToolStripMenuItem("Add set");
-				item.Click += new EventHandler(this.AddSetPropertyAccessorToProperty_Click);
-				menu.Items.Add(item);
-				item.Enabled = ((obj as Property).SetAccessor == null);
 
 			}
 
@@ -5373,7 +5213,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 					if (type != null && type == typeof(ArrayElementAccessExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
-					item = new ToolStripMenuItem(" ? : ");
+					item = new ToolStripMenuItem("? :");
 					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToTernaryConditionalExpression_Click);
 					if (type != null && type == typeof(TernaryConditionalExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
@@ -5627,9 +5467,109 @@ namespace MetaphysicsIndustries.Build.Plugin
             if (syncNode != null)
             {
                 object obj = syncNode.Tag;
-                if (obj is ObjectWrapper)
+                obj = UnwrapObject(obj);
+
+                if (obj is Event)
                 {
-                    obj = (obj as ObjectWrapper).Object;
+                    Event parent = obj as Event;
+                    TreeNode node2;
+
+                    if (parent.AddAccessor != null)
+                    {
+                        node2 = GenerateEventAccessorNode(parent.AddAccessor);
+                        syncNode.Nodes.Add(node2);
+                        SyncTreeToProject(node2);
+                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+                    }
+                    if (parent.RemoveAccessor != null)
+                    {
+                        node2 = GenerateEventAccessorNode(parent.RemoveAccessor);
+                        syncNode.Nodes.Add(node2);
+                        SyncTreeToProject(node2);
+                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+                    }
+
+                    SortNodes(syncNode);
+                    syncNode.Expand();
+                }
+
+                if (obj is Method)
+                {
+                    Method parent = obj as Method;
+                    TreeNode node2;
+
+                    foreach (Parameter child in parent.Parameters)
+                    {
+                        node2 = GenerateParameterNode(child);
+                        (syncNode.Tag as MethodWrapper).ParametersNode.Nodes.Add(node2);
+                        SyncTreeToProject(node2);
+                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+                    }
+                    foreach (LocalVar child in parent.LocalVars)
+                    {
+                        node2 = GenerateLocalVarNode(child);
+                        (syncNode.Tag as MethodWrapper).LocalVarsNode.Nodes.Add(node2);
+                        SyncTreeToProject(node2);
+                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+                    }
+
+                    SortNodes(syncNode);
+                    syncNode.Expand();
+                }
+
+                if (obj is Property)
+                {
+                    Property parent = obj as Property;
+                    TreeNode node2;
+
+                    if (parent.GetAccessor != null)
+                    {
+                        node2 = GeneratePropertyAccessorNode(parent.GetAccessor);
+                        syncNode.Nodes.Add(node2);
+                        SyncTreeToProject(node2);
+                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+                    }
+                    if (parent.SetAccessor != null)
+                    {
+                        node2 = GeneratePropertyAccessorNode(parent.SetAccessor);
+                        syncNode.Nodes.Add(node2);
+                        SyncTreeToProject(node2);
+                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+                    }
+
+                    SortNodes(syncNode);
+                    syncNode.Expand();
+                }
+
+                if (obj is Type)
+                {
+                    Type parent = obj as Type;
+                    TreeNode node2;
+
+                    foreach (Method child in parent.Methods)
+                    {
+                        node2 = GenerateMethodNode(child);
+                        syncNode.Nodes.Add(node2);
+                        SyncTreeToProject(node2);
+                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+                    }
+                    foreach (Property child in parent.Properties)
+                    {
+                        node2 = GeneratePropertyNode(child);
+                        syncNode.Nodes.Add(node2);
+                        SyncTreeToProject(node2);
+                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+                    }
+                    foreach (Event child in parent.Events)
+                    {
+                        node2 = GenerateEventNode(child);
+                        syncNode.Nodes.Add(node2);
+                        SyncTreeToProject(node2);
+                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+                    }
+
+                    SortNodes(syncNode);
+                    syncNode.Expand();
                 }
 
                 if (obj is IStatementContainer)
@@ -5726,61 +5666,6 @@ namespace MetaphysicsIndustries.Build.Plugin
                     syncNode.Expand();
                 }
 
-                if (obj is Type)
-                {
-                    Type parent = obj as Type;
-                    TreeNode node2;
-
-                    foreach (Method child in parent.Methods)
-                    {
-                        node2 = GenerateMethodNode(child);
-                        syncNode.Nodes.Add(node2);
-                        SyncTreeToProject(node2);
-                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-                    }
-                    foreach (Property child in parent.Properties)
-                    {
-                        node2 = GeneratePropertyNode(child);
-                        syncNode.Nodes.Add(node2);
-                        SyncTreeToProject(node2);
-                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-                    }
-                    foreach (Event child in parent.Events)
-                    {
-                        node2 = GenerateEventNode(child);
-                        syncNode.Nodes.Add(node2);
-                        SyncTreeToProject(node2);
-                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-                    }
-
-                    SortNodes(syncNode);
-                    syncNode.Expand();
-                }
-
-                if (obj is Event)
-                {
-                    Event parent = obj as Event;
-                    TreeNode node2;
-
-                    if (parent.AddAccessor != null)
-                    {
-                        node2 = GenerateEventAccessorNode(parent.AddAccessor);
-                        syncNode.Nodes.Add(node2);
-                        SyncTreeToProject(node2);
-                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-                    }
-                    if (parent.RemoveAccessor != null)
-                    {
-                        node2 = GenerateEventAccessorNode(parent.RemoveAccessor);
-                        syncNode.Nodes.Add(node2);
-                        SyncTreeToProject(node2);
-                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-                    }
-
-                    SortNodes(syncNode);
-                    syncNode.Expand();
-                }
-
                 if (obj is Namespace)
                 {
                     Namespace parent = obj as Namespace;
@@ -5848,30 +5733,6 @@ namespace MetaphysicsIndustries.Build.Plugin
                     foreach (Field child in parent.Fields)
                     {
                         node2 = GenerateFieldNode(child);
-                        syncNode.Nodes.Add(node2);
-                        SyncTreeToProject(node2);
-                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-                    }
-
-                    SortNodes(syncNode);
-                    syncNode.Expand();
-                }
-
-                if (obj is Property)
-                {
-                    Property parent = obj as Property;
-                    TreeNode node2;
-
-                    if (parent.GetAccessor != null)
-                    {
-                        node2 = GeneratePropertyAccessorNode(parent.GetAccessor);
-                        syncNode.Nodes.Add(node2);
-                        SyncTreeToProject(node2);
-                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-                    }
-                    if (parent.SetAccessor != null)
-                    {
-                        node2 = GeneratePropertyAccessorNode(parent.SetAccessor);
                         syncNode.Nodes.Add(node2);
                         SyncTreeToProject(node2);
                         (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
@@ -6300,48 +6161,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 						else if (type == typeof(TypeOfExpression))
 						{
                             node2 = GenerateTypeOfExpressionNode(prop as TypeOfExpression);
-                            syncNode.Nodes.Add(node2);
-                            SyncTreeToProject(node2);
-                            (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-						}
-						else if (type == typeof(Method))
-						{
-                            node2 = GenerateMethodNode(prop as Method);
-                            syncNode.Nodes.Add(node2);
-                            SyncTreeToProject(node2);
-                            (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-						}
-						else if (type == typeof(Property))
-						{
-                            node2 = GeneratePropertyNode(prop as Property);
-                            syncNode.Nodes.Add(node2);
-                            SyncTreeToProject(node2);
-                            (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-						}
-						else if (type == typeof(Event))
-						{
-                            node2 = GenerateEventNode(prop as Event);
-                            syncNode.Nodes.Add(node2);
-                            SyncTreeToProject(node2);
-                            (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-						}
-						else if (type == typeof(Field))
-						{
-                            node2 = GenerateFieldNode(prop as Field);
-                            syncNode.Nodes.Add(node2);
-                            SyncTreeToProject(node2);
-                            (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-						}
-						else if (type == typeof(LocalVar))
-						{
-                            node2 = GenerateLocalVarNode(prop as LocalVar);
-                            syncNode.Nodes.Add(node2);
-                            SyncTreeToProject(node2);
-                            (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-						}
-						else if (type == typeof(Parameter))
-						{
-                            node2 = GenerateParameterNode(prop as Parameter);
                             syncNode.Nodes.Add(node2);
                             SyncTreeToProject(node2);
                             (node2.Tag as ObjectWrapper).SyncExtraNodes(this);

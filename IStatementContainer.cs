@@ -20,12 +20,11 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-	public interface IStatementContainer
+	public interface IStatementContainer : IStatementContainerBase
 	{
-		 IStatementContainerStatementOrderedChildrenCollection Statements
-		{
-			get;
-		}
-
+        IStatementContainerStatementOrderedChildrenCollection Statements
+        {
+            get;
+        }
 	}
 }

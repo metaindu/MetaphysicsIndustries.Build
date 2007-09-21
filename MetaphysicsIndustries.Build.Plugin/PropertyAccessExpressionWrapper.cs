@@ -2,7 +2,7 @@
  *                                                                           *
  *  PropertyAccessExpressionWrapper.cs                                       *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -28,7 +28,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.PropertyAccessExpression _propertyaccessexpression;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return PropertyAccessExpression; }
         }
@@ -95,6 +95,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         public virtual event EventHandler MemberPropertyChanged;
 
         private TreeNode _valueNode;
+        public TreeNode ValueNode
+        {
+            get { return _valueNode; }
+        }
         public class ValueDummyType { }
         Expression IPropertyRep<Expression, PropertyAccessExpressionWrapper.ValueDummyType>.Property
         {
@@ -104,6 +108,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Expression, PropertyAccessExpressionWrapper.ValueDummyType> _valueRepWrapper;
 
         private TreeNode _memberPropertyNode;
+        public TreeNode MemberPropertyNode
+        {
+            get { return _memberPropertyNode; }
+        }
         public class MemberPropertyDummyType { }
         Property IPropertyRep<Property, PropertyAccessExpressionWrapper.MemberPropertyDummyType>.Property
         {

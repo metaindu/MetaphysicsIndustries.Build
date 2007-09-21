@@ -25,7 +25,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-	public abstract class Expression : ISerializable
+    public abstract class Expression : ProjectElement, ISerializable
 	{
 		public Expression()
 		{
@@ -45,8 +45,63 @@ namespace MetaphysicsIndustries.Build
             InternalDeserialize(des);
 		}
 
+        public Statement ParentStatement
+        {
+            get
+            {
+                IExpressionContainer ec = ParentExpressionContainer;
+
+                if (ec == null)
+                {
+                    return null;
+                }
+
+                while (ec is Expression)
+                {
+                    ec = (ec as Expression).ParentExpressionContainer;
+                    if (ec == null)
+                    {
+                        return null;
+                    }
+                }
+
+                if (ec is Statement)
+                {
+                    return ec as Statement;
+                }
+
+                return null;
+            }
+        }
+
+        public IExpressionContainer ParentExpressionContainer
+        {
+            get
+            {
+                return _parentExpressionContainer;
+            }
+            set
+            {
+                _parentExpressionContainer = value;
+            }
+        }
+
         protected abstract void InternalSerialize(SerializationContext ser);
         protected abstract void InternalDeserialize(DeserializationContext des);
+
+        private IExpressionContainer _parentExpressionContainer = null;
+
+        #region IElementOfProject Members
+
+        public override Project ParentProject
+        {
+            get
+            {
+                return ParentStatement.ParentProject;
+            }
+        }
+
+        #endregion
     }
 }
 

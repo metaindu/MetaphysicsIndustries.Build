@@ -21,7 +21,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class Method : IStatementContainer, ISerializable
+    public class Method : ProjectElement, IStatementContainer, ISerializable
 	{
 		public Method()
 		{
@@ -34,17 +34,26 @@ namespace MetaphysicsIndustries.Build
 
 		public  void Dispose()
 		{
-			_parameters.Clear();
-			_parameters.Dispose();
-			_parameters = null;
+            if (_parameters != null)
+            {
+                _parameters.Clear();
+                _parameters.Dispose();
+                _parameters = null;
+            }
 
-	        _localVars.Clear();
-	        _localVars.Dispose();
-	        _localVars = null;
+            if (_localVars != null)
+            {
+                _localVars.Clear();
+                _localVars.Dispose();
+                _localVars = null;
+            }
 
-			_statements.Clear();
-			_statements.Dispose();
-			_statements = null;
+            if (_statements != null)
+            {
+                _statements.Clear();
+                _statements.Dispose();
+                _statements = null;
+            }
 		}
 
 		public virtual void Serialize(SerializationContext ser)
@@ -221,7 +230,7 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		public virtual Project ParentProject
+        public override Project ParentProject
 		{
 			get
 			{
@@ -250,6 +259,10 @@ namespace MetaphysicsIndustries.Build
 			{
 				return _parameters;
 			}
+            protected set
+            {
+                _parameters = value;
+            }
 		}
 
 		public virtual IStatementContainerStatementOrderedChildrenCollection Statements
@@ -258,6 +271,10 @@ namespace MetaphysicsIndustries.Build
 			{
 				return _statements;
 			}
+            protected set
+            {
+                _statements = value;
+            }
 		}
 
 		public virtual Type ParentType
@@ -328,7 +345,7 @@ namespace MetaphysicsIndustries.Build
 			}
 			set
 			{
-                if (ReturnType != value)
+                if (_returnType != value)
 				{
                     _returnType = value;
 				}
@@ -409,11 +426,15 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-        public MethodLocalVarChildrenCollection LocalVars
+        public virtual MethodLocalVarChildrenCollection LocalVars
         {
             get
             {
                 return this._localVars;
+            }
+            protected set
+            {
+                _localVars = value;
             }
         }
 

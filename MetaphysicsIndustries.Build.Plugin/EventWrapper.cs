@@ -2,7 +2,7 @@
  *                                                                           *
  *  EventWrapper.cs                                                          *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.Event _event;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return Event; }
         }
@@ -47,27 +47,93 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
 
 
-        public virtual string Name
+        public virtual bool IsStatic
         {
-            get { return Event.Name; }
+            get { return Event.IsStatic; }
             set
             {
-                if (Event.Name != value)
+                if (Event.IsStatic != value)
                 {
-                    Event.Name = value;
+                    Event.IsStatic = value;
 
-                    OnNameChanged(new EventArgs());
+                    OnIsStaticChanged(new EventArgs());
                 }
             }
         }
-        protected virtual void OnNameChanged(EventArgs e)
+        protected virtual void OnIsStaticChanged(EventArgs e)
         {
-            if (NameChanged != null)
+            if (IsStaticChanged != null)
             {
-                NameChanged(this, e);
+                IsStaticChanged(this, e);
             }
         }
-        public virtual event EventHandler NameChanged;
+        public virtual event EventHandler IsStaticChanged;
+
+        public virtual bool IsVirtual
+        {
+            get { return Event.IsVirtual; }
+            set
+            {
+                if (Event.IsVirtual != value)
+                {
+                    Event.IsVirtual = value;
+
+                    OnIsVirtualChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnIsVirtualChanged(EventArgs e)
+        {
+            if (IsVirtualChanged != null)
+            {
+                IsVirtualChanged(this, e);
+            }
+        }
+        public virtual event EventHandler IsVirtualChanged;
+
+        public virtual bool HasRemoveAccessor
+        {
+            get { return Event.RemoveAccessor != null; }
+            set
+            {
+                if ((Event.RemoveAccessor != null) == value)
+                {
+                    Event.RemoveAccessor = RemoveAccessorCache;
+
+                    OnHasRemoveAccessorChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnHasRemoveAccessorChanged(EventArgs e)
+        {
+            if (HasRemoveAccessorChanged != null)
+            {
+                HasRemoveAccessorChanged(this, e);
+            }
+        }
+        public virtual event EventHandler HasRemoveAccessorChanged;
+
+        public virtual bool HasAddAccessor
+        {
+            get { return Event.AddAccessor != null; }
+            set
+            {
+                if ((Event.AddAccessor != null) == value)
+                {
+                    Event.AddAccessor = AddAccessorCache;
+
+                    OnHasAddAccessorChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnHasAddAccessorChanged(EventArgs e)
+        {
+            if (HasAddAccessorChanged != null)
+            {
+                HasAddAccessorChanged(this, e);
+            }
+        }
+        public virtual event EventHandler HasAddAccessorChanged;
 
         public virtual MemberAccessibility Accessibility
         {
@@ -90,6 +156,18 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
         public virtual event EventHandler AccessibilityChanged;
+
+        protected EventAccessor _raiseaccessorcache;
+        protected EventAccessor RaiseAccessorCache
+        {
+            get
+            {
+                if (_raiseaccessorcache == null) { _raiseaccessorcache = Event.RaiseAccessor; }
+                if (_raiseaccessorcache == null) { _raiseaccessorcache = new EventAccessor(); }
+                return _raiseaccessorcache;
+            }
+            set { _raiseaccessorcache = value; }
+        }
 
         protected Build.Type _eventtype;
         public virtual Build.Type EventType
@@ -130,116 +208,6 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler EventTypeChanged;
 
-        public virtual bool HasAddAccessor
-        {
-            get { return Event.AddAccessor != null; }
-            set
-            {
-                if ((Event.AddAccessor != null) == value)
-                {
-                    Event.AddAccessor = AddAccessorCache;
-
-                    OnHasAddAccessorChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnHasAddAccessorChanged(EventArgs e)
-        {
-            if (HasAddAccessorChanged != null)
-            {
-                HasAddAccessorChanged(this, e);
-            }
-        }
-        public virtual event EventHandler HasAddAccessorChanged;
-
-        public virtual bool HasRemoveAccessor
-        {
-            get { return Event.RemoveAccessor != null; }
-            set
-            {
-                if ((Event.RemoveAccessor != null) == value)
-                {
-                    Event.RemoveAccessor = RemoveAccessorCache;
-
-                    OnHasRemoveAccessorChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnHasRemoveAccessorChanged(EventArgs e)
-        {
-            if (HasRemoveAccessorChanged != null)
-            {
-                HasRemoveAccessorChanged(this, e);
-            }
-        }
-        public virtual event EventHandler HasRemoveAccessorChanged;
-
-        public virtual bool HasRaiseAccessor
-        {
-            get { return Event.RaiseAccessor != null; }
-            set
-            {
-                if ((Event.RaiseAccessor != null) == value)
-                {
-                    Event.RaiseAccessor = RaiseAccessorCache;
-
-                    OnHasRaiseAccessorChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnHasRaiseAccessorChanged(EventArgs e)
-        {
-            if (HasRaiseAccessorChanged != null)
-            {
-                HasRaiseAccessorChanged(this, e);
-            }
-        }
-        public virtual event EventHandler HasRaiseAccessorChanged;
-
-        public virtual bool IsVirtual
-        {
-            get { return Event.IsVirtual; }
-            set
-            {
-                if (Event.IsVirtual != value)
-                {
-                    Event.IsVirtual = value;
-
-                    OnIsVirtualChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnIsVirtualChanged(EventArgs e)
-        {
-            if (IsVirtualChanged != null)
-            {
-                IsVirtualChanged(this, e);
-            }
-        }
-        public virtual event EventHandler IsVirtualChanged;
-
-        public virtual bool IsStatic
-        {
-            get { return Event.IsStatic; }
-            set
-            {
-                if (Event.IsStatic != value)
-                {
-                    Event.IsStatic = value;
-
-                    OnIsStaticChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnIsStaticChanged(EventArgs e)
-        {
-            if (IsStaticChanged != null)
-            {
-                IsStaticChanged(this, e);
-            }
-        }
-        public virtual event EventHandler IsStaticChanged;
-
         protected EventAccessor _addaccessorcache;
         protected EventAccessor AddAccessorCache
         {
@@ -264,17 +232,49 @@ namespace MetaphysicsIndustries.Build.Plugin
             set { _removeaccessorcache = value; }
         }
 
-        protected EventAccessor _raiseaccessorcache;
-        protected EventAccessor RaiseAccessorCache
+        public virtual string Name
         {
-            get
+            get { return Event.Name; }
+            set
             {
-                if (_raiseaccessorcache == null) { _raiseaccessorcache = Event.RaiseAccessor; }
-                if (_raiseaccessorcache == null) { _raiseaccessorcache = new EventAccessor(); }
-                return _raiseaccessorcache;
+                if (Event.Name != value)
+                {
+                    Event.Name = value;
+
+                    OnNameChanged(new EventArgs());
+                }
             }
-            set { _raiseaccessorcache = value; }
         }
+        protected virtual void OnNameChanged(EventArgs e)
+        {
+            if (NameChanged != null)
+            {
+                NameChanged(this, e);
+            }
+        }
+        public virtual event EventHandler NameChanged;
+
+        public virtual bool HasRaiseAccessor
+        {
+            get { return Event.RaiseAccessor != null; }
+            set
+            {
+                if ((Event.RaiseAccessor != null) == value)
+                {
+                    Event.RaiseAccessor = RaiseAccessorCache;
+
+                    OnHasRaiseAccessorChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnHasRaiseAccessorChanged(EventArgs e)
+        {
+            if (HasRaiseAccessorChanged != null)
+            {
+                HasRaiseAccessorChanged(this, e);
+            }
+        }
+        public virtual event EventHandler HasRaiseAccessorChanged;
     }
 }
 

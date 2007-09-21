@@ -2,7 +2,7 @@
  *                                                                           *
  *  PropertyWrapper.cs                                                       *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.Property _property;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return Property; }
         }
@@ -47,27 +47,61 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
 
 
-        public virtual string Name
+        public virtual bool IsStatic
         {
-            get { return Property.Name; }
+            get { return Property.IsStatic; }
             set
             {
-                if (Property.Name != value)
+                if (Property.IsStatic != value)
                 {
-                    Property.Name = value;
+                    Property.IsStatic = value;
 
-                    OnNameChanged(new EventArgs());
+                    OnIsStaticChanged(new EventArgs());
                 }
             }
         }
-        protected virtual void OnNameChanged(EventArgs e)
+        protected virtual void OnIsStaticChanged(EventArgs e)
         {
-            if (NameChanged != null)
+            if (IsStaticChanged != null)
             {
-                NameChanged(this, e);
+                IsStaticChanged(this, e);
             }
         }
-        public virtual event EventHandler NameChanged;
+        public virtual event EventHandler IsStaticChanged;
+
+        public virtual bool IsVirtual
+        {
+            get { return Property.IsVirtual; }
+            set
+            {
+                if (Property.IsVirtual != value)
+                {
+                    Property.IsVirtual = value;
+
+                    OnIsVirtualChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnIsVirtualChanged(EventArgs e)
+        {
+            if (IsVirtualChanged != null)
+            {
+                IsVirtualChanged(this, e);
+            }
+        }
+        public virtual event EventHandler IsVirtualChanged;
+
+        protected PropertyAccessor _getaccessorcache;
+        protected PropertyAccessor GetAccessorCache
+        {
+            get
+            {
+                if (_getaccessorcache == null) { _getaccessorcache = Property.GetAccessor; }
+                if (_getaccessorcache == null) { _getaccessorcache = new PropertyAccessor(); }
+                return _getaccessorcache;
+            }
+            set { _getaccessorcache = value; }
+        }
 
         public virtual MemberAccessibility Accessibility
         {
@@ -130,27 +164,17 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler PropertyTypeChanged;
 
-        public virtual bool HasGetAccessor
+        protected PropertyAccessor _setaccessorcache;
+        protected PropertyAccessor SetAccessorCache
         {
-            get { return Property.GetAccessor != null; }
-            set
+            get
             {
-                if ((Property.GetAccessor != null) == value)
-                {
-                    Property.GetAccessor = GetAccessorCache;
-
-                    OnHasGetAccessorChanged(new EventArgs());
-                }
+                if (_setaccessorcache == null) { _setaccessorcache = Property.SetAccessor; }
+                if (_setaccessorcache == null) { _setaccessorcache = new PropertyAccessor(); }
+                return _setaccessorcache;
             }
+            set { _setaccessorcache = value; }
         }
-        protected virtual void OnHasGetAccessorChanged(EventArgs e)
-        {
-            if (HasGetAccessorChanged != null)
-            {
-                HasGetAccessorChanged(this, e);
-            }
-        }
-        public virtual event EventHandler HasGetAccessorChanged;
 
         public virtual bool HasSetAccessor
         {
@@ -174,73 +198,49 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler HasSetAccessorChanged;
 
-        protected PropertyAccessor _getaccessorcache;
-        protected PropertyAccessor GetAccessorCache
+        public virtual string Name
         {
-            get
-            {
-                if (_getaccessorcache == null) { _getaccessorcache = Property.GetAccessor; }
-                if (_getaccessorcache == null) { _getaccessorcache = new PropertyAccessor(); }
-                return _getaccessorcache;
-            }
-            set { _getaccessorcache = value; }
-        }
-
-        protected PropertyAccessor _setaccessorcache;
-        protected PropertyAccessor SetAccessorCache
-        {
-            get
-            {
-                if (_setaccessorcache == null) { _setaccessorcache = Property.SetAccessor; }
-                if (_setaccessorcache == null) { _setaccessorcache = new PropertyAccessor(); }
-                return _setaccessorcache;
-            }
-            set { _setaccessorcache = value; }
-        }
-
-        public virtual bool IsVirtual
-        {
-            get { return Property.IsVirtual; }
+            get { return Property.Name; }
             set
             {
-                if (Property.IsVirtual != value)
+                if (Property.Name != value)
                 {
-                    Property.IsVirtual = value;
+                    Property.Name = value;
 
-                    OnIsVirtualChanged(new EventArgs());
+                    OnNameChanged(new EventArgs());
                 }
             }
         }
-        protected virtual void OnIsVirtualChanged(EventArgs e)
+        protected virtual void OnNameChanged(EventArgs e)
         {
-            if (IsVirtualChanged != null)
+            if (NameChanged != null)
             {
-                IsVirtualChanged(this, e);
+                NameChanged(this, e);
             }
         }
-        public virtual event EventHandler IsVirtualChanged;
+        public virtual event EventHandler NameChanged;
 
-        public virtual bool IsStatic
+        public virtual bool HasGetAccessor
         {
-            get { return Property.IsStatic; }
+            get { return Property.GetAccessor != null; }
             set
             {
-                if (Property.IsStatic != value)
+                if ((Property.GetAccessor != null) == value)
                 {
-                    Property.IsStatic = value;
+                    Property.GetAccessor = GetAccessorCache;
 
-                    OnIsStaticChanged(new EventArgs());
+                    OnHasGetAccessorChanged(new EventArgs());
                 }
             }
         }
-        protected virtual void OnIsStaticChanged(EventArgs e)
+        protected virtual void OnHasGetAccessorChanged(EventArgs e)
         {
-            if (IsStaticChanged != null)
+            if (HasGetAccessorChanged != null)
             {
-                IsStaticChanged(this, e);
+                HasGetAccessorChanged(this, e);
             }
         }
-        public virtual event EventHandler IsStaticChanged;
+        public virtual event EventHandler HasGetAccessorChanged;
     }
 }
 

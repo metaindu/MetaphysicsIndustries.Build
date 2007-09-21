@@ -2,7 +2,7 @@
  *                                                                           *
  *  DestructorWrapper.cs                                                     *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.Destructor _destructor;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return Destructor; }
         }
@@ -46,18 +46,6 @@ namespace MetaphysicsIndustries.Build.Plugin
             _destructor = new Build.Destructor();
         }
 
-
-        [ReadOnlyAttribute(true)]
-        public virtual string Name
-        {
-            get { return Destructor.Name; }
-        }
-
-        [ReadOnlyAttribute(true)]
-        public virtual MemberAccessibility Accessibility
-        {
-            get { return Destructor.Accessibility; }
-        }
 
         public virtual bool IsVirtual
         {
@@ -80,6 +68,18 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
         public virtual event EventHandler IsVirtualChanged;
+
+        [ReadOnlyAttribute(true)]
+        public virtual string Name
+        {
+            get { return Destructor.Name; }
+        }
+
+        [ReadOnlyAttribute(true)]
+        public virtual MemberAccessibility Accessibility
+        {
+            get { return Destructor.Accessibility; }
+        }
     }
 }
 

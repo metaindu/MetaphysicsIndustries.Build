@@ -3,7 +3,7 @@
  *                                                                           *
  *  ForeachStatement.cs                                                      *
  *  12 April 2007                                                            *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -22,8 +22,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-
-	public class ForeachStatement : Statement
+	public class ForeachStatement : Statement, IExpressionContainer, IStatementContainerBase
 	{
 		public ForeachStatement()
 		{
@@ -72,6 +71,9 @@ namespace MetaphysicsIndustries.Build
 				{
 					OnCollectionChanging(new EventArgs());
 
+					if (Collection != null) { Collection.ParentExpressionContainer = null;
+					} if (value != null) { value.ParentExpressionContainer = this;
+					};
 					_collection = value;
 
 					OnCollectionChanged(new EventArgs());
@@ -91,6 +93,9 @@ namespace MetaphysicsIndustries.Build
 				{
 					OnBlockChanging(new EventArgs());
 
+					if (Block != null) { Block.ParentStatementContainerBase = null;
+					} if (value != null) { value.ParentStatementContainerBase = this;
+					};
 					_block = value;
 
 					OnBlockChanged(new EventArgs());

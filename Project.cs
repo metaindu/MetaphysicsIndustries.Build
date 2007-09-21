@@ -30,7 +30,7 @@ namespace MetaphysicsIndustries.Build
 			author = "Richard Sartor";
 			company = "Metaphysics Industries, Inc.";
 			globalnamespace = new Namespace();
-			globalnamespace.ParentProject = this;
+			globalnamespace.SetParentProject(this);
 		}
 
 		public  void Dispose()
@@ -218,7 +218,7 @@ namespace MetaphysicsIndustries.Build
 				n.Dispose();
 			}
 			GlobalNamespace = (Namespace)des.GetObjectFromId(int.Parse(lines.GetNext()));
-            GlobalNamespace.ParentProject = this;
+            GlobalNamespace.SetParentProject(this);
 		}
 
 		public virtual Namespace GlobalNamespace

@@ -2,7 +2,7 @@
  *                                                                           *
  *  MethodWrapper.cs                                                         *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -21,11 +21,13 @@ using System.Windows.Forms;
 
 namespace MetaphysicsIndustries.Build.Plugin
 {
-    public class MethodWrapper : ObjectWrapper
+    public class MethodWrapper : ObjectWrapper,
+        IPropertyRep<ParameterWrapperList, MethodWrapper.ParametersDummyType>,
+        IPropertyRep<LocalVarWrapperList, MethodWrapper.LocalVarsDummyType>
     {
         protected Build.Method _method;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return Method; }
         }
@@ -47,27 +49,77 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
 
 
-        public virtual string Name
+        public virtual bool IsStatic
         {
-            get { return Method.Name; }
+            get { return Method.IsStatic; }
             set
             {
-                if (Method.Name != value)
+                if (Method.IsStatic != value)
                 {
-                    Method.Name = value;
+                    Method.IsStatic = value;
 
-                    OnNameChanged(new EventArgs());
+                    OnIsStaticChanged(new EventArgs());
                 }
             }
         }
-        protected virtual void OnNameChanged(EventArgs e)
+        protected virtual void OnIsStaticChanged(EventArgs e)
         {
-            if (NameChanged != null)
+            if (IsStaticChanged != null)
             {
-                NameChanged(this, e);
+                IsStaticChanged(this, e);
             }
         }
-        public virtual event EventHandler NameChanged;
+        public virtual event EventHandler IsStaticChanged;
+
+        public virtual bool IsSealed
+        {
+            get { return Method.IsSealed; }
+            set
+            {
+                if (Method.IsSealed != value)
+                {
+                    Method.IsSealed = value;
+
+                    OnIsSealedChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnIsSealedChanged(EventArgs e)
+        {
+            if (IsSealedChanged != null)
+            {
+                IsSealedChanged(this, e);
+            }
+        }
+        public virtual event EventHandler IsSealedChanged;
+
+        public virtual bool IsVirtual
+        {
+            get { return Method.IsVirtual; }
+            set
+            {
+                if (Method.IsVirtual != value)
+                {
+                    Method.IsVirtual = value;
+
+                    OnIsVirtualChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnIsVirtualChanged(EventArgs e)
+        {
+            if (IsVirtualChanged != null)
+            {
+                IsVirtualChanged(this, e);
+            }
+        }
+        public virtual event EventHandler IsVirtualChanged;
+
+        [ReadOnlyAttribute(true)]
+        public virtual LocalVarWrapperList LocalVars
+        {
+            get { return new LocalVarWrapperList(Method.LocalVars); }
+        }
 
         public virtual MemberAccessibility Accessibility
         {
@@ -90,6 +142,18 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
         public virtual event EventHandler AccessibilityChanged;
+
+        [ReadOnlyAttribute(true)]
+        public virtual ParameterWrapperList Parameters
+        {
+            get { return new ParameterWrapperList(Method.Parameters); }
+        }
+
+        [ReadOnlyAttribute(true)]
+        public virtual IStatementContainerStatementOrderedChildrenCollection Statements
+        {
+            get { return Method.Statements; }
+        }
 
         protected Build.Type _returntype;
         public virtual Build.Type ReturnType
@@ -130,77 +194,27 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler ReturnTypeChanged;
 
-        [ReadOnlyAttribute(true)]
-        public virtual ParameterWrapperList Parameters
+        public virtual string Name
         {
-            get { return new ParameterWrapperList(Method.Parameters); }
-        }
-
-        public virtual bool IsVirtual
-        {
-            get { return Method.IsVirtual; }
+            get { return Method.Name; }
             set
             {
-                if (Method.IsVirtual != value)
+                if (Method.Name != value)
                 {
-                    Method.IsVirtual = value;
+                    Method.Name = value;
 
-                    OnIsVirtualChanged(new EventArgs());
+                    OnNameChanged(new EventArgs());
                 }
             }
         }
-        protected virtual void OnIsVirtualChanged(EventArgs e)
+        protected virtual void OnNameChanged(EventArgs e)
         {
-            if (IsVirtualChanged != null)
+            if (NameChanged != null)
             {
-                IsVirtualChanged(this, e);
+                NameChanged(this, e);
             }
         }
-        public virtual event EventHandler IsVirtualChanged;
-
-        public virtual bool IsAbstract
-        {
-            get { return Method.IsAbstract; }
-            set
-            {
-                if (Method.IsAbstract != value)
-                {
-                    Method.IsAbstract = value;
-
-                    OnIsAbstractChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnIsAbstractChanged(EventArgs e)
-        {
-            if (IsAbstractChanged != null)
-            {
-                IsAbstractChanged(this, e);
-            }
-        }
-        public virtual event EventHandler IsAbstractChanged;
-
-        public virtual bool IsSealed
-        {
-            get { return Method.IsSealed; }
-            set
-            {
-                if (Method.IsSealed != value)
-                {
-                    Method.IsSealed = value;
-
-                    OnIsSealedChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnIsSealedChanged(EventArgs e)
-        {
-            if (IsSealedChanged != null)
-            {
-                IsSealedChanged(this, e);
-            }
-        }
-        public virtual event EventHandler IsSealedChanged;
+        public virtual event EventHandler NameChanged;
 
         public virtual bool IsOverridden
         {
@@ -224,32 +238,66 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler IsOverriddenChanged;
 
-        public virtual bool IsStatic
+        public virtual bool IsAbstract
         {
-            get { return Method.IsStatic; }
+            get { return Method.IsAbstract; }
             set
             {
-                if (Method.IsStatic != value)
+                if (Method.IsAbstract != value)
                 {
-                    Method.IsStatic = value;
+                    Method.IsAbstract = value;
 
-                    OnIsStaticChanged(new EventArgs());
+                    OnIsAbstractChanged(new EventArgs());
                 }
             }
         }
-        protected virtual void OnIsStaticChanged(EventArgs e)
+        protected virtual void OnIsAbstractChanged(EventArgs e)
         {
-            if (IsStaticChanged != null)
+            if (IsAbstractChanged != null)
             {
-                IsStaticChanged(this, e);
+                IsAbstractChanged(this, e);
             }
         }
-        public virtual event EventHandler IsStaticChanged;
+        public virtual event EventHandler IsAbstractChanged;
 
-        [ReadOnlyAttribute(true)]
-        public virtual IStatementContainerStatementOrderedChildrenCollection Statements
+        private TreeNode _parametersNode;
+        public TreeNode ParametersNode
         {
-            get { return Method.Statements; }
+            get { return _parametersNode; }
+        }
+        public class ParametersDummyType { }
+        ParameterWrapperList IPropertyRep<ParameterWrapperList, MethodWrapper.ParametersDummyType>.Property
+        {
+            get { return Parameters; }
+            set {  }
+        }
+        private PropertyRepWrapper<ParameterWrapperList, MethodWrapper.ParametersDummyType> _parametersRepWrapper;
+
+        private TreeNode _localVarsNode;
+        public TreeNode LocalVarsNode
+        {
+            get { return _localVarsNode; }
+        }
+        public class LocalVarsDummyType { }
+        LocalVarWrapperList IPropertyRep<LocalVarWrapperList, MethodWrapper.LocalVarsDummyType>.Property
+        {
+            get { return LocalVars; }
+            set {  }
+        }
+        private PropertyRepWrapper<LocalVarWrapperList, MethodWrapper.LocalVarsDummyType> _localVarsRepWrapper;
+
+        public override void InitExtraNodes(TreeNode parentNode)
+        {
+            _parametersNode = GetNewTreeNode("Parameters");
+            _parametersRepWrapper = new PropertyRepWrapper<ParameterWrapperList, MethodWrapper.ParametersDummyType>(this);
+            _parametersNode.Tag = _parametersRepWrapper;
+            parentNode.Nodes.Add(_parametersNode);
+
+            _localVarsNode = GetNewTreeNode("LocalVars");
+            _localVarsRepWrapper = new PropertyRepWrapper<LocalVarWrapperList, MethodWrapper.LocalVarsDummyType>(this);
+            _localVarsNode.Tag = _localVarsRepWrapper;
+            parentNode.Nodes.Add(_localVarsNode);
+
         }
     }
 }

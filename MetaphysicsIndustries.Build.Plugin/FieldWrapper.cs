@@ -2,7 +2,7 @@
  *                                                                           *
  *  FieldWrapper.cs                                                          *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.Field _field;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return Field; }
         }
@@ -46,111 +46,6 @@ namespace MetaphysicsIndustries.Build.Plugin
             _field = new Build.Field();
         }
 
-
-        public virtual string Name
-        {
-            get { return Field.Name; }
-            set
-            {
-                if (Field.Name != value)
-                {
-                    Field.Name = value;
-
-                    OnNameChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnNameChanged(EventArgs e)
-        {
-            if (NameChanged != null)
-            {
-                NameChanged(this, e);
-            }
-        }
-        public virtual event EventHandler NameChanged;
-
-        protected Build.Type _fieldtype;
-        public virtual Build.Type FieldType
-        {
-            get
-            {
-                if (_fieldtype == null)
-                {
-                    if (Field.FieldType is Build.Type)
-                    {
-                        _fieldtype = (Field.FieldType as Build.Type);
-                    }
-                    else
-                    {
-                        _fieldtype = new TypeOfType(Field.FieldType);
-                    }
-                }
-                
-                return _fieldtype;
-            }
-            set
-            {
-                if (_fieldtype != value || Field.FieldType != value/*.InternalType*/)
-                {
-                    _fieldtype = value;
-                    Field.FieldType = value/*.InternalType*/;
-
-                    OnFieldTypeChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnFieldTypeChanged(EventArgs e)
-        {
-            if (FieldTypeChanged != null)
-            {
-                FieldTypeChanged(this, e);
-            }
-        }
-        public virtual event EventHandler FieldTypeChanged;
-
-        public virtual bool IsLiteral
-        {
-            get { return Field.IsLiteral; }
-            set
-            {
-                if (Field.IsLiteral != value)
-                {
-                    Field.IsLiteral = value;
-
-                    OnIsLiteralChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnIsLiteralChanged(EventArgs e)
-        {
-            if (IsLiteralChanged != null)
-            {
-                IsLiteralChanged(this, e);
-            }
-        }
-        public virtual event EventHandler IsLiteralChanged;
-
-        public virtual bool IsInitOnly
-        {
-            get { return Field.IsInitOnly; }
-            set
-            {
-                if (Field.IsInitOnly != value)
-                {
-                    Field.IsInitOnly = value;
-
-                    OnIsInitOnlyChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnIsInitOnlyChanged(EventArgs e)
-        {
-            if (IsInitOnlyChanged != null)
-            {
-                IsInitOnlyChanged(this, e);
-            }
-        }
-        public virtual event EventHandler IsInitOnlyChanged;
 
         public virtual bool IsStatic
         {
@@ -195,6 +90,111 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
         public virtual event EventHandler AccessibilityChanged;
+
+        public virtual bool IsLiteral
+        {
+            get { return Field.IsLiteral; }
+            set
+            {
+                if (Field.IsLiteral != value)
+                {
+                    Field.IsLiteral = value;
+
+                    OnIsLiteralChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnIsLiteralChanged(EventArgs e)
+        {
+            if (IsLiteralChanged != null)
+            {
+                IsLiteralChanged(this, e);
+            }
+        }
+        public virtual event EventHandler IsLiteralChanged;
+
+        protected Build.Type _fieldtype;
+        public virtual Build.Type FieldType
+        {
+            get
+            {
+                if (_fieldtype == null)
+                {
+                    if (Field.FieldType is Build.Type)
+                    {
+                        _fieldtype = (Field.FieldType as Build.Type);
+                    }
+                    else
+                    {
+                        _fieldtype = new TypeOfType(Field.FieldType);
+                    }
+                }
+                
+                return _fieldtype;
+            }
+            set
+            {
+                if (_fieldtype != value || Field.FieldType != value/*.InternalType*/)
+                {
+                    _fieldtype = value;
+                    Field.FieldType = value/*.InternalType*/;
+
+                    OnFieldTypeChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnFieldTypeChanged(EventArgs e)
+        {
+            if (FieldTypeChanged != null)
+            {
+                FieldTypeChanged(this, e);
+            }
+        }
+        public virtual event EventHandler FieldTypeChanged;
+
+        public virtual string Name
+        {
+            get { return Field.Name; }
+            set
+            {
+                if (Field.Name != value)
+                {
+                    Field.Name = value;
+
+                    OnNameChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnNameChanged(EventArgs e)
+        {
+            if (NameChanged != null)
+            {
+                NameChanged(this, e);
+            }
+        }
+        public virtual event EventHandler NameChanged;
+
+        public virtual bool IsInitOnly
+        {
+            get { return Field.IsInitOnly; }
+            set
+            {
+                if (Field.IsInitOnly != value)
+                {
+                    Field.IsInitOnly = value;
+
+                    OnIsInitOnlyChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnIsInitOnlyChanged(EventArgs e)
+        {
+            if (IsInitOnlyChanged != null)
+            {
+                IsInitOnlyChanged(this, e);
+            }
+        }
+        public virtual event EventHandler IsInitOnlyChanged;
     }
 }
 

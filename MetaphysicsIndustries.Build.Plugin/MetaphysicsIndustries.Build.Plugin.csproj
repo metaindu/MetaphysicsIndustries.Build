@@ -100,7 +100,6 @@
     <Compile Include="GreaterOrEqualExpressionWrapper.cs" />
     <Compile Include="GreaterThanExpressionWrapper.cs" />
     <Compile Include="Guids.cs" />
-    <Compile Include="HeaderFileWrapper.cs" />
     <Compile Include="HierNodeInfo.cs" />
     <Compile Include="IfStatementWrapper.cs" />
     <Compile Include="IntegerLiteralExpressionWrapper.cs" />
@@ -110,6 +109,7 @@
     <Compile Include="LessThanExpressionWrapper.cs" />
     <Compile Include="LocalVarAccessExpressionWrapper.cs" />
     <Compile Include="LocalVarWrapper.cs" />
+    <Compile Include="LocalVarWrapperList.cs" />
     <Compile Include="LogicalAndExpressionWrapper.cs" />
     <Compile Include="LogicalNotExpressionWrapper.cs" />
     <Compile Include="LogicalOrExpressionWrapper.cs" />
@@ -178,7 +178,6 @@
     </Compile>
     <Compile Include="ReturnStatementWrapper.cs" />
     <Compile Include="SingleLiteralExpressionWrapper.cs" />
-    <Compile Include="SourceFileWrapper.cs" />
     <Compile Include="StatementListWrapper.cs" />
     <Compile Include="StatementWrapper.cs" />
     <Compile Include="StaticConstructorWrapper.cs" />

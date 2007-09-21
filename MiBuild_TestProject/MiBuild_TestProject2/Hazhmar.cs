@@ -3,7 +3,7 @@
 /*****************************************************************************
  *                                                                           *
  *  Hazhmar.cs                                                               *
- *  15 September 2007                                                        *
+ *  20 September 2007                                                        *
  *  Project: Unnamed Project                                                 *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -14,30 +14,33 @@ namespace Kekussos
 {
 	class Hazhmar
     {
-		public void DoStuff()
+		public int DoStuff(int param_0, Orko asdf, Inbeena qwerty, Inbeena uiop)
 		{
-			null != this;
-			if (123 > (9 + 8) * (7 + 6))
+			string stuff;
+
+			this._name = this._name + "+";
+			if (this.Name.Length > 5)
 			{
-				return null;
+				return this.Name.Length;
 			}
 			else
 			{
-				return this;
+                return this.DoStuff(1, null, null, null);
 			}
+			return stuff.Length;
 		}
 
-		public object Name
+		public string Name
 		{
 			get
 			{
-				return null;
+				return this._name;
 			}
 		}
 
 		public event System.EventHandler StuffWasDone;
 
-		public object _name;
+		public string _name;
 
     }
 

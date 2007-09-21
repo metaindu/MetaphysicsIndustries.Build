@@ -2,7 +2,7 @@
  *                                                                           *
  *  ModExpressionWrapper.cs                                                  *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -27,7 +27,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.ModExpression _modexpression;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return ModExpression; }
         }
@@ -94,6 +94,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         public virtual event EventHandler RightOperandChanged;
 
         private TreeNode _leftOperandNode;
+        public TreeNode LeftOperandNode
+        {
+            get { return _leftOperandNode; }
+        }
         public class LeftOperandDummyType { }
         Expression IPropertyRep<Expression, ModExpressionWrapper.LeftOperandDummyType>.Property
         {
@@ -103,6 +107,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Expression, ModExpressionWrapper.LeftOperandDummyType> _leftOperandRepWrapper;
 
         private TreeNode _rightOperandNode;
+        public TreeNode RightOperandNode
+        {
+            get { return _rightOperandNode; }
+        }
         public class RightOperandDummyType { }
         Expression IPropertyRep<Expression, ModExpressionWrapper.RightOperandDummyType>.Property
         {

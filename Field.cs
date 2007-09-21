@@ -20,7 +20,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class Field : ISerializable
+    public class Field : ProjectElement, ISerializable
 	{
 		public Field()
 		{
@@ -76,7 +76,7 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		public virtual Project ParentProject
+        public override Project ParentProject
 		{
 			get
 			{

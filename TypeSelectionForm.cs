@@ -304,7 +304,7 @@ namespace MetaphysicsIndustries.Build
 
         private int TypeNameComparison(System.Type x, System.Type y)
         {
-            return x.Name.CompareTo(y.Name);
+            return x.FullName.CompareTo(y.FullName);
         }
 
         private int AssemblyNameComparison(Assembly x, Assembly y)

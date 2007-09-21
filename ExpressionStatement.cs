@@ -3,7 +3,7 @@
  *                                                                           *
  *  ExpressionStatement.cs                                                   *
  *  12 April 2007                                                            *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -22,8 +22,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-
-	public class ExpressionStatement : Statement
+	public class ExpressionStatement : Statement, IExpressionContainer
 	{
 		public ExpressionStatement()
 		{
@@ -51,6 +50,9 @@ namespace MetaphysicsIndustries.Build
 				{
 					OnExpressionChanging(new EventArgs());
 
+					if (Expression != null) { Expression.ParentExpressionContainer = null;
+					} if (value != null) { value.ParentExpressionContainer = this;
+					};
 					_expression = value;
 
 					OnExpressionChanged(new EventArgs());

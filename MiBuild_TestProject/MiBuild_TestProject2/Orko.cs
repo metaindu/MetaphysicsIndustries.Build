@@ -3,7 +3,7 @@
 /*****************************************************************************
  *                                                                           *
  *  Orko.cs                                                                  *
- *  15 September 2007                                                        *
+ *  20 September 2007                                                        *
  *  Project: Unnamed Project                                                 *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -14,13 +14,17 @@ namespace Kekussos
 {
 	class Orko
     {
-		public object Color
+		public System.Drawing.Color Color
 		{
 			get
 			{
-				return null;
+				return this._color;
 			}
 		}
+
+		public event System.EventHandler TheOrkoEvent;
+
+		public System.Drawing.Color _color;
 
     }
 

@@ -2,7 +2,7 @@
  *                                                                           *
  *  InterfaceWrapper.cs                                                      *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.Interface _interface;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return Interface; }
         }
@@ -47,27 +47,27 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
 
 
-        public virtual string Name
+        public virtual TypeVisibility Visibility
         {
-            get { return Interface.Name; }
+            get { return Interface.Visibility; }
             set
             {
-                if (Interface.Name != value)
+                if (Interface.Visibility != value)
                 {
-                    Interface.Name = value;
+                    Interface.Visibility = value;
 
-                    OnNameChanged(new EventArgs());
+                    OnVisibilityChanged(new EventArgs());
                 }
             }
         }
-        protected virtual void OnNameChanged(EventArgs e)
+        protected virtual void OnVisibilityChanged(EventArgs e)
         {
-            if (NameChanged != null)
+            if (VisibilityChanged != null)
             {
-                NameChanged(this, e);
+                VisibilityChanged(this, e);
             }
         }
-        public virtual event EventHandler NameChanged;
+        public virtual event EventHandler VisibilityChanged;
 
         public virtual string Description
         {
@@ -91,27 +91,27 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler DescriptionChanged;
 
-        public virtual TypeVisibility Visibility
+        public virtual string Name
         {
-            get { return Interface.Visibility; }
+            get { return Interface.Name; }
             set
             {
-                if (Interface.Visibility != value)
+                if (Interface.Name != value)
                 {
-                    Interface.Visibility = value;
+                    Interface.Name = value;
 
-                    OnVisibilityChanged(new EventArgs());
+                    OnNameChanged(new EventArgs());
                 }
             }
         }
-        protected virtual void OnVisibilityChanged(EventArgs e)
+        protected virtual void OnNameChanged(EventArgs e)
         {
-            if (VisibilityChanged != null)
+            if (NameChanged != null)
             {
-                VisibilityChanged(this, e);
+                NameChanged(this, e);
             }
         }
-        public virtual event EventHandler VisibilityChanged;
+        public virtual event EventHandler NameChanged;
     }
 }
 

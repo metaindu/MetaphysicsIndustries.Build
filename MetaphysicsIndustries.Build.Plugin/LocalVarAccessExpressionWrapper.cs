@@ -2,7 +2,7 @@
  *                                                                           *
  *  LocalVarAccessExpressionWrapper.cs                                       *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -27,7 +27,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.LocalVarAccessExpression _localvaraccessexpression;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return LocalVarAccessExpression; }
         }
@@ -72,6 +72,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         public virtual event EventHandler VariableChanged;
 
         private TreeNode _variableNode;
+        public TreeNode VariableNode
+        {
+            get { return _variableNode; }
+        }
         public class VariableDummyType { }
         LocalVar IPropertyRep<LocalVar, LocalVarAccessExpressionWrapper.VariableDummyType>.Property
         {

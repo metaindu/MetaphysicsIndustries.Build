@@ -7,9 +7,9 @@ using System.ComponentModel;
 
 namespace MetaphysicsIndustries.Build.Plugin
 {
-    public abstract class ObjectWrapper
+    public abstract class ObjectWrapper : IProjectElement
     {
-        public abstract object Object
+        public abstract ProjectElement ProjectElement
         {
             get;
         }
@@ -66,5 +66,18 @@ namespace MetaphysicsIndustries.Build.Plugin
                 editor.SyncTreeToProject(node);
             }
         }
+
+        #region IElementOfProject Members
+
+        [Browsable(false)]
+        public Project ParentProject
+        {
+            get
+            {
+                return (ProjectElement as IProjectElement).ParentProject; 
+            }
+        }
+
+        #endregion
     }
 }

@@ -3,7 +3,7 @@
  *                                                                           *
  *  WhileStatement.cs                                                        *
  *  12 April 2007                                                            *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -22,8 +22,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-
-	public class WhileStatement : Statement
+	public class WhileStatement : Statement, IExpressionContainer, IStatementContainerBase
 	{
 		public WhileStatement()
 		{
@@ -52,6 +51,9 @@ namespace MetaphysicsIndustries.Build
 				{
 					OnConditionChanging(new EventArgs());
 
+					if (Condition != null) { Condition.ParentExpressionContainer = null;
+					} if (value != null) { value.ParentExpressionContainer = this;
+					};
 					_condition = value;
 
 					OnConditionChanged(new EventArgs());
@@ -71,6 +73,9 @@ namespace MetaphysicsIndustries.Build
 				{
 					OnBlockChanging(new EventArgs());
 
+					if (Block != null) { Block.ParentStatementContainerBase = null;
+					} if (value != null) { value.ParentStatementContainerBase = this;
+					};
 					_block = value;
 
 					OnBlockChanged(new EventArgs());

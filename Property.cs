@@ -21,7 +21,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class Property : ISerializable
+    public class Property : ProjectElement, ISerializable
 	{
 		public Property()
 		{
@@ -254,7 +254,7 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		public virtual Project ParentProject
+        public override Project ParentProject
 		{
 			get
 			{
@@ -285,7 +285,7 @@ namespace MetaphysicsIndustries.Build
 			}
 			set
 			{
-                if (value == null) { throw new ArgumentNullException("t" /*+ __WCODESIG__*/); }
+                //if (value == null) { throw new ArgumentNullException("t" /*+ __WCODESIG__*/); }
                 if (_propertyType != value)
 				{
                     _propertyType = value;
@@ -298,20 +298,20 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return _parentInterface;
+				return _parentType;
 			}
 			set
 			{
-                if (_parentInterface != value)
+                if (_parentType != value)
 				{
-					if (_parentInterface != null)
+					if (_parentType != null)
 					{
-						_parentInterface.Properties.Remove(this);
+						_parentType.Properties.Remove(this);
 					}
-                    _parentInterface = value;
-					if (_parentInterface != null)
+                    _parentType = value;
+					if (_parentType != null)
 					{
-						_parentInterface.Properties.Add(this);
+						_parentType.Properties.Add(this);
 					}
 				}
 			}
@@ -341,13 +341,13 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		protected  bool                _isStatic;
-		protected  MemberAccessibility _accessibility;
-		protected  PropertyAccessor    _getAccessor;
-		protected  Type           _parentInterface;
-		protected  bool                _isVirtual;
-		protected  string              _name;
-		protected  PropertyAccessor    _setAccessor;
-		protected  Build.Type          _propertyType;
+		protected  string               _name;
+		protected  Build.Type           _propertyType;
+		protected  Type                 _parentType;
+		protected  PropertyAccessor     _getAccessor;
+		protected  PropertyAccessor     _setAccessor;
+		protected  MemberAccessibility  _accessibility;
+		protected  bool                 _isStatic;
+		protected  bool                 _isVirtual;
 	}
 }

@@ -22,7 +22,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class BaseClassInheritance : ISerializable
+    public class BaseClassInheritance : ProjectElement, ISerializable
 	{
 		public BaseClassInheritance()
 		{
@@ -57,7 +57,7 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		public virtual Project ParentProject
+        public override Project ParentProject
 		{
 			get
 			{

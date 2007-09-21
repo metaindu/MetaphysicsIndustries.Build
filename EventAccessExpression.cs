@@ -3,7 +3,7 @@
  *                                                                           *
  *  EventAccessExpression.cs                                                 *
  *  12 April 2007                                                            *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -22,8 +22,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-
-	public class EventAccessExpression : Expression
+	public class EventAccessExpression : Expression, IExpressionContainer
 	{
 		public EventAccessExpression()
 		{
@@ -52,6 +51,9 @@ namespace MetaphysicsIndustries.Build
 				{
 					OnValueChanging(new EventArgs());
 
+					if (Value != null) { Value.ParentExpressionContainer = null;
+					} if (value != null) { value.ParentExpressionContainer = this;
+					};
 					_value = value;
 
 					OnValueChanged(new EventArgs());

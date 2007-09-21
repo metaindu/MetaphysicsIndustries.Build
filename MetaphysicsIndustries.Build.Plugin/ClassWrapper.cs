@@ -2,7 +2,7 @@
  *                                                                           *
  *  ClassWrapper.cs                                                          *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.Class _class;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return Class; }
         }
@@ -46,28 +46,6 @@ namespace MetaphysicsIndustries.Build.Plugin
             _class = new Build.Class();
         }
 
-
-        public virtual string Name
-        {
-            get { return Class.Name; }
-            set
-            {
-                if (Class.Name != value)
-                {
-                    Class.Name = value;
-
-                    OnNameChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnNameChanged(EventArgs e)
-        {
-            if (NameChanged != null)
-            {
-                NameChanged(this, e);
-            }
-        }
-        public virtual event EventHandler NameChanged;
 
         public virtual string Description
         {
@@ -90,6 +68,28 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
         public virtual event EventHandler DescriptionChanged;
+
+        public virtual string Name
+        {
+            get { return Class.Name; }
+            set
+            {
+                if (Class.Name != value)
+                {
+                    Class.Name = value;
+
+                    OnNameChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnNameChanged(EventArgs e)
+        {
+            if (NameChanged != null)
+            {
+                NameChanged(this, e);
+            }
+        }
+        public virtual event EventHandler NameChanged;
     }
 }
 

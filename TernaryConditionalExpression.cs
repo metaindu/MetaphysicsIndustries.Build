@@ -3,7 +3,7 @@
  *                                                                           *
  *  TernaryConditionalExpression.cs                                          *
  *  12 April 2007                                                            *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -22,8 +22,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-
-	public class TernaryConditionalExpression : Expression
+	public class TernaryConditionalExpression : Expression, IExpressionContainer
 	{
 		public TernaryConditionalExpression()
 		{
@@ -53,6 +52,9 @@ namespace MetaphysicsIndustries.Build
 				{
 					OnConditionalChanging(new EventArgs());
 
+					if (Conditional != null) { Conditional.ParentExpressionContainer = null;
+					} if (value != null) { value.ParentExpressionContainer = this;
+					};
 					_conditional = value;
 
 					OnConditionalChanged(new EventArgs());
@@ -72,6 +74,9 @@ namespace MetaphysicsIndustries.Build
 				{
 					OnTrueExpressionChanging(new EventArgs());
 
+					if (TrueExpression != null) { TrueExpression.ParentExpressionContainer = null;
+					} if (value != null) { value.ParentExpressionContainer = this;
+					};
 					_trueExpression = value;
 
 					OnTrueExpressionChanged(new EventArgs());
@@ -91,6 +96,9 @@ namespace MetaphysicsIndustries.Build
 				{
 					OnFalseExpressionChanging(new EventArgs());
 
+					if (FalseExpression != null) { FalseExpression.ParentExpressionContainer = null;
+					} if (value != null) { value.ParentExpressionContainer = this;
+					};
 					_falseExpression = value;
 
 					OnFalseExpressionChanged(new EventArgs());

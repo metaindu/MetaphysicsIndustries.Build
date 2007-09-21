@@ -1,0 +1,141 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Reflection;
+using MetaphysicsIndustries.Serialization;
+using System.Diagnostics;
+
+namespace MetaphysicsIndustries.Build
+{
+    [SerializationCreatorMethodAttribute("CreateSystemPropertyForDeserialization")]
+    public class SystemProperty : Property
+    {
+        public static SystemProperty GetSystemProperty(System.Type parentType, PropertyInfo property)
+        {
+            if (SystemProperties.ContainsKey(property))
+            {
+                return SystemProperties[property];
+            }
+
+            SystemProperty newProperty = new SystemProperty(property);
+            SystemProperties[property] = newProperty;
+            newProperty.ParentType = SystemType.GetSystemType(parentType);
+            return newProperty;
+        }
+
+        public static ISerializable CreateSystemPropertyForDeserialization(IEnumerable<string> lines)
+        {
+            StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
+            KeyValuePair<System.Type, PropertyInfo> pair = ParsePropertyName(enu.GetNext());
+            return GetSystemProperty(pair.Key, pair.Value);
+        }
+
+        public static KeyValuePair<System.Type, PropertyInfo> ParsePropertyName(string propertyString)
+        {
+            string[] strings = propertyString.Split(',');
+            if (string.IsNullOrEmpty(strings[strings.Length - 1]))
+            {
+                Array.Resize(ref strings, strings.Length - 1);
+            }
+
+            string parentTypeName = Serializer.UnMakeHex(strings[0]);
+            string propertyName = Serializer.UnMakeHex(strings[1]);
+            System.Type parentType = Serializer.ParseTypeName(parentTypeName);
+
+            if (strings.Length < 2)
+            {
+                throw new InvalidOperationException("invalid number of parameters");
+            }
+            //else if (strings.Length == 2)
+            //{
+            //    return new KeyValuePair<System.Type, PropertyInfo>(parentType, parentType.GetProperty(propertyName));
+            //}
+
+            System.Type[] parameterTypes = new System.Type[strings.Length - 2];
+
+            int i;
+            for (i = 2; i < strings.Length; i++)
+            {
+                string parameterTypeName = Serializer.UnMakeHex(strings[i]);
+                parameterTypes[i - 2] = Serializer.ParseTypeName(parameterTypeName);
+            }
+
+            return new KeyValuePair<System.Type, PropertyInfo>(parentType, parentType.GetProperty(propertyName, parameterTypes));
+        }
+
+        public override void Serialize(SerializationContext ser)
+        {
+            ser.WriteLine(FormatPropertyName((ParentType as SystemType).InternalType, InternalProperty));
+        }
+
+        public string FormatPropertyName(System.Type parentType, PropertyInfo propertyInfo)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, true)));
+            sb.Append(",");
+            sb.Append(Serializer.MakeHex(propertyInfo.Name));
+            sb.Append(",");
+            foreach (ParameterInfo pi in propertyInfo.GetIndexParameters())
+            {
+                sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(pi.ParameterType, true)));
+                sb.Append(",");
+            }
+            return sb.ToString();
+
+        }
+
+        public override void Deserialize(DeserializationContext des)
+        {
+        }
+
+        private static Dictionary<PropertyInfo, SystemProperty> _systemProperties = new Dictionary<PropertyInfo, SystemProperty>();
+        protected static Dictionary<PropertyInfo, SystemProperty> SystemProperties
+        {
+            get { return _systemProperties; }
+        }
+
+        protected SystemProperty(PropertyInfo internalProperty)
+        {
+            if (internalProperty == null) { throw new ArgumentNullException("internalProperty"); }
+
+            base.PropertyType = null;
+
+            _internalProperty = internalProperty;
+        }
+
+        public PropertyInfo InternalProperty
+        {
+            get
+            {
+                return _internalProperty;
+            }
+        }
+
+        public override string Name
+        {
+            get
+            {
+                return InternalProperty.Name;
+            }
+        }
+
+
+        public override Type PropertyType
+        {
+            get
+            {
+                if (base.PropertyType == null)
+                {
+                    base.PropertyType = SystemType.GetSystemType(InternalProperty.PropertyType);
+                }
+
+                return base.PropertyType;
+            }
+            set
+            {
+            }
+        }
+
+        private PropertyInfo _internalProperty;
+    }
+}

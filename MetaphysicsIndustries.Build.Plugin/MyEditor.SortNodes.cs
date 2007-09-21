@@ -30,10 +30,11 @@ namespace MetaphysicsIndustries.Build.Plugin
             object obj = node.Tag;
             if (obj is ObjectWrapper)
             {
-                obj = (obj as ObjectWrapper).Object;
+                obj = (obj as ObjectWrapper).ProjectElement;
             }
 
-            if (!(obj is IStatementContainer))
+            if (!(obj is IStatementContainer) &&
+                !(node.Tag is PropertyRepWrapperBase && (node.Tag as PropertyRepWrapperBase).PropertyType == typeof(ParameterWrapperList)))
             {
                 type = CalcNodeType(node);
 

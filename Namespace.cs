@@ -21,7 +21,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class Namespace : ISerializable
+    public class Namespace : ProjectElement, ISerializable
 	{
 		public Namespace()
 		{
@@ -75,6 +75,14 @@ namespace MetaphysicsIndustries.Build
             }
 
             return string.Join(".", list.ToArray());
+        }
+
+        public void SetParentProject(Project project)
+        {
+            if (_parentProject != project)
+            {
+                _parentProject = project;
+            }
         }
 
         public virtual Namespace ParentNamespace
@@ -131,7 +139,7 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		public virtual Project ParentProject
+        public override Project ParentProject
 		{
 			get
 			{
@@ -142,13 +150,6 @@ namespace MetaphysicsIndustries.Build
 				else
 				{
 					return _parentProject;
-				}
-			}
-			set
-			{
-                if (_parentProject != value)
-				{
-                    _parentProject = value;
 				}
 			}
 		}

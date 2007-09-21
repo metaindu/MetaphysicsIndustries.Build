@@ -115,6 +115,10 @@ if (1)
 
 
 
+#### here we're looping through every class, generating headers 
+#### and putting together serialization and deserialization 
+#### methods.
+
 for $classname (@classnames)
 {
   $data = $classdata{$classname};
@@ -274,6 +278,46 @@ for $classname (@classnames)
   }
   
   MakeVerifierMethod($classname);
+  
+  %classesToContain = ( Expression => 'ParentExpressionContainer',
+						Statement => 'ParentStatementContainerBase',
+						);
+						
+  while (($classToContain, $parentProperty) = each %classesToContain)
+  #for $classToContain (('Expression', 'Statement'))
+  {
+    for $prop (@properties)
+    {
+      my $flags = $prop->{'flags'};
+      my $name  = $prop->{'name'};
+      my $type  = $prop->{'type'};
+      
+      my $type2 = $type;
+      if ($type2 ne $classToContain)
+      {
+        while (exists $baseclasses{$type2})
+        {
+          $type2 = $baseclasses{$type2};
+          if ($type2 eq $classToContain)
+          {
+            last;
+          }
+        }
+      }
+      
+      if ($type2 eq $classToContain)
+      {
+        if (exists $prop->{'accessors'} and exists $prop->{'accessors'}->{'set'})
+        {
+          $prop->{'accessors'}->{'set'} .= ";if ($name != null) { $name.$parentProperty = null; } if (value != null) { value.$parentProperty = this; }";
+        }
+        else
+        {
+          $prop->{'accessors'}->{'set'} = "if ($name != null) { $name.$parentProperty = null; } if (value != null) { value.$parentProperty = this; }";
+        }
+      }
+    }
+  }
 }
 
 sub MakeVerifierMethod

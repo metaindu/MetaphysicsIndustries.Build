@@ -72,6 +72,7 @@
     <Compile Include="BooleanLiteralExpression.cs" />
     <Compile Include="BoxIlStatement.cs" />
     <Compile Include="BranchIlStatement.cs" />
+    <Compile Include="BranchIlStatement.NotGenerated.cs" />
     <Compile Include="BranchOnEqualIlStatement.cs" />
     <Compile Include="BranchOnFalseIlStatement.cs" />
     <Compile Include="BranchOnGreaterEqualIlStatement.cs" />
@@ -96,12 +97,25 @@
     <Compile Include="Class.cs" />
     <Compile Include="ClassAutomatorChildrenCollection.cs" />
     <Compile Include="CSharpVerifier.cs" />
+    <Compile Include="IProjectElement.cs" />
+    <Compile Include="IExpressionContainer.cs" />
+    <Compile Include="IlStatement.NotGenerated.cs" />
+    <Compile Include="IStatementContainerBase.cs" />
+    <Compile Include="LoadIntNumericConstantIlStatement.NotGenerated.cs" />
     <Compile Include="LocalVar.cs" />
     <Compile Include="LocalVarAccessExpression.cs" />
     <Compile Include="MethodLocalVarChildrenCollection.cs" />
     <Compile Include="NullExpression.cs" />
+    <Compile Include="ProjectElement.cs" />
+    <Compile Include="ProjectElementProjectElementChildrenCollection.cs" />
     <Compile Include="ReturnStatement.cs" />
+    <Compile Include="Statement.NotGenerated.cs" />
+    <Compile Include="SystemEvent.cs" />
+    <Compile Include="SystemField.cs" />
+    <Compile Include="SystemMethod.cs" />
+    <Compile Include="SystemProperty.cs" />
     <Compile Include="TypeConstructorChildrenCollection.cs" />
+    <Compile Include="TypeConverter.cs" />
     <Compile Include="TypeFieldChildrenCollection.cs" />
     <Compile Include="CodeFile.cs" />
     <Compile Include="CodeFileHeaderIncludeChildrenCollection.cs" />
@@ -328,6 +342,7 @@
     <Compile Include="Type.cs" />
     <Compile Include="TypeOfExpression.cs" />
     <Compile Include="TypeOfType.cs" />
+    <Compile Include="TypeSelectionEditor.cs" />
     <Compile Include="TypeSelectionForm.cs">
       <SubType>Form</SubType>
     </Compile>

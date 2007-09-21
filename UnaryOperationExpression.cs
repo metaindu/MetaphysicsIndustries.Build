@@ -3,7 +3,7 @@
  *                                                                           *
  *  UnaryOperationExpression.cs                                              *
  *  12 April 2007                                                            *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -22,8 +22,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-
-	public abstract class UnaryOperationExpression : Expression
+	public abstract class UnaryOperationExpression : Expression, IExpressionContainer
 	{
 		public UnaryOperationExpression()
 		{
@@ -51,6 +50,9 @@ namespace MetaphysicsIndustries.Build
 				{
 					OnOperandChanging(new EventArgs());
 
+					if (Operand != null) { Operand.ParentExpressionContainer = null;
+					} if (value != null) { value.ParentExpressionContainer = this;
+					};
 					_operand = value;
 
 					OnOperandChanged(new EventArgs());

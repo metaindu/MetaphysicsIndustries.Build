@@ -2,7 +2,7 @@
  *                                                                           *
  *  ForeachStatementWrapper.cs                                               *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -28,7 +28,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.ForeachStatement _foreachstatement;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return ForeachStatement; }
         }
@@ -49,50 +49,6 @@ namespace MetaphysicsIndustries.Build.Plugin
             _foreachstatement = new Build.ForeachStatement();
         }
 
-
-        public virtual LocalVar Variable
-        {
-            get { return ForeachStatement.Variable; }
-            set
-            {
-                if (ForeachStatement.Variable != value)
-                {
-                    ForeachStatement.Variable = value;
-
-                    OnVariableChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnVariableChanged(EventArgs e)
-        {
-            if (VariableChanged != null)
-            {
-                VariableChanged(this, e);
-            }
-        }
-        public virtual event EventHandler VariableChanged;
-
-        public virtual Expression Collection
-        {
-            get { return ForeachStatement.Collection; }
-            set
-            {
-                if (ForeachStatement.Collection != value)
-                {
-                    ForeachStatement.Collection = value;
-
-                    OnCollectionChanged(new EventArgs());
-                }
-            }
-        }
-        protected virtual void OnCollectionChanged(EventArgs e)
-        {
-            if (CollectionChanged != null)
-            {
-                CollectionChanged(this, e);
-            }
-        }
-        public virtual event EventHandler CollectionChanged;
 
         public virtual Statement Block
         {
@@ -116,7 +72,55 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler BlockChanged;
 
+        public virtual Expression Collection
+        {
+            get { return ForeachStatement.Collection; }
+            set
+            {
+                if (ForeachStatement.Collection != value)
+                {
+                    ForeachStatement.Collection = value;
+
+                    OnCollectionChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnCollectionChanged(EventArgs e)
+        {
+            if (CollectionChanged != null)
+            {
+                CollectionChanged(this, e);
+            }
+        }
+        public virtual event EventHandler CollectionChanged;
+
+        public virtual LocalVar Variable
+        {
+            get { return ForeachStatement.Variable; }
+            set
+            {
+                if (ForeachStatement.Variable != value)
+                {
+                    ForeachStatement.Variable = value;
+
+                    OnVariableChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnVariableChanged(EventArgs e)
+        {
+            if (VariableChanged != null)
+            {
+                VariableChanged(this, e);
+            }
+        }
+        public virtual event EventHandler VariableChanged;
+
         private TreeNode _variableNode;
+        public TreeNode VariableNode
+        {
+            get { return _variableNode; }
+        }
         public class VariableDummyType { }
         LocalVar IPropertyRep<LocalVar, ForeachStatementWrapper.VariableDummyType>.Property
         {
@@ -126,6 +130,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<LocalVar, ForeachStatementWrapper.VariableDummyType> _variableRepWrapper;
 
         private TreeNode _collectionNode;
+        public TreeNode CollectionNode
+        {
+            get { return _collectionNode; }
+        }
         public class CollectionDummyType { }
         Expression IPropertyRep<Expression, ForeachStatementWrapper.CollectionDummyType>.Property
         {
@@ -135,6 +143,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Expression, ForeachStatementWrapper.CollectionDummyType> _collectionRepWrapper;
 
         private TreeNode _blockNode;
+        public TreeNode BlockNode
+        {
+            get { return _blockNode; }
+        }
         public class BlockDummyType { }
         Statement IPropertyRep<Statement, ForeachStatementWrapper.BlockDummyType>.Property
         {

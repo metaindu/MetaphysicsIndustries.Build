@@ -62,7 +62,14 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-                return ReferencedType.Name;
+                if (ReferencedType != null)
+                {
+                    return ReferencedType.Name;
+                }
+                else
+                {
+                    return string.Empty;
+                }
 			}
 		}
 

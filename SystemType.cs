@@ -44,7 +44,7 @@ namespace MetaphysicsIndustries.Build
 
         public override void Serialize(SerializationContext ser)
         {
-            ser.WriteLine(Serializer.FormatTypeName(InternalType));
+            ser.WriteLine(Serializer.FormatTypeName(InternalType, true));
         }
 
         public override void Deserialize(DeserializationContext des)
@@ -157,19 +157,21 @@ namespace MetaphysicsIndustries.Build
 
                     base.Methods = methods;
 
-                    MethodInfo[] systemMethods = _internalType.GetMethods();
+                    MethodInfo[] systemMethods = InternalType.GetMethods();
                     foreach (MethodInfo mi in systemMethods)
                     {
-                        Method m = new Method();
-                        m.Name = mi.Name;
-                        m.ReturnType = SystemType.GetSystemType(mi.ReturnType);
+                        SystemMethod m = SystemMethod.GetSystemMethod(InternalType, mi);
 
-                        ParameterInfo[] systemParams = mi.GetParameters();
-                        foreach (ParameterInfo pi in systemParams)
-                        {
-                            Parameter p = new Parameter(SystemType.GetSystemType(pi.ParameterType), pi.Name);
-                            m.Parameters.Add(p);
-                        }
+
+                        //m.Name = mi.Name;
+                        //m.ReturnType = SystemType.GetSystemType(mi.ReturnType);
+
+                        //ParameterInfo[] systemParams = mi.GetParameters();
+                        //foreach (ParameterInfo pi in systemParams)
+                        //{
+                        //    Parameter p = new Parameter(SystemType.GetSystemType(pi.ParameterType), pi.Name);
+                        //    m.Parameters.Add(p);
+                        //}
 
                         methods.Add(m);
                     }
@@ -179,6 +181,68 @@ namespace MetaphysicsIndustries.Build
 	        }
         }
 
+        public override TypePropertyChildrenCollection Properties
+        {
+            get
+            {
+                if (base.Properties == null)
+                {
+                    TypePropertyChildrenCollection props = new TypePropertyChildrenCollection(this);
+                    base.Properties = props;
+
+                    PropertyInfo[] systemProperties = InternalType.GetProperties();
+                    foreach (PropertyInfo pi in systemProperties)
+                    {
+                        SystemProperty p = SystemProperty.GetSystemProperty(InternalType, pi);
+                        props.Add(p);
+                    }
+                }
+
+                return base.Properties;
+            }
+        }
+
+        public override TypeEventChildrenCollection Events
+        {
+            get
+            {
+                if (base.Events == null)
+                {
+                    TypeEventChildrenCollection evs = new TypeEventChildrenCollection(this);
+                    base.Events = evs;
+
+                    EventInfo[] eventInfos = InternalType.GetEvents();
+                    foreach (EventInfo ei in eventInfos)
+                    {
+                        SystemEvent ev = SystemEvent.GetSystemEvent(InternalType, ei);
+                        evs.Add(ev);
+                    }
+                }
+
+                return base.Events;
+            }
+        }
+
+        public override TypeFieldChildrenCollection Fields
+        {
+            get
+            {
+                if (base.Fields == null)
+                {
+                    TypeFieldChildrenCollection fields = new TypeFieldChildrenCollection(this);
+                    base.Fields = fields;
+
+                    FieldInfo[] fieldInfos = InternalType.GetFields();
+                    foreach (FieldInfo fi in fieldInfos)
+                    {
+                        SystemField field = SystemField.GetSystemField(InternalType, fi);
+                        fields.Add(field);
+                    }
+                }
+
+                return base.Fields;
+            }
+        }
 
         //protected override void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
         //{

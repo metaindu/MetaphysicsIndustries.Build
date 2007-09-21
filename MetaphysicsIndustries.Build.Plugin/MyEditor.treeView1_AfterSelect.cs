@@ -70,7 +70,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             object obj = treeView1.SelectedNode.Tag;
             if (obj is ObjectWrapper)
             {
-                obj = (obj as ObjectWrapper).Object;
+                obj = (obj as ObjectWrapper).ProjectElement;
             }
             ContextMenuStrip = GenerateMenu(obj);
 

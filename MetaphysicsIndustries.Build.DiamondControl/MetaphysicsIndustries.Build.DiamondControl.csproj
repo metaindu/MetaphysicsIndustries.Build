@@ -44,6 +44,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DiamondControl.cs">
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="DiamondControl.Designer.cs">
       <DependentUpon>DiamondControl.cs</DependentUpon>

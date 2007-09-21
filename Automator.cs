@@ -22,7 +22,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class Automator : ISerializable
+    public class Automator : ProjectElement, ISerializable
 	{
 		public Automator()
 		{
@@ -66,7 +66,7 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		public virtual Project ParentProject
+        public override Project ParentProject
 		{
 			get
 			{

@@ -5,7 +5,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public abstract class Variable : ISerializable
+    public abstract class Variable : ProjectElement, ISerializable
     {
         public Variable()
         {
@@ -78,7 +78,7 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        public virtual Project ParentProject
+        public override Project ParentProject
         {
             get
             {

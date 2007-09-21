@@ -2,7 +2,7 @@
  *                                                                           *
  *  EventAccessExpressionWrapper.cs                                          *
  *  17 February 2007                                                         *
- *  Date Generated: 15 September 2007                                        *
+ *  Date Generated: 20 September 2007                                        *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -27,7 +27,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     {
         protected Build.EventAccessExpression _eventaccessexpression;
         [BrowsableAttribute(false)]
-        public override object Object
+        public override ProjectElement ProjectElement
         {
             get { return EventAccessExpression; }
         }
@@ -94,6 +94,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         public virtual event EventHandler MemberEventChanged;
 
         private TreeNode _valueNode;
+        public TreeNode ValueNode
+        {
+            get { return _valueNode; }
+        }
         public class ValueDummyType { }
         Expression IPropertyRep<Expression, EventAccessExpressionWrapper.ValueDummyType>.Property
         {
@@ -103,6 +107,10 @@ namespace MetaphysicsIndustries.Build.Plugin
         private PropertyRepWrapper<Expression, EventAccessExpressionWrapper.ValueDummyType> _valueRepWrapper;
 
         private TreeNode _memberEventNode;
+        public TreeNode MemberEventNode
+        {
+            get { return _memberEventNode; }
+        }
         public class MemberEventDummyType { }
         Event IPropertyRep<Event, EventAccessExpressionWrapper.MemberEventDummyType>.Property
         {
