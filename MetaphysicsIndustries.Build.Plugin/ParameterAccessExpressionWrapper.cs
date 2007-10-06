@@ -1,8 +1,9 @@
+
 /*****************************************************************************
  *                                                                           *
  *  ParameterAccessExpressionWrapper.cs                                      *
  *  17 February 2007                                                         *
- *  Date Generated: 20 September 2007                                        *
+ *  Date Generated: 6 October 2007                                           *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -22,7 +23,7 @@ using System.Windows.Forms;
 
 namespace MetaphysicsIndustries.Build.Plugin
 {
-    public class ParameterAccessExpressionWrapper : ObjectWrapper,
+    public partial class ParameterAccessExpressionWrapper : ObjectWrapper,
         IPropertyRep<Parameter, ParameterAccessExpressionWrapper.ParamDummyType>
     {
         protected Build.ParameterAccessExpression _parameteraccessexpression;
@@ -42,6 +43,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             _parameteraccessexpression = __parameteraccessexpression;
             Node = node;
             InitExtraNodes(node);
+            Param = _parameteraccessexpression.Param;
         }
         public ParameterAccessExpressionWrapper()
         {
@@ -83,10 +85,21 @@ namespace MetaphysicsIndustries.Build.Plugin
             set { Param = value; }
         }
         private PropertyRepWrapper<Parameter, ParameterAccessExpressionWrapper.ParamDummyType> _paramRepWrapper;
+        public string GetParamNodeText()
+        {
+            if (Param == null)
+            {
+                return "Param";
+            }
+            else
+            {
+                return "Param: " + Param.Name;
+            }
+        }
 
         public override void InitExtraNodes(TreeNode parentNode)
         {
-            _paramNode = GetNewTreeNode("Param");
+            _paramNode = GetNewTreeNode(GetParamNodeText());
             _paramRepWrapper = new PropertyRepWrapper<Parameter, ParameterAccessExpressionWrapper.ParamDummyType>(this);
             _paramNode.Tag = _paramRepWrapper;
             parentNode.Nodes.Add(_paramNode);

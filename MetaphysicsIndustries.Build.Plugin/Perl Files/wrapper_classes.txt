@@ -2,28 +2,67 @@
 # synchronize this list with NodeTypes.txt ?
 #
 # symbols meanings:
-#	@ - a cache variable
-#	# - no set-accessor
-#	! - adds "[ReadOnlyAttribute(true)]"
-#	? - don't initialize the wrapper's ref to the other type
-#	& - the property is wrapped
-#	$ - property is represented by an extra node in the tree
+#	c - a cache variable
+#	R - no set-accessor
+#	A - adds "[ReadOnlyAttribute(true)]"
+#	I - don't initialize the wrapper's ref to the other type
+#	W - the property is wrapped
+#	E - property is represented by an extra node in the tree
+#	w - init properties to wrappee
+#	T - Custom text for extra node
+#
 #	note: a bool property with a name that starts with "Has" is magical
 #	note: a property of type System.Type or Build.Type is magical
 #
+
+#
+# Namespace(s)`
+#  [flags?]class name[:base class|interface|interface|...]`
+#  [flags?]method type:method name([?flags]param type:param nameA[flags?]param type:param nameA...){ statements? }|[flags?]method type...`
+#  [flags?]property type:property name[{[get{ statements? }][A][set{ statements? }]}]|[flags?]property type:property name...`
+#  [flags?]event type:event name|[flags?]event type:event name|...`
+#  [flags?]field type:field name|[flags?]field type:field name|...`
+#
+#flags:
+# v - virtual
+# s - static
+# a - abstract
+# o - override
+# n - new
+# G - get
+# S - set
+# p - protected
+# r - private
+# Q - populate property
+# C - property has 'Changing' event
+# D - property has 'Changed' event
+# h - hidden 
+# i - initialize in constructor
+# l - delete in destructor
+# L - is a collection (Clear() in the destructor)
+# u - #include type's header
+# z - suppress default constructor
+# x - suppress default destructor
+# P - partial class
+#
+#proposed new flags:
+#
+# g(ABC...) - generic
+#>
+
 
 #Automator
 #BaseClassInheritance
 Class`string`Name`string`Description
 #CodeFile
 #CodeRegion
-Constructor`string`#Name`MemberAccessibility`Accessibility`IList<Parameter>`#Parameters`bool`#IsStatic
-Destructor`string`#Name`MemberAccessibility`#Accessibility`bool`IsVirtual
-Event`string`Name`MemberAccessibility`Accessibility`Build.Type`EventType`bool`HasAddAccessor`bool`HasRemoveAccessor`bool`HasRaiseAccessor`bool`IsVirtual`bool`IsStatic`EventAccessor`@AddAccessorCache`EventAccessor`@RemoveAccessorCache`EventAccessor`@RaiseAccessorCache
-EventAccessor`EventAccessorType`#AccessorType`string`#Name`Build.Type`#ReturnType`MemberAccessibility`Accessibility`bool`IsVirtual`bool`IsAbstract`bool`IsSealed`bool`IsOverridden`bool`IsStatic
+Constructor`string`R?Name`MemberAccessibility`Accessibility`IList<Parameter>`R?Parameters`bool`R?IsStatic
+Destructor`string`R?Name`MemberAccessibility`R?Accessibility`bool`IsVirtual
+Event`string`Name`MemberAccessibility`Accessibility`Build.Type`EventType`bool`HasAddAccessor`bool`HasRemoveAccessor`bool`HasRaiseAccessor`bool`IsVirtual`bool`IsStatic`EventAccessor`c?AddAccessorCache`EventAccessor`c?RemoveAccessorCache`EventAccessor`c?RaiseAccessorCache
+EventAccessor`EventAccessorType`R?AccessorType`string`R?Name`Build.Type`R?ReturnType`MemberAccessibility`Accessibility`bool`IsVirtual`bool`IsAbstract`bool`IsSealed`bool`IsOverridden`bool`IsStatic
 #Expression
 Field`string`Name`Type`FieldType`bool`IsLiteral`bool`IsInitOnly`bool`IsStatic`MemberAccessibility`Accessibility
-#HeaderFile`string`!Filename`string`#Extension
+#HeaderFile`string`AFilename`string`R?Extension
 #HeaderInclude
 
 Interface`string`Name`string`Description`TypeVisibility`Visibility
@@ -32,80 +71,80 @@ Interface`string`Name`string`Description`TypeVisibility`Visibility
 #InterfaceInheritance
 #Interlinking
 #Interrelation
-Method`string`Name`MemberAccessibility`Accessibility`Type`ReturnType`ParameterWrapperList`#&$Parameters`LocalVarWrapperList`#&$LocalVars`bool`IsVirtual`bool`IsAbstract`bool`IsSealed`bool`IsOverridden`bool`IsStatic`IStatementContainerStatementOrderedChildrenCollection`#Statements
+Method`string`Name`MemberAccessibility`Accessibility`Type`ReturnType`ParameterWrapperList`RWE?Parameters`LocalVarWrapperList`RWE?LocalVars`bool`IsVirtual`bool`IsAbstract`bool`IsSealed`bool`IsOverridden`bool`IsStatic`IStatementContainerStatementOrderedChildrenCollection`R?Statements
 Namespace`string`Name
 LocalVar`Type`Type`string`Name
 Parameter`Type`Type`string`Name
 #Project
-Property`string`Name`MemberAccessibility`Accessibility`Type`PropertyType`bool`HasGetAccessor`bool`HasSetAccessor`PropertyAccessor`@GetAccessorCache`PropertyAccessor`@SetAccessorCache`bool`IsVirtual`bool`IsStatic
-PropertyAccessor`PropertyAccessorType`#AccessorType`string`#Name`Type`#ReturnType`MemberAccessibility`Accessibility`bool`IsVirtual`bool`IsAbstract`bool`IsSealed`bool`IsOverridden`bool`IsStatic
-#SourceFile`string`!Filename`string`#Extension
+Property`string`Name`MemberAccessibility`Accessibility`Type`PropertyType`bool`HasGetAccessor`bool`HasSetAccessor`PropertyAccessor`c?GetAccessorCache`PropertyAccessor`c?SetAccessorCache`bool`IsVirtual`bool`IsStatic
+PropertyAccessor`PropertyAccessorType`R?AccessorType`string`R?Name`Type`R?ReturnType`MemberAccessibility`Accessibility`bool`IsVirtual`bool`IsAbstract`bool`IsSealed`bool`IsOverridden`bool`IsStatic
+#SourceFile`string`AFilename`string`R?Extension
 #Statement
-StaticConstructor`string`#Name`MemberAccessibility`#Accessibility`bool`#IsStatic
+StaticConstructor`string`R?Name`MemberAccessibility`R?Accessibility`bool`R?IsStatic
 
-?Type`string`Name
+I?Type`string`Name
 
-DoWhileStatement`Expression`$Condition`Statement`$Block
-ExpressionStatement`Expression`$Expression
-ForeachStatement`LocalVar`$Variable`Expression`$Collection`Statement`$Block
-ForStatement`Expression`$Initialization`Expression`$Condition`Expression`$Iteration`Statement`$Block
-IfStatement`Expression`$Condition`Statement`$Block`Statement`$ElseBlock
+DoWhileStatement`Expression`E?Condition`Statement`E?Block
+ExpressionStatement`Expression`E?Expression
+ForeachStatement`LocalVar`E?Variable`Expression`E?Collection`Statement`E?Block
+ForStatement`Expression`E?Initialization`Expression`E?Condition`Expression`E?Iteration`Statement`E?Block
+IfStatement`Expression`E?Condition`Statement`E?Block`Statement`E?ElseBlock
 NopStatement
-WhileStatement`Expression`$Condition`Statement`$Block
+WhileStatement`Expression`E?Condition`Statement`E?Block
 
-StatementList`IStatementContainerStatementOrderedChildrenCollection`#Statements
+StatementList`IStatementContainerStatementOrderedChildrenCollection`R?Statements
 
-ReturnStatement`Expression`$Value
+ReturnStatement`Expression`E?Value
 
-ArrayElementAccessExpression`Expression`$Value`Expression`$Index
-?BinaryOperationExpression`Expression`$LeftOperand`Expression`$RightOperand
+ArrayElementAccessExpression`Expression`E?Value`Expression`E?Index
+I?BinaryOperationExpression`Expression`E?LeftOperand`Expression`E?RightOperand
 BooleanLiteralExpression`bool`Value
 CharLiteralExpression`char`Value
 DoubleLiteralExpression`double`Value
-EventAccessExpression`Expression`$Value`Event`$MemberEvent
-FieldAccessExpression`Expression`$Value`Field`$MemberField
+w?EventAccessExpression`Expression`E?Value`Event`ET?MemberEvent
+w?FieldAccessExpression`Expression`E?Value`Field`ET?MemberField
 IntegerLiteralExpression`long`Value
-MethodCallExpression`Expression`$Value`Method`$MemberMethod
-LocalVarAccessExpression`LocalVar`$Variable
-ParameterAccessExpression`Parameter`$Param
-PropertyAccessExpression`Expression`$Value`Property`$MemberProperty
+w?MethodCallExpression`Expression`E?Value`Method`ET?MemberMethod
+w?LocalVarAccessExpression`LocalVar`ET?Variable
+w?ParameterAccessExpression`Parameter`ET?Param
+w?PropertyAccessExpression`Expression`E?Value`Property`ET?MemberProperty
 SingleLiteralExpression`float`Value
 StringLiteralExpression`string`Value
-TernaryConditionalExpression`Expression`$Conditional`Expression`$TrueExpression`Expression`$FalseExpression
+TernaryConditionalExpression`Expression`E?Conditional`Expression`E?TrueExpression`Expression`E?FalseExpression
 ThisExpression
-?UnaryOperationExpression`Expression`$Operand
+I?UnaryOperationExpression`Expression`E?Operand
 NullExpression
 
-AdditionAssignmentExpression`Expression`$LeftOperand`Expression`$RightOperand
-AdditionExpression`Expression`$LeftOperand`Expression`$RightOperand
-AssignmentExpression`Expression`$LeftOperand`Expression`$RightOperand
-BitshiftLeftAssignmentExpression`Expression`$LeftOperand`Expression`$RightOperand
-BitshiftLeftExpression`Expression`$LeftOperand`Expression`$RightOperand
-BitshiftRightAssignmentExpression`Expression`$LeftOperand`Expression`$RightOperand
-BitshiftRightExpression`Expression`$LeftOperand`Expression`$RightOperand
-BitwiseAndAssignmentExpression`Expression`$LeftOperand`Expression`$RightOperand
-BitwiseAndExpression`Expression`$LeftOperand`Expression`$RightOperand
-BitwiseOrAssignmentExpression`Expression`$LeftOperand`Expression`$RightOperand
-BitwiseOrExpression`Expression`$LeftOperand`Expression`$RightOperand
-BitwiseXorAssignmentExpression`Expression`$LeftOperand`Expression`$RightOperand
-BitwiseXorExpression`Expression`$LeftOperand`Expression`$RightOperand
-DivisionAssignmentExpression`Expression`$LeftOperand`Expression`$RightOperand
-DivisionExpression`Expression`$LeftOperand`Expression`$RightOperand
-EqualExpression`Expression`$LeftOperand`Expression`$RightOperand
-GreaterOrEqualExpression`Expression`$LeftOperand`Expression`$RightOperand
-GreaterThanExpression`Expression`$LeftOperand`Expression`$RightOperand
-LessOrEqualExpression`Expression`$LeftOperand`Expression`$RightOperand
-LessThanExpression`Expression`$LeftOperand`Expression`$RightOperand
-LogicalAndExpression`Expression`$LeftOperand`Expression`$RightOperand
-LogicalOrExpression`Expression`$LeftOperand`Expression`$RightOperand
-ModAssignmentExpression`Expression`$LeftOperand`Expression`$RightOperand
-ModExpression`Expression`$LeftOperand`Expression`$RightOperand
-MultiplicationAssignmentExpression`Expression`$LeftOperand`Expression`$RightOperand
-MultiplicationExpression`Expression`$LeftOperand`Expression`$RightOperand
-NotEqualExpression`Expression`$LeftOperand`Expression`$RightOperand
-SubtractionAssignmentExpression`Expression`$LeftOperand`Expression`$RightOperand
-SubtractionExpression`Expression`$LeftOperand`Expression`$RightOperand
+AdditionAssignmentExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+AdditionExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+AssignmentExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+BitshiftLeftAssignmentExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+BitshiftLeftExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+BitshiftRightAssignmentExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+BitshiftRightExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+BitwiseAndAssignmentExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+BitwiseAndExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+BitwiseOrAssignmentExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+BitwiseOrExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+BitwiseXorAssignmentExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+BitwiseXorExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+DivisionAssignmentExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+DivisionExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+EqualExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+GreaterOrEqualExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+GreaterThanExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+LessOrEqualExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+LessThanExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+LogicalAndExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+LogicalOrExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+ModAssignmentExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+ModExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+MultiplicationAssignmentExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+MultiplicationExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+NotEqualExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+SubtractionAssignmentExpression`Expression`E?LeftOperand`Expression`E?RightOperand
+SubtractionExpression`Expression`E?LeftOperand`Expression`E?RightOperand
 
-BitwiseNotExpression`Expression`$Operand
-LogicalNotExpression`Expression`$Operand
-TypeOfExpression`Expression`$Operand
+BitwiseNotExpression`Expression`E?Operand
+LogicalNotExpression`Expression`E?Operand
+TypeOfExpression`Expression`E?Operand

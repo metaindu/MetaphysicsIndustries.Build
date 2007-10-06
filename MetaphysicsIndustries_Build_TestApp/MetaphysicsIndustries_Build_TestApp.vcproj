@@ -191,7 +191,7 @@
 		/>
 		<AssemblyReference
 			RelativePath="..\..\MetaphysicsIndustries.Collections\bin\Debug\MetaphysicsIndustries.Collections.dll"
-			AssemblyName="MetaphysicsIndustries.Collections, Version=1.0.2816.37514, PublicKeyToken=31ed9843e1f1bd54, processorArchitecture=MSIL"
+			AssemblyName="MetaphysicsIndustries.Collections, Version=1.0.2834.41921, PublicKeyToken=31ed9843e1f1bd54, processorArchitecture=MSIL"
 		/>
 		<ProjectReference
 			ReferencedProjectIdentifier="{B548F821-93FD-49B0-A7FA-E85A9D71C2F5}"
@@ -199,7 +199,7 @@
 		/>
 		<AssemblyReference
 			RelativePath="..\..\Crystalline\Debug\Crystalline.dll"
-			AssemblyName="Crystalline, Version=1.0.2816.37706, processorArchitecture=MSIL"
+			AssemblyName="Crystalline, Version=1.0.2834.42136, processorArchitecture=MSIL"
 		/>
 		<ProjectReference
 			ReferencedProjectIdentifier="{81E21BB7-DD6A-49AC-93DD-D53F55CF7C60}"

@@ -89,6 +89,8 @@ for $line (@lines)
   $propertyRepSubType =     $parts[10] || '';
   $propertyRepMenuHandler = $parts[11] || '';
   $useWrapperNode =         $parts[12] || '';
+  $deleteItem =             $parts[13] || 0;
+  $changeEventHandlers =    $parts[14] || '';
   
   if ($parentClassName ne 'PropertyRepWrapperBase' ||
       !(exists $childClasses{$childClassName}) )
@@ -98,22 +100,25 @@ for $line (@lines)
                                      };
   }
   
-  push @items, { parentClassName        => $parentClassName,
-                 childClassName         => $childClassName,
-                 isSingleProperty       => $isSingleProperty,
-                 displayNamePart        => $displayNamePart,
-                 propertyName           => $propertyName,
-                 methodNamePart         => $methodNamePart,
-                 childHasNameProperty   => $childHasNameProperty,
-                 childHasNameProperty   => $childHasNameProperty,
-                 nodeText               => $nodeText,
-                 propertyRepType        => $propertyRepType,
-                 breakOutOnSync         => $breakOutOnSync,
-                 propertyRepSubType     => $propertyRepSubType,
-                 propertyRepMenuHandler => $propertyRepMenuHandler,
-                 useWrapperNode         => $useWrapperNode,
+  $item = { parentClassName        => $parentClassName,
+            childClassName         => $childClassName,
+            isSingleProperty       => $isSingleProperty,
+            displayNamePart        => $displayNamePart,
+            propertyName           => $propertyName,
+            methodNamePart         => $methodNamePart,
+            childHasNameProperty   => $childHasNameProperty,
+            childHasNameProperty   => $childHasNameProperty,
+            nodeText               => $nodeText,
+            propertyRepType        => $propertyRepType,
+            breakOutOnSync         => $breakOutOnSync,
+            propertyRepSubType     => $propertyRepSubType,
+            propertyRepMenuHandler => $propertyRepMenuHandler,
+            useWrapperNode         => $useWrapperNode,
+            deleteItem             => $deleteItem,
+            changeEventHandlers    => $changeEventHandlers,
+          };
 
-               };
+  push @items, $item;
 }
 
 sub GetItemInfo
@@ -131,16 +136,21 @@ sub GetItemInfo
   $propertyRepSubType     = $item->{'propertyRepSubType'};
   $propertyRepMenuHandler = $item->{'propertyRepMenuHandler'};
   $useWrapperNode         = $item->{'useWrapperNode'};
-}					     
+  $deleteItem             = $item->{'deleteItem'};
+  $changeEventHandlers    = $item->{'changeEventHandlers'};
+}
 
 %itemsByParent = ();
 %propertyRepSubTypes = ();
+%itemsByChildClass = ();
+
 for $item (@items)
 {
   GetItemInfo();
 
   push @{$itemsByParent{$parentClassName}}, $item;
   $propertyRepSubTypes{$propertyRepType}->{$propertyRepSubType} = 1;
+  $itemsByChildClass{$childClassName} = $item;
 }
 
 #### Add X to Y
@@ -162,6 +172,9 @@ for $item (@items)
   #$out .= "//breakOutOnSync         = $breakOutOnSync\n";
   #$out .= "//propertyRepSubType     = $propertyRepSubType\n";
   #$out .= "//propertyRepMenuHandler = $propertyRepMenuHandler\n";
+  #$out .= "//useWrapperNode         = $useWrapperNode\n";
+  #$out .= "//deleteItem             = $deleteItem\n";
+  #$out .= "//changeEventHandlers    = $changeEventHandlers\n";
 
 
   if (length $propertyRepMenuHandler)
@@ -295,6 +308,9 @@ $mibuild = "MetaphysicsIndustries.Build";
 
 for $childClassName (keys %childClasses)
 {
+  $item = $itemsByChildClass{$childClassName};
+  GetItemInfo();
+  
   $childHasNameProperty = $childClasses{$childClassName}->{'childHasNameProperty'};
   $nodeText = $childClasses{$childClassName}->{'nodeText'};
   
@@ -309,6 +325,11 @@ for $childClassName (keys %childClasses)
   $out .= "\t\t\tnode = new TreeNode();\n";
   #$out .= "\t\t\tnode.Tag = new ${childClassName}Wrapper($paramName, node);\n";
   $out .= "\t\t\tObjectWrapper objectWrapper = new ${childClassName}Wrapper($paramName, node);\n";
+  @changeEventHandlers = split/,/, $changeEventHandlers;
+  for $handler (@changeEventHandlers)
+  {
+    $out .= "\t\t\t(objectWrapper as ${childClassName}Wrapper).${handler}Changed += new EventHandler(MyEditor_${childClassName}_${handler}Changed);\n";
+  }
   $out .= "\t\t\t//objectWrapper.Node = node;\n";
   $out .= "\t\t\t//objectWrapper.InitExtraNodes(node);\n";
   $out .= "\t\t\tNodeTags[$paramName] = node;\n";
@@ -336,7 +357,7 @@ for $childClassName (keys %childClasses)
   }
   else
   {
-    $out .= "\"\"";
+    $out .= "objectWrapper.GetNodeText()";#"\"\"";
   }
   $out .= ";\n";
   

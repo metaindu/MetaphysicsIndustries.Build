@@ -4,11 +4,17 @@ using System.Text;
 
 namespace MetaphysicsIndustries.Build
 {
-    public abstract class ProjectElement : IProjectElement
+    public abstract class ProjectElement : IProjectElement, IDisposable
     {
         public ProjectElement()
         {
             _controllees = new ProjectElementProjectElementChildrenCollection(this);
+        }
+
+        public virtual void Dispose()
+        {
+            Controllees.Clear();
+            Controller = null;
         }
 
         public abstract Project ParentProject

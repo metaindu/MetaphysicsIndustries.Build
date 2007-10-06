@@ -1,8 +1,9 @@
+
 /*****************************************************************************
  *                                                                           *
  *  LogicalAndExpressionWrapper.cs                                           *
  *  17 February 2007                                                         *
- *  Date Generated: 20 September 2007                                        *
+ *  Date Generated: 6 October 2007                                           *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -21,7 +22,7 @@ using System.Windows.Forms;
 
 namespace MetaphysicsIndustries.Build.Plugin
 {
-    public class LogicalAndExpressionWrapper : ObjectWrapper,
+    public partial class LogicalAndExpressionWrapper : ObjectWrapper,
         IPropertyRep<Expression, LogicalAndExpressionWrapper.LeftOperandDummyType>,
         IPropertyRep<Expression, LogicalAndExpressionWrapper.RightOperandDummyType>
     {

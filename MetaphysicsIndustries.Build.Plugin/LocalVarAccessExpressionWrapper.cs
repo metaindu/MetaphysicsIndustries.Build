@@ -1,8 +1,9 @@
+
 /*****************************************************************************
  *                                                                           *
  *  LocalVarAccessExpressionWrapper.cs                                       *
  *  17 February 2007                                                         *
- *  Date Generated: 20 September 2007                                        *
+ *  Date Generated: 6 October 2007                                           *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -22,7 +23,7 @@ using System.Windows.Forms;
 
 namespace MetaphysicsIndustries.Build.Plugin
 {
-    public class LocalVarAccessExpressionWrapper : ObjectWrapper,
+    public partial class LocalVarAccessExpressionWrapper : ObjectWrapper,
         IPropertyRep<LocalVar, LocalVarAccessExpressionWrapper.VariableDummyType>
     {
         protected Build.LocalVarAccessExpression _localvaraccessexpression;
@@ -42,6 +43,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             _localvaraccessexpression = __localvaraccessexpression;
             Node = node;
             InitExtraNodes(node);
+            Variable = _localvaraccessexpression.Variable;
         }
         public LocalVarAccessExpressionWrapper()
         {
@@ -83,10 +85,21 @@ namespace MetaphysicsIndustries.Build.Plugin
             set { Variable = value; }
         }
         private PropertyRepWrapper<LocalVar, LocalVarAccessExpressionWrapper.VariableDummyType> _variableRepWrapper;
+        public string GetVariableNodeText()
+        {
+            if (Variable == null)
+            {
+                return "Variable";
+            }
+            else
+            {
+                return "Variable: " + Variable.Name;
+            }
+        }
 
         public override void InitExtraNodes(TreeNode parentNode)
         {
-            _variableNode = GetNewTreeNode("Variable");
+            _variableNode = GetNewTreeNode(GetVariableNodeText());
             _variableRepWrapper = new PropertyRepWrapper<LocalVar, LocalVarAccessExpressionWrapper.VariableDummyType>(this);
             _variableNode.Tag = _variableRepWrapper;
             parentNode.Nodes.Add(_variableNode);

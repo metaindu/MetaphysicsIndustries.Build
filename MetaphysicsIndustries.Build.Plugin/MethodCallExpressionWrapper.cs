@@ -1,8 +1,9 @@
+
 /*****************************************************************************
  *                                                                           *
  *  MethodCallExpressionWrapper.cs                                           *
  *  17 February 2007                                                         *
- *  Date Generated: 20 September 2007                                        *
+ *  Date Generated: 6 October 2007                                           *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -21,7 +22,7 @@ using System.Windows.Forms;
 
 namespace MetaphysicsIndustries.Build.Plugin
 {
-    public class MethodCallExpressionWrapper : ObjectWrapper,
+    public partial class MethodCallExpressionWrapper : ObjectWrapper,
         IPropertyRep<Expression, MethodCallExpressionWrapper.ValueDummyType>,
         IPropertyRep<Method, MethodCallExpressionWrapper.MemberMethodDummyType>
     {
@@ -42,6 +43,8 @@ namespace MetaphysicsIndustries.Build.Plugin
             _methodcallexpression = __methodcallexpression;
             Node = node;
             InitExtraNodes(node);
+            Value = _methodcallexpression.Value;
+            MemberMethod = _methodcallexpression.MemberMethod;
         }
         public MethodCallExpressionWrapper()
         {
@@ -118,6 +121,17 @@ namespace MetaphysicsIndustries.Build.Plugin
             set { MemberMethod = value; }
         }
         private PropertyRepWrapper<Method, MethodCallExpressionWrapper.MemberMethodDummyType> _memberMethodRepWrapper;
+        public string GetMemberMethodNodeText()
+        {
+            if (MemberMethod == null)
+            {
+                return "MemberMethod";
+            }
+            else
+            {
+                return "MemberMethod: " + MemberMethod.Name;
+            }
+        }
 
         public override void InitExtraNodes(TreeNode parentNode)
         {
@@ -126,7 +140,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             _valueNode.Tag = _valueRepWrapper;
             parentNode.Nodes.Add(_valueNode);
 
-            _memberMethodNode = GetNewTreeNode("MemberMethod");
+            _memberMethodNode = GetNewTreeNode(GetMemberMethodNodeText());
             _memberMethodRepWrapper = new PropertyRepWrapper<Method, MethodCallExpressionWrapper.MemberMethodDummyType>(this);
             _memberMethodNode.Tag = _memberMethodRepWrapper;
             parentNode.Nodes.Add(_memberMethodNode);

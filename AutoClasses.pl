@@ -11,6 +11,7 @@
 # Y - suppress serialization
 # V - suppress verification
 # W - conditional verification
+# K - property is controlled
 #
 
 BEGIN

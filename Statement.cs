@@ -3,12 +3,12 @@
  *                                                                           *
  *  Statement.cs                                                             *
  *  12 April 2007                                                            *
- *  Date Generated: 19 September 2007                                        *
+ *  Date Generated: 6 October 2007                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
  *                                                                           *
- *  A class that represents a "".                                            *
+ *  A class that represents a "project element".                             *
  *                                                                           *
  *****************************************************************************/
 
@@ -22,16 +22,12 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-
-	public abstract partial class Statement : ISerializable, IDisposable, IProjectElement
+	public abstract partial class Statement : ProjectElement, ISerializable, IDisposable
 	{
 		public Statement()
 		{
 		}
 
-		public virtual void Dispose()
-		{
-		}
 
 		public virtual void Serialize(SerializationContext ser)
 		{

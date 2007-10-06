@@ -46,10 +46,12 @@ for $t (@a)
   
   $out = '';
   @t = split/`/,$t;
-  $class = shift @t;
-  if ($class =~ /^\?/)
+  $tt = shift @t;
+  $tt =~ /(?:(.*)\?)?(.*)/;
+  $classflags = $1 || '';
+  $class      = $2 || '';
+  if ($classflags =~ /I/)
   {
-    $class =~ s/^\?+//;
     $noinit = 1;
   }
   else
@@ -74,7 +76,7 @@ for $t (@a)
   $h2{'filename'} = "${class}Wrapper\.cs";
   $h2{'_desc'} = "A wrapper class for $class objects that exposes useful properties to the component model and the Property Browser window.";
   $hh = build::buildheader(%h2);
-  $out .= "$hh\n";
+  $out .= "\n$hh\n";
 
   $membername = '_' . lc($class);
   if ($membername eq $class) { $membername = '_' . $membername }
@@ -96,9 +98,12 @@ for $t (@a)
   {
     my $type = $props{$prop};
     
-    $flags = $prop;
-    $flags =~ s/\w+//g;
-    $prop =~ s/\W+//g;
+    $flags = '';
+    #$out .= "//prop = $prop\n";
+    $prop =~ s/^(?:(.*)\?)?//;
+    $flags = $1 || '';
+    #$out .= "//flags = $flags\n";
+    #$out .= "//\n";
     my $fieldname = lcfirst($prop);
     if ($fieldname eq $prop) { $fieldname = "_$fieldname"; }
     
@@ -107,7 +112,7 @@ for $t (@a)
     my $isMagicBool = 0;
     my $isNormal = 0;
           
-    if ($flags =~ s/^\@//)
+    if ($flags =~ /c/)
     {
       $isCache = 1;
     }
@@ -124,7 +129,7 @@ for $t (@a)
 	  $isNormal = 1;
 	  
       my $extraNode = 0;
-      if ($flags =~ s/\$//)
+      if ($flags =~ /E/)
       {
         $extraNode = 1;
       }
@@ -158,7 +163,7 @@ for $t (@a)
   $out .= "\n";
   $out .= "namespace MetaphysicsIndustries.Build.Plugin\n";
   $out .= "{\n";
-  $out .= "    public class ${class}Wrapper : ObjectWrapper";
+  $out .= "    public partial class ${class}Wrapper : ObjectWrapper";
   if (@extraNodes > 0)
   {
     for $prop (@extraNodes)
@@ -198,6 +203,16 @@ for $t (@a)
   $out .= "            $membername = _$membername;\n";
   $out .= "            Node = node;\n";
   $out .= "            InitExtraNodes(node);\n";
+  if ($classflags =~ /w/)
+  {
+    #$out .= "//prophashes = ".(join', ',keys%prophashes)."\n";
+    for $prop (keys %prophashes)
+    {
+      $hash = $prophashes{$prop};
+      #if ($hash->{'flags'} =~ /
+      $out .= "            $prop = $membername.$prop;\n";
+    }
+  }
   $out .= "        }\n";
   $out .= "        public ${class}Wrapper()\n";
   $out .= "        {\n";
@@ -278,12 +293,12 @@ for $t (@a)
       $out .= "\n";
 
       my $nosetaccessor = 0;
-      if ($flags =~ /\#/)
+      if ($flags =~ /R/)
       {
         $nosetaccessor = 1;
       }
       
-      if ($flags =~ /\!/ or $nosetaccessor)
+      if ($flags =~ /A/ or $nosetaccessor)
       {
         $out .= "        [ReadOnlyAttribute(true)]\n";
       }
@@ -356,12 +371,12 @@ for $t (@a)
       $out .= "\n";
 
       my $nosetaccessor = 0;
-      if ($flags =~ /\#/)
+      if ($flags =~ /R/)
       {
         $nosetaccessor = 1;
       }
       
-      if ($flags =~ /\!/ or $nosetaccessor)
+      if ($flags =~ /A/ or $nosetaccessor)
       {
         $out .= "        [ReadOnlyAttribute(true)]\n";
       }
@@ -415,17 +430,17 @@ for $t (@a)
       my $flags = $hash->{'flags'};
 
       my $nosetaccessor = 0;
-      if ($flags =~ /\#/)
+      if ($flags =~ /R/)
       {
         $nosetaccessor = 1;
       }
       my $propiswrapped = 0;
-      if ($flags =~ /\&/)
+      if ($flags =~ /W/)
       {
         $propiswrapped = 1;
       }
       my $extraNode = 0;
-      if ($flags =~ /\$/)
+      if ($flags =~ /E/)
       {
         $extraNode = 1;
       }
@@ -435,13 +450,17 @@ for $t (@a)
       #  push @extraNodes, $prop;
       #}
       
-      if ($flags =~ /\!/ or $nosetaccessor)
+      if ($flags =~ /A/ or $nosetaccessor)
       {
         $out .= "        [ReadOnlyAttribute(true)]\n";
       }
       
       $out .= "        public virtual $type $prop\n";
       $out .= "        {\n";
+      #$out .= "            //propiswrapped = $propiswrapped\n";
+      #$out .= "            //flags = $flags\n";
+      #$out .= "            //type = $type\n";
+      #$out .= "            //prop = $prop\n";
       $out .= "            get { return ".($propiswrapped?"new $type(":'')."$class.$prop".($propiswrapped?")":'')."; }\n";
       if ($nosetaccessor)
       {
@@ -493,7 +512,7 @@ for $t (@a)
       $flags = $hash->{'flags'};
 
       my $nosetaccessor = 0;
-      if ($flags =~ /\#/)
+      if ($flags =~ /R/)
       {
         $nosetaccessor = 1;
       }
@@ -520,6 +539,20 @@ for $t (@a)
       $out .= " }\n";
       $out .= "        }\n";
       $out .= "        private PropertyRepWrapper<$type, ${class}Wrapper.${prop}DummyType> ${name}RepWrapper;\n";
+      if ($flags =~ /T/)
+      {
+        $out .= "        public string Get${prop}NodeText()\n";
+        $out .= "        {\n";
+        $out .= "            if ($prop == null)\n";
+        $out .= "            {\n";
+        $out .= "                return \"$prop\";\n";
+        $out .= "            }\n";
+        $out .= "            else\n";
+        $out .= "            {\n";
+        $out .= "                return \"$prop: \" + $prop.Name;\n";
+        $out .= "            }\n";
+        $out .= "        }\n";
+      }
 
       $out .= "\n";
     }
@@ -536,11 +569,21 @@ for $t (@a)
       $isType = $hash->{'isType'};
       $isMagicBool = $hash->{'isMagicBool'};
       $isNormal = $hash->{'isNormal'};
+      $flags = $hash->{'flags'};
       
       #$prop =~ s/\W+//g;
 
       $name = '_'.lcfirst($prop);
-      $out .= "            ${name}Node = GetNewTreeNode(\"$prop\");\n";
+      $out .= "            ${name}Node = GetNewTreeNode(";
+      if ($flags =~ /T/)
+      {
+        $out .= "Get${prop}NodeText()";
+      }
+      else
+      {
+        $out .= "\"$prop\"";
+      }
+      $out .= ");\n";
       $out .= "            ${name}RepWrapper = new PropertyRepWrapper<$type, ${class}Wrapper.${prop}DummyType>(this);\n";
       $out .= "            ${name}Node.Tag = ${name}RepWrapper;\n";
       $out .= "            parentNode.Nodes.Add(${name}Node);\n";

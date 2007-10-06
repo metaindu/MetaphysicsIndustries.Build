@@ -1,4 +1,4 @@
-#parentClassName`childClassName`isSingleProperty`displayNamePart`propertyName`methodNamePart`childHasNoNameProperty`nodeText`propertyRepType`breakOutOnSync`propertyRepSubType`propertyRepMenuHandler`useWrapperNode`deleteItem
+#parentClassName`childClassName`isSingleProperty`displayNamePart`propertyName`methodNamePart`childHasNoNameProperty`nodeText`propertyRepType`breakOutOnSync`propertyRepSubType`propertyRepMenuHandler`useWrapperNode`deleteItem`changeEventHandlers
 
 Namespace`Namespace
 Namespace`Class```Types`````Type
@@ -72,12 +72,12 @@ PropertyRepWrapperBase`CharLiteralExpression``'a'```1`CharLiteralExpression`Expr
 PropertyRepWrapperBase`IntegerLiteralExpression``123```1`IntegerLiteralExpression`Expression
 PropertyRepWrapperBase`DoubleLiteralExpression``3.14```1`DoubleLiteralExpression`Expression
 PropertyRepWrapperBase`SingleLiteralExpression``3.14f```1`SingleLiteralExpression`Expression
-PropertyRepWrapperBase`MethodCallExpression``obj.Method()```1`MethodCallExpression`Expression
-PropertyRepWrapperBase`PropertyAccessExpression``obj.Property```1`PropertyAccessExpression`Expression
-PropertyRepWrapperBase`EventAccessExpression``obj.Event(this, e)```1`EventAccessExpression`Expression
-PropertyRepWrapperBase`FieldAccessExpression``obj.Field```1`FieldAccessExpression`Expression
-PropertyRepWrapperBase`LocalVarAccessExpression``LocalVar```1`LocalVarAccessExpression`Expression
-PropertyRepWrapperBase`ParameterAccessExpression``Parameter```1`ParameterAccessExpression`Expression
+PropertyRepWrapperBase`MethodCallExpression``obj.Method()```1``Expression``````MemberMethod
+PropertyRepWrapperBase`PropertyAccessExpression``obj.Property```1`PropertyAccessExpression`Expression``````MemberProperty
+PropertyRepWrapperBase`EventAccessExpression``obj.Event(this, e)```1`EventAccessExpression`Expression``````MemberEvent
+PropertyRepWrapperBase`FieldAccessExpression``obj.Field```1`FieldAccessExpression`Expression``````MemberField
+PropertyRepWrapperBase`LocalVarAccessExpression``LocalVar```1`LocalVarAccessExpression`Expression``````Variable
+PropertyRepWrapperBase`ParameterAccessExpression``Parameter```1`ParameterAccessExpression`Expression``````Param
 PropertyRepWrapperBase`ArrayElementAccessExpression``array[index]```1`ArrayElementAccessExpression`Expression
 PropertyRepWrapperBase`TernaryConditionalExpression`` ? : ```1`TernaryConditionalExpression`Expression
 PropertyRepWrapperBase`UnaryOperationExpression``UnaryOperationExpression```1`UnaryOperationExpression`Expression

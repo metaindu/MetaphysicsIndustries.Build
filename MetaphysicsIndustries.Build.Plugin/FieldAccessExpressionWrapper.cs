@@ -1,8 +1,9 @@
+
 /*****************************************************************************
  *                                                                           *
  *  FieldAccessExpressionWrapper.cs                                          *
  *  17 February 2007                                                         *
- *  Date Generated: 20 September 2007                                        *
+ *  Date Generated: 6 October 2007                                           *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -21,7 +22,7 @@ using System.Windows.Forms;
 
 namespace MetaphysicsIndustries.Build.Plugin
 {
-    public class FieldAccessExpressionWrapper : ObjectWrapper,
+    public partial class FieldAccessExpressionWrapper : ObjectWrapper,
         IPropertyRep<Expression, FieldAccessExpressionWrapper.ValueDummyType>,
         IPropertyRep<Field, FieldAccessExpressionWrapper.MemberFieldDummyType>
     {
@@ -42,6 +43,8 @@ namespace MetaphysicsIndustries.Build.Plugin
             _fieldaccessexpression = __fieldaccessexpression;
             Node = node;
             InitExtraNodes(node);
+            Value = _fieldaccessexpression.Value;
+            MemberField = _fieldaccessexpression.MemberField;
         }
         public FieldAccessExpressionWrapper()
         {
@@ -118,6 +121,17 @@ namespace MetaphysicsIndustries.Build.Plugin
             set { MemberField = value; }
         }
         private PropertyRepWrapper<Field, FieldAccessExpressionWrapper.MemberFieldDummyType> _memberFieldRepWrapper;
+        public string GetMemberFieldNodeText()
+        {
+            if (MemberField == null)
+            {
+                return "MemberField";
+            }
+            else
+            {
+                return "MemberField: " + MemberField.Name;
+            }
+        }
 
         public override void InitExtraNodes(TreeNode parentNode)
         {
@@ -126,7 +140,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             _valueNode.Tag = _valueRepWrapper;
             parentNode.Nodes.Add(_valueNode);
 
-            _memberFieldNode = GetNewTreeNode("MemberField");
+            _memberFieldNode = GetNewTreeNode(GetMemberFieldNodeText());
             _memberFieldRepWrapper = new PropertyRepWrapper<Field, FieldAccessExpressionWrapper.MemberFieldDummyType>(this);
             _memberFieldNode.Tag = _memberFieldRepWrapper;
             parentNode.Nodes.Add(_memberFieldNode);

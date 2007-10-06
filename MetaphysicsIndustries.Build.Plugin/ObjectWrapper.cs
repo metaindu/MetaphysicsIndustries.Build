@@ -14,6 +14,11 @@ namespace MetaphysicsIndustries.Build.Plugin
             get;
         }
 
+        public virtual string GetNodeText()
+        {
+            return ProjectElement.GetType().Name;
+        }
+
         private TreeNode _node;
         [BrowsableAttribute(false)]
         public TreeNode Node

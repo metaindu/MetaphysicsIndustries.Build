@@ -86,7 +86,8 @@ for $b (@w)
   next if $b =~ /^\s*$/ or $b =~ /^\s*\#/;
   my $c = $b;
   $c =~ s/\`.*//g;
-  $c =~ s/^\?+//;
+  #$c =~ s/^\?+//;
+  $c =~ s/^[^\?]*\?//;
   
   $out .= "\t\t\tif (tt == typeof(${c}Wrapper)) return NodeType.$c;\n";
 }

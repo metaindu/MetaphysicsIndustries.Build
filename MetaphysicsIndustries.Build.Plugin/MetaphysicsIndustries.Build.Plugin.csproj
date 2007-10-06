@@ -90,10 +90,12 @@
     </Compile>
     <Compile Include="EqualExpressionWrapper.cs" />
     <Compile Include="EventAccessExpressionWrapper.cs" />
+    <Compile Include="EventAccessExpressionWrapper.NotGenerated.cs" />
     <Compile Include="EventAccessorWrapper.cs" />
     <Compile Include="EventWrapper.cs" />
     <Compile Include="ExpressionStatementWrapper.cs" />
     <Compile Include="FieldAccessExpressionWrapper.cs" />
+    <Compile Include="FieldAccessExpressionWrapper.NotGenerated.cs" />
     <Compile Include="FieldWrapper.cs" />
     <Compile Include="ForeachStatementWrapper.cs" />
     <Compile Include="ForStatementWrapper.cs" />
@@ -108,12 +110,14 @@
     <Compile Include="LessOrEqualExpressionWrapper.cs" />
     <Compile Include="LessThanExpressionWrapper.cs" />
     <Compile Include="LocalVarAccessExpressionWrapper.cs" />
+    <Compile Include="LocalVarAccessExpressionWrapper.NotGenerated.cs" />
     <Compile Include="LocalVarWrapper.cs" />
     <Compile Include="LocalVarWrapperList.cs" />
     <Compile Include="LogicalAndExpressionWrapper.cs" />
     <Compile Include="LogicalNotExpressionWrapper.cs" />
     <Compile Include="LogicalOrExpressionWrapper.cs" />
     <Compile Include="MethodCallExpressionWrapper.cs" />
+    <Compile Include="MethodCallExpressionWrapper.NotGenerated.cs" />
     <Compile Include="MethodWrapper.cs" />
     <Compile Include="ModAssignmentExpressionWrapper.cs" />
     <Compile Include="ModExpressionWrapper.cs" />
@@ -159,6 +163,7 @@
     <Compile Include="NullExpressionWrapper.cs" />
     <Compile Include="ObjectWrapper.cs" />
     <Compile Include="ParameterAccessExpressionWrapper.cs" />
+    <Compile Include="ParameterAccessExpressionWrapper.NotGenerated.cs" />
     <Compile Include="ParameterWrapper.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -166,6 +171,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="PropertyAccessExpressionWrapper.cs" />
+    <Compile Include="PropertyAccessExpressionWrapper.NotGenerated.cs" />
     <Compile Include="PropertyAccessorWrapper.cs" />
     <Compile Include="IPropertyRep.cs" />
     <Compile Include="PropertyRepWrapper.cs" />

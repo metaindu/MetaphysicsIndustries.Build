@@ -1,8 +1,9 @@
+
 /*****************************************************************************
  *                                                                           *
  *  EventAccessExpressionWrapper.cs                                          *
  *  17 February 2007                                                         *
- *  Date Generated: 20 September 2007                                        *
+ *  Date Generated: 6 October 2007                                           *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -21,7 +22,7 @@ using System.Windows.Forms;
 
 namespace MetaphysicsIndustries.Build.Plugin
 {
-    public class EventAccessExpressionWrapper : ObjectWrapper,
+    public partial class EventAccessExpressionWrapper : ObjectWrapper,
         IPropertyRep<Expression, EventAccessExpressionWrapper.ValueDummyType>,
         IPropertyRep<Event, EventAccessExpressionWrapper.MemberEventDummyType>
     {
@@ -42,6 +43,8 @@ namespace MetaphysicsIndustries.Build.Plugin
             _eventaccessexpression = __eventaccessexpression;
             Node = node;
             InitExtraNodes(node);
+            Value = _eventaccessexpression.Value;
+            MemberEvent = _eventaccessexpression.MemberEvent;
         }
         public EventAccessExpressionWrapper()
         {
@@ -118,6 +121,17 @@ namespace MetaphysicsIndustries.Build.Plugin
             set { MemberEvent = value; }
         }
         private PropertyRepWrapper<Event, EventAccessExpressionWrapper.MemberEventDummyType> _memberEventRepWrapper;
+        public string GetMemberEventNodeText()
+        {
+            if (MemberEvent == null)
+            {
+                return "MemberEvent";
+            }
+            else
+            {
+                return "MemberEvent: " + MemberEvent.Name;
+            }
+        }
 
         public override void InitExtraNodes(TreeNode parentNode)
         {
@@ -126,7 +140,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             _valueNode.Tag = _valueRepWrapper;
             parentNode.Nodes.Add(_valueNode);
 
-            _memberEventNode = GetNewTreeNode("MemberEvent");
+            _memberEventNode = GetNewTreeNode(GetMemberEventNodeText());
             _memberEventRepWrapper = new PropertyRepWrapper<Event, EventAccessExpressionWrapper.MemberEventDummyType>(this);
             _memberEventNode.Tag = _memberEventRepWrapper;
             parentNode.Nodes.Add(_memberEventNode);

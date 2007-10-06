@@ -1,8 +1,9 @@
+
 /*****************************************************************************
  *                                                                           *
  *  PropertyAccessExpressionWrapper.cs                                       *
  *  17 February 2007                                                         *
- *  Date Generated: 20 September 2007                                        *
+ *  Date Generated: 6 October 2007                                           *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -22,7 +23,7 @@ using System.Windows.Forms;
 
 namespace MetaphysicsIndustries.Build.Plugin
 {
-    public class PropertyAccessExpressionWrapper : ObjectWrapper,
+    public partial class PropertyAccessExpressionWrapper : ObjectWrapper,
         IPropertyRep<Expression, PropertyAccessExpressionWrapper.ValueDummyType>,
         IPropertyRep<Property, PropertyAccessExpressionWrapper.MemberPropertyDummyType>
     {
@@ -43,6 +44,8 @@ namespace MetaphysicsIndustries.Build.Plugin
             _propertyaccessexpression = __propertyaccessexpression;
             Node = node;
             InitExtraNodes(node);
+            Value = _propertyaccessexpression.Value;
+            MemberProperty = _propertyaccessexpression.MemberProperty;
         }
         public PropertyAccessExpressionWrapper()
         {
@@ -119,6 +122,17 @@ namespace MetaphysicsIndustries.Build.Plugin
             set { MemberProperty = value; }
         }
         private PropertyRepWrapper<Property, PropertyAccessExpressionWrapper.MemberPropertyDummyType> _memberPropertyRepWrapper;
+        public string GetMemberPropertyNodeText()
+        {
+            if (MemberProperty == null)
+            {
+                return "MemberProperty";
+            }
+            else
+            {
+                return "MemberProperty: " + MemberProperty.Name;
+            }
+        }
 
         public override void InitExtraNodes(TreeNode parentNode)
         {
@@ -127,7 +141,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             _valueNode.Tag = _valueRepWrapper;
             parentNode.Nodes.Add(_valueNode);
 
-            _memberPropertyNode = GetNewTreeNode("MemberProperty");
+            _memberPropertyNode = GetNewTreeNode(GetMemberPropertyNodeText());
             _memberPropertyRepWrapper = new PropertyRepWrapper<Property, PropertyAccessExpressionWrapper.MemberPropertyDummyType>(this);
             _memberPropertyNode.Tag = _memberPropertyRepWrapper;
             parentNode.Nodes.Add(_memberPropertyNode);

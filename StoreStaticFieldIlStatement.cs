@@ -3,7 +3,7 @@
  *                                                                           *
  *  StoreStaticFieldIlStatement.cs                                           *
  *  12 April 2007                                                            *
- *  Date Generated: 20 September 2007                                        *
+ *  Date Generated: 6 October 2007                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *

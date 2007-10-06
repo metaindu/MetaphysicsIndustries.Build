@@ -235,9 +235,29 @@ namespace MetaphysicsIndustries.Build.Plugin
 
         public void UpdateDisplayForVerificationErrors(VerificationReport report)
         {
+            ResetDisplayForVerificationErrors();
+
             foreach (VerificationReportEntry entry in report)
             {
                 NodeTags[entry.ObjectOfInterest].BackColor = Color.Red;
+            }
+        }
+
+        private void ResetDisplayForVerificationErrors()
+        {
+            foreach (TreeNode node in treeView1.Nodes)
+            {
+                ResetDisplayForVerificationErrors(node);
+            }
+        }
+
+        private void ResetDisplayForVerificationErrors(TreeNode node)
+        {
+            node.BackColor = treeView1.BackColor;
+
+            foreach (TreeNode node2 in node.Nodes)
+            {
+                ResetDisplayForVerificationErrors(node2);
             }
         }
 
@@ -437,7 +457,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 
             Build.Type type = verifier.GetExpressionType(eae.Value);
 
-            if (type.Events.Count > 0)
+            if (type != null && type.Events.Count > 0)
             {
                 StringBuilder sb = new StringBuilder();
                 foreach (Event ev in type.Events)
@@ -529,13 +549,25 @@ namespace MetaphysicsIndustries.Build.Plugin
 
             object parent = UnwrapObject(rep.ParentObject);
 
-            LocalVarAccessExpression lvae = parent as LocalVarAccessExpression;
-
             CSharpVerifier verifier = new CSharpVerifier();
             CSharpRenderer renderer = new CSharpRenderer();
 
-            Method parentMethod = lvae.ParentStatement.ParentMethod;
-            //Build.Type type = verifier.GetExpressionType(pae.Value);
+            Method parentMethod;
+            if (parent is Expression)
+            {
+
+                //LocalVarAccessExpression lvae = parent as LocalVarAccessExpression;
+                parentMethod = (parent as Expression).ParentStatement.ParentMethod;
+                //Build.Type type = verifier.GetExpressionType(pae.Value);
+            }
+            else if (parent is Statement)
+            {
+                parentMethod = (parent as Statement).ParentMethod;
+            }
+            else
+            {
+                throw new InvalidOperationException("");
+            }
 
             if (parentMethod.LocalVars.Count > 0)
             {
@@ -544,8 +576,11 @@ namespace MetaphysicsIndustries.Build.Plugin
                 {
                     sb.Length = 0;
 
-                    sb.Append(localVar.Type.Name);
-                    sb.Append(" ");
+                    if (localVar.Type != null)
+                    {
+                        sb.Append(localVar.Type.Name);
+                        sb.Append(" ");
+                    }
                     sb.Append(localVar.Name);
 
                     item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
@@ -594,8 +629,11 @@ namespace MetaphysicsIndustries.Build.Plugin
                 {
                     sb.Length = 0;
 
-                    sb.Append(parameter.Type.Name);
-                    sb.Append(" ");
+                    if (parameter.Type != null)
+                    {
+                        sb.Append(parameter.Type.Name);
+                        sb.Append(" ");
+                    }
                     sb.Append(parameter.Name);
 
                     item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
@@ -615,6 +653,78 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
 
+        private void MyEditor_MethodCallExpression_MemberMethodChanged(object sender, EventArgs e)
+        {
+            MethodCallExpressionWrapper mcew = sender as MethodCallExpressionWrapper;
+            if (mcew.MemberMethod == null)
+            {
+                mcew.MemberMethodNode.Text = "MemberMethod";
+            }
+            else
+            {
+                mcew.MemberMethodNode.Text = "MemberMethod: " + mcew.MemberMethod.Name;
+            }
+        }
+        private void MyEditor_PropertyAccessExpression_MemberPropertyChanged(object sender, EventArgs e)
+        {
+            PropertyAccessExpressionWrapper paew = sender as PropertyAccessExpressionWrapper;
+            if (paew.MemberProperty == null)
+            {
+                paew.MemberPropertyNode.Text = "MemberProperty";
+            }
+            else
+            {
+                paew.MemberPropertyNode.Text = "MemberProperty: " + paew.MemberProperty.Name;
+            }
+        }
+        private void MyEditor_EventAccessExpression_MemberEventChanged(object sender, EventArgs e)
+        {
+            EventAccessExpressionWrapper eaew = sender as EventAccessExpressionWrapper;
+            if (eaew.MemberEvent == null)
+            {
+                eaew.MemberEventNode.Text = "MemberEvent";
+            }
+            else
+            {
+                eaew.MemberEventNode.Text = "MemberEvent: " + eaew.MemberEvent.Name;
+            }
+        }
+        private void MyEditor_FieldAccessExpression_MemberFieldChanged(object sender, EventArgs e)
+        {
+            FieldAccessExpressionWrapper faew = sender as FieldAccessExpressionWrapper;
+            if (faew.MemberField == null)
+            {
+                faew.MemberFieldNode.Text = "MemberField";
+            }
+            else
+            {
+                faew.MemberFieldNode.Text = "MemberField: " + faew.MemberField.Name;
+            }
+        }
+        private void MyEditor_ParameterAccessExpression_ParamChanged(object sender, EventArgs e)
+        {
+            ParameterAccessExpressionWrapper paew = sender as ParameterAccessExpressionWrapper;
+            if (paew.Param == null)
+            {
+                paew.ParamNode.Text = "Parameter";
+            }
+            else
+            {
+                paew.ParamNode.Text = "Parameter: " + paew.Param.Name;
+            }
+        }
+        private void MyEditor_LocalVarAccessExpression_VariableChanged(object sender, EventArgs e)
+        {
+            LocalVarAccessExpressionWrapper lvaew = sender as LocalVarAccessExpressionWrapper;
+            if (lvaew.Variable == null)
+            {
+                lvaew.VariableNode.Text = "MemberLocalVar";
+            }
+            else
+            {
+                lvaew.VariableNode.Text = "MemberLocalVar: " + lvaew.Variable.Name;
+            }
+        }
 
         private static object UnwrapObject(object obj)
         {

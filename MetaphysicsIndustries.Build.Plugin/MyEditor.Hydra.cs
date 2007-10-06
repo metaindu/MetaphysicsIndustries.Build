@@ -3415,6 +3415,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 
 			node = new TreeNode();
 			ObjectWrapper objectWrapper = new ParameterAccessExpressionWrapper(pae, node);
+			(objectWrapper as ParameterAccessExpressionWrapper).ParamChanged += new EventHandler(MyEditor_ParameterAccessExpression_ParamChanged);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[pae] = node;
@@ -3737,6 +3738,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 
 			node = new TreeNode();
 			ObjectWrapper objectWrapper = new PropertyAccessExpressionWrapper(pae, node);
+			(objectWrapper as PropertyAccessExpressionWrapper).MemberPropertyChanged += new EventHandler(MyEditor_PropertyAccessExpression_MemberPropertyChanged);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[pae] = node;
@@ -3852,10 +3854,11 @@ namespace MetaphysicsIndustries.Build.Plugin
 
 			node = new TreeNode();
 			ObjectWrapper objectWrapper = new MethodCallExpressionWrapper(mce, node);
+			(objectWrapper as MethodCallExpressionWrapper).MemberMethodChanged += new EventHandler(MyEditor_MethodCallExpression_MemberMethodChanged);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[mce] = node;
-			node.Text = "MethodCallExpression";
+			node.Text = objectWrapper.GetNodeText();
 			if (NodeImageIndex.ContainsKey(NodeType.MethodCallExpression))
 			{
 				node.ImageIndex = NodeImageIndex[NodeType.MethodCallExpression];
@@ -3967,6 +3970,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 
 			node = new TreeNode();
 			ObjectWrapper objectWrapper = new FieldAccessExpressionWrapper(fae, node);
+			(objectWrapper as FieldAccessExpressionWrapper).MemberFieldChanged += new EventHandler(MyEditor_FieldAccessExpression_MemberFieldChanged);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[fae] = node;
@@ -4059,6 +4063,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 
 			node = new TreeNode();
 			ObjectWrapper objectWrapper = new LocalVarAccessExpressionWrapper(lvae, node);
+			(objectWrapper as LocalVarAccessExpressionWrapper).VariableChanged += new EventHandler(MyEditor_LocalVarAccessExpression_VariableChanged);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[lvae] = node;
@@ -4795,6 +4800,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 
 			node = new TreeNode();
 			ObjectWrapper objectWrapper = new EventAccessExpressionWrapper(eae, node);
+			(objectWrapper as EventAccessExpressionWrapper).MemberEventChanged += new EventHandler(MyEditor_EventAccessExpression_MemberEventChanged);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[eae] = node;

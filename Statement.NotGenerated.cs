@@ -21,6 +21,14 @@ namespace MetaphysicsIndustries.Build
 {
     public abstract partial class Statement : ProjectElement, ISerializable, IDisposable
     {
+        public override void Dispose()
+        {
+            ParentStatementContainer = null;
+            ParentStatementContainerBase = null;
+
+            base.Dispose();
+        }
+
         public Method ParentMethod
         {
             get
