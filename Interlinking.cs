@@ -20,7 +20,7 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class Interlinking
+	public class Interlinking : ProjectElement
 	{
 		public Interlinking()
 		{
@@ -30,5 +30,10 @@ namespace MetaphysicsIndustries.Build
         //{
         //}
 
-	}
+        private Project _parentProject;
+        public override Project ParentProject
+        {
+            get { throw new Exception("The method or operation is not implemented."); }
+        }
+    }
 }

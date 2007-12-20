@@ -3,7 +3,7 @@
  *                                                                           *
  *  WhileStatementWrapper.cs                                                 *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -26,7 +26,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, WhileStatementWrapper.ConditionDummyType>,
         IPropertyRep<Statement, WhileStatementWrapper.BlockDummyType>
     {
-        protected Build.WhileStatement _whilestatement;
+        private Build.WhileStatement _whilestatement;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -37,12 +37,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _whilestatement; }
         }
-        public WhileStatementWrapper(Build.WhileStatement __whilestatement, TreeNode node)
+        public WhileStatementWrapper(Build.WhileStatement __whilestatement, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__whilestatement == null) { throw new ArgumentNullException("__whilestatement"); }
             _whilestatement = __whilestatement;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public WhileStatementWrapper()
         {
@@ -120,7 +120,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Statement, WhileStatementWrapper.BlockDummyType> _blockRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _conditionNode = GetNewTreeNode("Condition");
             _conditionRepWrapper = new PropertyRepWrapper<Expression, WhileStatementWrapper.ConditionDummyType>(this);

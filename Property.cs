@@ -341,13 +341,13 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		protected  string               _name;
-		protected  Build.Type           _propertyType;
-		protected  Type                 _parentType;
-		protected  PropertyAccessor     _getAccessor;
-		protected  PropertyAccessor     _setAccessor;
-		protected  MemberAccessibility  _accessibility;
-		protected  bool                 _isStatic;
-		protected  bool                 _isVirtual;
+        private string _name;
+        private Build.Type _propertyType;
+        private Type _parentType;
+        private PropertyAccessor _getAccessor;
+        private PropertyAccessor _setAccessor;
+        private MemberAccessibility _accessibility;
+        private bool _isStatic;
+        private bool _isVirtual;
 	}
 }

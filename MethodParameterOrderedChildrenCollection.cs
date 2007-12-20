@@ -143,7 +143,7 @@ namespace MetaphysicsIndustries.Build
             return GetEnumerator();
 		}
 
-		protected  Method          _parent;
-		protected  List<Parameter> _list;
+        private Method _parent;
+        private List<Parameter> _list;
 	}
 }

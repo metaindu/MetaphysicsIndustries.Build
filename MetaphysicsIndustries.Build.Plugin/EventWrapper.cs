@@ -3,7 +3,7 @@
  *                                                                           *
  *  EventWrapper.cs                                                          *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class EventWrapper : ObjectWrapper
     {
-        protected Build.Event _event;
+        private Build.Event _event;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -35,12 +35,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _event; }
         }
-        public EventWrapper(Build.Event __event, TreeNode node)
+        public EventWrapper(Build.Event __event, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__event == null) { throw new ArgumentNullException("__event"); }
             _event = __event;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public EventWrapper()
         {
@@ -158,7 +158,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler AccessibilityChanged;
 
-        protected EventAccessor _raiseaccessorcache;
+        private EventAccessor _raiseaccessorcache;
         protected EventAccessor RaiseAccessorCache
         {
             get
@@ -170,7 +170,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             set { _raiseaccessorcache = value; }
         }
 
-        protected Build.Type _eventtype;
+        private Build.Type _eventtype;
         public virtual Build.Type EventType
         {
             get
@@ -209,7 +209,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler EventTypeChanged;
 
-        protected EventAccessor _addaccessorcache;
+        private EventAccessor _addaccessorcache;
         protected EventAccessor AddAccessorCache
         {
             get
@@ -221,7 +221,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             set { _addaccessorcache = value; }
         }
 
-        protected EventAccessor _removeaccessorcache;
+        private EventAccessor _removeaccessorcache;
         protected EventAccessor RemoveAccessorCache
         {
             get

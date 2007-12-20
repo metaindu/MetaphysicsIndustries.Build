@@ -3,7 +3,7 @@
  *                                                                           *
  *  ModExpressionWrapper.cs                                                  *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -26,7 +26,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, ModExpressionWrapper.LeftOperandDummyType>,
         IPropertyRep<Expression, ModExpressionWrapper.RightOperandDummyType>
     {
-        protected Build.ModExpression _modexpression;
+        private Build.ModExpression _modexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -37,12 +37,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _modexpression; }
         }
-        public ModExpressionWrapper(Build.ModExpression __modexpression, TreeNode node)
+        public ModExpressionWrapper(Build.ModExpression __modexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__modexpression == null) { throw new ArgumentNullException("__modexpression"); }
             _modexpression = __modexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public ModExpressionWrapper()
         {
@@ -120,7 +120,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, ModExpressionWrapper.RightOperandDummyType> _rightOperandRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _leftOperandNode = GetNewTreeNode("LeftOperand");
             _leftOperandRepWrapper = new PropertyRepWrapper<Expression, ModExpressionWrapper.LeftOperandDummyType>(this);

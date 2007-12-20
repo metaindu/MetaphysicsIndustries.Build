@@ -3,7 +3,7 @@
  *                                                                           *
  *  FieldAccessExpressionWrapper.cs                                          *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -26,7 +26,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, FieldAccessExpressionWrapper.ValueDummyType>,
         IPropertyRep<Field, FieldAccessExpressionWrapper.MemberFieldDummyType>
     {
-        protected Build.FieldAccessExpression _fieldaccessexpression;
+        private Build.FieldAccessExpression _fieldaccessexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -37,12 +37,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _fieldaccessexpression; }
         }
-        public FieldAccessExpressionWrapper(Build.FieldAccessExpression __fieldaccessexpression, TreeNode node)
+        public FieldAccessExpressionWrapper(Build.FieldAccessExpression __fieldaccessexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__fieldaccessexpression == null) { throw new ArgumentNullException("__fieldaccessexpression"); }
             _fieldaccessexpression = __fieldaccessexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
             Value = _fieldaccessexpression.Value;
             MemberField = _fieldaccessexpression.MemberField;
         }
@@ -133,7 +133,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _valueNode = GetNewTreeNode("Value");
             _valueRepWrapper = new PropertyRepWrapper<Expression, FieldAccessExpressionWrapper.ValueDummyType>(this);

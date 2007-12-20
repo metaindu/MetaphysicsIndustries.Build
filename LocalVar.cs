@@ -33,5 +33,14 @@ namespace MetaphysicsIndustries.Build
                 }
             }
         }
+
+        private bool _generateDeclaration = true;
+
+        public bool GenerateDeclaration
+        {
+            get { return _generateDeclaration; }
+            set { _generateDeclaration = value; }
+        }
+
     }
 }

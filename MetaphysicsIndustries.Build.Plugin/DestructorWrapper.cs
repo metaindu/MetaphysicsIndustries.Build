@@ -3,7 +3,7 @@
  *                                                                           *
  *  DestructorWrapper.cs                                                     *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class DestructorWrapper : ObjectWrapper
     {
-        protected Build.Destructor _destructor;
+        private Build.Destructor _destructor;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -35,12 +35,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _destructor; }
         }
-        public DestructorWrapper(Build.Destructor __destructor, TreeNode node)
+        public DestructorWrapper(Build.Destructor __destructor, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__destructor == null) { throw new ArgumentNullException("__destructor"); }
             _destructor = __destructor;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public DestructorWrapper()
         {

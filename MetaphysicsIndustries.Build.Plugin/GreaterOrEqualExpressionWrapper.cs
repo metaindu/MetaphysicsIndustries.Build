@@ -3,7 +3,7 @@
  *                                                                           *
  *  GreaterOrEqualExpressionWrapper.cs                                       *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -27,7 +27,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, GreaterOrEqualExpressionWrapper.LeftOperandDummyType>,
         IPropertyRep<Expression, GreaterOrEqualExpressionWrapper.RightOperandDummyType>
     {
-        protected Build.GreaterOrEqualExpression _greaterorequalexpression;
+        private Build.GreaterOrEqualExpression _greaterorequalexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -38,12 +38,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _greaterorequalexpression; }
         }
-        public GreaterOrEqualExpressionWrapper(Build.GreaterOrEqualExpression __greaterorequalexpression, TreeNode node)
+        public GreaterOrEqualExpressionWrapper(Build.GreaterOrEqualExpression __greaterorequalexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__greaterorequalexpression == null) { throw new ArgumentNullException("__greaterorequalexpression"); }
             _greaterorequalexpression = __greaterorequalexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public GreaterOrEqualExpressionWrapper()
         {
@@ -121,7 +121,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, GreaterOrEqualExpressionWrapper.RightOperandDummyType> _rightOperandRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _leftOperandNode = GetNewTreeNode("LeftOperand");
             _leftOperandRepWrapper = new PropertyRepWrapper<Expression, GreaterOrEqualExpressionWrapper.LeftOperandDummyType>(this);

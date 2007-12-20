@@ -31,13 +31,17 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="MetaphysicsIndustries.Collections, Version=1.0.2682.24311, Culture=neutral, PublicKeyToken=31ed9843e1f1bd54, processorArchitecture=MSIL">
+    <Reference Include="Crystalline, Version=1.0.2870.30675, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\MetaphysicsIndustries.Collections\bin\Debug\MetaphysicsIndustries.Collections.dll</HintPath>
+      <HintPath>..\..\Publish\Assembly\Debug\Crystalline.dll</HintPath>
     </Reference>
-    <Reference Include="MetaphysicsIndustries.Serialization, Version=1.0.0.0, Culture=neutral, PublicKeyToken=45a32f4a522fe87c, processorArchitecture=MSIL">
+    <Reference Include="MetaphysicsIndustries.Collections, Version=1.0.2870.30492, Culture=neutral, PublicKeyToken=31ed9843e1f1bd54, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\MetaphysicsIndustries.Serialization\bin\Debug\MetaphysicsIndustries.Serialization.dll</HintPath>
+      <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="MetaphysicsIndustries.Serialization, Version=1.0.2870.30615, Culture=neutral, PublicKeyToken=45a32f4a522fe87c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.Serialization.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.VisualStudio.OLE.Interop" />
     <Reference Include="Microsoft.VisualStudio.Shell.Interop" />
@@ -73,6 +77,7 @@
     <Compile Include="ClassWrapper.cs" />
     <Compile Include="ConstructorWrapper.cs" />
     <Compile Include="CustomCollectionEditor.cs" />
+    <Compile Include="DecrementExpressionWrapper.cs" />
     <Compile Include="DestructorWrapper.cs" />
     <Compile Include="DivisionAssignmentExpressionWrapper.cs" />
     <Compile Include="DivisionExpressionWrapper.cs" />
@@ -104,6 +109,7 @@
     <Compile Include="Guids.cs" />
     <Compile Include="HierNodeInfo.cs" />
     <Compile Include="IfStatementWrapper.cs" />
+    <Compile Include="IncrementExpressionWrapper.cs" />
     <Compile Include="IntegerLiteralExpressionWrapper.cs" />
     <Compile Include="InterfaceWrapper.cs" />
     <Compile Include="IPropertyRepNoDummy.cs" />
@@ -254,7 +260,6 @@
     <Content Include="Perl Files\wrapper_classes.txt" />
     <None Include="Perl Files\MyEditor.Hydra.pl" />
     <None Include="Resources\AutomatorImage.bmp" />
-    <None Include="Resources\BaseClassInheritance.bmp" />
     <None Include="Resources\ClassImage.bmp" />
     <None Include="Resources\ConstructorImage.bmp" />
     <None Include="Resources\DestructorImage.bmp" />
@@ -264,6 +269,7 @@
     <None Include="Resources\FieldImage.bmp" />
     <None Include="Resources\BaseClassInheritanceImage.bmp" />
     <None Include="Resources\ExpressionImage.bmp" />
+    <None Include="Resources\DefaultImage.png" />
     <Content Include="Resources\File.ico" />
     <None Include="Resources\HeaderFileImage.bmp" />
     <None Include="Resources\InterfaceImage.bmp" />
@@ -271,6 +277,7 @@
     <None Include="Resources\MethodImage.bmp" />
     <None Include="Resources\NamespaceImage.bmp" />
     <Content Include="Resources\Package.ico" />
+    <None Include="Resources\PropertyRepresentativeImage.bmp" />
     <None Include="Resources\SubItemImage.png" />
     <None Include="Resources\UnknownNodeTypeImage.bmp" />
     <None Include="Resources\ValueClassImage.bmp" />
@@ -303,5 +310,6 @@
   -->
   <PropertyGroup>
     <PreBuildEvent>"C:\Program Files\Perl\bin\perl.exe" -W "../../Perl Files/autogen.pl"</PreBuildEvent>
+    <PostBuildEvent>perl -W "C:\Metaphysics Industries\Projects\Publish\publish.pl" $(ConfigurationName) "$(TargetPath)"</PostBuildEvent>
   </PropertyGroup>
 </Project>

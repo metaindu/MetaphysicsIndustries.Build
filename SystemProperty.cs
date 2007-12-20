@@ -4,6 +4,7 @@ using System.Text;
 using System.Reflection;
 using MetaphysicsIndustries.Serialization;
 using System.Diagnostics;
+using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
@@ -130,6 +131,18 @@ namespace MetaphysicsIndustries.Build
                 }
 
                 return base.PropertyType;
+            }
+            set
+            {
+            }
+        }
+
+        public override MemberAccessibility Accessibility
+        {
+            get
+            {
+                return MemberAccessibility.Public;
+                //return InternalProperty.Accessibility;
             }
             set
             {

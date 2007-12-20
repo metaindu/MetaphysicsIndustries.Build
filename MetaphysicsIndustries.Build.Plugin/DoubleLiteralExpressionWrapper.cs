@@ -3,7 +3,7 @@
  *                                                                           *
  *  DoubleLiteralExpressionWrapper.cs                                        *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class DoubleLiteralExpressionWrapper : ObjectWrapper
     {
-        protected Build.DoubleLiteralExpression _doubleliteralexpression;
+        private Build.DoubleLiteralExpression _doubleliteralexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -36,12 +36,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _doubleliteralexpression; }
         }
-        public DoubleLiteralExpressionWrapper(Build.DoubleLiteralExpression __doubleliteralexpression, TreeNode node)
+        public DoubleLiteralExpressionWrapper(Build.DoubleLiteralExpression __doubleliteralexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__doubleliteralexpression == null) { throw new ArgumentNullException("__doubleliteralexpression"); }
             _doubleliteralexpression = __doubleliteralexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public DoubleLiteralExpressionWrapper()
         {

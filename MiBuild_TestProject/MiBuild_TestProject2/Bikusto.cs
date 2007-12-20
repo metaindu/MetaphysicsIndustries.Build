@@ -3,7 +3,7 @@
 /*****************************************************************************
  *                                                                           *
  *  Bikusto.cs                                                               *
- *  6 October 2007                                                           *
+ *  14 December 2007                                                         *
  *  Project: Unnamed Project                                                 *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -22,8 +22,17 @@ namespace Kekussos
 		}
 		public void Gilgarrago()
 		{
+			//char ch;
+
 			foreach (char ch in "ijk")
 			{
+			}
+		}
+		public void Something()
+		{
+			while (true)
+			{
+				this.Gilgarrago();
 			}
 		}
 

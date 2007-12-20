@@ -3,7 +3,7 @@
  *                                                                           *
  *  ForeachStatementWrapper.cs                                               *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -27,7 +27,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, ForeachStatementWrapper.CollectionDummyType>,
         IPropertyRep<Statement, ForeachStatementWrapper.BlockDummyType>
     {
-        protected Build.ForeachStatement _foreachstatement;
+        private Build.ForeachStatement _foreachstatement;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -38,12 +38,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _foreachstatement; }
         }
-        public ForeachStatementWrapper(Build.ForeachStatement __foreachstatement, TreeNode node)
+        public ForeachStatementWrapper(Build.ForeachStatement __foreachstatement, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__foreachstatement == null) { throw new ArgumentNullException("__foreachstatement"); }
             _foreachstatement = __foreachstatement;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public ForeachStatementWrapper()
         {
@@ -156,7 +156,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Statement, ForeachStatementWrapper.BlockDummyType> _blockRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _variableNode = GetNewTreeNode("Variable");
             _variableRepWrapper = new PropertyRepWrapper<LocalVar, ForeachStatementWrapper.VariableDummyType>(this);

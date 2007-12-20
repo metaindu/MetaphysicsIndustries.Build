@@ -123,6 +123,8 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (tt == typeof(MetaphysicsIndustries.Build.BitwiseNotExpression)) return NodeType.BitwiseNotExpression;
 			if (tt == typeof(MetaphysicsIndustries.Build.LogicalNotExpression)) return NodeType.LogicalNotExpression;
 			if (tt == typeof(MetaphysicsIndustries.Build.TypeOfExpression)) return NodeType.TypeOfExpression;
+			if (tt == typeof(MetaphysicsIndustries.Build.IncrementExpression)) return NodeType.IncrementExpression;
+			if (tt == typeof(MetaphysicsIndustries.Build.DecrementExpression)) return NodeType.DecrementExpression;
 			if (tt == typeof(ClassWrapper)) return NodeType.Class;
 			if (tt == typeof(ConstructorWrapper)) return NodeType.Constructor;
 			if (tt == typeof(DestructorWrapper)) return NodeType.Destructor;
@@ -197,6 +199,8 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (tt == typeof(BitwiseNotExpressionWrapper)) return NodeType.BitwiseNotExpression;
 			if (tt == typeof(LogicalNotExpressionWrapper)) return NodeType.LogicalNotExpression;
 			if (tt == typeof(TypeOfExpressionWrapper)) return NodeType.TypeOfExpression;
+			if (tt == typeof(IncrementExpressionWrapper)) return NodeType.IncrementExpression;
+			if (tt == typeof(DecrementExpressionWrapper)) return NodeType.DecrementExpression;
 
             Debug.Fail("Unknown NodeType");
             return NodeType.Unknown;

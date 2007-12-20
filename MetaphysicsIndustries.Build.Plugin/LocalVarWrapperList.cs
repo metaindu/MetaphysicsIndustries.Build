@@ -8,8 +8,8 @@ namespace MetaphysicsIndustries.Build.Plugin
     [System.ComponentModel.Editor(typeof(System.ComponentModel.Design.CollectionEditor), typeof(System.Drawing.Design.UITypeEditor))]
     public partial class LocalVarWrapperList : IList<LocalVarWrapper>, System.Collections.IList
     {
-        protected IList<LocalVarWrapper> _list;
-        protected ICollection<LocalVar> _parent;
+        private IList<LocalVarWrapper> _list;
+        private ICollection<LocalVar> _parent;
         public LocalVarWrapperList()
         {
             _list = new List<LocalVarWrapper>();
@@ -21,7 +21,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             _parent = parent;
             foreach (LocalVar p in parent)
             {
-                _list.Add(new LocalVarWrapper(p, null));
+                _list.Add(new LocalVarWrapper(p, null, null));
             }
         }
 

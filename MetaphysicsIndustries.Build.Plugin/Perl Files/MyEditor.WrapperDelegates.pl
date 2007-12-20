@@ -92,7 +92,7 @@ for $t (@a)
   $out .= "            $membername = _$membername;\n";
   $out .= "        }\n";
   $out .= "\n";
-  $out .= "        protected System.Windows.Forms.TreeNode _node;\n";
+  $out .= "        private System.Windows.Forms.TreeNode _node;\n";
   $out .= "        public System.Windows.Forms.TreeNode Node\n";
   $out .= "        {\n";
   $out .= "            get { return _node; }\n";

@@ -26,7 +26,7 @@ namespace MetaphysicsIndustries.Build
             return null;
         }
 
-        public Byte[] GetToken(String str)
+        public Byte[] GetToken(string str)
         {
             return null;
         }

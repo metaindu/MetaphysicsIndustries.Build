@@ -30,13 +30,17 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="MetaphysicsIndustries.Collections, Version=1.0.2735.43103, Culture=neutral, PublicKeyToken=31ed9843e1f1bd54, processorArchitecture=MSIL">
+    <Reference Include="Crystalline, Version=1.0.2870.30675, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\MetaphysicsIndustries.Collections\bin\Debug\MetaphysicsIndustries.Collections.dll</HintPath>
+      <HintPath>..\Publish\Assembly\Debug\Crystalline.dll</HintPath>
     </Reference>
-    <Reference Include="MetaphysicsIndustries.Serialization, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="MetaphysicsIndustries.Collections, Version=1.0.2870.30492, Culture=neutral, PublicKeyToken=31ed9843e1f1bd54, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\MetaphysicsIndustries.Serialization\bin\Debug\MetaphysicsIndustries.Serialization.dll</HintPath>
+      <HintPath>..\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="MetaphysicsIndustries.Serialization, Version=1.0.2870.30615, Culture=neutral, PublicKeyToken=45a32f4a522fe87c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Publish\Assembly\Debug\MetaphysicsIndustries.Serialization.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -86,6 +90,8 @@
     <Compile Include="BranchOnNotEqualUnsignedIlStatement.cs" />
     <Compile Include="BranchOnTrueIlStatement.cs" />
     <Compile Include="BreakIlStatement.cs" />
+    <Compile Include="BreakStatement.cs" />
+    <Compile Include="BreakStatement.NotGenerated.cs" />
     <Compile Include="CallMethodIlStatement.cs" />
     <Compile Include="CallMethodIndirectIlStatement.cs" />
     <Compile Include="CallVirtualIlStatement.cs" />
@@ -96,7 +102,11 @@
     <Compile Include="CilRenderingManager.cs" />
     <Compile Include="Class.cs" />
     <Compile Include="ClassAutomatorChildrenCollection.cs" />
+    <Compile Include="ContinueStatement.cs" />
+    <Compile Include="ContinueStatement.NotGenerated.cs" />
     <Compile Include="CSharpVerifier.cs" />
+    <Compile Include="DecrementExpression.cs" />
+    <Compile Include="IncrementExpression.cs" />
     <Compile Include="IProjectElement.cs" />
     <Compile Include="IExpressionContainer.cs" />
     <Compile Include="IlStatement.NotGenerated.cs" />
@@ -389,5 +399,6 @@
   <PropertyGroup>
     <PreBuildEvent>cd ../..
 "C:\Program Files\Perl\bin\perl.exe" -W "autogen.pl"</PreBuildEvent>
+    <PostBuildEvent>perl -W "C:\Metaphysics Industries\Projects\Publish\publish.pl" $(ConfigurationName) "$(TargetPath)"</PostBuildEvent>
   </PropertyGroup>
 </Project>

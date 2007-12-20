@@ -42,6 +42,12 @@ for $b (@a)
 {
   next if $b =~ /^\s*$/ or $b =~ /^\s*\#/;
   
+  my $flags = '';
+  $b =~ s/^(\w+)\?//;
+  $flags = $1 || '';
+  
+  #next if ($flags =~ /h/);
+  
   $out .= "\t\t$b,\n";
 }
 $out .= "\n";

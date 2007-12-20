@@ -101,7 +101,7 @@ namespace MetaphysicsIndustries.Build
             return GetEnumerator();
 		}
 
-		protected  Namespace      _parent;
-        protected Set<Build.Type> _set;
+        private Namespace _parent;
+        private Set<Build.Type> _set;
 	}
 }

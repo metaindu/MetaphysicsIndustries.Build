@@ -93,6 +93,11 @@ namespace MetaphysicsIndustries.Build
 			}
 			set
 			{
+                if (value != null && _parentProject != null)
+                {
+                    throw new InvalidOperationException("The global namespace can't be added to any other namespace.");
+                }
+
 				if (_parentNamespace != value)
 				{
 					if (_parentNamespace != null)

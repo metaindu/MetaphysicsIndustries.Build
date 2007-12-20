@@ -4,6 +4,7 @@ using System.Text;
 using System.Reflection;
 using MetaphysicsIndustries.Serialization;
 using System.Diagnostics;
+using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {

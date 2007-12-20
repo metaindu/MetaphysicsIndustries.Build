@@ -22,23 +22,23 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public class StatementWrapper
     {
-        protected Build.Statement _statement;
+        private Build.Statement _statement;
         [BrowsableAttribute(false)]
         public Build.Statement Statement
         {
             get { return _statement; }
         }
-        public StatementWrapper(Build.Statement __statement)
+        public StatementWrapper(Build.Statement statement)
         {
-            if (__statement == null) { throw new ArgumentNullException("__statement"); }
-            _statement = __statement;
+            if (statement == null) { throw new ArgumentNullException("statement"); }
+            _statement = statement;
         }
         public StatementWrapper()
         {
             //_statement = new Build.Statement();
         }
 
-        protected System.Windows.Forms.TreeNode _node;
+        private System.Windows.Forms.TreeNode _node;
         [BrowsableAttribute(false)]
         public System.Windows.Forms.TreeNode Node
         {

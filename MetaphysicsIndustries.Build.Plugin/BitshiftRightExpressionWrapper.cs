@@ -3,7 +3,7 @@
  *                                                                           *
  *  BitshiftRightExpressionWrapper.cs                                        *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -27,7 +27,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, BitshiftRightExpressionWrapper.LeftOperandDummyType>,
         IPropertyRep<Expression, BitshiftRightExpressionWrapper.RightOperandDummyType>
     {
-        protected Build.BitshiftRightExpression _bitshiftrightexpression;
+        private Build.BitshiftRightExpression _bitshiftrightexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -38,12 +38,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _bitshiftrightexpression; }
         }
-        public BitshiftRightExpressionWrapper(Build.BitshiftRightExpression __bitshiftrightexpression, TreeNode node)
+        public BitshiftRightExpressionWrapper(Build.BitshiftRightExpression __bitshiftrightexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__bitshiftrightexpression == null) { throw new ArgumentNullException("__bitshiftrightexpression"); }
             _bitshiftrightexpression = __bitshiftrightexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public BitshiftRightExpressionWrapper()
         {
@@ -121,7 +121,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, BitshiftRightExpressionWrapper.RightOperandDummyType> _rightOperandRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _leftOperandNode = GetNewTreeNode("LeftOperand");
             _leftOperandRepWrapper = new PropertyRepWrapper<Expression, BitshiftRightExpressionWrapper.LeftOperandDummyType>(this);

@@ -3,7 +3,7 @@
  *                                                                           *
  *  TypeOfExpressionWrapper.cs                                               *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     public partial class TypeOfExpressionWrapper : ObjectWrapper,
         IPropertyRep<Expression, TypeOfExpressionWrapper.OperandDummyType>
     {
-        protected Build.TypeOfExpression _typeofexpression;
+        private Build.TypeOfExpression _typeofexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -36,12 +36,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _typeofexpression; }
         }
-        public TypeOfExpressionWrapper(Build.TypeOfExpression __typeofexpression, TreeNode node)
+        public TypeOfExpressionWrapper(Build.TypeOfExpression __typeofexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__typeofexpression == null) { throw new ArgumentNullException("__typeofexpression"); }
             _typeofexpression = __typeofexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public TypeOfExpressionWrapper()
         {
@@ -84,7 +84,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, TypeOfExpressionWrapper.OperandDummyType> _operandRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _operandNode = GetNewTreeNode("Operand");
             _operandRepWrapper = new PropertyRepWrapper<Expression, TypeOfExpressionWrapper.OperandDummyType>(this);

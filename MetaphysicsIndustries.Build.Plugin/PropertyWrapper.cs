@@ -3,7 +3,7 @@
  *                                                                           *
  *  PropertyWrapper.cs                                                       *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class PropertyWrapper : ObjectWrapper
     {
-        protected Build.Property _property;
+        private Build.Property _property;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -35,12 +35,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _property; }
         }
-        public PropertyWrapper(Build.Property __property, TreeNode node)
+        public PropertyWrapper(Build.Property __property, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__property == null) { throw new ArgumentNullException("__property"); }
             _property = __property;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public PropertyWrapper()
         {
@@ -92,7 +92,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler IsVirtualChanged;
 
-        protected PropertyAccessor _getaccessorcache;
+        private PropertyAccessor _getaccessorcache;
         protected PropertyAccessor GetAccessorCache
         {
             get
@@ -126,7 +126,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler AccessibilityChanged;
 
-        protected Build.Type _propertytype;
+        private Build.Type _propertytype;
         public virtual Build.Type PropertyType
         {
             get
@@ -165,7 +165,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler PropertyTypeChanged;
 
-        protected PropertyAccessor _setaccessorcache;
+        private PropertyAccessor _setaccessorcache;
         protected PropertyAccessor SetAccessorCache
         {
             get

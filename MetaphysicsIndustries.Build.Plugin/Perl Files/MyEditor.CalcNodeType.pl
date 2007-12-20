@@ -79,11 +79,24 @@ for $b (@a)
 {
   next if $b =~ /^\s*$/ or $b =~ /^\s*\#/;
   
+  my $flags = '';
+  $b =~ s/^(\w+)\?//;
+  $flags = $1 || '';
+  
+  next if ($flags =~ /h/);
+  
   $out .= "\t\t\tif (tt == typeof(MetaphysicsIndustries.Build.$b)) return NodeType.$b;\n";
 }
 for $b (@w)
 {
   next if $b =~ /^\s*$/ or $b =~ /^\s*\#/;
+  
+  my $flags = '';
+  $b =~ s/^(\w+)\?//;
+  $flags = $1 || '';
+  
+  next if ($flags =~ /h/);
+  
   my $c = $b;
   $c =~ s/\`.*//g;
   #$c =~ s/^\?+//;

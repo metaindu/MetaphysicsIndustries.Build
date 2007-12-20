@@ -3,7 +3,7 @@
  *                                                                           *
  *  Verifier.Generated.cs                                                    *
  *  1 September 2007                                                         *
- *  Date Generated: 19 October 2007                                          *
+ *  Date Generated: 17 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -28,7 +28,9 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void VerifyStatement(Statement statement, VerificationReport report)
 		{
-			if (statement is ExpressionStatement){VerifyExpressionStatement(statement as ExpressionStatement, report);
+			if (statement is BreakStatement){VerifyBreakStatement(statement as BreakStatement, report);
+			}else if (statement is ContinueStatement){VerifyContinueStatement(statement as ContinueStatement, report);
+			}else if (statement is ExpressionStatement){VerifyExpressionStatement(statement as ExpressionStatement, report);
 			}else if (statement is ForStatement){VerifyForStatement(statement as ForStatement, report);
 			}else if (statement is ForeachStatement){VerifyForeachStatement(statement as ForeachStatement, report);
 			}else if (statement is IfStatement){VerifyIfStatement(statement as IfStatement, report);
@@ -112,6 +114,14 @@ namespace MetaphysicsIndustries.Build
 		}
 
 		public virtual void VerifyReturnStatement(ReturnStatement returnStatement, VerificationReport report)
+		{
+		}
+
+		public virtual void VerifyBreakStatement(BreakStatement breakStatement, VerificationReport report)
+		{
+		}
+
+		public virtual void VerifyContinueStatement(ContinueStatement continueStatement, VerificationReport report)
 		{
 		}
 
@@ -415,6 +425,8 @@ namespace MetaphysicsIndustries.Build
 			}else{;
 			report.Add(new VerificationReportEntry("UnaryOperationExpression lacks an Operand", unaryOperationExpression));
 			}if (unaryOperationExpression is BitwiseNotExpression){VerifyBitwiseNotExpression(unaryOperationExpression as BitwiseNotExpression, report);
+			}else if (unaryOperationExpression is DecrementExpression){VerifyDecrementExpression(unaryOperationExpression as DecrementExpression, report);
+			}else if (unaryOperationExpression is IncrementExpression){VerifyIncrementExpression(unaryOperationExpression as IncrementExpression, report);
 			}else if (unaryOperationExpression is LogicalNotExpression){VerifyLogicalNotExpression(unaryOperationExpression as LogicalNotExpression, report);
 			}else if (unaryOperationExpression is TypeOfExpression){VerifyTypeOfExpression(unaryOperationExpression as TypeOfExpression, report);
 			}else{throw new InvalidOperationException("Unknown kind of UnaryOperationExpression: " + unaryOperationExpression.ToString());
@@ -422,6 +434,14 @@ namespace MetaphysicsIndustries.Build
 		}
 
 		public virtual void VerifyNullExpression(NullExpression nullExpression, VerificationReport report)
+		{
+		}
+
+		public virtual void VerifyIncrementExpression(IncrementExpression incrementExpression, VerificationReport report)
+		{
+		}
+
+		public virtual void VerifyDecrementExpression(DecrementExpression decrementExpression, VerificationReport report)
 		{
 		}
 

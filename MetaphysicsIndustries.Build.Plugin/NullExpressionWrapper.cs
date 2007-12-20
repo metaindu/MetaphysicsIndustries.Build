@@ -3,7 +3,7 @@
  *                                                                           *
  *  NullExpressionWrapper.cs                                                 *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class NullExpressionWrapper : ObjectWrapper
     {
-        protected Build.NullExpression _nullexpression;
+        private Build.NullExpression _nullexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -35,12 +35,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _nullexpression; }
         }
-        public NullExpressionWrapper(Build.NullExpression __nullexpression, TreeNode node)
+        public NullExpressionWrapper(Build.NullExpression __nullexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__nullexpression == null) { throw new ArgumentNullException("__nullexpression"); }
             _nullexpression = __nullexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public NullExpressionWrapper()
         {

@@ -3,7 +3,7 @@
  *                                                                           *
  *  StatementListWrapper.cs                                                  *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class StatementListWrapper : ObjectWrapper
     {
-        protected Build.StatementList _statementlist;
+        private Build.StatementList _statementlist;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -35,12 +35,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _statementlist; }
         }
-        public StatementListWrapper(Build.StatementList __statementlist, TreeNode node)
+        public StatementListWrapper(Build.StatementList __statementlist, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__statementlist == null) { throw new ArgumentNullException("__statementlist"); }
             _statementlist = __statementlist;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public StatementListWrapper()
         {

@@ -167,6 +167,11 @@ for $b (@types)
   $out .= "\t\t\t\tnode.ImageIndex = NodeImageIndex[NodeType.${b}];\n";
   $out .= "\t\t\t\tnode.SelectedImageIndex = NodeImageIndex[NodeType.${b}];\n";
   $out .= "\t\t\t}\n";
+  $out .= "\t\t\telse\n";
+  $out .= "\t\t\t{\n";
+  $out .= "\t\t\t\tnode.ImageIndex = NodeImageIndex[NodeType.Unknown];\n";
+  $out .= "\t\t\t\tnode.SelectedImageIndex = NodeImageIndex[NodeType.Unknown];\n";
+  $out .= "\t\t\t}\n";
   
   if (($b eq 'Class' or $b eq 'Interface') and 0)
   {

@@ -3,7 +3,7 @@
  *                                                                           *
  *  UnaryOperationExpressionWrapper.cs                                       *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -26,7 +26,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     public partial class UnaryOperationExpressionWrapper : ObjectWrapper,
         IPropertyRep<Expression, UnaryOperationExpressionWrapper.OperandDummyType>
     {
-        protected Build.UnaryOperationExpression _unaryoperationexpression;
+        private Build.UnaryOperationExpression _unaryoperationexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -37,12 +37,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _unaryoperationexpression; }
         }
-        public UnaryOperationExpressionWrapper(Build.UnaryOperationExpression __unaryoperationexpression, TreeNode node)
+        public UnaryOperationExpressionWrapper(Build.UnaryOperationExpression __unaryoperationexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__unaryoperationexpression == null) { throw new ArgumentNullException("__unaryoperationexpression"); }
             _unaryoperationexpression = __unaryoperationexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public UnaryOperationExpressionWrapper()
         {
@@ -84,7 +84,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, UnaryOperationExpressionWrapper.OperandDummyType> _operandRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _operandNode = GetNewTreeNode("Operand");
             _operandRepWrapper = new PropertyRepWrapper<Expression, UnaryOperationExpressionWrapper.OperandDummyType>(this);

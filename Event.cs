@@ -356,14 +356,14 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		protected  bool                _isStatic;
-		protected  MemberAccessibility _accessibility;
-		protected  Type           _parentType;
-		protected  EventAccessor       _raiseAccessor;
-		protected  bool                _isVirtual;
-		protected  string              _name;
-		protected  EventAccessor       _removeAccessor;
-		protected  EventAccessor       _addAccessor;
-		protected  Build.Type          _eventType;
+        private bool _isStatic;
+        private MemberAccessibility _accessibility;
+        private Type _parentType;
+        private EventAccessor _raiseAccessor;
+        private bool _isVirtual;
+        private string _name;
+        private EventAccessor _removeAccessor;
+        private EventAccessor _addAccessor;
+        private Build.Type _eventType;
 	}
 }

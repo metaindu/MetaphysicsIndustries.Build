@@ -3,7 +3,7 @@
  *                                                                           *
  *  EventAccessorWrapper.cs                                                  *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class EventAccessorWrapper : ObjectWrapper
     {
-        protected Build.EventAccessor _eventaccessor;
+        private Build.EventAccessor _eventaccessor;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -35,12 +35,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _eventaccessor; }
         }
-        public EventAccessorWrapper(Build.EventAccessor __eventaccessor, TreeNode node)
+        public EventAccessorWrapper(Build.EventAccessor __eventaccessor, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__eventaccessor == null) { throw new ArgumentNullException("__eventaccessor"); }
             _eventaccessor = __eventaccessor;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public EventAccessorWrapper()
         {
@@ -143,7 +143,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
 
         [ReadOnlyAttribute(true)]
-        protected Build.Type _returntype;
+        private Build.Type _returntype;
         public virtual Build.Type ReturnType
         {
             get

@@ -26,17 +26,17 @@ namespace MetaphysicsIndustries.Build
 	{
 		public Project()
 		{
-			name = "Unnamed Project";
-			author = "Richard Sartor";
-			company = "Metaphysics Industries, Inc.";
-			globalnamespace = new Namespace();
-			globalnamespace.SetParentProject(this);
+			_name = "Unnamed Project";
+			_author = "Richard Sartor";
+			_company = "Metaphysics Industries, Inc.";
+			_globalNamespace = new Namespace();
+			_globalNamespace.SetParentProject(this);
 		}
 
 		public  void Dispose()
 		{
-			globalnamespace.Dispose();
-			globalnamespace = null;
+			_globalNamespace.Dispose();
+			_globalNamespace = null;
 		}
 
 		public virtual void Serialize(SerializationContext tw)
@@ -225,13 +225,13 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return globalnamespace;
+				return _globalNamespace;
 			}
 			set
 			{
 				if (GlobalNamespace != value)
 				{
-					globalnamespace = value;
+					_globalNamespace = value;
 				}
 			}
 		}
@@ -240,13 +240,13 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return name;
+				return _name;
 			}
 			set
 			{
-                if (name != value)
+                if (_name != value)
 				{
-                    name = value;
+                    _name = value;
 				}
 			}
 		}
@@ -255,13 +255,13 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return company;
+				return _company;
 			}
 			set
 			{
-                if (company != value)
+                if (_company != value)
 				{
-                    company = value;
+                    _company = value;
 				}
 			}
 		}
@@ -270,20 +270,20 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return author;
+				return _author;
 			}
 			set
 			{
-                if (author != value)
+                if (_author != value)
 				{
-                    author = value;
+                    _author = value;
 				}
 			}
 		}
 
-		protected  string    name;
-		protected  string    author;
-		protected  Namespace globalnamespace;
-		protected  string    company;
+        private string _name;
+        private string _author;
+        private Namespace _globalNamespace;
+        private string _company;
 	}
 }

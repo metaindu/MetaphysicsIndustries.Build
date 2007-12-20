@@ -3,7 +3,7 @@
  *                                                                           *
  *  EventAccessExpressionWrapper.cs                                          *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -26,7 +26,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, EventAccessExpressionWrapper.ValueDummyType>,
         IPropertyRep<Event, EventAccessExpressionWrapper.MemberEventDummyType>
     {
-        protected Build.EventAccessExpression _eventaccessexpression;
+        private Build.EventAccessExpression _eventaccessexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -37,12 +37,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _eventaccessexpression; }
         }
-        public EventAccessExpressionWrapper(Build.EventAccessExpression __eventaccessexpression, TreeNode node)
+        public EventAccessExpressionWrapper(Build.EventAccessExpression __eventaccessexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__eventaccessexpression == null) { throw new ArgumentNullException("__eventaccessexpression"); }
             _eventaccessexpression = __eventaccessexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
             Value = _eventaccessexpression.Value;
             MemberEvent = _eventaccessexpression.MemberEvent;
         }
@@ -133,7 +133,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _valueNode = GetNewTreeNode("Value");
             _valueRepWrapper = new PropertyRepWrapper<Expression, EventAccessExpressionWrapper.ValueDummyType>(this);

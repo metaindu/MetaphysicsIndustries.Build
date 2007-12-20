@@ -24,6 +24,9 @@ namespace MetaphysicsIndustries.Build.Plugin
 
             NodeImageIndex = new Dictionary<NodeType, int>();
 
+            il.Images.Add(NodeImages.DefaultImage);
+            NodeImageIndex[NodeType.Unknown] = il.Images.Count - 1;
+
             il.Images.Add(NodeImages.AutomatorImage);
             NodeImageIndex[NodeType.Automator] = il.Images.Count - 1;
             il.Images.Add(NodeImages.BaseClassInheritanceImage);
@@ -64,6 +67,8 @@ namespace MetaphysicsIndustries.Build.Plugin
             NodeImageIndex[NodeType.SourceFile] = il.Images.Count - 1;
             il.Images.Add(NodeImages.HeaderFileImage);
             NodeImageIndex[NodeType.HeaderFile] = il.Images.Count - 1;
+            il.Images.Add(NodeImages.PropertyRepresentativeImage);
+            NodeImageIndex[NodeType.ExtraNode] = il.Images.Count - 1;
 
 
             il.TransparentColor = Color.Magenta;

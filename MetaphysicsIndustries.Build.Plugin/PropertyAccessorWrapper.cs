@@ -3,7 +3,7 @@
  *                                                                           *
  *  PropertyAccessorWrapper.cs                                               *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class PropertyAccessorWrapper : ObjectWrapper
     {
-        protected Build.PropertyAccessor _propertyaccessor;
+        private Build.PropertyAccessor _propertyaccessor;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -35,12 +35,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _propertyaccessor; }
         }
-        public PropertyAccessorWrapper(Build.PropertyAccessor __propertyaccessor, TreeNode node)
+        public PropertyAccessorWrapper(Build.PropertyAccessor __propertyaccessor, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__propertyaccessor == null) { throw new ArgumentNullException("__propertyaccessor"); }
             _propertyaccessor = __propertyaccessor;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public PropertyAccessorWrapper()
         {
@@ -143,7 +143,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
 
         [ReadOnlyAttribute(true)]
-        protected Build.Type _returntype;
+        private Build.Type _returntype;
         public virtual Build.Type ReturnType
         {
             get

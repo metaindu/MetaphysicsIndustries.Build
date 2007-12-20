@@ -3,7 +3,7 @@
  *                                                                           *
  *  AdditionExpressionWrapper.cs                                             *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -26,7 +26,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, AdditionExpressionWrapper.LeftOperandDummyType>,
         IPropertyRep<Expression, AdditionExpressionWrapper.RightOperandDummyType>
     {
-        protected Build.AdditionExpression _additionexpression;
+        private Build.AdditionExpression _additionexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -37,12 +37,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _additionexpression; }
         }
-        public AdditionExpressionWrapper(Build.AdditionExpression __additionexpression, TreeNode node)
+        public AdditionExpressionWrapper(Build.AdditionExpression __additionexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__additionexpression == null) { throw new ArgumentNullException("__additionexpression"); }
             _additionexpression = __additionexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public AdditionExpressionWrapper()
         {
@@ -120,7 +120,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, AdditionExpressionWrapper.RightOperandDummyType> _rightOperandRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _leftOperandNode = GetNewTreeNode("LeftOperand");
             _leftOperandRepWrapper = new PropertyRepWrapper<Expression, AdditionExpressionWrapper.LeftOperandDummyType>(this);

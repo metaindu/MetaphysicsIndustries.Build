@@ -3,7 +3,7 @@
  *                                                                           *
  *  TernaryConditionalExpressionWrapper.cs                                   *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -28,7 +28,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, TernaryConditionalExpressionWrapper.TrueExpressionDummyType>,
         IPropertyRep<Expression, TernaryConditionalExpressionWrapper.FalseExpressionDummyType>
     {
-        protected Build.TernaryConditionalExpression _ternaryconditionalexpression;
+        private Build.TernaryConditionalExpression _ternaryconditionalexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -39,12 +39,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _ternaryconditionalexpression; }
         }
-        public TernaryConditionalExpressionWrapper(Build.TernaryConditionalExpression __ternaryconditionalexpression, TreeNode node)
+        public TernaryConditionalExpressionWrapper(Build.TernaryConditionalExpression __ternaryconditionalexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__ternaryconditionalexpression == null) { throw new ArgumentNullException("__ternaryconditionalexpression"); }
             _ternaryconditionalexpression = __ternaryconditionalexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public TernaryConditionalExpressionWrapper()
         {
@@ -157,7 +157,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, TernaryConditionalExpressionWrapper.FalseExpressionDummyType> _falseExpressionRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _conditionalNode = GetNewTreeNode("Conditional");
             _conditionalRepWrapper = new PropertyRepWrapper<Expression, TernaryConditionalExpressionWrapper.ConditionalDummyType>(this);

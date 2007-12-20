@@ -23,14 +23,14 @@ namespace MetaphysicsIndustries.Build
 	{
         public TypeFieldChildrenCollection(Type _type)
 		{
-			parent = _type;
-			set = new Set<Field>();
+			_parent = _type;
+			_set = new Set<Field>();
 		}
 
 		public  void Dispose()
 		{
 			this.Clear();
-			set = null;
+			_set = null;
 		}
 
 		public virtual void Add(Field field)
@@ -38,8 +38,8 @@ namespace MetaphysicsIndustries.Build
 			if (!this.Contains(field))
 			{
 				field.ParentType = null;
-				set.Add(field);
-				field.ParentType = parent;
+				_set.Add(field);
+				field.ParentType = _parent;
 			}
 		}
 
@@ -51,19 +51,19 @@ namespace MetaphysicsIndustries.Build
 			{
 				this.Remove(field);
 			}
-			set.Clear();
+			_set.Clear();
 		}
 
 		public virtual bool Contains(Field field)
 		{
-			return set.Contains(field);
+			return _set.Contains(field);
 		}
 
 		public virtual bool Remove(Field field)
 		{
 			bool	b;
-			b = set.Remove(field);
-			if (b && field.ParentType == parent)
+			b = _set.Remove(field);
+			if (b && field.ParentType == _parent)
 			{
 				field.ParentType = null;
 			}
@@ -72,19 +72,19 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void CopyTo(Field[] r, int i)
 		{
-			set.CopyTo(r, i);
+			_set.CopyTo(r, i);
 		}
 
 		public virtual IEnumerator<Field> GetEnumerator()
 		{
-			return set.GetEnumerator();
+			return _set.GetEnumerator();
 		}
 
 		public virtual bool IsReadOnly
 		{
 			get
 			{
-				return set.IsReadOnly;
+				return _set.IsReadOnly;
 			}
 		}
 
@@ -92,7 +92,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return set.Count;
+				return _set.Count;
 			}
 		}
 
@@ -101,7 +101,7 @@ namespace MetaphysicsIndustries.Build
             return GetEnumerator();
 		}
 
-		protected  Type      parent;
-		protected  Set<Field> set;
+        private Type _parent;
+        private Set<Field> _set;
 	}
 }

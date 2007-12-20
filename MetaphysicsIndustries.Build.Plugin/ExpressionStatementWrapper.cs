@@ -3,7 +3,7 @@
  *                                                                           *
  *  ExpressionStatementWrapper.cs                                            *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     public partial class ExpressionStatementWrapper : ObjectWrapper,
         IPropertyRep<Expression, ExpressionStatementWrapper.ExpressionDummyType>
     {
-        protected Build.ExpressionStatement _expressionstatement;
+        private Build.ExpressionStatement _expressionstatement;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -36,12 +36,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _expressionstatement; }
         }
-        public ExpressionStatementWrapper(Build.ExpressionStatement __expressionstatement, TreeNode node)
+        public ExpressionStatementWrapper(Build.ExpressionStatement __expressionstatement, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__expressionstatement == null) { throw new ArgumentNullException("__expressionstatement"); }
             _expressionstatement = __expressionstatement;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public ExpressionStatementWrapper()
         {
@@ -84,7 +84,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, ExpressionStatementWrapper.ExpressionDummyType> _expressionRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _expressionNode = GetNewTreeNode("Expression");
             _expressionRepWrapper = new PropertyRepWrapper<Expression, ExpressionStatementWrapper.ExpressionDummyType>(this);

@@ -3,7 +3,7 @@
  *                                                                           *
  *  LocalVarAccessExpressionWrapper.cs                                       *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -26,7 +26,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     public partial class LocalVarAccessExpressionWrapper : ObjectWrapper,
         IPropertyRep<LocalVar, LocalVarAccessExpressionWrapper.VariableDummyType>
     {
-        protected Build.LocalVarAccessExpression _localvaraccessexpression;
+        private Build.LocalVarAccessExpression _localvaraccessexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -37,12 +37,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _localvaraccessexpression; }
         }
-        public LocalVarAccessExpressionWrapper(Build.LocalVarAccessExpression __localvaraccessexpression, TreeNode node)
+        public LocalVarAccessExpressionWrapper(Build.LocalVarAccessExpression __localvaraccessexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__localvaraccessexpression == null) { throw new ArgumentNullException("__localvaraccessexpression"); }
             _localvaraccessexpression = __localvaraccessexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
             Variable = _localvaraccessexpression.Variable;
         }
         public LocalVarAccessExpressionWrapper()
@@ -97,7 +97,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _variableNode = GetNewTreeNode(GetVariableNodeText());
             _variableRepWrapper = new PropertyRepWrapper<LocalVar, LocalVarAccessExpressionWrapper.VariableDummyType>(this);

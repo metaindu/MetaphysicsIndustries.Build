@@ -102,7 +102,7 @@ namespace MetaphysicsIndustries.Build
             return GetEnumerator();
         }
 
-        protected ProjectElement _parent;
-        protected Set<ProjectElement> _set;
+        private ProjectElement _parent;
+        private Set<ProjectElement> _set;
     }
 }

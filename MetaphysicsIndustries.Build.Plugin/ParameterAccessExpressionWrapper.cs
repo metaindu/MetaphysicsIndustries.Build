@@ -3,7 +3,7 @@
  *                                                                           *
  *  ParameterAccessExpressionWrapper.cs                                      *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -26,7 +26,7 @@ namespace MetaphysicsIndustries.Build.Plugin
     public partial class ParameterAccessExpressionWrapper : ObjectWrapper,
         IPropertyRep<Parameter, ParameterAccessExpressionWrapper.ParamDummyType>
     {
-        protected Build.ParameterAccessExpression _parameteraccessexpression;
+        private Build.ParameterAccessExpression _parameteraccessexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -37,12 +37,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _parameteraccessexpression; }
         }
-        public ParameterAccessExpressionWrapper(Build.ParameterAccessExpression __parameteraccessexpression, TreeNode node)
+        public ParameterAccessExpressionWrapper(Build.ParameterAccessExpression __parameteraccessexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__parameteraccessexpression == null) { throw new ArgumentNullException("__parameteraccessexpression"); }
             _parameteraccessexpression = __parameteraccessexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
             Param = _parameteraccessexpression.Param;
         }
         public ParameterAccessExpressionWrapper()
@@ -97,7 +97,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _paramNode = GetNewTreeNode(GetParamNodeText());
             _paramRepWrapper = new PropertyRepWrapper<Parameter, ParameterAccessExpressionWrapper.ParamDummyType>(this);

@@ -27,7 +27,7 @@ namespace MetaphysicsIndustries.Build
 			
 		}
 
-        public object RenderProject(Project project)
+        public virtual object RenderProject(Project project)
         {
             Dictionary<Type, string> files = new Dictionary<Type,string>();
 
@@ -43,7 +43,7 @@ namespace MetaphysicsIndustries.Build
             return files;
         }
 
-        public string RenderType(Type type)
+        public virtual string RenderType(Type type)
         {
             StringBuilder sb = new StringBuilder();
 
@@ -87,7 +87,7 @@ namespace MetaphysicsIndustries.Build
             return sb.ToString();
         }
 
-        private string RenderTypeCommon(Type type, string kind, bool renderBaseClass, bool renderFields)
+        protected virtual string RenderTypeCommon(Type type, string kind, bool renderBaseClass, bool renderFields)
         {
             StringBuilder sb = new StringBuilder();
 
@@ -181,12 +181,12 @@ namespace MetaphysicsIndustries.Build
             return sb.ToString();
         }
 
-        private object RenderInterface(Interface ii)
+        public virtual object RenderInterface(Interface ii)
         {
             return RenderTypeCommon(ii, "interface", false, false);
         }
 
-        private string RenderVisibility(TypeVisibility typeVisibility)
+        public virtual string RenderVisibility(TypeVisibility typeVisibility)
         {
             if (typeVisibility == TypeVisibility.Public)
             {
@@ -198,17 +198,17 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        private object RenderValueType(ValueType valueType)
+        public virtual object RenderValueType(ValueType valueType)
         {
             return RenderTypeCommon(valueType, "struct", true, true);
         }
 
-        private object RenderClass(Class cc)
+        public virtual object RenderClass(Class cc)
         {
             return RenderTypeCommon(cc, "class", true, true);
         }
 
-        private void RenderField(Field field, StringBuilder sb)
+        public virtual void RenderField(Field field, StringBuilder sb)
         {
             sb.Append("\t\t");
             sb.Append(RenderAccessibility(field.Accessibility));
@@ -224,7 +224,7 @@ namespace MetaphysicsIndustries.Build
             sb.AppendLine(";");
         }
 
-        private string RenderAccessibility(MemberAccessibility memberAccessibility)
+        public virtual string RenderAccessibility(MemberAccessibility memberAccessibility)
         {
             switch (memberAccessibility)
             {
@@ -238,7 +238,7 @@ namespace MetaphysicsIndustries.Build
             return "private";
         }
 
-        private void RenderEvent(Event ev, StringBuilder sb)
+        public virtual void RenderEvent(Event ev, StringBuilder sb)
         {
             sb.Append("\t\t");
             sb.Append(RenderAccessibility(ev.Accessibility));
@@ -284,7 +284,7 @@ namespace MetaphysicsIndustries.Build
 
         }
 
-        private void RenderEventAccessor(EventAccessor eventAccessor, StringBuilder sb)
+        public virtual void RenderEventAccessor(EventAccessor eventAccessor, StringBuilder sb)
         {
             sb.Append("\t\t\t");
             if (eventAccessor.AccessorType == EventAccessorType.Add)
@@ -312,7 +312,7 @@ namespace MetaphysicsIndustries.Build
             sb.AppendLine("}");
         }
 
-        private void RenderProperty(Property prop, StringBuilder sb)
+        public virtual void RenderProperty(Property prop, StringBuilder sb)
         {
             sb.Append("\t\t");
 
@@ -357,7 +357,7 @@ namespace MetaphysicsIndustries.Build
 
         }
 
-        private void RenderPropertyAccessor(PropertyAccessor propertyAccessor, StringBuilder sb)
+        public virtual void RenderPropertyAccessor(PropertyAccessor propertyAccessor, StringBuilder sb)
         {
             sb.Append("\t\t\t");
             if (propertyAccessor.AccessorType == PropertyAccessorType.Get)
@@ -389,9 +389,17 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        private void RenderMethod(Method method, StringBuilder sb)
+        public void RenderMethod(Method method, StringBuilder sb)
         {
-            sb.Append("\t\t");
+            RenderMethod(method, sb, "\t\t");
+        }
+
+        public virtual void RenderMethod(Method method, StringBuilder sb, string indent)
+        {
+            if (indent == null) { indent = string.Empty; }
+            string indent2 = indent + "\t";
+
+            sb.Append(indent);
 
             if (!(method.ParentType is Interface))
             {
@@ -438,13 +446,17 @@ namespace MetaphysicsIndustries.Build
             else
             {
                 sb.AppendLine();
-                sb.AppendLine("\t\t{");
+                sb.Append(indent);
+                sb.AppendLine("{");
 
                 foreach (LocalVar localVar in method.LocalVars)
                 {
-                    sb.Append("\t\t\t");
-                    sb.Append(RenderLocalVar(localVar));
-                    sb.AppendLine(";");
+                    if (localVar.GenerateDeclaration)
+                    {
+                        sb.Append(indent2);
+                        sb.Append(RenderLocalVar(localVar));
+                        sb.AppendLine(";");
+                    }
                 }
 
                 if (method.LocalVars.Count > 0)
@@ -454,14 +466,15 @@ namespace MetaphysicsIndustries.Build
 
                 foreach (Statement statement in method.Statements)
                 {
-                    RenderStatement(method, statement, sb, "\t\t\t");
+                    RenderStatement(method, statement, sb, indent2);
                 }
 
-                sb.AppendLine("\t\t}");
+                sb.Append(indent);
+                sb.AppendLine("}");
             }
         }
 
-        private void RenderTypeReference(Type type, Namespace parentNamespace, StringBuilder sb)
+        public virtual void RenderTypeReference(Type type, Namespace parentNamespace, StringBuilder sb)
         {
             bool keyword = false;
 
@@ -552,7 +565,7 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        private void RenderStatement(Method method, Statement statement, StringBuilder sb, string indent)
+        public virtual void RenderStatement(Method method, Statement statement, StringBuilder sb, string indent)
         {
             if (statement is ExpressionStatement)
             {
@@ -586,13 +599,35 @@ namespace MetaphysicsIndustries.Build
             {
                 RenderReturnStatement(method, statement as ReturnStatement, sb, indent);
             }
+            else if (statement is BreakStatement)
+            {
+                RenderBreakStatement(method, statement as BreakStatement, sb, indent);
+            }
+            else if (statement is ContinueStatement)
+            {
+                RenderContinueStatement(method, statement as ContinueStatement, sb, indent);
+            }
             else
             {
                 throw new InvalidOperationException("Unknown kind of statement: " + statement.ToString());
             }
         }
 
-        private void RenderReturnStatement(Method method, ReturnStatement returnStatement, StringBuilder sb, string indent)
+        private void RenderContinueStatement(Method method, ContinueStatement continueStatement, StringBuilder sb, string indent)
+        {
+            sb.Append(indent);
+            sb.Append("continue;");
+            sb.AppendLine();
+        }
+
+        private void RenderBreakStatement(Method method, BreakStatement breakStatement, StringBuilder sb, string indent)
+        {
+            sb.Append(indent);
+            sb.Append("break;");
+            sb.AppendLine();
+        }
+
+        public virtual void RenderReturnStatement(Method method, ReturnStatement returnStatement, StringBuilder sb, string indent)
         {
             sb.Append(indent);
             sb.Append("return");
@@ -604,26 +639,32 @@ namespace MetaphysicsIndustries.Build
             sb.AppendLine(";");
         }
 
-        private void RenderNopStatement(Method method, NopStatement nopStatement, StringBuilder sb, string indent)
+        public virtual void RenderNopStatement(Method method, NopStatement nopStatement, StringBuilder sb, string indent)
         {
         }
 
-        private void RenderStatementList(Method method, StatementList statementList, StringBuilder sb, string indent)
+        public virtual void RenderStatementList(Method method, StatementList statementList, StringBuilder sb, string indent)
         {
-            sb.Append(indent);
-            sb.AppendLine("{");
+            //if (statementList.Statements.Count > 1)
+            //{
+            //    sb.Append(indent);
+            //    sb.AppendLine("{");
+            //}
 
-            string indent2 = indent + "\t";
+            string indent2 = indent;// +"\t";
             foreach (Statement st in statementList.Statements)
             {
                 RenderStatement(method, st, sb, indent2);
             }
 
-            sb.Append(indent);
-            sb.AppendLine("}");
+            //if (statementList.Statements.Count > 1)
+            //{
+            //    sb.Append(indent);
+            //    sb.AppendLine("}");
+            //}
         }
 
-        private void RenderWhileStatement(Method method, WhileStatement whileStatement, StringBuilder sb, string indent)
+        public virtual void RenderWhileStatement(Method method, WhileStatement whileStatement, StringBuilder sb, string indent)
         {
             if (whileStatement is DoWhileStatement)
             {
@@ -652,12 +693,12 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        private void RenderIfStatement(Method method, IfStatement ifStatement, StringBuilder sb, string indent)
+        public virtual void RenderIfStatement(Method method, IfStatement ifStatement, StringBuilder sb, string indent)
         {
             RenderIfStatement(method, ifStatement, sb, indent, true);
         }
 
-        private void RenderIfStatement(Method method, IfStatement ifStatement, StringBuilder sb, string indent, bool initialIndent)
+        public virtual void RenderIfStatement(Method method, IfStatement ifStatement, StringBuilder sb, string indent, bool initialIndent)
         {
             if (initialIndent)
             {
@@ -701,7 +742,7 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        private void RenderForStatement(Method method, ForStatement forStatement, StringBuilder sb, string indent)
+        public virtual void RenderForStatement(Method method, ForStatement forStatement, StringBuilder sb, string indent)
         {
             sb.Append(indent);
             sb.Append("for (");
@@ -730,13 +771,13 @@ namespace MetaphysicsIndustries.Build
             sb.AppendLine("}");
         }
 
-        private void RenderForeachStatement(Method method, ForeachStatement foreachStatement, StringBuilder sb, string indent)
+        public virtual void RenderForeachStatement(Method method, ForeachStatement foreachStatement, StringBuilder sb, string indent)
         {
             sb.Append(indent);
             sb.Append("foreach (");
-            sb.Append(RenderLocalVar(foreachStatement.Variable));
-            sb.Append(" ");
-            sb.Append(foreachStatement.Variable.Name);
+            sb.Append(RenderVariable(foreachStatement.Variable));
+            //sb.Append(" ");
+            //sb.Append(foreachStatement.Variable.Name);
             sb.Append(" in ");
             RenderExpression(foreachStatement.Collection, sb);
             sb.AppendLine(")");
@@ -750,7 +791,7 @@ namespace MetaphysicsIndustries.Build
             sb.AppendLine("}");
         }
 
-        private string RenderVariable(Variable variable)
+        public virtual string RenderVariable(Variable variable)
         {
             StringBuilder sb = new StringBuilder();
 
@@ -761,19 +802,19 @@ namespace MetaphysicsIndustries.Build
 
             return sb.ToString();
         }
-        private string RenderLocalVar(LocalVar localVar)
+        public virtual string RenderLocalVar(LocalVar localVar)
         {
             return RenderVariable(localVar);
         }
 
-        private void RenderExpressionStatement(ExpressionStatement expressionStatement, StringBuilder sb, string indent)
+        public virtual void RenderExpressionStatement(ExpressionStatement expressionStatement, StringBuilder sb, string indent)
         {
             sb.Append(indent);
             RenderExpression(expressionStatement.Expression, sb);
             sb.AppendLine(";");
         }
 
-        private void RenderDoWhileStatement(Method method, DoWhileStatement doWhileStatement, StringBuilder sb, string indent)
+        public virtual void RenderDoWhileStatement(Method method, DoWhileStatement doWhileStatement, StringBuilder sb, string indent)
         {
             sb.Append(indent);
             sb.AppendLine("do");
@@ -802,7 +843,7 @@ namespace MetaphysicsIndustries.Build
             sb.AppendLine(");");
         }
 
-        private void RenderExpression(Expression expression, StringBuilder sb)
+        public virtual void RenderExpression(Expression expression, StringBuilder sb)
         {
             int prec = GetExpressionPrecedence(expression);
             int prec2;
@@ -1054,7 +1095,7 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        private string RenderStringLiteral(StringLiteralExpression stringLiteralExpression)
+        public virtual string RenderStringLiteral(StringLiteralExpression stringLiteralExpression)
         {
             string ret = stringLiteralExpression.Value;
             ret = ret.Replace("\"", "\\\"");
@@ -1065,19 +1106,19 @@ namespace MetaphysicsIndustries.Build
             return ret;
         }
 
-        private string RenderParameter(Parameter param)
+        public virtual string RenderParameter(Parameter param)
         {
             return RenderVariable(param);
         }
 
-        private Set<Type> GatherTypes(Namespace ns)
+        protected virtual Set<Type> GatherTypes(Namespace ns)
         {
             Set<Type> types = new Set<Type>();
             GatherTypes(ns, types);
             return types;
         }
 
-        private void GatherTypes(Namespace ns, Set<Type> types)
+        protected virtual void GatherTypes(Namespace ns, Set<Type> types)
         {
             foreach (Type type in ns.Types)
             {
@@ -1089,7 +1130,7 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        private int GetExpressionPrecedence(Expression expression)
+        protected virtual int GetExpressionPrecedence(Expression expression)
         {
             if (expression == null) { throw new ArgumentNullException("expression"); }
 
@@ -1113,7 +1154,9 @@ namespace MetaphysicsIndustries.Build
                 expression is EventAccessExpression ||
                 expression is FieldAccessExpression ||
                 expression is ArrayElementAccessExpression ||
-                expression is TypeOfExpression)
+                expression is TypeOfExpression ||
+                expression is IncrementExpression ||
+                expression is DecrementExpression)
             {
                 return 1500;
             }

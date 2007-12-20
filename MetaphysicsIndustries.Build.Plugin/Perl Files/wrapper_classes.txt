@@ -10,6 +10,7 @@
 #	E - property is represented by an extra node in the tree
 #	w - init properties to wrappee
 #	T - Custom text for extra node
+#   N - set the extra node's image index
 #
 #	note: a bool property with a name that starts with "Has" is magical
 #	note: a property of type System.Type or Build.Type is magical
@@ -104,7 +105,7 @@ DoubleLiteralExpression`double`Value
 w?EventAccessExpression`Expression`E?Value`Event`ET?MemberEvent
 w?FieldAccessExpression`Expression`E?Value`Field`ET?MemberField
 IntegerLiteralExpression`long`Value
-w?MethodCallExpression`Expression`E?Value`Method`ET?MemberMethod
+w?MethodCallExpression`Expression`EN?Value`Method`ETN?MemberMethod
 w?LocalVarAccessExpression`LocalVar`ET?Variable
 w?ParameterAccessExpression`Parameter`ET?Param
 w?PropertyAccessExpression`Expression`E?Value`Property`ET?MemberProperty
@@ -148,3 +149,5 @@ SubtractionExpression`Expression`E?LeftOperand`Expression`E?RightOperand
 BitwiseNotExpression`Expression`E?Operand
 LogicalNotExpression`Expression`E?Operand
 TypeOfExpression`Expression`E?Operand
+IncrementExpression`Expression`E?Operand
+DecrementExpression`Expression`E?Operand

@@ -8,8 +8,8 @@ namespace MetaphysicsIndustries.Build.Plugin
     [System.ComponentModel.Editor(typeof(System.ComponentModel.Design.CollectionEditor), typeof(System.Drawing.Design.UITypeEditor))]
     public partial class ParameterWrapperList : IList<ParameterWrapper>, System.Collections.IList
     {
-        protected IList<ParameterWrapper> _list;
-        protected IList<Parameter> _parent;
+        private IList<ParameterWrapper> _list;
+        private IList<Parameter> _parent;
         public ParameterWrapperList()
         {
             _list = new List<ParameterWrapper>();
@@ -21,7 +21,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             _parent = __list;
             foreach (Parameter p in __list)
             {
-                _list.Add(new ParameterWrapper(p, null));
+                _list.Add(new ParameterWrapper(p, null, null));
             }
         }
 

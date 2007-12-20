@@ -232,7 +232,7 @@ namespace MetaphysicsIndustries.Build
                     TypeFieldChildrenCollection fields = new TypeFieldChildrenCollection(this);
                     base.Fields = fields;
 
-                    FieldInfo[] fieldInfos = InternalType.GetFields();
+                    FieldInfo[] fieldInfos = InternalType.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
                     foreach (FieldInfo fi in fieldInfos)
                     {
                         SystemField field = SystemField.GetSystemField(InternalType, fi);

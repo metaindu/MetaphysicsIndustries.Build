@@ -3,7 +3,7 @@
  *                                                                           *
  *  IfStatementWrapper.cs                                                    *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -27,7 +27,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Statement, IfStatementWrapper.BlockDummyType>,
         IPropertyRep<Statement, IfStatementWrapper.ElseBlockDummyType>
     {
-        protected Build.IfStatement _ifstatement;
+        private Build.IfStatement _ifstatement;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -38,12 +38,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _ifstatement; }
         }
-        public IfStatementWrapper(Build.IfStatement __ifstatement, TreeNode node)
+        public IfStatementWrapper(Build.IfStatement __ifstatement, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__ifstatement == null) { throw new ArgumentNullException("__ifstatement"); }
             _ifstatement = __ifstatement;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public IfStatementWrapper()
         {
@@ -156,7 +156,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Statement, IfStatementWrapper.ElseBlockDummyType> _elseBlockRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _conditionNode = GetNewTreeNode("Condition");
             _conditionRepWrapper = new PropertyRepWrapper<Expression, IfStatementWrapper.ConditionDummyType>(this);

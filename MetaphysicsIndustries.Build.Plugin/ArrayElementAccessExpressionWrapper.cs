@@ -3,7 +3,7 @@
  *                                                                           *
  *  ArrayElementAccessExpressionWrapper.cs                                   *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -27,7 +27,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, ArrayElementAccessExpressionWrapper.ValueDummyType>,
         IPropertyRep<Expression, ArrayElementAccessExpressionWrapper.IndexDummyType>
     {
-        protected Build.ArrayElementAccessExpression _arrayelementaccessexpression;
+        private Build.ArrayElementAccessExpression _arrayelementaccessexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -38,12 +38,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _arrayelementaccessexpression; }
         }
-        public ArrayElementAccessExpressionWrapper(Build.ArrayElementAccessExpression __arrayelementaccessexpression, TreeNode node)
+        public ArrayElementAccessExpressionWrapper(Build.ArrayElementAccessExpression __arrayelementaccessexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__arrayelementaccessexpression == null) { throw new ArgumentNullException("__arrayelementaccessexpression"); }
             _arrayelementaccessexpression = __arrayelementaccessexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public ArrayElementAccessExpressionWrapper()
         {
@@ -121,7 +121,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, ArrayElementAccessExpressionWrapper.IndexDummyType> _indexRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _valueNode = GetNewTreeNode("Value");
             _valueRepWrapper = new PropertyRepWrapper<Expression, ArrayElementAccessExpressionWrapper.ValueDummyType>(this);

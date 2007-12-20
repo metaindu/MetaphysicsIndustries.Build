@@ -96,6 +96,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         private IVsRunningDocumentTable runningDocTable;
         private IContainer components;
         private Button generateButton;
+        private Button buildButton;
         private System.Windows.Forms.Timer reloadTimer;
         #endregion
 
@@ -220,6 +221,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             this.editor = new MetaphysicsIndustries.Build.Plugin.MyEditor();
             this.reloadTimer = new System.Windows.Forms.Timer(this.components);
             this.generateButton = new System.Windows.Forms.Button();
+            this.buildButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // editor
@@ -247,8 +249,19 @@ namespace MetaphysicsIndustries.Build.Plugin
             this.generateButton.UseVisualStyleBackColor = true;
             this.generateButton.Click += new System.EventHandler(this.generateButton_Click);
             // 
+            // button1
+            // 
+            this.buildButton.Location = new System.Drawing.Point(84, 3);
+            this.buildButton.Name = "button1";
+            this.buildButton.Size = new System.Drawing.Size(63, 23);
+            this.buildButton.TabIndex = 2;
+            this.buildButton.Text = "Build";
+            this.buildButton.UseVisualStyleBackColor = true;
+            this.buildButton.Click += new System.EventHandler(this.buildButton_Click);
+            // 
             // EditorPane
             // 
+            this.Controls.Add(this.buildButton);
             this.Controls.Add(this.generateButton);
             this.Controls.Add(this.editor);
             this.Name = "EditorPane";
@@ -1554,6 +1567,56 @@ namespace MetaphysicsIndustries.Build.Plugin
         public void MarkAsNotDirty()
         {
             isDirty = false;
+        }
+
+        private void buildButton_Click(object sender, EventArgs e)
+        {
+            Verifier verifier = new Verifier();
+            CilRenderer renderer = new CilRenderer();
+
+            VerificationReport report = verifier.VerifyProject(editor.Project);
+
+            if (report.Count > 0)
+            {
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("There were verification errors: ");
+                foreach (VerificationReportEntry error in report)
+                {
+                    sb.Append(error.ObjectOfInterest.ToString());
+                    sb.Append(": ");
+                    sb.Append(error.Description);
+                    sb.AppendLine();
+                }
+
+                MessageBox.Show(this, sb.ToString(), "Verification Errors", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                byte[] bytes;
+
+                bytes = (byte[])renderer.RenderProject(editor.Project);
+
+                int x = 0;
+
+                StringBuilder sb = new StringBuilder();
+                foreach (byte b in bytes)
+                {
+                    sb.AppendFormat("X2", b);
+
+                    if (x % 16 == 8)
+                    {
+                        sb.Append("  ");
+                    }
+                    else if (x % 16 == 0)
+                    {
+                        sb.AppendLine();
+                    }
+                }
+
+                MessageBox.Show(this, sb.ToString());
+            }
+
         }
     }
 }

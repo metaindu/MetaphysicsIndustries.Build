@@ -1,8 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 9.00
 # Visual Studio 2005
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MetaphysicsIndustries_Build_TestApp", "MetaphysicsIndustries_Build_TestApp\MetaphysicsIndustries_Build_TestApp.vcproj", "{637B670E-235F-42D6-9ECA-25CA126FB02A}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaphysicsIndustries.Build.Plugin", "MetaphysicsIndustries.Build.Plugin\MetaphysicsIndustries.Build.Plugin.csproj", "{49CAB068-44C5-446A-971C-B44ABBB7B5A4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaphysicsIndustries.Build.DiamondControl", "MetaphysicsIndustries.Build.DiamondControl\MetaphysicsIndustries.Build.DiamondControl.csproj", "{B548F821-93FD-49B0-A7FA-E85A9D71C2F5}"
@@ -14,6 +12,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaphysicsIndustries.Build
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IntegrationHelperLibrary", "IntegrationHelperLibrary\IntegrationHelperLibrary.csproj", "{D9CE6D37-18CF-430B-A10E-E99FCA681A62}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaphysicsIndustries.Build.TestApp", "MetaphysicsIndustries.Build.TestApp\MetaphysicsIndustries.Build.TestApp.csproj", "{5DB704E7-88F6-4D57-84BC-280BC157B729}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,16 +24,6 @@ Global
 		Release|Win32 = Release|Win32
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{637B670E-235F-42D6-9ECA-25CA126FB02A}.Debug|Any CPU.ActiveCfg = Debug|Win32
-		{637B670E-235F-42D6-9ECA-25CA126FB02A}.Debug|Mixed Platforms.ActiveCfg = Debug|Win32
-		{637B670E-235F-42D6-9ECA-25CA126FB02A}.Debug|Mixed Platforms.Build.0 = Debug|Win32
-		{637B670E-235F-42D6-9ECA-25CA126FB02A}.Debug|Win32.ActiveCfg = Debug|Win32
-		{637B670E-235F-42D6-9ECA-25CA126FB02A}.Debug|Win32.Build.0 = Debug|Win32
-		{637B670E-235F-42D6-9ECA-25CA126FB02A}.Release|Any CPU.ActiveCfg = Release|Win32
-		{637B670E-235F-42D6-9ECA-25CA126FB02A}.Release|Mixed Platforms.ActiveCfg = Release|Win32
-		{637B670E-235F-42D6-9ECA-25CA126FB02A}.Release|Mixed Platforms.Build.0 = Release|Win32
-		{637B670E-235F-42D6-9ECA-25CA126FB02A}.Release|Win32.ActiveCfg = Release|Win32
-		{637B670E-235F-42D6-9ECA-25CA126FB02A}.Release|Win32.Build.0 = Release|Win32
 		{49CAB068-44C5-446A-971C-B44ABBB7B5A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{49CAB068-44C5-446A-971C-B44ABBB7B5A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{49CAB068-44C5-446A-971C-B44ABBB7B5A4}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
@@ -74,6 +64,16 @@ Global
 		{D9CE6D37-18CF-430B-A10E-E99FCA681A62}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
 		{D9CE6D37-18CF-430B-A10E-E99FCA681A62}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{D9CE6D37-18CF-430B-A10E-E99FCA681A62}.Release|Win32.ActiveCfg = Release|Any CPU
+		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Debug|Win32.ActiveCfg = Debug|Any CPU
+		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Release|Win32.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -324,7 +324,7 @@ for $childClassName (keys %childClasses)
   $out .= "\n";
   $out .= "\t\t\tnode = new TreeNode();\n";
   #$out .= "\t\t\tnode.Tag = new ${childClassName}Wrapper($paramName, node);\n";
-  $out .= "\t\t\tObjectWrapper objectWrapper = new ${childClassName}Wrapper($paramName, node);\n";
+  $out .= "\t\t\tObjectWrapper objectWrapper = new ${childClassName}Wrapper($paramName, node, NodeImageIndex);\n";
   @changeEventHandlers = split/,/, $changeEventHandlers;
   for $handler (@changeEventHandlers)
   {

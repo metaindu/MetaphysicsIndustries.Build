@@ -647,6 +647,20 @@ namespace MetaphysicsIndustries.Build.Plugin
 					//(tn.Tag as TypeOfExpressionWrapper).Name = e.Label;
 					break;
 
+				case NodeType.IncrementExpression:
+					//check for invalid incrementexpression name here
+					MessageBox.Show("Can't edit the name of an IncrementExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as IncrementExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.DecrementExpression:
+					//check for invalid decrementexpression name here
+					MessageBox.Show("Can't edit the name of a DecrementExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as DecrementExpressionWrapper).Name = e.Label;
+					break;
+
 				default:
 					Debug.Fail("Unknown node type.");
 					break;

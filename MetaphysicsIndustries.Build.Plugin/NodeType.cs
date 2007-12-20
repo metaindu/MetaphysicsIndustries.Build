@@ -34,6 +34,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 		CodeFile,
 		CodeRegion,
 		Constructor,
+		DecrementExpression,
 		Destructor,
 		DivisionAssignmentExpression,
 		DivisionExpression,
@@ -53,6 +54,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 		HeaderFile,
 		HeaderInclude,
 		IfStatement,
+		IncrementExpression,
 		IntegerLiteralExpression,
 		Interface,
 		InterfaceInheritance,
@@ -96,6 +98,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 		TypeOfExpression,
 		UnaryOperationExpression,
 		WhileStatement,
+		ExtraNode,
 
     };
 }

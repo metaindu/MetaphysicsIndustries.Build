@@ -3,7 +3,7 @@
  *                                                                           *
  *  ParameterWrapper.cs                                                      *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class ParameterWrapper : ObjectWrapper
     {
-        protected Build.Parameter _parameter;
+        private Build.Parameter _parameter;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -35,12 +35,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _parameter; }
         }
-        public ParameterWrapper(Build.Parameter __parameter, TreeNode node)
+        public ParameterWrapper(Build.Parameter __parameter, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__parameter == null) { throw new ArgumentNullException("__parameter"); }
             _parameter = __parameter;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public ParameterWrapper()
         {
@@ -48,7 +48,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
 
 
-        protected Build.Type _type;
+        private Build.Type _type;
         public virtual Build.Type Type
         {
             get

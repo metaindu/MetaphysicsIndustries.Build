@@ -117,6 +117,8 @@ PropertyRepWrapperBase`SubtractionExpression``-```1`-`Expression``BinaryOperatio
 PropertyRepWrapperBase`BitwiseNotExpression``~```1`~`Expression``UnaryOperationExpression
 PropertyRepWrapperBase`LogicalNotExpression``!```1`!`Expression``UnaryOperationExpression
 PropertyRepWrapperBase`TypeOfExpression``typeof```1`typeof`Expression``UnaryOperationExpression
+PropertyRepWrapperBase`IncrementExpression``++```1`typeof`Expression``UnaryOperationExpression
+PropertyRepWrapperBase`DecrementExpression``--```1`typeof`Expression``UnaryOperationExpression
 
 PropertyRepWrapperBase`Method``Methods```1`method`Method```PropertyRepMethodMenuHandler
 PropertyRepWrapperBase`Property``Properties```1`property`Property```PropertyRepPropertyMenuHandler

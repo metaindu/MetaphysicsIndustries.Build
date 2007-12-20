@@ -3,7 +3,7 @@
  *                                                                           *
  *  DivisionAssignmentExpressionWrapper.cs                                   *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -27,7 +27,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, DivisionAssignmentExpressionWrapper.LeftOperandDummyType>,
         IPropertyRep<Expression, DivisionAssignmentExpressionWrapper.RightOperandDummyType>
     {
-        protected Build.DivisionAssignmentExpression _divisionassignmentexpression;
+        private Build.DivisionAssignmentExpression _divisionassignmentexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -38,12 +38,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _divisionassignmentexpression; }
         }
-        public DivisionAssignmentExpressionWrapper(Build.DivisionAssignmentExpression __divisionassignmentexpression, TreeNode node)
+        public DivisionAssignmentExpressionWrapper(Build.DivisionAssignmentExpression __divisionassignmentexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__divisionassignmentexpression == null) { throw new ArgumentNullException("__divisionassignmentexpression"); }
             _divisionassignmentexpression = __divisionassignmentexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public DivisionAssignmentExpressionWrapper()
         {
@@ -121,7 +121,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, DivisionAssignmentExpressionWrapper.RightOperandDummyType> _rightOperandRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _leftOperandNode = GetNewTreeNode("LeftOperand");
             _leftOperandRepWrapper = new PropertyRepWrapper<Expression, DivisionAssignmentExpressionWrapper.LeftOperandDummyType>(this);

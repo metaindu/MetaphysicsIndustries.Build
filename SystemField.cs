@@ -4,22 +4,23 @@ using System.Text;
 using System.Reflection;
 using MetaphysicsIndustries.Serialization;
 using System.Diagnostics;
+using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
     [SerializationCreatorMethodAttribute("CreateSystemFieldForDeserialization")]
     public class SystemField : Field
     {
-        public static SystemField GetSystemField(System.Type parentType, FieldInfo property)
+        public static SystemField GetSystemField(System.Type parentType, FieldInfo field)
         {
-            if (SystemFields.ContainsKey(property))
+            if (SystemFields.ContainsKey(field))
             {
-                return SystemFields[property];
+                return SystemFields[field];
             }
 
-            SystemField newField = new SystemField(property);
-            SystemFields[property] = newField;
-            newField.ParentType = SystemType.GetSystemType(parentType);
+            SystemField newField = new SystemField(parentType, field);
+            SystemFields[field] = newField;
+            //newField.ParentType = SystemType.GetSystemType(parentType);
             return newField;
         }
 
@@ -94,46 +95,90 @@ namespace MetaphysicsIndustries.Build
             get { return _systemFields; }
         }
 
-        protected SystemField(FieldInfo internalField)
+        protected SystemField(System.Type parentType, FieldInfo internalField)
         {
             if (internalField == null) { throw new ArgumentNullException("internalField"); }
 
-            base.FieldType = null;
+            base.ParentType = SystemType.GetSystemType(parentType);
+            base.FieldType = SystemType.GetSystemType(internalField.FieldType);
 
             _internalField = internalField;
+
+            FieldAttributes fa = _internalField.Attributes;
+            FieldAttributes access = (fa & FieldAttributes.FieldAccessMask);
+
+            if (access == FieldAttributes.Assembly)
+            {
+                base.Accessibility = MemberAccessibility.Internal;
+            }
+            if (access == FieldAttributes.Public)
+            {
+                base.Accessibility = MemberAccessibility.Public;
+            }
+            if (access == FieldAttributes.Private)
+            {
+                base.Accessibility = MemberAccessibility.Private;
+            }
+            if (access == FieldAttributes.FamANDAssem)
+            {
+                base.Accessibility = MemberAccessibility.ProtectedPrivate;
+            }
+            if (access == FieldAttributes.FamORAssem)
+            {
+                base.Accessibility = MemberAccessibility.PublicProtected;
+            }
+            if (access == FieldAttributes.Family)
+            {
+                base.Accessibility = MemberAccessibility.Protected;
+            }
+
+            base.IsStatic = ((fa & FieldAttributes.Static) == FieldAttributes.Static);
+            base.IsInitOnly = ((fa & FieldAttributes.InitOnly) == FieldAttributes.InitOnly);
+            base.IsLiteral = ((fa & FieldAttributes.Literal) == FieldAttributes.Literal);
+        }
+
+        public override MemberAccessibility Accessibility
+        {
+            get { return base.Accessibility; }
+            set { }
+        }
+        public override bool IsInitOnly
+        {
+            get { return base.IsInitOnly; }
+            set { }
+        }
+        public override bool IsLiteral
+        {
+            get { return base.IsLiteral; }
+            set { }
         }
 
         public FieldInfo InternalField
         {
-            get
-            {
-                return _internalField;
-            }
+            get { return _internalField; }
         }
 
         public override string Name
         {
-            get
-            {
-                return InternalField.Name;
-            }
+            get { return InternalField.Name; }
         }
-
 
         public override Type FieldType
         {
-            get
-            {
-                if (base.FieldType == null)
-                {
-                    base.FieldType = SystemType.GetSystemType(InternalField.FieldType);
-                }
+            get { return base.FieldType; }
+            set { }
+        }
 
-                return base.FieldType;
-            }
-            set
-            {
-            }
+        public override Type ParentType
+        {
+            get { return base.ParentType; }
+            set { }
+        }
+
+        public override bool IsStatic
+        {
+            get { return base.IsStatic; }
+            set { }
         }
 
         private FieldInfo _internalField;

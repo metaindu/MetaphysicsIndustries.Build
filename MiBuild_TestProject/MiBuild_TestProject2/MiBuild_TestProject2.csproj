@@ -45,6 +45,7 @@
     </Compile>
     <Compile Include="Hazhmar.cs" />
     <Compile Include="Inbeena.cs" />
+    <Compile Include="MathHelper.cs" />
     <Compile Include="Orko.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

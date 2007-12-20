@@ -20,7 +20,8 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-	public interface IRenderer
-	{
-	}
+    public interface IRenderer
+    {
+        object RenderProject(Project project);
+    }
 }

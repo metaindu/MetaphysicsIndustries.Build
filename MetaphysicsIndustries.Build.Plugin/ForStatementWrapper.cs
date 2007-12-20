@@ -3,7 +3,7 @@
  *                                                                           *
  *  ForStatementWrapper.cs                                                   *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -28,7 +28,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, ForStatementWrapper.IterationDummyType>,
         IPropertyRep<Statement, ForStatementWrapper.BlockDummyType>
     {
-        protected Build.ForStatement _forstatement;
+        private Build.ForStatement _forstatement;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -39,12 +39,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _forstatement; }
         }
-        public ForStatementWrapper(Build.ForStatement __forstatement, TreeNode node)
+        public ForStatementWrapper(Build.ForStatement __forstatement, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__forstatement == null) { throw new ArgumentNullException("__forstatement"); }
             _forstatement = __forstatement;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public ForStatementWrapper()
         {
@@ -192,7 +192,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Statement, ForStatementWrapper.BlockDummyType> _blockRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _initializationNode = GetNewTreeNode("Initialization");
             _initializationRepWrapper = new PropertyRepWrapper<Expression, ForStatementWrapper.InitializationDummyType>(this);

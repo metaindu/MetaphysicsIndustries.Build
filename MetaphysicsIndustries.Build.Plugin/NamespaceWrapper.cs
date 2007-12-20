@@ -3,7 +3,7 @@
  *                                                                           *
  *  NamespaceWrapper.cs                                                      *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class NamespaceWrapper : ObjectWrapper
     {
-        protected Build.Namespace _namespace;
+        private Build.Namespace _namespace;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -35,12 +35,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _namespace; }
         }
-        public NamespaceWrapper(Build.Namespace __namespace, TreeNode node)
+        public NamespaceWrapper(Build.Namespace __namespace, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__namespace == null) { throw new ArgumentNullException("__namespace"); }
             _namespace = __namespace;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public NamespaceWrapper()
         {

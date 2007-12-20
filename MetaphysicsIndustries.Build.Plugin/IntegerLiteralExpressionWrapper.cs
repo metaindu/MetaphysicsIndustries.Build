@@ -3,7 +3,7 @@
  *                                                                           *
  *  IntegerLiteralExpressionWrapper.cs                                       *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class IntegerLiteralExpressionWrapper : ObjectWrapper
     {
-        protected Build.IntegerLiteralExpression _integerliteralexpression;
+        private Build.IntegerLiteralExpression _integerliteralexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -36,12 +36,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _integerliteralexpression; }
         }
-        public IntegerLiteralExpressionWrapper(Build.IntegerLiteralExpression __integerliteralexpression, TreeNode node)
+        public IntegerLiteralExpressionWrapper(Build.IntegerLiteralExpression __integerliteralexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__integerliteralexpression == null) { throw new ArgumentNullException("__integerliteralexpression"); }
             _integerliteralexpression = __integerliteralexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public IntegerLiteralExpressionWrapper()
         {

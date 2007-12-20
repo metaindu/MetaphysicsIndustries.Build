@@ -138,7 +138,7 @@ for $classname (@classnames)
   {
     $usings .= '`';
   }
-  $usings .= 'MetaphysicsIndustries.Serialization';
+  $usings .= 'MetaphysicsIndustries.Collections`MetaphysicsIndustries.Serialization';
   $data->{'usings'} = $usings;
   
   %h = build::buildheader_initclass;

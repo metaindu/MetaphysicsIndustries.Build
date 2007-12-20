@@ -17,6 +17,19 @@ namespace MetaphysicsIndustries.Build
             InitializeComponent();
         }
 
+        //public TypeSelectionForm(Type initialSelection)
+        //    : this()
+        //{
+        //    _currentSelection = initialSelection;
+        //}
+
+        //private Type _currentSelection;
+
+        //public Type CurrentSelection
+        //{
+        //    get { return _currentSelection; }
+        //    set { _currentSelection = value; }
+        //}
 
 
 

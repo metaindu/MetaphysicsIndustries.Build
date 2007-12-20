@@ -3,7 +3,7 @@
  *                                                                           *
  *  BooleanLiteralExpressionWrapper.cs                                       *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -25,7 +25,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class BooleanLiteralExpressionWrapper : ObjectWrapper
     {
-        protected Build.BooleanLiteralExpression _booleanliteralexpression;
+        private Build.BooleanLiteralExpression _booleanliteralexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -36,12 +36,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _booleanliteralexpression; }
         }
-        public BooleanLiteralExpressionWrapper(Build.BooleanLiteralExpression __booleanliteralexpression, TreeNode node)
+        public BooleanLiteralExpressionWrapper(Build.BooleanLiteralExpression __booleanliteralexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__booleanliteralexpression == null) { throw new ArgumentNullException("__booleanliteralexpression"); }
             _booleanliteralexpression = __booleanliteralexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public BooleanLiteralExpressionWrapper()
         {

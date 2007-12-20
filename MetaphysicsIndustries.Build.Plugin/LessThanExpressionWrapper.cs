@@ -3,7 +3,7 @@
  *                                                                           *
  *  LessThanExpressionWrapper.cs                                             *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -26,7 +26,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, LessThanExpressionWrapper.LeftOperandDummyType>,
         IPropertyRep<Expression, LessThanExpressionWrapper.RightOperandDummyType>
     {
-        protected Build.LessThanExpression _lessthanexpression;
+        private Build.LessThanExpression _lessthanexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -37,12 +37,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _lessthanexpression; }
         }
-        public LessThanExpressionWrapper(Build.LessThanExpression __lessthanexpression, TreeNode node)
+        public LessThanExpressionWrapper(Build.LessThanExpression __lessthanexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__lessthanexpression == null) { throw new ArgumentNullException("__lessthanexpression"); }
             _lessthanexpression = __lessthanexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public LessThanExpressionWrapper()
         {
@@ -120,7 +120,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, LessThanExpressionWrapper.RightOperandDummyType> _rightOperandRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _leftOperandNode = GetNewTreeNode("LeftOperand");
             _leftOperandRepWrapper = new PropertyRepWrapper<Expression, LessThanExpressionWrapper.LeftOperandDummyType>(this);

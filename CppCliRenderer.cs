@@ -31,5 +31,14 @@ namespace MetaphysicsIndustries.Build
 			
         //}
 
-	}
+
+        #region IRenderer Members
+
+        public object RenderProject(Project project)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        #endregion
+    }
 }

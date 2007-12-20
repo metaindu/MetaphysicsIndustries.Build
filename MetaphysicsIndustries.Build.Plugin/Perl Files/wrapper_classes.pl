@@ -184,7 +184,7 @@ for $t (@a)
   }
   $out .= "\n";
   $out .= "    {\n";
-  $out .= "        protected Build.$class $membername;\n";
+  $out .= "        private Build.$class $membername;\n";
 
   $out .= "        [BrowsableAttribute(false)]\n";
   $out .= "        public override ProjectElement ProjectElement\n";
@@ -197,12 +197,12 @@ for $t (@a)
   $out .= "        {\n";
   $out .= "            get { return $membername; }\n";
   $out .= "        }\n";
-  $out .= "        public ${class}Wrapper(Build.$class _$membername, TreeNode node)\n";
+  $out .= "        public ${class}Wrapper(Build.$class _$membername, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)\n";
   $out .= "        {\n";
   $out .= "            if (_$membername == null) { throw new ArgumentNullException(\"_$membername\"); }\n";
   $out .= "            $membername = _$membername;\n";
   $out .= "            Node = node;\n";
-  $out .= "            InitExtraNodes(node);\n";
+  $out .= "            InitExtraNodes(node, nodeImageIndexes);\n";
   if ($classflags =~ /w/)
   {
     #$out .= "//prophashes = ".(join', ',keys%prophashes)."\n";
@@ -271,7 +271,7 @@ for $t (@a)
       $prop2 =~ s/cache$//i;
       
       $out .= "\n";
-      $out .= "        protected $type $membername;\n";
+      $out .= "        private $type $membername;\n";
       $out .= "        protected $type $prop\n";
       $out .= "        {\n";
       $out .= "            get\n";
@@ -304,7 +304,7 @@ for $t (@a)
       }
       
       $membername = '_' . lc($prop);
-      $out .= "        protected $type $membername;\n";
+      $out .= "        private $type $membername;\n";
       $out .= "        public virtual $type $prop\n";
       $out .= "        {\n";
       #$out .= "            get { return $membername; }\n";
@@ -557,7 +557,7 @@ for $t (@a)
       $out .= "\n";
     }
     
-    $out .= "        public override void InitExtraNodes(TreeNode parentNode)\n";
+    $out .= "        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)\n";
     $out .= "        {\n";
     for $prop (@extraNodes)
     {
@@ -584,6 +584,10 @@ for $t (@a)
         $out .= "\"$prop\"";
       }
       $out .= ");\n";
+      if ($flags =~ /N/)
+      {
+        $out .= "            if (nodeImageIndexes != null) { ${name}Node.ImageIndex = nodeImageIndexes[NodeType.ExtraNode]; }\n";
+      }
       $out .= "            ${name}RepWrapper = new PropertyRepWrapper<$type, ${class}Wrapper.${prop}DummyType>(this);\n";
       $out .= "            ${name}Node.Tag = ${name}RepWrapper;\n";
       $out .= "            parentNode.Nodes.Add(${name}Node);\n";

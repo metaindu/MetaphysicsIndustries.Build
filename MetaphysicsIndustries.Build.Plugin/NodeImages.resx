@@ -130,6 +130,9 @@
   <data name="ConstructorImage" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\ConstructorImage.bmp;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="DefaultImage" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\DefaultImage.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="DestructorImage" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\DestructorImage.bmp;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -168,6 +171,9 @@
   </data>
   <data name="PropertyImage" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\PropertyImage.bmp;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PropertyRepresentativeImage" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\PropertyRepresentativeImage.bmp;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="SourceFileImage" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\SourceFileImage.bmp;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

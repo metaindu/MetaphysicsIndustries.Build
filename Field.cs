@@ -61,13 +61,13 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return isstatic;
+				return _isStatic;
 			}
 			set
 			{
                 if (IsStatic != value)
 				{
-                    isstatic = value;
+                    _isStatic = value;
                     if (value)
 					{
 						IsLiteral = false;
@@ -88,13 +88,13 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return accessibility;
+				return _accessibility;
 			}
 			set
 			{
                 if (Accessibility != value)
 				{
-                    accessibility = value;
+                    _accessibility = value;
 				}
 			}
 		}
@@ -107,7 +107,7 @@ namespace MetaphysicsIndustries.Build
 			}
 			set
 			{
-                if (FieldType != value)
+                if (_fieldType != value)
 				{
                     _fieldType = value;
 				}
@@ -118,13 +118,13 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return isliteral;
+				return _isLiteral;
 			}
 			set
 			{
                 if (IsLiteral != value)
 				{
-                    isliteral = value;
+                    _isLiteral = value;
                     if (value)
 					{
 						IsStatic = false;
@@ -155,13 +155,13 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return name;
+				return _name;
 			}
 			set
 			{
                 if (Name != value)
 				{
-                    name = value;
+                    _name = value;
 				}
 			}
 		}
@@ -170,13 +170,13 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return isinitonly;
+				return _isInitOnly;
 			}
 			set
 			{
                 if (IsInitOnly != value)
 				{
-                    isinitonly = value;
+                    _isInitOnly = value;
                     if (value)
 					{
 						IsLiteral = false;
@@ -185,12 +185,12 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		protected  bool                isstatic;
-		protected  MemberAccessibility accessibility;
-		protected  bool                isinitonly;
-		protected  string              name;
-		protected  Build.Type          _fieldType;
-		protected  bool                isliteral;
-		protected  Type               _parentType;
+		private  bool                _isStatic;
+        private MemberAccessibility _accessibility;
+        private bool _isInitOnly;
+        private string _name;
+        private Build.Type _fieldType;
+        private bool _isLiteral;
+        private Type _parentType;
 	}
 }

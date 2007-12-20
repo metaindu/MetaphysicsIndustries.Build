@@ -60,7 +60,7 @@ namespace MetaphysicsIndustries.Build.Plugin
             return node;
         }
 
-        public virtual void InitExtraNodes(TreeNode parentNode)
+        public virtual void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
         }
 

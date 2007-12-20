@@ -43,6 +43,16 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
+        public virtual void AddRange(IEnumerable<Statement> statements)
+        {
+            if (statements == null) { throw new ArgumentNullException("statements"); }
+
+            foreach (Statement item in statements)
+            {
+                Add(item);
+            }
+        }
+
 		public virtual void Insert(int index, Statement statement)
 		{
 			if (this.Contains(statement))

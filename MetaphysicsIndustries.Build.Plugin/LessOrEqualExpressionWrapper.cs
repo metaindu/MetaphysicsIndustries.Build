@@ -3,7 +3,7 @@
  *                                                                           *
  *  LessOrEqualExpressionWrapper.cs                                          *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -26,7 +26,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, LessOrEqualExpressionWrapper.LeftOperandDummyType>,
         IPropertyRep<Expression, LessOrEqualExpressionWrapper.RightOperandDummyType>
     {
-        protected Build.LessOrEqualExpression _lessorequalexpression;
+        private Build.LessOrEqualExpression _lessorequalexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -37,12 +37,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _lessorequalexpression; }
         }
-        public LessOrEqualExpressionWrapper(Build.LessOrEqualExpression __lessorequalexpression, TreeNode node)
+        public LessOrEqualExpressionWrapper(Build.LessOrEqualExpression __lessorequalexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__lessorequalexpression == null) { throw new ArgumentNullException("__lessorequalexpression"); }
             _lessorequalexpression = __lessorequalexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public LessOrEqualExpressionWrapper()
         {
@@ -120,7 +120,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, LessOrEqualExpressionWrapper.RightOperandDummyType> _rightOperandRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _leftOperandNode = GetNewTreeNode("LeftOperand");
             _leftOperandRepWrapper = new PropertyRepWrapper<Expression, LessOrEqualExpressionWrapper.LeftOperandDummyType>(this);

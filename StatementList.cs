@@ -23,9 +23,19 @@ namespace MetaphysicsIndustries.Build
 	public class StatementList : Statement, IStatementContainer
 	{
 		public StatementList()
+            : this(null)
 		{
-			_statements = new IStatementContainerStatementOrderedChildrenCollection(this);
 		}
+
+        public StatementList(IEnumerable<Statement> initialContents)
+        {
+			_statements = new IStatementContainerStatementOrderedChildrenCollection(this);
+
+            if (initialContents != null)
+            {
+                _statements.AddRange(initialContents);
+            }
+        }
 
 		public override void Dispose()
 		{

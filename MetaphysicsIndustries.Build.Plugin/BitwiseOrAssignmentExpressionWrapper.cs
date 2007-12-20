@@ -3,7 +3,7 @@
  *                                                                           *
  *  BitwiseOrAssignmentExpressionWrapper.cs                                  *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -27,7 +27,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, BitwiseOrAssignmentExpressionWrapper.LeftOperandDummyType>,
         IPropertyRep<Expression, BitwiseOrAssignmentExpressionWrapper.RightOperandDummyType>
     {
-        protected Build.BitwiseOrAssignmentExpression _bitwiseorassignmentexpression;
+        private Build.BitwiseOrAssignmentExpression _bitwiseorassignmentexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -38,12 +38,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _bitwiseorassignmentexpression; }
         }
-        public BitwiseOrAssignmentExpressionWrapper(Build.BitwiseOrAssignmentExpression __bitwiseorassignmentexpression, TreeNode node)
+        public BitwiseOrAssignmentExpressionWrapper(Build.BitwiseOrAssignmentExpression __bitwiseorassignmentexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__bitwiseorassignmentexpression == null) { throw new ArgumentNullException("__bitwiseorassignmentexpression"); }
             _bitwiseorassignmentexpression = __bitwiseorassignmentexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public BitwiseOrAssignmentExpressionWrapper()
         {
@@ -121,7 +121,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         private PropertyRepWrapper<Expression, BitwiseOrAssignmentExpressionWrapper.RightOperandDummyType> _rightOperandRepWrapper;
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _leftOperandNode = GetNewTreeNode("LeftOperand");
             _leftOperandRepWrapper = new PropertyRepWrapper<Expression, BitwiseOrAssignmentExpressionWrapper.LeftOperandDummyType>(this);

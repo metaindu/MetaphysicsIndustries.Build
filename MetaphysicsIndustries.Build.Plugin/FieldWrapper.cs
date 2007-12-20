@@ -3,7 +3,7 @@
  *                                                                           *
  *  FieldWrapper.cs                                                          *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 {
     public partial class FieldWrapper : ObjectWrapper
     {
-        protected Build.Field _field;
+        private Build.Field _field;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -35,12 +35,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _field; }
         }
-        public FieldWrapper(Build.Field __field, TreeNode node)
+        public FieldWrapper(Build.Field __field, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__field == null) { throw new ArgumentNullException("__field"); }
             _field = __field;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
         }
         public FieldWrapper()
         {
@@ -114,7 +114,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         }
         public virtual event EventHandler IsLiteralChanged;
 
-        protected Build.Type _fieldtype;
+        private Build.Type _fieldtype;
         public virtual Build.Type FieldType
         {
             get

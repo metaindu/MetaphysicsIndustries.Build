@@ -2820,6 +2820,90 @@ namespace MetaphysicsIndustries.Build.Plugin
 			SortNodes(tn);
 		}
 
+		private void SetPropertyRepWrapperBaseToIncrementExpression_Click(object sender, EventArgs e)
+		{
+			MarkAsDirty();
+
+			TreeNode tn = treeView1.SelectedNode;
+
+			if (tn == null)
+			{
+				return;
+			}
+
+			object obj = tn.Tag;
+			obj = UnwrapObject(obj);
+
+			if (!(obj is PropertyRepWrapperBase))
+			{
+				Debug.Fail("Selected node's tag is not a PropertyRepWrapperBase object");
+				return;
+			}
+
+            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
+
+            if (rep.PropertyBase != null)
+            {
+                object oldObject = rep.PropertyBase;
+                rep.PropertyBase = null;
+                NodeTags[oldObject].Parent.Nodes.Remove(NodeTags[oldObject]);
+                NodeTags.Remove(oldObject);
+            }
+
+			IncrementExpression child;
+			child = new IncrementExpression();
+
+			rep.PropertyBase = child;
+			treeView1_AfterSelect(this, new TreeViewEventArgs(treeView1.SelectedNode));
+
+			TreeNode tn2 = GenerateIncrementExpressionNode(child);
+			tn.Nodes.Add(tn2);
+			tn.Expand();
+			SortNodes(tn);
+		}
+
+		private void SetPropertyRepWrapperBaseToDecrementExpression_Click(object sender, EventArgs e)
+		{
+			MarkAsDirty();
+
+			TreeNode tn = treeView1.SelectedNode;
+
+			if (tn == null)
+			{
+				return;
+			}
+
+			object obj = tn.Tag;
+			obj = UnwrapObject(obj);
+
+			if (!(obj is PropertyRepWrapperBase))
+			{
+				Debug.Fail("Selected node's tag is not a PropertyRepWrapperBase object");
+				return;
+			}
+
+            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
+
+            if (rep.PropertyBase != null)
+            {
+                object oldObject = rep.PropertyBase;
+                rep.PropertyBase = null;
+                NodeTags[oldObject].Parent.Nodes.Remove(NodeTags[oldObject]);
+                NodeTags.Remove(oldObject);
+            }
+
+			DecrementExpression child;
+			child = new DecrementExpression();
+
+			rep.PropertyBase = child;
+			treeView1_AfterSelect(this, new TreeViewEventArgs(treeView1.SelectedNode));
+
+			TreeNode tn2 = GenerateDecrementExpressionNode(child);
+			tn.Nodes.Add(tn2);
+			tn.Expand();
+			SortNodes(tn);
+		}
+
 		private ToolStripMenuItem PropertyRepMethodMenuHandler()
 		{
             ToolStripMenuItem item = new ToolStripMenuItem("Methods");
@@ -3299,7 +3383,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (te == null) { throw new ArgumentNullException("te"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ThisExpressionWrapper(te, node);
+			ObjectWrapper objectWrapper = new ThisExpressionWrapper(te, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[te] = node;
@@ -3322,7 +3406,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (_is == null) { throw new ArgumentNullException("_is"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new IfStatementWrapper(_is, node);
+			ObjectWrapper objectWrapper = new IfStatementWrapper(_is, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[_is] = node;
@@ -3345,7 +3429,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (pa == null) { throw new ArgumentNullException("pa"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new PropertyAccessorWrapper(pa, node);
+			ObjectWrapper objectWrapper = new PropertyAccessorWrapper(pa, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[pa] = node;
@@ -3368,7 +3452,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (constructor == null) { throw new ArgumentNullException("constructor"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ConstructorWrapper(constructor, node);
+			ObjectWrapper objectWrapper = new ConstructorWrapper(constructor, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[constructor] = node;
@@ -3391,7 +3475,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (me == null) { throw new ArgumentNullException("me"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new MultiplicationExpressionWrapper(me, node);
+			ObjectWrapper objectWrapper = new MultiplicationExpressionWrapper(me, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[me] = node;
@@ -3414,7 +3498,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (pae == null) { throw new ArgumentNullException("pae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ParameterAccessExpressionWrapper(pae, node);
+			ObjectWrapper objectWrapper = new ParameterAccessExpressionWrapper(pae, node, NodeImageIndex);
 			(objectWrapper as ParameterAccessExpressionWrapper).ParamChanged += new EventHandler(MyEditor_ParameterAccessExpression_ParamChanged);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
@@ -3438,7 +3522,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (lae == null) { throw new ArgumentNullException("lae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new LogicalAndExpressionWrapper(lae, node);
+			ObjectWrapper objectWrapper = new LogicalAndExpressionWrapper(lae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[lae] = node;
@@ -3461,7 +3545,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (field == null) { throw new ArgumentNullException("field"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new FieldWrapper(field, node);
+			ObjectWrapper objectWrapper = new FieldWrapper(field, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[field] = node;
@@ -3484,7 +3568,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (ee == null) { throw new ArgumentNullException("ee"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new EqualExpressionWrapper(ee, node);
+			ObjectWrapper objectWrapper = new EqualExpressionWrapper(ee, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[ee] = node;
@@ -3507,7 +3591,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (rs == null) { throw new ArgumentNullException("rs"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ReturnStatementWrapper(rs, node);
+			ObjectWrapper objectWrapper = new ReturnStatementWrapper(rs, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[rs] = node;
@@ -3530,7 +3614,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (boae == null) { throw new ArgumentNullException("boae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BitwiseOrAssignmentExpressionWrapper(boae, node);
+			ObjectWrapper objectWrapper = new BitwiseOrAssignmentExpressionWrapper(boae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[boae] = node;
@@ -3553,7 +3637,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (method == null) { throw new ArgumentNullException("method"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new MethodWrapper(method, node);
+			ObjectWrapper objectWrapper = new MethodWrapper(method, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[method] = node;
@@ -3576,7 +3660,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (loee == null) { throw new ArgumentNullException("loee"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new LessOrEqualExpressionWrapper(loee, node);
+			ObjectWrapper objectWrapper = new LessOrEqualExpressionWrapper(loee, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[loee] = node;
@@ -3599,7 +3683,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (dws == null) { throw new ArgumentNullException("dws"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new DoWhileStatementWrapper(dws, node);
+			ObjectWrapper objectWrapper = new DoWhileStatementWrapper(dws, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[dws] = node;
@@ -3622,7 +3706,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (sle == null) { throw new ArgumentNullException("sle"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new StringLiteralExpressionWrapper(sle, node);
+			ObjectWrapper objectWrapper = new StringLiteralExpressionWrapper(sle, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[sle] = node;
@@ -3645,7 +3729,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (_property == null) { throw new ArgumentNullException("_property"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new PropertyWrapper(_property, node);
+			ObjectWrapper objectWrapper = new PropertyWrapper(_property, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[_property] = node;
@@ -3668,7 +3752,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (de == null) { throw new ArgumentNullException("de"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new DivisionExpressionWrapper(de, node);
+			ObjectWrapper objectWrapper = new DivisionExpressionWrapper(de, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[de] = node;
@@ -3691,7 +3775,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (ae == null) { throw new ArgumentNullException("ae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new AssignmentExpressionWrapper(ae, node);
+			ObjectWrapper objectWrapper = new AssignmentExpressionWrapper(ae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[ae] = node;
@@ -3714,7 +3798,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (_class == null) { throw new ArgumentNullException("_class"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ClassWrapper(_class, node);
+			ObjectWrapper objectWrapper = new ClassWrapper(_class, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[_class] = node;
@@ -3737,7 +3821,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (pae == null) { throw new ArgumentNullException("pae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new PropertyAccessExpressionWrapper(pae, node);
+			ObjectWrapper objectWrapper = new PropertyAccessExpressionWrapper(pae, node, NodeImageIndex);
 			(objectWrapper as PropertyAccessExpressionWrapper).MemberPropertyChanged += new EventHandler(MyEditor_PropertyAccessExpression_MemberPropertyChanged);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
@@ -3761,7 +3845,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (ea == null) { throw new ArgumentNullException("ea"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new EventAccessorWrapper(ea, node);
+			ObjectWrapper objectWrapper = new EventAccessorWrapper(ea, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[ea] = node;
@@ -3784,7 +3868,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (mae == null) { throw new ArgumentNullException("mae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ModAssignmentExpressionWrapper(mae, node);
+			ObjectWrapper objectWrapper = new ModAssignmentExpressionWrapper(mae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[mae] = node;
@@ -3807,7 +3891,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (loe == null) { throw new ArgumentNullException("loe"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new LogicalOrExpressionWrapper(loe, node);
+			ObjectWrapper objectWrapper = new LogicalOrExpressionWrapper(loe, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[loe] = node;
@@ -3823,6 +3907,29 @@ namespace MetaphysicsIndustries.Build.Plugin
 			return node;
 		}
 
+		public TreeNode GenerateIncrementExpressionNode(MetaphysicsIndustries.Build.IncrementExpression ie)
+		{
+			TreeNode	node;
+
+			if (ie == null) { throw new ArgumentNullException("ie"); }
+
+			node = new TreeNode();
+			ObjectWrapper objectWrapper = new IncrementExpressionWrapper(ie, node, NodeImageIndex);
+			//objectWrapper.Node = node;
+			//objectWrapper.InitExtraNodes(node);
+			NodeTags[ie] = node;
+			node.Text = "typeof";
+			if (NodeImageIndex.ContainsKey(NodeType.IncrementExpression))
+			{
+				node.ImageIndex = NodeImageIndex[NodeType.IncrementExpression];
+				node.SelectedImageIndex = NodeImageIndex[NodeType.IncrementExpression];
+			}
+
+			node.ExpandAll();
+
+			return node;
+		}
+
 		public TreeNode GenerateNopStatementNode(MetaphysicsIndustries.Build.NopStatement ns)
 		{
 			TreeNode	node;
@@ -3830,7 +3937,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (ns == null) { throw new ArgumentNullException("ns"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new NopStatementWrapper(ns, node);
+			ObjectWrapper objectWrapper = new NopStatementWrapper(ns, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[ns] = node;
@@ -3853,7 +3960,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (mce == null) { throw new ArgumentNullException("mce"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new MethodCallExpressionWrapper(mce, node);
+			ObjectWrapper objectWrapper = new MethodCallExpressionWrapper(mce, node, NodeImageIndex);
 			(objectWrapper as MethodCallExpressionWrapper).MemberMethodChanged += new EventHandler(MyEditor_MethodCallExpression_MemberMethodChanged);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
@@ -3877,7 +3984,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (sc == null) { throw new ArgumentNullException("sc"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new StaticConstructorWrapper(sc, node);
+			ObjectWrapper objectWrapper = new StaticConstructorWrapper(sc, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[sc] = node;
@@ -3900,7 +4007,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (parameter == null) { throw new ArgumentNullException("parameter"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ParameterWrapper(parameter, node);
+			ObjectWrapper objectWrapper = new ParameterWrapper(parameter, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[parameter] = node;
@@ -3923,7 +4030,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (sle == null) { throw new ArgumentNullException("sle"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new SingleLiteralExpressionWrapper(sle, node);
+			ObjectWrapper objectWrapper = new SingleLiteralExpressionWrapper(sle, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[sle] = node;
@@ -3946,7 +4053,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (uoe == null) { throw new ArgumentNullException("uoe"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new UnaryOperationExpressionWrapper(uoe, node);
+			ObjectWrapper objectWrapper = new UnaryOperationExpressionWrapper(uoe, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[uoe] = node;
@@ -3969,7 +4076,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (fae == null) { throw new ArgumentNullException("fae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new FieldAccessExpressionWrapper(fae, node);
+			ObjectWrapper objectWrapper = new FieldAccessExpressionWrapper(fae, node, NodeImageIndex);
 			(objectWrapper as FieldAccessExpressionWrapper).MemberFieldChanged += new EventHandler(MyEditor_FieldAccessExpression_MemberFieldChanged);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
@@ -3993,7 +4100,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (toe == null) { throw new ArgumentNullException("toe"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new TypeOfExpressionWrapper(toe, node);
+			ObjectWrapper objectWrapper = new TypeOfExpressionWrapper(toe, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[toe] = node;
@@ -4016,7 +4123,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (me == null) { throw new ArgumentNullException("me"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ModExpressionWrapper(me, node);
+			ObjectWrapper objectWrapper = new ModExpressionWrapper(me, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[me] = node;
@@ -4039,7 +4146,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (_interface == null) { throw new ArgumentNullException("_interface"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new InterfaceWrapper(_interface, node);
+			ObjectWrapper objectWrapper = new InterfaceWrapper(_interface, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[_interface] = node;
@@ -4062,7 +4169,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (lvae == null) { throw new ArgumentNullException("lvae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new LocalVarAccessExpressionWrapper(lvae, node);
+			ObjectWrapper objectWrapper = new LocalVarAccessExpressionWrapper(lvae, node, NodeImageIndex);
 			(objectWrapper as LocalVarAccessExpressionWrapper).VariableChanged += new EventHandler(MyEditor_LocalVarAccessExpression_VariableChanged);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
@@ -4086,7 +4193,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (ws == null) { throw new ArgumentNullException("ws"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new WhileStatementWrapper(ws, node);
+			ObjectWrapper objectWrapper = new WhileStatementWrapper(ws, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[ws] = node;
@@ -4109,7 +4216,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (tce == null) { throw new ArgumentNullException("tce"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new TernaryConditionalExpressionWrapper(tce, node);
+			ObjectWrapper objectWrapper = new TernaryConditionalExpressionWrapper(tce, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[tce] = node;
@@ -4132,7 +4239,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (_namespace == null) { throw new ArgumentNullException("_namespace"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new NamespaceWrapper(_namespace, node);
+			ObjectWrapper objectWrapper = new NamespaceWrapper(_namespace, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[_namespace] = node;
@@ -4155,7 +4262,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (sl == null) { throw new ArgumentNullException("sl"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new StatementListWrapper(sl, node);
+			ObjectWrapper objectWrapper = new StatementListWrapper(sl, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[sl] = node;
@@ -4178,7 +4285,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (bxae == null) { throw new ArgumentNullException("bxae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BitwiseXorAssignmentExpressionWrapper(bxae, node);
+			ObjectWrapper objectWrapper = new BitwiseXorAssignmentExpressionWrapper(bxae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[bxae] = node;
@@ -4201,7 +4308,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (boe == null) { throw new ArgumentNullException("boe"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BinaryOperationExpressionWrapper(boe, node);
+			ObjectWrapper objectWrapper = new BinaryOperationExpressionWrapper(boe, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[boe] = node;
@@ -4224,7 +4331,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (fs == null) { throw new ArgumentNullException("fs"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ForeachStatementWrapper(fs, node);
+			ObjectWrapper objectWrapper = new ForeachStatementWrapper(fs, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[fs] = node;
@@ -4247,7 +4354,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (blae == null) { throw new ArgumentNullException("blae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BitshiftLeftAssignmentExpressionWrapper(blae, node);
+			ObjectWrapper objectWrapper = new BitshiftLeftAssignmentExpressionWrapper(blae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[blae] = node;
@@ -4270,7 +4377,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (brae == null) { throw new ArgumentNullException("brae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BitshiftRightAssignmentExpressionWrapper(brae, node);
+			ObjectWrapper objectWrapper = new BitshiftRightAssignmentExpressionWrapper(brae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[brae] = node;
@@ -4293,7 +4400,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (boe == null) { throw new ArgumentNullException("boe"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BitwiseOrExpressionWrapper(boe, node);
+			ObjectWrapper objectWrapper = new BitwiseOrExpressionWrapper(boe, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[boe] = node;
@@ -4316,7 +4423,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (sae == null) { throw new ArgumentNullException("sae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new SubtractionAssignmentExpressionWrapper(sae, node);
+			ObjectWrapper objectWrapper = new SubtractionAssignmentExpressionWrapper(sae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[sae] = node;
@@ -4339,7 +4446,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (lv == null) { throw new ArgumentNullException("lv"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new LocalVarWrapper(lv, node);
+			ObjectWrapper objectWrapper = new LocalVarWrapper(lv, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[lv] = node;
@@ -4362,7 +4469,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (lte == null) { throw new ArgumentNullException("lte"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new LessThanExpressionWrapper(lte, node);
+			ObjectWrapper objectWrapper = new LessThanExpressionWrapper(lte, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[lte] = node;
@@ -4385,7 +4492,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (ne == null) { throw new ArgumentNullException("ne"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new NullExpressionWrapper(ne, node);
+			ObjectWrapper objectWrapper = new NullExpressionWrapper(ne, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[ne] = node;
@@ -4408,7 +4515,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (destructor == null) { throw new ArgumentNullException("destructor"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new DestructorWrapper(destructor, node);
+			ObjectWrapper objectWrapper = new DestructorWrapper(destructor, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[destructor] = node;
@@ -4431,7 +4538,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (ble == null) { throw new ArgumentNullException("ble"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BitshiftLeftExpressionWrapper(ble, node);
+			ObjectWrapper objectWrapper = new BitshiftLeftExpressionWrapper(ble, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[ble] = node;
@@ -4454,7 +4561,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (bae == null) { throw new ArgumentNullException("bae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BitwiseAndExpressionWrapper(bae, node);
+			ObjectWrapper objectWrapper = new BitwiseAndExpressionWrapper(bae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[bae] = node;
@@ -4477,7 +4584,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (es == null) { throw new ArgumentNullException("es"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ExpressionStatementWrapper(es, node);
+			ObjectWrapper objectWrapper = new ExpressionStatementWrapper(es, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[es] = node;
@@ -4500,7 +4607,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (se == null) { throw new ArgumentNullException("se"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new SubtractionExpressionWrapper(se, node);
+			ObjectWrapper objectWrapper = new SubtractionExpressionWrapper(se, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[se] = node;
@@ -4523,7 +4630,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (mae == null) { throw new ArgumentNullException("mae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new MultiplicationAssignmentExpressionWrapper(mae, node);
+			ObjectWrapper objectWrapper = new MultiplicationAssignmentExpressionWrapper(mae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[mae] = node;
@@ -4546,7 +4653,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (dae == null) { throw new ArgumentNullException("dae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new DivisionAssignmentExpressionWrapper(dae, node);
+			ObjectWrapper objectWrapper = new DivisionAssignmentExpressionWrapper(dae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[dae] = node;
@@ -4569,7 +4676,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (aae == null) { throw new ArgumentNullException("aae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new AdditionAssignmentExpressionWrapper(aae, node);
+			ObjectWrapper objectWrapper = new AdditionAssignmentExpressionWrapper(aae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[aae] = node;
@@ -4585,6 +4692,29 @@ namespace MetaphysicsIndustries.Build.Plugin
 			return node;
 		}
 
+		public TreeNode GenerateDecrementExpressionNode(MetaphysicsIndustries.Build.DecrementExpression de)
+		{
+			TreeNode	node;
+
+			if (de == null) { throw new ArgumentNullException("de"); }
+
+			node = new TreeNode();
+			ObjectWrapper objectWrapper = new DecrementExpressionWrapper(de, node, NodeImageIndex);
+			//objectWrapper.Node = node;
+			//objectWrapper.InitExtraNodes(node);
+			NodeTags[de] = node;
+			node.Text = "typeof";
+			if (NodeImageIndex.ContainsKey(NodeType.DecrementExpression))
+			{
+				node.ImageIndex = NodeImageIndex[NodeType.DecrementExpression];
+				node.SelectedImageIndex = NodeImageIndex[NodeType.DecrementExpression];
+			}
+
+			node.ExpandAll();
+
+			return node;
+		}
+
 		public TreeNode GenerateCharLiteralExpressionNode(MetaphysicsIndustries.Build.CharLiteralExpression cle)
 		{
 			TreeNode	node;
@@ -4592,7 +4722,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (cle == null) { throw new ArgumentNullException("cle"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new CharLiteralExpressionWrapper(cle, node);
+			ObjectWrapper objectWrapper = new CharLiteralExpressionWrapper(cle, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[cle] = node;
@@ -4615,7 +4745,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (bre == null) { throw new ArgumentNullException("bre"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BitshiftRightExpressionWrapper(bre, node);
+			ObjectWrapper objectWrapper = new BitshiftRightExpressionWrapper(bre, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[bre] = node;
@@ -4638,7 +4768,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (bne == null) { throw new ArgumentNullException("bne"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BitwiseNotExpressionWrapper(bne, node);
+			ObjectWrapper objectWrapper = new BitwiseNotExpressionWrapper(bne, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[bne] = node;
@@ -4661,7 +4791,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (ble == null) { throw new ArgumentNullException("ble"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BooleanLiteralExpressionWrapper(ble, node);
+			ObjectWrapper objectWrapper = new BooleanLiteralExpressionWrapper(ble, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[ble] = node;
@@ -4684,7 +4814,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (bxe == null) { throw new ArgumentNullException("bxe"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BitwiseXorExpressionWrapper(bxe, node);
+			ObjectWrapper objectWrapper = new BitwiseXorExpressionWrapper(bxe, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[bxe] = node;
@@ -4707,7 +4837,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (_event == null) { throw new ArgumentNullException("_event"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new EventWrapper(_event, node);
+			ObjectWrapper objectWrapper = new EventWrapper(_event, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[_event] = node;
@@ -4730,7 +4860,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (ile == null) { throw new ArgumentNullException("ile"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new IntegerLiteralExpressionWrapper(ile, node);
+			ObjectWrapper objectWrapper = new IntegerLiteralExpressionWrapper(ile, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[ile] = node;
@@ -4753,7 +4883,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (baae == null) { throw new ArgumentNullException("baae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new BitwiseAndAssignmentExpressionWrapper(baae, node);
+			ObjectWrapper objectWrapper = new BitwiseAndAssignmentExpressionWrapper(baae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[baae] = node;
@@ -4776,7 +4906,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (gte == null) { throw new ArgumentNullException("gte"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new GreaterThanExpressionWrapper(gte, node);
+			ObjectWrapper objectWrapper = new GreaterThanExpressionWrapper(gte, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[gte] = node;
@@ -4799,7 +4929,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (eae == null) { throw new ArgumentNullException("eae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new EventAccessExpressionWrapper(eae, node);
+			ObjectWrapper objectWrapper = new EventAccessExpressionWrapper(eae, node, NodeImageIndex);
 			(objectWrapper as EventAccessExpressionWrapper).MemberEventChanged += new EventHandler(MyEditor_EventAccessExpression_MemberEventChanged);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
@@ -4823,7 +4953,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (dle == null) { throw new ArgumentNullException("dle"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new DoubleLiteralExpressionWrapper(dle, node);
+			ObjectWrapper objectWrapper = new DoubleLiteralExpressionWrapper(dle, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[dle] = node;
@@ -4846,7 +4976,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (nee == null) { throw new ArgumentNullException("nee"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new NotEqualExpressionWrapper(nee, node);
+			ObjectWrapper objectWrapper = new NotEqualExpressionWrapper(nee, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[nee] = node;
@@ -4869,7 +4999,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (lne == null) { throw new ArgumentNullException("lne"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new LogicalNotExpressionWrapper(lne, node);
+			ObjectWrapper objectWrapper = new LogicalNotExpressionWrapper(lne, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[lne] = node;
@@ -4892,7 +5022,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (goee == null) { throw new ArgumentNullException("goee"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new GreaterOrEqualExpressionWrapper(goee, node);
+			ObjectWrapper objectWrapper = new GreaterOrEqualExpressionWrapper(goee, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[goee] = node;
@@ -4915,7 +5045,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (fs == null) { throw new ArgumentNullException("fs"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ForStatementWrapper(fs, node);
+			ObjectWrapper objectWrapper = new ForStatementWrapper(fs, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[fs] = node;
@@ -4938,7 +5068,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (aeae == null) { throw new ArgumentNullException("aeae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new ArrayElementAccessExpressionWrapper(aeae, node);
+			ObjectWrapper objectWrapper = new ArrayElementAccessExpressionWrapper(aeae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[aeae] = node;
@@ -4961,7 +5091,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (ae == null) { throw new ArgumentNullException("ae"); }
 
 			node = new TreeNode();
-			ObjectWrapper objectWrapper = new AdditionExpressionWrapper(ae, node);
+			ObjectWrapper objectWrapper = new AdditionExpressionWrapper(ae, node, NodeImageIndex);
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[ae] = node;
@@ -5388,6 +5518,16 @@ namespace MetaphysicsIndustries.Build.Plugin
 					item = new ToolStripMenuItem("typeof");
 					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToTypeOfExpression_Click);
 					if (type != null && type == typeof(TypeOfExpression)) { item.Checked = true; }
+					unaryOperationExpressionMenu.DropDownItems.Add(item);
+
+					item = new ToolStripMenuItem("++");
+					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToIncrementExpression_Click);
+					if (type != null && type == typeof(IncrementExpression)) { item.Checked = true; }
+					unaryOperationExpressionMenu.DropDownItems.Add(item);
+
+					item = new ToolStripMenuItem("--");
+					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToDecrementExpression_Click);
+					if (type != null && type == typeof(DecrementExpression)) { item.Checked = true; }
 					unaryOperationExpressionMenu.DropDownItems.Add(item);
 
 				}
@@ -6167,6 +6307,20 @@ namespace MetaphysicsIndustries.Build.Plugin
 						else if (type == typeof(TypeOfExpression))
 						{
                             node2 = GenerateTypeOfExpressionNode(prop as TypeOfExpression);
+                            syncNode.Nodes.Add(node2);
+                            SyncTreeToProject(node2);
+                            (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+						}
+						else if (type == typeof(IncrementExpression))
+						{
+                            node2 = GenerateIncrementExpressionNode(prop as IncrementExpression);
+                            syncNode.Nodes.Add(node2);
+                            SyncTreeToProject(node2);
+                            (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+						}
+						else if (type == typeof(DecrementExpression))
+						{
+                            node2 = GenerateDecrementExpressionNode(prop as DecrementExpression);
                             syncNode.Nodes.Add(node2);
                             SyncTreeToProject(node2);
                             (node2.Tag as ObjectWrapper).SyncExtraNodes(this);

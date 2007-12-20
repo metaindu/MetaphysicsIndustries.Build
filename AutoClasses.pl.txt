@@ -21,7 +21,8 @@ MetaphysicsIndustries.Build`NopStatement:Statement`vop?void:InternalSerialize(Se
 MetaphysicsIndustries.Build`WhileStatement:Statement:IExpressionContainer,IStatementContainerBase``vGSQCDu?Expression:Condition@vGSQCD?Statement:Block
 MetaphysicsIndustries.Build`h?StatementList:Statement:IStatementContainer,IStatementContainerBase
 MetaphysicsIndustries.Build`ReturnStatement:Statement:IExpressionContainer``vGSQCDV?Expression:Value
-
+MetaphysicsIndustries.Build`P?BreakStatement:Statement:IExpressionContainer
+MetaphysicsIndustries.Build`P?ContinueStatement:Statement:IExpressionContainer
 
 
 
@@ -86,7 +87,8 @@ MetaphysicsIndustries.Build`TypeOfExpression:UnaryOperationExpression``voGh?stri
 MetaphysicsIndustries.Build`a?BinaryOperationExpression:Expression:IExpressionContainer``vGSQCD?Expression:LeftOperand@vGSQCD?Expression:RightOperand@vaG?string:Symbol
 MetaphysicsIndustries.Build`a?UnaryOperationExpression:Expression:IExpressionContainer``vGSQCD?Expression:Operand@vaG?bool:IsPrefix@vaG?string:Symbol
 MetaphysicsIndustries.Build`NullExpression:Expression`po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
-
+MetaphysicsIndustries.Build`IncrementExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "++"}}@voGh?bool:IsPrefix{get{return false}}
+MetaphysicsIndustries.Build`DecrementExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "--"}}@voGh?bool:IsPrefix{get{return false}}
 
 
 #### IL Statements ####

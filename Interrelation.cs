@@ -20,7 +20,7 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class Interrelation
+	public class Interrelation : ProjectElement
 	{
 		public Interrelation()
 		{
@@ -30,5 +30,11 @@ namespace MetaphysicsIndustries.Build
         //{
         //}
 
-	}
+
+        private Project _parentProject;
+        public override Project ParentProject
+        {
+            get { return _parentProject; }
+        }
+    }
 }

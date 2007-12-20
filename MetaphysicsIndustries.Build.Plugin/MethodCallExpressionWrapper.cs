@@ -3,7 +3,7 @@
  *                                                                           *
  *  MethodCallExpressionWrapper.cs                                           *
  *  17 February 2007                                                         *
- *  Date Generated: 6 October 2007                                           *
+ *  Date Generated: 18 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *
@@ -26,7 +26,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         IPropertyRep<Expression, MethodCallExpressionWrapper.ValueDummyType>,
         IPropertyRep<Method, MethodCallExpressionWrapper.MemberMethodDummyType>
     {
-        protected Build.MethodCallExpression _methodcallexpression;
+        private Build.MethodCallExpression _methodcallexpression;
         [BrowsableAttribute(false)]
         public override ProjectElement ProjectElement
         {
@@ -37,12 +37,12 @@ namespace MetaphysicsIndustries.Build.Plugin
         {
             get { return _methodcallexpression; }
         }
-        public MethodCallExpressionWrapper(Build.MethodCallExpression __methodcallexpression, TreeNode node)
+        public MethodCallExpressionWrapper(Build.MethodCallExpression __methodcallexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
         {
             if (__methodcallexpression == null) { throw new ArgumentNullException("__methodcallexpression"); }
             _methodcallexpression = __methodcallexpression;
             Node = node;
-            InitExtraNodes(node);
+            InitExtraNodes(node, nodeImageIndexes);
             Value = _methodcallexpression.Value;
             MemberMethod = _methodcallexpression.MemberMethod;
         }
@@ -133,14 +133,16 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
 
-        public override void InitExtraNodes(TreeNode parentNode)
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
         {
             _valueNode = GetNewTreeNode("Value");
+            if (nodeImageIndexes != null) { _valueNode.ImageIndex = nodeImageIndexes[NodeType.ExtraNode]; }
             _valueRepWrapper = new PropertyRepWrapper<Expression, MethodCallExpressionWrapper.ValueDummyType>(this);
             _valueNode.Tag = _valueRepWrapper;
             parentNode.Nodes.Add(_valueNode);
 
             _memberMethodNode = GetNewTreeNode(GetMemberMethodNodeText());
+            if (nodeImageIndexes != null) { _memberMethodNode.ImageIndex = nodeImageIndexes[NodeType.ExtraNode]; }
             _memberMethodRepWrapper = new PropertyRepWrapper<Method, MethodCallExpressionWrapper.MemberMethodDummyType>(this);
             _memberMethodNode.Tag = _memberMethodRepWrapper;
             parentNode.Nodes.Add(_memberMethodNode);
