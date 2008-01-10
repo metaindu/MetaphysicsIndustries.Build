@@ -29,6 +29,27 @@ namespace MetaphysicsIndustries.Build
         //{
         //}
 
+        //public override ProjectElement BeginClone()
+        //{
+        //    return new PropertyAccessor();
+        //}
+
+        
+        public override ProjectElement Clone()
+        {
+            PropertyAccessor dest = (PropertyAccessor)base.Clone();
+
+            ClonePropertyAccessor(dest, this);
+
+            return dest;
+        }
+
+        protected static void ClonePropertyAccessor(PropertyAccessor dest, PropertyAccessor source)
+        {
+            dest.AccessorType = source.AccessorType;
+        }
+
+
         public override Type ParentType
 		{
 			get
@@ -45,13 +66,13 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return parentproperty;
+				return _parentProperty;
 			}
 			set
 			{
-                if (parentproperty != value)
+                if (_parentProperty != value)
 				{
-                    parentproperty = value;
+                    _parentProperty = value;
 				}
 			}
 		}
@@ -60,14 +81,14 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return accessortype;
+				return _accessorType;
 			}
 			set
 			{
-                if (accessortype != value)
+                if (_accessorType != value)
 				{
 					if (ParentProperty != null) { throw new InvalidOperationException("Can't change an accessor's type when it is attached to a property" /*+ __WCODESIG__*/); }
-                    accessortype = value;
+                    _accessorType = value;
 				}
 			}
 		}
@@ -118,7 +139,7 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		protected  Property             parentproperty;
-		protected  PropertyAccessorType accessortype;
+        protected Property _parentProperty;
+        protected PropertyAccessorType _accessorType;
 	}
 }

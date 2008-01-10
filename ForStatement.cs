@@ -3,7 +3,7 @@
  *                                                                           *
  *  ForStatement.cs                                                          *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -39,6 +39,13 @@ namespace MetaphysicsIndustries.Build
 
 		public override void Dispose()
 		{
+		}
+
+		public override ProjectElement Clone()
+		{
+			ForStatement dest = (ForStatement)base.Clone();
+			CloneForStatement(dest, this);
+			return dest;
 		}
 
 		public virtual Expression Initialization
@@ -141,10 +148,10 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Initialization).ToString());
-			ser.WriteLine(ser.GetIdFromObject(this.Condition).ToString());
-			ser.WriteLine(ser.GetIdFromObject(this.Iteration).ToString());
-			ser.WriteLine(ser.GetIdFromObject(this.Block).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Initialization).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Condition).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Iteration).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Block).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
@@ -154,6 +161,22 @@ namespace MetaphysicsIndustries.Build
 			Condition = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
 			Iteration = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
 			Block = (Statement)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneForStatement(ForStatement dest, ForStatement source)
+		{
+			if (source.Initialization != null){;
+			dest.Initialization = (Expression)source.Initialization.Clone();
+			};
+			if (source.Condition != null){;
+			dest.Condition = (Expression)source.Condition.Clone();
+			};
+			if (source.Iteration != null){;
+			dest.Iteration = (Expression)source.Iteration.Clone();
+			};
+			if (source.Block != null){;
+			dest.Block = (Statement)source.Block.Clone();
+			};
 		}
 
 		protected virtual void OnInitializationChanging(EventArgs e)

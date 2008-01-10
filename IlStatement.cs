@@ -3,12 +3,12 @@
  *                                                                           *
  *  IlStatement.cs                                                           *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
  *                                                                           *
- *  A class that represents an "il".                                         *
+ *  A class that represents an "il project element".                         *
  *                                                                           *
  *****************************************************************************/
 
@@ -23,13 +23,13 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-	public abstract partial class IlStatement : ISerializable, IDisposable
+	public abstract partial class IlStatement : ProjectElement, ISerializable, IDisposable
 	{
 		public IlStatement()
 		{
 		}
 
-		public virtual void Dispose()
+		public override void Dispose()
 		{
 		}
 

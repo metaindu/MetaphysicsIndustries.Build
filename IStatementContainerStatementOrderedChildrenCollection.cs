@@ -29,13 +29,13 @@ namespace MetaphysicsIndustries.Build
 
 		public  void Dispose()
 		{
-			this.Clear();
+			Clear();
 			list = null;
 		}
 
 		public virtual void Add(Statement statement)
 		{
-			if (!this.Contains(statement))
+			if (!Contains(statement))
 			{
 				statement.ParentStatementContainer = null;
 				list.Add(statement);
@@ -55,13 +55,13 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void Insert(int index, Statement statement)
 		{
-			if (this.Contains(statement))
+			if (Contains(statement))
 			{
-				if (this.IndexOf(statement) < index)
+				if (IndexOf(statement) < index)
 				{
 					index--;
 				}
-				this.Remove(statement);
+				Remove(statement);
 			}
 			statement.ParentStatementContainer = null;
 			list.Insert(index, statement);
@@ -78,7 +78,7 @@ namespace MetaphysicsIndustries.Build
 			}
 			foreach (Statement statement in r)
 			{
-				this.Remove(statement);
+				Remove(statement);
 			}
 			list.Clear();
 		}
@@ -111,7 +111,7 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void RemoveAt(int index)
 		{
-			this.Remove(this[index]);
+			Remove(this[index]);
 		}
 
 		public virtual int IndexOf(Statement statement)
@@ -143,8 +143,8 @@ namespace MetaphysicsIndustries.Build
 			}
 			set
 			{
-				this.RemoveAt(index);
-                this.Insert(index, value);
+				RemoveAt(index);
+                Insert(index, value);
 			}
 		}
 

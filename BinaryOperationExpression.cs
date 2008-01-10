@@ -3,7 +3,7 @@
  *                                                                           *
  *  BinaryOperationExpression.cs                                             *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -37,6 +37,13 @@ namespace MetaphysicsIndustries.Build
 
 		public override void Dispose()
 		{
+		}
+
+		public override ProjectElement Clone()
+		{
+			BinaryOperationExpression dest = (BinaryOperationExpression)base.Clone();
+			CloneBinaryOperationExpression(dest, this);
+			return dest;
 		}
 
 		public virtual Expression LeftOperand
@@ -95,8 +102,8 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.LeftOperand).ToString());
-			ser.WriteLine(ser.GetIdFromObject(this.RightOperand).ToString());
+			ser.WriteLine(ser.GetIdFromObject(LeftOperand).ToString());
+			ser.WriteLine(ser.GetIdFromObject(RightOperand).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
@@ -104,6 +111,16 @@ namespace MetaphysicsIndustries.Build
 			StringEnumerator lines = des.GetLines();
 			LeftOperand = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
 			RightOperand = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneBinaryOperationExpression(BinaryOperationExpression dest, BinaryOperationExpression source)
+		{
+			if (source.LeftOperand != null){;
+			dest.LeftOperand = (Expression)source.LeftOperand.Clone();
+			};
+			if (source.RightOperand != null){;
+			dest.RightOperand = (Expression)source.RightOperand.Clone();
+			};
 		}
 
 		protected virtual void OnLeftOperandChanging(EventArgs e)

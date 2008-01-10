@@ -65,18 +65,18 @@ namespace MetaphysicsIndustries.Build
 			}
 			set
 			{
-                if (_parentInterface != value)
-				{
-					if (_parentInterface != null)
-					{
-						_parentInterface.InterfaceInheritances.Remove(this);
-					}
-                    _parentInterface = value;
-					if (_parentInterface != null)
-					{
-						_parentInterface.InterfaceInheritances.Add(this);
-					}
-				}
+                //if (_parentInterface != value)
+                //{
+                //    if (_parentInterface != null)
+                //    {
+                //        _parentInterface.InterfaceInheritances.Remove(this);
+                //    }
+                //    _parentInterface = value;
+                //    if (_parentInterface != null)
+                //    {
+                //        _parentInterface.InterfaceInheritances.Add(this);
+                //    }
+                //}
 			}
 		}
 
@@ -88,7 +88,7 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-        private Interface _parentInterface;
+        private Interface _parentInterface = null;
         private Interface _inheritedInterface;
 	}
 }

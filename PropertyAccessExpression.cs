@@ -3,7 +3,7 @@
  *                                                                           *
  *  PropertyAccessExpression.cs                                              *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -37,6 +37,13 @@ namespace MetaphysicsIndustries.Build
 
 		public override void Dispose()
 		{
+		}
+
+		public override ProjectElement Clone()
+		{
+			PropertyAccessExpression dest = (PropertyAccessExpression)base.Clone();
+			ClonePropertyAccessExpression(dest, this);
+			return dest;
 		}
 
 		public virtual Expression Value
@@ -88,8 +95,8 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Value).ToString());
-			ser.WriteLine(ser.GetIdFromObject(this.MemberProperty).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Value).ToString());
+			ser.WriteLine(ser.GetIdFromObject(MemberProperty).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
@@ -97,6 +104,14 @@ namespace MetaphysicsIndustries.Build
 			StringEnumerator lines = des.GetLines();
 			Value = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
 			MemberProperty = (Property)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void ClonePropertyAccessExpression(PropertyAccessExpression dest, PropertyAccessExpression source)
+		{
+			if (source.Value != null){;
+			dest.Value = (Expression)source.Value.Clone();
+			};
+			dest.MemberProperty = source.MemberProperty;
 		}
 
 		protected virtual void OnValueChanging(EventArgs e)

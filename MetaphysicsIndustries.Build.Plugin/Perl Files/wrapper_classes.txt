@@ -58,7 +58,7 @@ Class`string`Name`string`Description
 #CodeFile
 #CodeRegion
 Constructor`string`R?Name`MemberAccessibility`Accessibility`IList<Parameter>`R?Parameters`bool`R?IsStatic
-Destructor`string`R?Name`MemberAccessibility`R?Accessibility`bool`IsVirtual
+#Destructor`string`R?Name`MemberAccessibility`R?Accessibility`bool`IsVirtual
 Event`string`Name`MemberAccessibility`Accessibility`Build.Type`EventType`bool`HasAddAccessor`bool`HasRemoveAccessor`bool`HasRaiseAccessor`bool`IsVirtual`bool`IsStatic`EventAccessor`c?AddAccessorCache`EventAccessor`c?RemoveAccessorCache`EventAccessor`c?RaiseAccessorCache
 EventAccessor`EventAccessorType`R?AccessorType`string`R?Name`Build.Type`R?ReturnType`MemberAccessibility`Accessibility`bool`IsVirtual`bool`IsAbstract`bool`IsSealed`bool`IsOverridden`bool`IsStatic
 #Expression
@@ -113,6 +113,7 @@ SingleLiteralExpression`float`Value
 StringLiteralExpression`string`Value
 TernaryConditionalExpression`Expression`E?Conditional`Expression`E?TrueExpression`Expression`E?FalseExpression
 ThisExpression
+ValueExpression
 I?UnaryOperationExpression`Expression`E?Operand
 NullExpression
 
@@ -151,3 +152,5 @@ LogicalNotExpression`Expression`E?Operand
 TypeOfExpression`Expression`E?Operand
 IncrementExpression`Expression`E?Operand
 DecrementExpression`Expression`E?Operand
+
+Interlinking`Class`E?ParentClass`Class`E?ChildClass`bool`Ordered

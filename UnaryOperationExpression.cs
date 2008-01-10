@@ -3,7 +3,7 @@
  *                                                                           *
  *  UnaryOperationExpression.cs                                              *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -36,6 +36,13 @@ namespace MetaphysicsIndustries.Build
 
 		public override void Dispose()
 		{
+		}
+
+		public override ProjectElement Clone()
+		{
+			UnaryOperationExpression dest = (UnaryOperationExpression)base.Clone();
+			CloneUnaryOperationExpression(dest, this);
+			return dest;
 		}
 
 		public virtual Expression Operand
@@ -74,13 +81,20 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Operand).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Operand).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
 		{
 			StringEnumerator lines = des.GetLines();
 			Operand = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneUnaryOperationExpression(UnaryOperationExpression dest, UnaryOperationExpression source)
+		{
+			if (source.Operand != null){;
+			dest.Operand = (Expression)source.Operand.Clone();
+			};
 		}
 
 		protected virtual void OnOperandChanging(EventArgs e)

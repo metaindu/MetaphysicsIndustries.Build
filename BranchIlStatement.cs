@@ -3,7 +3,7 @@
  *                                                                           *
  *  BranchIlStatement.cs                                                     *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -38,6 +38,13 @@ namespace MetaphysicsIndustries.Build
 		public override byte GetIlByte(CilRenderingManager man)
 		{
 			return GetIsShort(man) ? ShortIlByte : LongIlByte;
+		}
+
+		public override ProjectElement Clone()
+		{
+			BranchIlStatement dest = (BranchIlStatement)base.Clone();
+			CloneBranchIlStatement(dest, this);
+			return dest;
 		}
 
 		public virtual IlStatement Target
@@ -93,13 +100,18 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Target).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Target).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
 		{
 			StringEnumerator lines = des.GetLines();
 			Target = (IlStatement)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneBranchIlStatement(BranchIlStatement dest, BranchIlStatement source)
+		{
+			dest.Target = source.Target;
 		}
 
 		protected virtual void OnTargetChanging(EventArgs e)

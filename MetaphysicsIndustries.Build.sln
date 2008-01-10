@@ -14,6 +14,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IntegrationHelperLibrary", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaphysicsIndustries.Build.TestApp", "MetaphysicsIndustries.Build.TestApp\MetaphysicsIndustries.Build.TestApp.csproj", "{5DB704E7-88F6-4D57-84BC-280BC157B729}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaphysicsIndustries.Build.Zirconia", "MetaphysicsIndustries.Build.Zirconia\MetaphysicsIndustries.Build.Zirconia.csproj", "{30835C58-9ADD-4AA1-B559-9213157DA624}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -74,6 +76,16 @@ Global
 		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
 		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{5DB704E7-88F6-4D57-84BC-280BC157B729}.Release|Win32.ActiveCfg = Release|Any CPU
+		{30835C58-9ADD-4AA1-B559-9213157DA624}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{30835C58-9ADD-4AA1-B559-9213157DA624}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{30835C58-9ADD-4AA1-B559-9213157DA624}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{30835C58-9ADD-4AA1-B559-9213157DA624}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{30835C58-9ADD-4AA1-B559-9213157DA624}.Debug|Win32.ActiveCfg = Debug|Any CPU
+		{30835C58-9ADD-4AA1-B559-9213157DA624}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{30835C58-9ADD-4AA1-B559-9213157DA624}.Release|Any CPU.Build.0 = Release|Any CPU
+		{30835C58-9ADD-4AA1-B559-9213157DA624}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{30835C58-9ADD-4AA1-B559-9213157DA624}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{30835C58-9ADD-4AA1-B559-9213157DA624}.Release|Win32.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

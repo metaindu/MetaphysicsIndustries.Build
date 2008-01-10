@@ -3,7 +3,7 @@
  *                                                                           *
  *  LocalVarAccessExpression.cs                                              *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -38,6 +38,13 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
+		public override ProjectElement Clone()
+		{
+			LocalVarAccessExpression dest = (LocalVarAccessExpression)base.Clone();
+			CloneLocalVarAccessExpression(dest, this);
+			return dest;
+		}
+
 		public virtual LocalVar Variable
 		{
 			get
@@ -63,13 +70,18 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Variable).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Variable).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
 		{
 			StringEnumerator lines = des.GetLines();
 			Variable = (LocalVar)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneLocalVarAccessExpression(LocalVarAccessExpression dest, LocalVarAccessExpression source)
+		{
+			dest.Variable = source.Variable;
 		}
 
 		protected virtual void OnVariableChanging(EventArgs e)

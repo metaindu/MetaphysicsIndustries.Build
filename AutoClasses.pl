@@ -12,6 +12,7 @@
 # V - suppress verification
 # W - conditional verification
 # K - property is controlled
+# c - serialize as collection
 #
 
 BEGIN
@@ -226,7 +227,8 @@ for $classname (@classnames)
       if ($serializable)
       {
         if ($type =~ /^I?List/i or
-            $type =~ /^ICollection|Set/i)
+            $type =~ /^ICollection|Set/i or
+            $flags =~ /c/)
         {
           $type =~ /\<(.*)\>/;
           $innertype = $1;
@@ -243,15 +245,20 @@ for $classname (@classnames)
           $innerisref = $innertype =~ /\^\s*$/;
           $innerarrow = '.';#$innerisref ? '->' : '.';
           $needsindex = 1;
-          push @sstatements, "ser.WriteLine($name.Count.ToString())";
-          push @sstatements, "foreach ($innertype temp in $name)\r\n\t{"; 
-          push @sstatements, "\tser.WriteLine(".($innerserializable?"ser.GetIdFromObject(temp).":"temp$innerarrow")."ToString())";
-          push @sstatements, "}";
-          push @dstatements, "count = int.Parse(lines.GetNext())";
-          push @dstatements, "$name${arrow}Clear()";
-          push @dstatements, "for (index = 0; index < count; index++)\r\n\t{";
-          push @dstatements, "\t$name${arrow}Add(($innertype)des.GetObjectFromId(int.Parse(lines.GetNext())))";
-          push @dstatements, "}";
+          
+          push @sstatements, "ser.WriteCollection<$type>($name)";
+          #push @sstatements, "ser.WriteLine($name.Count.ToString())";
+          #push @sstatements, "foreach ($innertype temp in $name)\r\n\t{"; 
+          #push @sstatements, "\tser.WriteLine(".($innerserializable?"ser.GetIdFromObject(temp).":"temp$innerarrow")."ToString())";
+          #push @sstatements, "}";
+          
+          push @dstatements, "$name.Clear()";
+          push @dstatements, "$name.AddRange(des.GetCollection<$type>(lines))";
+          #push @dstatements, "count = int.Parse(lines.GetNext())";
+          #push @dstatements, "$name${arrow}Clear()";
+          #push @dstatements, "for (index = 0; index < count; index++)\r\n\t{";
+          #push @dstatements, "\t$name${arrow}Add(($innertype)des.GetObjectFromId(int.Parse(lines.GetNext())))";
+          #push @dstatements, "}";
         }
         elsif ($type =~ /^I?Dictionary/i)
         {
@@ -260,7 +267,7 @@ for $classname (@classnames)
         }
         else
         {
-          push @sstatements, "ser.WriteLine(ser.GetIdFromObject(this.$name).ToString())";
+          push @sstatements, "ser.WriteLine(ser.GetIdFromObject($name).ToString())";
           push @dstatements, "$name = ($type)des.GetObjectFromId(int.Parse(lines.GetNext()))";
         }
       }
@@ -279,6 +286,8 @@ for $classname (@classnames)
   }
   
   MakeVerifierMethod($classname);
+  #MakeBeginCloneMethod($classname);
+  MakeCloneMethods($classname);
   
   %classesToContain = ( Expression => 'ParentExpressionContainer',
 						Statement => 'ParentStatementContainerBase',
@@ -387,6 +396,99 @@ sub MakeVerifierMethod
   my $vmethod = { flags => 'v', type => 'void', name => "Verify$classname", params => [ { flags => '', type => $classname, name => $paramname }, { flags => '', type => 'VerificationReport', name => 'report' } ], statements => $vstatement };
   push @{$verifierClassData->{'methods'}}, $vmethod;
 }
+
+
+sub MakeBeginCloneMethod
+{
+  my $classname = shift || return;
+  
+  #print "Making BeginClone() for $classname\n";
+  
+  if (exists $inputs->{'classdata'}->{$classname} and 
+      ($inputs->{'classdata'}->{$classname}->{'flags'} =~ /h/ or 
+      $inputs->{'classdata'}->{$classname}->{'flags'} =~ /a/))
+  {
+    return;
+  }
+  
+  my $i = 0;
+  my $cstatement = "return new $classname()";
+
+  my $cmethod = { flags => 'o', type => 'ProjectElement', name => "BeginClone", params => [ ], statements => $cstatement };
+  
+  push @{$inputs->{'classdata'}->{$classname}->{'methods'}}, $cmethod;
+}
+
+sub MakeCloneMethods
+{
+  my $classname = shift || return;
+  
+  if (exists $inputs->{'classdata'}->{$classname} and 
+      $inputs->{'classdata'}->{$classname}->{'flags'} =~ /h/)
+  {
+    return;
+  }
+  
+  my $i = 0;
+  for my $prop (@{$virtualprops{$classname}})
+  {
+    my $flags = $prop->{'flags'};
+    my $type = $prop->{'type'};
+    my $name = $prop->{'name'};
+
+    print "$classname : $flags ? $type : $name\n";
+
+	if ($flags =~ /G/ and $flags =~ /S/)
+	{
+	  $i = 1;
+	  #last;
+	}
+  }
+  
+  if ($i == 0)
+  {
+    return;
+  }
+  
+  my $cstatement = "$classname dest = ($classname)base.Clone();Clone$classname(dest, this);return dest";
+  my $cmethod = { flags => 'o', type => 'ProjectElement', name => "Clone", params => [ ], statements => $cstatement };
+  push @{$inputs->{'classdata'}->{$classname}->{'methods'}}, $cmethod;
+  
+  $cstatement = '';
+  
+  for my $prop (@{$virtualprops{$classname}})
+  {
+    my $flags = $prop->{'flags'};
+    my $type = $prop->{'type'};
+    my $name = $prop->{'name'};
+    
+    if ($flags =~ /G/ and $flags =~ /S/)
+    {
+      if ($type =~ /(?:Collection|List|Set)$/)
+      {
+        #collection/list/set --> collection clone
+        
+        $cstatement .= ";foreach ($type item in source\.$name){;dest\.$name\.Add(($type)item\.Clone());}";
+      }
+      elsif ($type =~ /Expression$/ or
+             ($type =~ /Statement$/ and $type !~ /IlStatement$/))
+      {
+        #expression/statement (!ilstatement) --> clone
+        
+        $cstatement .= ";if (source.$name != null){;dest.$name = ($type)source.$name.Clone();}";
+      }
+      else
+      {
+        $cstatement .= ";dest.$name = source.$name";
+      }
+    }
+  }
+
+  $cmethod = { flags => 'ps', type => 'void', name => "Clone$classname", params => [ { flags => '', type => $classname, name => 'dest' }, { flags => '', type => $classname, name => 'source' } ], statements => $cstatement };
+  push @{$inputs->{'classdata'}->{$classname}->{'methods'}}, $cmethod;
+}
+
+
 
 MakeVerifierMethod('Expression');
 

@@ -29,13 +29,13 @@ namespace MetaphysicsIndustries.Build
 
 		public  void Dispose()
 		{
-			this.Clear();
+			Clear();
 			_list = null;
 		}
 
 		public virtual void Add(Parameter parameter)
 		{
-			if (!this.Contains(parameter) && parameter.ParentMethod != _parent)
+			if (!Contains(parameter) && parameter.ParentMethod != _parent)
 			{
 				parameter.ParentMethod = null;
 				_list.Add(parameter);
@@ -45,13 +45,13 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void Insert(int index, Parameter parameter)
 		{
-			if (this.Contains(parameter))
+			if (Contains(parameter))
 			{
-				if (this.IndexOf(parameter) < index)
+				if (IndexOf(parameter) < index)
 				{
 					index--;
 				}
-				this.Remove(parameter);
+				Remove(parameter);
 			}
 			parameter.ParentMethod = null;
 			_list.Insert(index, parameter);
@@ -68,7 +68,7 @@ namespace MetaphysicsIndustries.Build
 			}
 			foreach (Parameter parameter in r)
 			{
-				this.Remove(parameter);
+				Remove(parameter);
 			}
 			_list.Clear();
 		}
@@ -101,7 +101,7 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void RemoveAt(int index)
 		{
-			this.Remove(this[index]);
+			Remove(this[index]);
 		}
 
 		public virtual int IndexOf(Parameter parameter)
@@ -133,8 +133,8 @@ namespace MetaphysicsIndustries.Build
 			}
 			set
 			{
-				this.RemoveAt(index);
-                this.Insert(index, value);
+				RemoveAt(index);
+                Insert(index, value);
 			}
 		}
 

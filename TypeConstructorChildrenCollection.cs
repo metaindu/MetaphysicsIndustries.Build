@@ -21,25 +21,25 @@ namespace MetaphysicsIndustries.Build
 {
 	public class TypeConstructorChildrenCollection : ICollection<Constructor>
 	{
-		public TypeConstructorChildrenCollection(Class _class)
+		public TypeConstructorChildrenCollection(Type parent)
 		{
-			parent = _class;
-			set = new Set<Constructor>();
+			_parent = parent;
+			_set = new Set<Constructor>();
 		}
 
-		public  void Dispose()
+		public virtual void Dispose()
 		{
-			this.Clear();
-			set = null;
+			Clear();
+            //_set = null;
 		}
 
 		public virtual void Add(Constructor r)
 		{
-			if (!this.Contains(r))
+			if (!Contains(r))
 			{
-				r.ParentClass = null;
-				set.Add(r);
-				r.ParentClass = parent;
+				r.ParentType = null;
+				_set.Add(r);
+				r.ParentType = _parent;
 			}
 		}
 
@@ -53,42 +53,42 @@ namespace MetaphysicsIndustries.Build
 			}
 			foreach (Constructor r in list)
 			{
-				this.Remove(r);
+				Remove(r);
 			}
-			set.Clear();
+			_set.Clear();
 		}
 
 		public virtual bool Contains(Constructor r)
 		{
-			return set.Contains(r);
+			return _set.Contains(r);
 		}
 
 		public virtual bool Remove(Constructor r)
 		{
 			bool	b;
-			b = set.Remove(r);
-			if (b && r.ParentClass == parent)
+			b = _set.Remove(r);
+			if (b && r.ParentType == _parent)
 			{
-				r.ParentClass = null;
+				r.ParentType = null;
 			}
 			return b;
 		}
 
 		public virtual void CopyTo(Constructor[] r, int i)
 		{
-			set.CopyTo(r, i);
+			_set.CopyTo(r, i);
 		}
 
 		public virtual IEnumerator<Constructor> GetEnumerator()
 		{
-			return set.GetEnumerator();
+			return _set.GetEnumerator();
 		}
 
 		public virtual bool IsReadOnly
 		{
 			get
 			{
-				return set.IsReadOnly;
+				return _set.IsReadOnly;
 			}
 		}
 
@@ -96,7 +96,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return set.Count;
+				return _set.Count;
 			}
 		}
 
@@ -105,7 +105,7 @@ namespace MetaphysicsIndustries.Build
             return GetEnumerator();
 		}
 
-		protected  Class            parent;
-		protected  Set<Constructor> set;
+		private  Type            _parent;
+        private Set<Constructor> _set;
 	}
 }

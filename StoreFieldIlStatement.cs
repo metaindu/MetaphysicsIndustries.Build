@@ -3,7 +3,7 @@
  *                                                                           *
  *  StoreFieldIlStatement.cs                                                 *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -34,6 +34,13 @@ namespace MetaphysicsIndustries.Build
 			_field = initialField;
 		}
 
+
+		public override ProjectElement Clone()
+		{
+			StoreFieldIlStatement dest = (StoreFieldIlStatement)base.Clone();
+			CloneStoreFieldIlStatement(dest, this);
+			return dest;
+		}
 
 		public override byte IlByte
 		{
@@ -67,13 +74,18 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Field).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Field).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
 		{
 			StringEnumerator lines = des.GetLines();
 			Field = (Field)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneStoreFieldIlStatement(StoreFieldIlStatement dest, StoreFieldIlStatement source)
+		{
+			dest.Field = source.Field;
 		}
 
 		protected virtual void OnFieldChanging(EventArgs e)

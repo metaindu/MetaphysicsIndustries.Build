@@ -20,7 +20,7 @@ namespace MetaphysicsIndustries.Build
 
             SystemField newField = new SystemField(parentType, field);
             SystemFields[field] = newField;
-            //newField.ParentType = SystemType.GetSystemType(parentType);
+            //newField.ParentType = SystemType.GetSystemType2(parentType);
             return newField;
         }
 
@@ -66,7 +66,7 @@ namespace MetaphysicsIndustries.Build
 
         public override void Serialize(SerializationContext ser)
         {
-            ser.WriteLine(FormatFieldName((ParentType as SystemType).InternalType, InternalField));
+            ser.WriteLine(FormatFieldName((ParentType as ISystemType).InternalType, InternalField));
         }
 
         public string FormatFieldName(System.Type parentType, FieldInfo propertyInfo)
@@ -99,10 +99,12 @@ namespace MetaphysicsIndustries.Build
         {
             if (internalField == null) { throw new ArgumentNullException("internalField"); }
 
-            base.ParentType = SystemType.GetSystemType(parentType);
-            base.FieldType = SystemType.GetSystemType(internalField.FieldType);
+            base.ParentType = SystemType.GetSystemType2(parentType);
+            base.FieldType = SystemType.GetSystemType2(internalField.FieldType);
 
             _internalField = internalField;
+
+            base.Name = internalField.Name;
 
             FieldAttributes fa = _internalField.Attributes;
             FieldAttributes access = (fa & FieldAttributes.FieldAccessMask);
@@ -137,6 +139,15 @@ namespace MetaphysicsIndustries.Build
             base.IsLiteral = ((fa & FieldAttributes.Literal) == FieldAttributes.Literal);
         }
 
+        public override ProjectElement BeginClone()
+        {
+            return new Field();
+        }
+        //public override ProjectElement Clone()
+        //{
+        //    throw new NotImplementedException();
+        //}
+
         public override MemberAccessibility Accessibility
         {
             get { return base.Accessibility; }
@@ -160,7 +171,7 @@ namespace MetaphysicsIndustries.Build
 
         public override string Name
         {
-            get { return InternalField.Name; }
+            get { return base.Name; }
         }
 
         public override Type FieldType

@@ -3,7 +3,7 @@
  *                                                                           *
  *  LoadArgumentAddressIlStatement.cs                                        *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -43,6 +43,13 @@ namespace MetaphysicsIndustries.Build
 		public override byte[] GetExtraBytes(CilRenderingManager man)
 		{
 			return IsShort ? man.RenderUInt8(Argument) : man.RenderUInt16(Argument);
+		}
+
+		public override ProjectElement Clone()
+		{
+			LoadArgumentAddressIlStatement dest = (LoadArgumentAddressIlStatement)base.Clone();
+			CloneLoadArgumentAddressIlStatement(dest, this);
+			return dest;
 		}
 
 		public virtual ushort Argument
@@ -93,6 +100,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			StringEnumerator lines = des.GetLines();
 			Argument = ushort.Parse(lines.GetNext());
+		}
+
+		protected static void CloneLoadArgumentAddressIlStatement(LoadArgumentAddressIlStatement dest, LoadArgumentAddressIlStatement source)
+		{
+			dest.Argument = source.Argument;
 		}
 
 		protected virtual void OnArgumentChanging(EventArgs e)

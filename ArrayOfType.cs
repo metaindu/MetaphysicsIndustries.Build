@@ -21,15 +21,49 @@ namespace MetaphysicsIndustries.Build
 {
 	public class ArrayOfType : Build.Type
 	{
-		public ArrayOfType()
-		{
-			_elementType = null;
-		}
+        //public static ArrayOfType GetArrayOfType(System.Type type)
+        //{
+        //    Build.Type buildType = SystemType.GetSystemType2(type);
 
-		public ArrayOfType(Build.Type elementType)
+        //    return GetArrayOfType(buildType);
+        //}
+
+        public static ArrayOfType GetArrayOfType(Build.Type type)
+        {
+            if (ArrayOfTypes.ContainsKey(type))
+            {
+                return ArrayOfTypes[type];
+            }
+
+            return new ArrayOfType(type);
+        }
+
+        private static Dictionary<Build.Type, ArrayOfType> _arrayOfTypes = new Dictionary<Type, ArrayOfType>();
+        protected static Dictionary<Build.Type, ArrayOfType> ArrayOfTypes
+        {
+            get { return _arrayOfTypes; }
+        }
+
+
+        public ArrayOfType()
+        {
+            _elementType = null;
+        }
+
+		protected ArrayOfType(Build.Type elementType)
 		{
 			_elementType = elementType;
 		}
+
+        //public override ProjectElement BeginClone()
+        //{
+        //    return new ArrayOfType();
+        //}
+        public override ProjectElement Clone()
+        {
+            return GetArrayOfType((Type)ElementType.Clone());
+            //return base.Clone();
+        }
 
         public override string Name
 		{
@@ -62,13 +96,13 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-        public override string NamespaceName
-		{
-			get
-			{
-				return "cli";
-			}
-		}
+        //public override string NamespaceName
+        //{
+        //    get
+        //    {
+        //        return "cli";
+        //    }
+        //}
 
 		private  Type _elementType;
 

@@ -3,7 +3,7 @@
  *                                                                           *
  *  LoadArgumentIlStatement.cs                                               *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -40,6 +40,13 @@ namespace MetaphysicsIndustries.Build
 			if (Argument < 256){return man.RenderUInt8(Argument);
 			}else{return man.RenderUInt16(Argument);
 			};
+		}
+
+		public override ProjectElement Clone()
+		{
+			LoadArgumentIlStatement dest = (LoadArgumentIlStatement)base.Clone();
+			CloneLoadArgumentIlStatement(dest, this);
+			return dest;
 		}
 
 		public virtual ushort Argument
@@ -101,6 +108,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			StringEnumerator lines = des.GetLines();
 			Argument = ushort.Parse(lines.GetNext());
+		}
+
+		protected static void CloneLoadArgumentIlStatement(LoadArgumentIlStatement dest, LoadArgumentIlStatement source)
+		{
+			dest.Argument = source.Argument;
 		}
 
 		protected virtual void OnArgumentChanging(EventArgs e)

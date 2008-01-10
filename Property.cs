@@ -25,12 +25,39 @@ namespace MetaphysicsIndustries.Build
 	{
 		public Property()
 		{
-            _propertyType = SystemType.GetSystemType(typeof(object));
+            _propertyType = SystemType.GetSystemType2(typeof(object));
 		}
 
         //public  void Dispose()
         //{
         //}
+
+
+        public override ProjectElement Clone()
+        {
+            Property dest = (Property)base.Clone();
+
+            CloneProperty(dest, this);
+
+            return dest;
+        }
+
+        protected static void CloneProperty(Property dest, Property source)
+        {
+            dest.Accessibility = source.Accessibility;
+            if (source.GetAccessor != null)
+            {
+                dest.GetAccessor = (PropertyAccessor)source.GetAccessor.Clone();
+            }
+            dest.IsStatic = source.IsStatic;
+            dest.IsVirtual = source.IsVirtual;
+            dest.Name = source.Name;
+            dest.PropertyType = source.PropertyType;
+            if (source.SetAccessor != null)
+            {
+                dest.SetAccessor = (PropertyAccessor)source.SetAccessor.Clone();
+            }
+        }
 
 		public virtual void Serialize(SerializationContext tw)
 		{
@@ -289,7 +316,7 @@ namespace MetaphysicsIndustries.Build
                 if (_propertyType != value)
 				{
                     _propertyType = value;
-					this.UpdateSetAccessorParameters();
+					UpdateSetAccessorParameters();
 				}
 			}
 		}

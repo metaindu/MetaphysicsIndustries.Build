@@ -3,7 +3,7 @@
  *                                                                           *
  *  LoadFloat64NumericConstantIlStatement.cs                                 *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -34,6 +34,13 @@ namespace MetaphysicsIndustries.Build
 			_value = initialValue;
 		}
 
+
+		public override ProjectElement Clone()
+		{
+			LoadFloat64NumericConstantIlStatement dest = (LoadFloat64NumericConstantIlStatement)base.Clone();
+			CloneLoadFloat64NumericConstantIlStatement(dest, this);
+			return dest;
+		}
 
 		public virtual double Value
 		{
@@ -67,6 +74,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			StringEnumerator lines = des.GetLines();
 			Value = double.Parse(lines.GetNext());
+		}
+
+		protected static void CloneLoadFloat64NumericConstantIlStatement(LoadFloat64NumericConstantIlStatement dest, LoadFloat64NumericConstantIlStatement source)
+		{
+			dest.Value = source.Value;
 		}
 
 		protected virtual void OnValueChanging(EventArgs e)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Reflection;
 
 namespace MetaphysicsIndustries.Build
 {
@@ -17,9 +18,29 @@ namespace MetaphysicsIndustries.Build
             Controller = null;
         }
 
-        public abstract Project ParentProject
+        public virtual ProjectElement BeginClone()
         {
-            get;
+            //ew...
+            System.Type type = GetType();
+            Assembly assembly = type.Assembly;
+            object instance = assembly.CreateInstance(type.FullName);
+            return (ProjectElement)(instance);
+        }
+        public virtual ProjectElement Clone()
+        {
+            ProjectElement pe = BeginClone();
+
+            //controller
+            //controllees
+
+            return pe;
+        }
+
+        private Project _parentProject;
+        public virtual Project ParentProject
+        {
+            get { return _parentProject; }
+            set { _parentProject = value; }
         }
 
         public virtual ProjectElement Controller
@@ -77,6 +98,15 @@ namespace MetaphysicsIndustries.Build
                 return _controllees;
             }
         }
+
+        private object _extraInfo;
+
+        public object ExtraInfo
+        {
+            get { return _extraInfo; }
+            set { _extraInfo = value; }
+        }
+
 
         ProjectElement _controller;
         ProjectElementProjectElementChildrenCollection _controllees;

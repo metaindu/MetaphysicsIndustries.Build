@@ -7,11 +7,12 @@ Namespace`Interface```Types`````Type
 #Namespace`Enum```Types`````Type
 #Namespace`Delegate```Types`````Type
 Namespace`````````````1
+Namespace`Interlinking```ParentProject.Interlinkings``1
 
 
 Class`StaticConstructor`1`Static Constructor
 Class`Constructor
-Class`Destructor`1
+#Class`Destructor`1
 #Class`Method
 #Class`Property
 #Class`Event
@@ -66,6 +67,7 @@ PropertyRepWrapperBase`ReturnStatement``return```1`return`Statement
 
 PropertyRepWrapperBase`NullExpression``null```1`null`Expression
 PropertyRepWrapperBase`ThisExpression``this```1`this`Expression
+PropertyRepWrapperBase`ValueExpression``value```1`this`Expression
 PropertyRepWrapperBase`BooleanLiteralExpression``true/false```1`BooleanLiteralExpression`Expression
 PropertyRepWrapperBase`StringLiteralExpression``\"...\"```1`StringLiteralExpression`Expression
 PropertyRepWrapperBase`CharLiteralExpression``'a'```1`CharLiteralExpression`Expression
@@ -83,6 +85,7 @@ PropertyRepWrapperBase`TernaryConditionalExpression`` ? : ```1`TernaryConditiona
 PropertyRepWrapperBase`UnaryOperationExpression``UnaryOperationExpression```1`UnaryOperationExpression`Expression
 PropertyRepWrapperBase`BinaryOperationExpression``BinaryOperationExpression```1`BinaryOperationExpression`Expression
 
+PropertyRepWrapperBase`Class``Class```1`Class`Interlinking
 
 PropertyRepWrapperBase`AdditionAssignmentExpression``+=```1`+=`Expression``BinaryOperationExpression
 PropertyRepWrapperBase`AdditionExpression``+```1`+`Expression``BinaryOperationExpression
@@ -126,6 +129,7 @@ PropertyRepWrapperBase`Event``Events```1`event`Event```PropertyRepEventMenuHandl
 PropertyRepWrapperBase`Field``Fields```1`field`Field```PropertyRepFieldMenuHandler
 PropertyRepWrapperBase`LocalVar``Local Variables```1`localvar`LocalVar```PropertyRepLocalVarMenuHandler
 PropertyRepWrapperBase`Parameter``Parameters```1`parameter`Parameter```PropertyRepParameterMenuHandler
+PropertyRepWrapperBase`Class``Classes```1`class`Class```PropertRepClassMenuHandler
 
 IStatementContainer`DoWhileStatement``do while loop`Statements``1`do {...} while (...)``Statement
 IStatementContainer`ExpressionStatement``basic statement`Statements``1`expr``Statement

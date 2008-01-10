@@ -18,6 +18,7 @@ using Microsoft.VisualStudio;
 using Microsoft.VisualStudio.Shell;
 using MetaphysicsIndustries.Build;
 using MetaphysicsIndustries.Collections;
+using MetaphysicsIndustries.Build.Zirconia;
 
 using IServiceProvider = System.IServiceProvider;
 using IOleServiceProvider = Microsoft.VisualStudio.OLE.Interop.IServiceProvider;
@@ -37,7 +38,8 @@ namespace MetaphysicsIndustries.Build.Plugin
                                 IVsWindowPane,
                                 IVsFindTarget,
                                 IVsDocDataFileChangeControl,
-                                IVsFileChangeEvents
+                                IVsFileChangeEvents,
+                                IZirconiaContainer
     {
         Dictionary<CodeFile, HierNodeInfo> FileToInfo;
         Dictionary<uint, HierNodeInfo> IdToInfo;

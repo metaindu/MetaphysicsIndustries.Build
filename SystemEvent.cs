@@ -20,7 +20,7 @@ namespace MetaphysicsIndustries.Build
 
             SystemEvent newEvent = new SystemEvent(property);
             SystemEvents[property] = newEvent;
-            newEvent.ParentType = SystemType.GetSystemType(parentType);
+            newEvent.ParentType = SystemType.GetSystemType2(parentType);
             return newEvent;
         }
 
@@ -66,7 +66,7 @@ namespace MetaphysicsIndustries.Build
 
         public override void Serialize(SerializationContext ser)
         {
-            ser.WriteLine(FormatEventName((ParentType as SystemType).InternalType, InternalEvent));
+            ser.WriteLine(FormatEventName((ParentType as ISystemType).InternalType, InternalEvent));
         }
 
         public string FormatEventName(System.Type parentType, EventInfo propertyInfo)
@@ -104,6 +104,15 @@ namespace MetaphysicsIndustries.Build
             _internalEvent = internalEvent;
         }
 
+        public override ProjectElement BeginClone()
+        {
+            return new Event();
+        }
+        //public override ProjectElement Clone()
+        //{
+        //    throw new NotImplementedException();
+        //}
+
         public EventInfo InternalEvent
         {
             get
@@ -127,7 +136,7 @@ namespace MetaphysicsIndustries.Build
             {
                 if (base.EventType == null)
                 {
-                    base.EventType = SystemType.GetSystemType(InternalEvent.EventHandlerType);
+                    base.EventType = SystemType.GetSystemType2(InternalEvent.EventHandlerType);
                 }
 
                 return base.EventType;

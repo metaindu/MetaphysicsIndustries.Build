@@ -46,15 +46,15 @@ namespace MetaphysicsIndustries.Build
                 VerifyMethod(cc.StaticConstructor, report);
             }
 
-            if (cc.Destructor != null)
-            {
-                VerifyMethod(cc.Destructor, report);
-            }
+            //if (cc.Destructor != null)
+            //{
+            //    VerifyMethod(cc.Destructor, report);
+            //}
 
-            foreach (Automator automator in cc.Automators)
-            {
-                VerifyAutomator(automator, report);
-            }
+            //foreach (Automator automator in cc.Automators)
+            //{
+            //    VerifyAutomator(automator, report);
+            //}
         }
 
 
@@ -67,9 +67,9 @@ namespace MetaphysicsIndustries.Build
         }
 
 
-        public virtual void VerifyDestructor(Destructor destructor, VerificationReport report)
-        {
-        }
+        //public virtual void VerifyDestructor(Destructor destructor, VerificationReport report)
+        //{
+        //}
 
 
         public virtual void VerifyEvent(Event ev, VerificationReport report)
@@ -189,10 +189,10 @@ namespace MetaphysicsIndustries.Build
             {
                 VerifyConstructor(method as Constructor, report);
             }
-            else if (method is Destructor)
-            {
-                VerifyDestructor(method as Destructor, report);
-            }
+            //else if (method is Destructor)
+            //{
+            //    VerifyDestructor(method as Destructor, report);
+            //}
         }
 
 
@@ -299,9 +299,9 @@ namespace MetaphysicsIndustries.Build
             {
                 VerifyField(field, report);
             }
-            foreach (GenericTypeParameter gtp in type.GenericTypeParameters)
+            foreach (Type arg in type.GenericTypeArguments)
             {
-                VerifyGenericTypeParameter(gtp, report);
+                //VerifyGenericTypeParameter(arg, report);
             }
 
             if (type is Class)

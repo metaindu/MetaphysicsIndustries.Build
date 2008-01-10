@@ -16,14 +16,25 @@
 using System;
 using System.Collections.Generic;
 using MetaphysicsIndustries.Collections;
+using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
 	public class ValueType : Type
 	{
-		public ValueType()
-		{
-			
-		}
-	}
+        public override Class BaseClass
+        {
+            get
+            {
+                return SystemTypes.ValueType;
+            }
+            set { }
+        }
+
+        public override bool IsSealed
+        {
+            get { return true; }
+            set { }
+        }
+    }
 }

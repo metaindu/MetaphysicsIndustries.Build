@@ -18,6 +18,19 @@ namespace MetaphysicsIndustries.Build
             _name = name;
         }
 
+        public override ProjectElement Clone()
+        {
+            Variable dest = (Variable)base.Clone();
+
+            CloneVariable(dest, this);
+
+            return dest;
+        }
+        protected static void CloneVariable(Variable dest, Variable source)
+        {
+            dest.Name = source.Name;
+            dest.Type = source.Type;
+        }
 
         public virtual void Serialize(SerializationContext tw)
         {

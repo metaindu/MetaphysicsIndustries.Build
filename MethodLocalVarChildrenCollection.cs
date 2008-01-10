@@ -29,14 +29,14 @@ namespace MetaphysicsIndustries.Build
 
 		public  void Dispose()
 		{
-			this.Clear();
+			Clear();
             //set.Dispose();
 			set = null;
 		}
 
 		public virtual void Add(LocalVar lv)
 		{
-			if (!this.Contains(lv))
+			if (!Contains(lv))
 			{
 				lv.ParentMethod = null;
 				set.Add(lv);
@@ -54,7 +54,7 @@ namespace MetaphysicsIndustries.Build
 			}
 			foreach (LocalVar lv in r)
 			{
-				this.Remove(lv);
+				Remove(lv);
 			}
 			set.Clear();
 		}

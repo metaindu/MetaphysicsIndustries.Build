@@ -3,7 +3,7 @@
  *                                                                           *
  *  Verifier.Generated.cs                                                    *
  *  1 September 2007                                                         *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -433,6 +433,10 @@ namespace MetaphysicsIndustries.Build
 			};
 		}
 
+		public virtual void VerifyValueExpression(ValueExpression valueExpression, VerificationReport report)
+		{
+		}
+
 		public virtual void VerifyNullExpression(NullExpression nullExpression, VerificationReport report)
 		{
 		}
@@ -443,6 +447,22 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void VerifyDecrementExpression(DecrementExpression decrementExpression, VerificationReport report)
 		{
+		}
+
+		public virtual void VerifyNewExpression(NewExpression newExpression, VerificationReport report)
+		{
+			if (newExpression.Type != null){;
+			}else{;
+			report.Add(new VerificationReportEntry("NewExpression lacks a Type", newExpression));
+			};
+		}
+
+		public virtual void VerifyNewArrayExpression(NewArrayExpression newArrayExpression, VerificationReport report)
+		{
+			if (newArrayExpression.ElementType != null){;
+			}else{;
+			report.Add(new VerificationReportEntry("NewArrayExpression lacks an ElementType", newArrayExpression));
+			};
 		}
 
 		public virtual void VerifyIlStatement(IlStatement ilStatement, VerificationReport report)
@@ -1412,6 +1432,8 @@ namespace MetaphysicsIndustries.Build
 			}else if (expression is IntegerLiteralExpression){VerifyIntegerLiteralExpression(expression as IntegerLiteralExpression, report);
 			}else if (expression is LocalVarAccessExpression){VerifyLocalVarAccessExpression(expression as LocalVarAccessExpression, report);
 			}else if (expression is MethodCallExpression){VerifyMethodCallExpression(expression as MethodCallExpression, report);
+			}else if (expression is NewArrayExpression){VerifyNewArrayExpression(expression as NewArrayExpression, report);
+			}else if (expression is NewExpression){VerifyNewExpression(expression as NewExpression, report);
 			}else if (expression is NullExpression){VerifyNullExpression(expression as NullExpression, report);
 			}else if (expression is ParameterAccessExpression){VerifyParameterAccessExpression(expression as ParameterAccessExpression, report);
 			}else if (expression is PropertyAccessExpression){VerifyPropertyAccessExpression(expression as PropertyAccessExpression, report);
@@ -1420,6 +1442,7 @@ namespace MetaphysicsIndustries.Build
 			}else if (expression is TernaryConditionalExpression){VerifyTernaryConditionalExpression(expression as TernaryConditionalExpression, report);
 			}else if (expression is ThisExpression){VerifyThisExpression(expression as ThisExpression, report);
 			}else if (expression is UnaryOperationExpression){VerifyUnaryOperationExpression(expression as UnaryOperationExpression, report);
+			}else if (expression is ValueExpression){VerifyValueExpression(expression as ValueExpression, report);
 			};
 		}
 

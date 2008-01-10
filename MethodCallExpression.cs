@@ -3,7 +3,7 @@
  *                                                                           *
  *  MethodCallExpression.cs                                                  *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -29,16 +29,25 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
-		public MethodCallExpression(Expression initialValue, Method initialMemberMethod)
+		public MethodCallExpression(Expression initialValue, Method initialMemberMethod, Expression initialArg0, Expression initialArg1)
 		{
 			_value = initialValue;
 			_memberMethod = initialMemberMethod;
+			_arg0 = initialArg0;
+			_arg1 = initialArg1;
 		}
 
 		public override void Dispose()
 		{
 			_arguments.Clear();
 			_arguments = null;
+		}
+
+		public override ProjectElement Clone()
+		{
+			MethodCallExpression dest = (MethodCallExpression)base.Clone();
+			CloneMethodCallExpression(dest, this);
+			return dest;
 		}
 
 		public virtual Expression Value
@@ -89,6 +98,42 @@ namespace MetaphysicsIndustries.Build
 				return _arguments;
 			}
 		}
+		public virtual Expression Arg0
+		{
+			get
+			{
+				return _arg0;
+			}
+
+			set
+			{
+				if (_arg0 != value)
+				{
+					if (Arg0 != null) { Arg0.ParentExpressionContainer = null;
+					} if (value != null) { value.ParentExpressionContainer = this;
+					};
+					_arg0 = value;
+				}
+			}
+		}
+		public virtual Expression Arg1
+		{
+			get
+			{
+				return _arg1;
+			}
+
+			set
+			{
+				if (_arg1 != value)
+				{
+					if (Arg1 != null) { Arg1.ParentExpressionContainer = null;
+					} if (value != null) { value.ParentExpressionContainer = this;
+					};
+					_arg1 = value;
+				}
+			}
+		}
 
 		public virtual event EventHandler ValueChanging;
 		public virtual event EventHandler ValueChanged;
@@ -97,8 +142,10 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Value).ToString());
-			ser.WriteLine(ser.GetIdFromObject(this.MemberMethod).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Value).ToString());
+			ser.WriteLine(ser.GetIdFromObject(MemberMethod).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Arg0).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Arg1).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
@@ -106,6 +153,22 @@ namespace MetaphysicsIndustries.Build
 			StringEnumerator lines = des.GetLines();
 			Value = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
 			MemberMethod = (Method)des.GetObjectFromId(int.Parse(lines.GetNext()));
+			Arg0 = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
+			Arg1 = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneMethodCallExpression(MethodCallExpression dest, MethodCallExpression source)
+		{
+			if (source.Value != null){;
+			dest.Value = (Expression)source.Value.Clone();
+			};
+			dest.MemberMethod = source.MemberMethod;
+			if (source.Arg0 != null){;
+			dest.Arg0 = (Expression)source.Arg0.Clone();
+			};
+			if (source.Arg1 != null){;
+			dest.Arg1 = (Expression)source.Arg1.Clone();
+			};
 		}
 
 		protected virtual void OnValueChanging(EventArgs e)
@@ -139,6 +202,8 @@ namespace MetaphysicsIndustries.Build
 		private Expression _value;
 		private Method _memberMethod;
 		private List<Expression> _arguments = new List<Expression>();
+		private Expression _arg0;
+		private Expression _arg1;
 
 	}
 }

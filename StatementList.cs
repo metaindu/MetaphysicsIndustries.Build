@@ -23,14 +23,22 @@ namespace MetaphysicsIndustries.Build
 	public class StatementList : Statement, IStatementContainer
 	{
 		public StatementList()
-            : this(null)
 		{
+			_statements = new IStatementContainerStatementOrderedChildrenCollection(this);
 		}
 
         public StatementList(IEnumerable<Statement> initialContents)
+            : this()
         {
-			_statements = new IStatementContainerStatementOrderedChildrenCollection(this);
+            if (initialContents != null)
+            {
+                _statements.AddRange(initialContents);
+            }
+        }
 
+        public StatementList(params Statement[] initialContents)
+            : this()
+        {
             if (initialContents != null)
             {
                 _statements.AddRange(initialContents);
@@ -43,6 +51,22 @@ namespace MetaphysicsIndustries.Build
 			_statements.Dispose();
 			_statements = null;
 		}
+
+        public override ProjectElement Clone()
+        {
+            StatementList dest = (StatementList)base.Clone();
+
+            CloneStatementList(dest, this);
+
+            return dest;
+        }
+        protected static void CloneStatementList(StatementList dest, StatementList source)
+        {
+            foreach (Statement statement in source.Statements)
+            {
+                dest.Statements.Add((Statement)statement.Clone());
+            }
+        }
 
 		public virtual IStatementContainerStatementOrderedChildrenCollection Statements
 		{

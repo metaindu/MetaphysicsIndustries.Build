@@ -239,7 +239,10 @@ namespace MetaphysicsIndustries.Build.Plugin
 
             foreach (VerificationReportEntry entry in report)
             {
-                NodeTags[entry.ObjectOfInterest].BackColor = Color.Red;
+                if (NodeTags.ContainsKey(entry.ObjectOfInterest))
+                {
+                    NodeTags[entry.ObjectOfInterest].BackColor = Color.Red;
+                }
             }
         }
 
@@ -653,6 +656,66 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
         }
 
+        private void PropertRepClassMenuHandler_DropDownOpening(object sender, EventArgs e)
+        {
+            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
+            ToolStripMenuItem item;
+
+            root.DropDownItems.Clear();
+
+            object obj = treeView1.SelectedNode.Tag;
+
+            obj = UnwrapObject(obj);
+
+            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
+
+            object parent = UnwrapObject(rep.ParentObject);
+            Interlinking interlinking = parent as Interlinking;
+
+            ParameterAccessExpression lvae = parent as ParameterAccessExpression;
+
+            CSharpVerifier verifier = new CSharpVerifier();
+            CSharpRenderer renderer = new CSharpRenderer();
+
+            Project parentProject = interlinking.ParentProject;
+            List<Type> types = new List<Type>();
+            parentProject.GatherTypes(types);
+
+            List<Class> classes = new List<Class>();
+            foreach (Type t in types)
+            {
+                if (t is Class /* && !(t is SystemClass)*/)
+                {
+                    classes.Add((Class)t);
+                }
+            }
+
+            if (classes.Count > 0)
+            {
+                StringBuilder sb = new StringBuilder();
+                foreach (Class c in classes)
+                {
+                    sb.Length = 0;
+
+                    renderer.RenderTypeReference(c, null, sb);
+
+                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
+                    if (rep.PropertyBase == c)
+                    {
+                        item.Checked = true;
+                    }
+                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, c)).PropertyRepMenuHandler_Click);
+                    root.DropDownItems.Add(item);
+                }
+            }
+            else
+            {
+                item = new ToolStripMenuItem("No classes available");
+                item.Enabled = false;
+                root.DropDownItems.Add(item);
+            }
+        }
+
         private void MyEditor_MethodCallExpression_MemberMethodChanged(object sender, EventArgs e)
         {
             MethodCallExpressionWrapper mcew = sender as MethodCallExpressionWrapper;
@@ -742,6 +805,15 @@ namespace MetaphysicsIndustries.Build.Plugin
                 }
             }
             return obj;
+        }
+
+        protected void GenerateMenuNotGenerated(object obj, ContextMenuStrip menu, ToolStripMenuItem item)
+        {
+            if (obj is Namespace && (obj as Namespace).ParentNamespace == null)
+            {
+                //item = new ToolStripMenuItem("Add Interlinking");
+                //item.
+            }
         }
     }
 }

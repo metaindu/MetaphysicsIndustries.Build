@@ -3,7 +3,7 @@
  *                                                                           *
  *  LoadStringIlStatement.cs                                                 *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -34,6 +34,13 @@ namespace MetaphysicsIndustries.Build
 			_string = initialString;
 		}
 
+
+		public override ProjectElement Clone()
+		{
+			LoadStringIlStatement dest = (LoadStringIlStatement)base.Clone();
+			CloneLoadStringIlStatement(dest, this);
+			return dest;
+		}
 
 		public override byte IlByte
 		{
@@ -74,6 +81,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			StringEnumerator lines = des.GetLines();
 			String = lines.GetNext();
+		}
+
+		protected static void CloneLoadStringIlStatement(LoadStringIlStatement dest, LoadStringIlStatement source)
+		{
+			dest.String = source.String;
 		}
 
 		protected virtual void OnStringChanging(EventArgs e)

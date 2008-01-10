@@ -3,7 +3,7 @@
  *                                                                           *
  *  NopStatementWrapper.cs                                                   *
  *  17 February 2007                                                         *
- *  Date Generated: 18 December 2007                                         *
+ *  Date Generated: 27 December 2007                                         *
  *  Project: MetaphysicsIndustries.Build.Plugin                              *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries                                  *

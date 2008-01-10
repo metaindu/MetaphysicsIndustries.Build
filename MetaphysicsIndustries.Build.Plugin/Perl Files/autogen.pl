@@ -18,10 +18,7 @@ open STDERR, ">&STDOUT";
 			MyEditor.SyncTreeToProject.pl
 			MyEditor.SetupMenus.pl
 			MyEditor.AddNodeToNode.pl
-
-			);
-
-@list = qw(	
+			
 			MyEditor.CalcNodeType.pl
 			NodeComparer.pl
 			NodeType.pl
@@ -30,6 +27,10 @@ open STDERR, ">&STDOUT";
 			wrapper_classes.pl
 			MyEditor.UpdatePropertyBrowser.pl
 			MyEditor.Hydra.pl
+
+			);
+
+@list = qw(	
 			);
 
 print "__BEGINAUTOGEN__\n";

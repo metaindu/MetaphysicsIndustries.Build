@@ -3,7 +3,7 @@
  *                                                                           *
  *  LoadVirtualMethodPointerIlStatement.cs                                   *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -34,6 +34,13 @@ namespace MetaphysicsIndustries.Build
 			_method = initialMethod;
 		}
 
+
+		public override ProjectElement Clone()
+		{
+			LoadVirtualMethodPointerIlStatement dest = (LoadVirtualMethodPointerIlStatement)base.Clone();
+			CloneLoadVirtualMethodPointerIlStatement(dest, this);
+			return dest;
+		}
 
 		public override byte IlByte
 		{
@@ -67,13 +74,18 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Method).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Method).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
 		{
 			StringEnumerator lines = des.GetLines();
 			Method = (Method)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneLoadVirtualMethodPointerIlStatement(LoadVirtualMethodPointerIlStatement dest, LoadVirtualMethodPointerIlStatement source)
+		{
+			dest.Method = source.Method;
 		}
 
 		protected virtual void OnMethodChanging(EventArgs e)

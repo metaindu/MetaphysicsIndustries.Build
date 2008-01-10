@@ -30,6 +30,23 @@ namespace MetaphysicsIndustries.Build
         //{
         //}
 
+        //public override ProjectElement BeginClone()
+        //{
+        //    return new EventAccessor();
+        //}
+        public override ProjectElement Clone()
+        {
+            EventAccessor dest = (EventAccessor)base.Clone();
+
+            CloneEventAccessor(dest, this);
+
+            return dest;
+        }
+        protected static void CloneEventAccessor(EventAccessor dest, EventAccessor source)
+        {
+            dest.AccessorType = source.AccessorType;
+        }
+
         public override Type ParentType
 		{
 			get

@@ -29,13 +29,13 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void Dispose()
 		{
-			this.Clear();
+			Clear();
             set = null;
 		}
 
 		public virtual void Add(InterfaceInheritance inheritance)
 		{
-			if (!this.Contains(inheritance))
+			if (!Contains(inheritance))
 			{
 				inheritance.ParentInterface = null;
 				set.Add(inheritance);
@@ -53,7 +53,7 @@ namespace MetaphysicsIndustries.Build
 			}
 			foreach (InterfaceInheritance inheritance in list)
 			{
-				this.Remove(inheritance);
+				Remove(inheritance);
 			}
 			set.Clear();
 		}

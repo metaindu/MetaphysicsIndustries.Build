@@ -15,6 +15,24 @@ namespace MetaphysicsIndustries.Build
         {
         }
 
+        //public override ProjectElement BeginClone()
+        //{
+        //    return new LocalVar();
+        //}
+        public override ProjectElement Clone()
+        {
+            LocalVar dest = (LocalVar)base.Clone();
+
+            CloneLocalVar(dest, this);
+
+            return dest;
+        }
+        protected static void CloneLocalVar(LocalVar dest, LocalVar source)
+        {
+            dest.GenerateDeclaration = source.GenerateDeclaration;
+        }
+
+
         public override Method ParentMethod
         {
             set

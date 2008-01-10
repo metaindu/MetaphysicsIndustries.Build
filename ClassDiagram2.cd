@@ -2,243 +2,163 @@
 <ClassDiagram MajorVersion="1" MinorVersion="1">
   <Font Name="Tahoma" Size="8.25" />
   <Class Name="MetaphysicsIndustries.Build.AdditionAssignmentExpression" Collapsed="true">
-    <Position X="0.5" Y="29.5" Width="1.5" />
+    <Position X="0.5" Y="64.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>AdditionAssignmentExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.AdditionExpression" Collapsed="true">
-    <Position X="4" Y="30.5" Width="1.5" />
+    <Position X="4.25" Y="65.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>AdditionExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.ArrayElementAccessExpression" Collapsed="true">
-    <Position X="5.75" Y="18" Width="1.5" />
+    <Position X="4.25" Y="49.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>ArrayElementAccessExpression.cs</FileName>
-      <HashCode>IBBAEAABACAAAAAAAAAgAAAAAUBAABEAAAEgAAAAAAI=</HashCode>
+      <HashCode>IBBAEAABACAAAAAAAAAgAAQAAUBAABEAAAEgAAAAABI=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.Expression" ManuallyRouted="true">
-      <Path>
-        <Point X="3" Y="15.38" />
-        <Point X="3" Y="15.7" />
-        <Point X="5.622" Y="15.7" />
-        <Point X="5.622" Y="17.808" />
-        <Point X="6.5" Y="17.808" />
-        <Point X="6.5" Y="18" />
-      </Path>
-    </InheritanceLine>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.ArrayOfType" Collapsed="true">
-    <Position X="0.5" Y="9.5" Width="1.5" />
+    <Position X="0.5" Y="27" Width="1.5" />
     <TypeIdentifier>
       <FileName>ArrayOfType.cs</FileName>
-      <HashCode>AAAABAAAIAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAgAAA=</HashCode>
+      <HashCode>AAAAFAAAIAAAAAAAAAAQAAQABAAAABAAAAAAAAAEABA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.AssignmentExpression" Collapsed="true">
-    <Position X="2.25" Y="27.5" Width="1.5" />
+    <Position X="2.25" Y="62.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>AssignmentExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Automator" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="0.5" Y="33.75" Width="1.5" />
+    <Position X="0.5" Y="16.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>Automator.cs</FileName>
       <HashCode>AAAAAAAAgiAAAAAAAAAAAAAAACBAAAAAAAAAAAAAgAA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.ProjectElement" ManuallyRouted="true">
-      <Path>
-        <Point X="8.25" Y="3.509" />
-        <Point X="8.25" Y="33.516" />
-        <Point X="1.25" Y="33.516" />
-        <Point X="1.25" Y="33.75" />
-      </Path>
-    </InheritanceLine>
     <Lollipop Position="0.735" Collapsed="true" />
   </Class>
-  <Class Name="MetaphysicsIndustries.Build.BaseClassInheritance" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="2.25" Y="33.75" Width="1.5" />
-    <TypeIdentifier>
-      <FileName>BaseClassInheritance.cs</FileName>
-      <HashCode>AAAAAAAAAgAAAAAAAAAAAAAAACBAAAAQAAAAAAAAAAA=</HashCode>
-    </TypeIdentifier>
-    <Lollipop Position="0.2" Collapsed="true" />
-  </Class>
   <Class Name="MetaphysicsIndustries.Build.BinaryOperationExpression" Collapsed="true">
-    <Position X="0.5" Y="22.5" Width="1.5" />
+    <Position X="3.25" Y="57.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>BinaryOperationExpression.cs</FileName>
-      <HashCode>ACBAEAAEACAAAAAAgAAICAABAAgAIBgAAAAAAAAAGAA=</HashCode>
+      <HashCode>ACBAEAAEACAAAAAAgAAICAABAAgAIBgAAAAAAAIAGBA=</HashCode>
     </TypeIdentifier>
     <InheritanceLine Type="MetaphysicsIndustries.Build.Expression" ManuallyRouted="true">
       <Path>
-        <Point X="3" Y="15.38" />
-        <Point X="3" Y="15.711" />
-        <Point X="0.372" Y="15.711" />
-        <Point X="0.372" Y="18.808" />
-        <Point X="1.25" Y="18.808" />
-        <Point X="1.25" Y="22.5" />
+        <Point X="4" Y="46.63" />
+        <Point X="4" Y="57.5" />
       </Path>
     </InheritanceLine>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.BitshiftLeftAssignmentExpression" Collapsed="true">
-    <Position X="2.25" Y="28.5" Width="1.5" />
+    <Position X="2.25" Y="63.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>BitshiftLeftAssignmentExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.BitshiftLeftExpression" Collapsed="true">
-    <Position X="5.75" Y="28.5" Width="1.5" />
+    <Position X="6" Y="63.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>BitshiftLeftExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.BitshiftRightAssignmentExpression" Collapsed="true">
-    <Position X="5.75" Y="30.5" Width="1.5" />
+    <Position X="6" Y="65.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>BitshiftRightAssignmentExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.BitshiftRightExpression" Collapsed="true">
-    <Position X="4" Y="29.5" Width="1.5" />
+    <Position X="4.25" Y="64.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>BitshiftRightExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.BinaryOperationExpression" ManuallyRouted="true">
-      <Path>
-        <Point X="1.25" Y="23.13" />
-        <Point X="1.25" Y="24.372" />
-        <Point X="3.872" Y="24.372" />
-        <Point X="3.872" Y="29.308" />
-        <Point X="4.75" Y="29.308" />
-        <Point X="4.75" Y="29.5" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.BitwiseAndAssignmentExpression" Collapsed="true">
-    <Position X="0.5" Y="30.5" Width="1.5" />
+    <Position X="0.5" Y="65.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>BitwiseAndAssignmentExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.BitwiseAndExpression" Collapsed="true">
-    <Position X="0.5" Y="27.5" Width="1.5" />
+    <Position X="0.5" Y="62.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>BitwiseAndExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.BitwiseNotExpression" Collapsed="true">
-    <Position X="2.25" Y="21.5" Width="1.5" />
+    <Position X="6.25" Y="53.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>BitwiseNotExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAQAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.BitwiseOrAssignmentExpression" Collapsed="true">
-    <Position X="0.5" Y="26.5" Width="1.5" />
+    <Position X="0.5" Y="61.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>BitwiseOrAssignmentExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.BitwiseOrExpression" Collapsed="true">
-    <Position X="4" Y="27.5" Width="1.5" />
+    <Position X="4.25" Y="62.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>BitwiseOrExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.BinaryOperationExpression" ManuallyRouted="true">
-      <Path>
-        <Point X="1.25" Y="23.13" />
-        <Point X="1.25" Y="24.372" />
-        <Point X="3.872" Y="24.372" />
-        <Point X="3.872" Y="27.308" />
-        <Point X="4.75" Y="27.308" />
-        <Point X="4.75" Y="27.5" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.BitwiseXorAssignmentExpression" Collapsed="true">
-    <Position X="2.25" Y="25.5" Width="1.5" />
+    <Position X="2.25" Y="60.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>BitwiseXorAssignmentExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.BitwiseXorExpression" Collapsed="true">
-    <Position X="4" Y="25.5" Width="1.5" />
+    <Position X="4.25" Y="60.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>BitwiseXorExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.BinaryOperationExpression" ManuallyRouted="true">
-      <Path>
-        <Point X="1.25" Y="23.13" />
-        <Point X="1.25" Y="24.372" />
-        <Point X="2.122" Y="24.372" />
-        <Point X="2.122" Y="25.258" />
-        <Point X="3.789" Y="25.258" Type="JumpStart" />
-        <Point X="3.955" Y="25.258" Type="JumpEnd" />
-        <Point X="4.75" Y="25.258" />
-        <Point X="4.75" Y="25.5" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.BooleanLiteralExpression" Collapsed="true">
-    <Position X="2.25" Y="16" Width="1.5" />
+    <Position X="2.25" Y="47.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>BooleanLiteralExpression.cs</FileName>
-      <HashCode>IBAAEAAAACAAAAAAAAAAAAAAAEBAABEAAAAgAAAAAAA=</HashCode>
+      <HashCode>IBAAEAAAACAAAAAAAAAAAAAAAEBAAFEAAAAgAAAAABA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.CharLiteralExpression" Collapsed="true">
-    <Position X="5.75" Y="17" Width="1.5" />
+    <Position X="0.5" Y="49.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>CharLiteralExpression.cs</FileName>
-      <HashCode>IBAAEAAAACAAAAAAAAAAAAAAAEBAABEAAAAgAAAAAAA=</HashCode>
+      <HashCode>IBAAEAAIACAAAAAAAAAAAAAAAEBAABEAAAAgAAAAABA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.Expression" ManuallyRouted="true">
-      <Path>
-        <Point X="3" Y="15.38" />
-        <Point X="3" Y="15.69" />
-        <Point X="5.622" Y="15.69" />
-        <Point X="5.622" Y="16.758" />
-        <Point X="6.5" Y="16.758" />
-        <Point X="6.5" Y="17" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Class" Collapsed="true">
-    <Position X="5.75" Y="10.5" Width="1.5" />
+    <Position X="0.5" Y="29.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>Class.cs</FileName>
-      <HashCode>AAAAEkQAACBAGAABgAAQAAQAAAAAABAAAAAKCAAAQAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
-  </Class>
-  <Class Name="MetaphysicsIndustries.Build.ClassAutomatorChildrenCollection" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="5.75" Y="37.75" Width="1.5" />
-    <TypeIdentifier>
-      <FileName>ClassAutomatorChildrenCollection.cs</FileName>
-      <HashCode>ACIAAAAAACAAABBQAAQABAQAAAAAAAAAAAAAAABQIAA=</HashCode>
-    </TypeIdentifier>
-    <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.TypeMethodChildrenCollection" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="4" Y="34.75" Width="1.5" />
+    <Position X="6" Y="5.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>TypeMethodChildrenCollection.cs</FileName>
       <HashCode>ACIAAAAAACAQABIQAAAABAQAAAAAAAAAAAAAAABQIAA=</HashCode>
@@ -246,30 +166,22 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.NamespaceTypeChildrenCollection" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="5.75" Y="38.75" Width="1.5" />
+    <Position X="4.25" Y="5.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>NamespaceTypeChildrenCollection.cs</FileName>
       <HashCode>ACIAAAAAACAQABAQAAAABAQQAAAAAAAAAAAAAABQIAA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
-  <Class Name="MetaphysicsIndustries.Build.CodeFile" Collapsed="true">
-    <Position X="1.25" Y="0.5" Width="1.5" />
-    <TypeIdentifier>
-      <FileName>CodeFile.cs</FileName>
-      <HashCode>AAAAAABAACAAQEAAAAAAAAAAACBAAQAIAAAACAAAAAA=</HashCode>
-    </TypeIdentifier>
-    <Lollipop Position="0.2" />
-  </Class>
   <Class Name="MetaphysicsIndustries.Build.Constructor" Collapsed="true">
-    <Position X="0.5" Y="12.75" Width="1.5" />
+    <Position X="3.25" Y="35.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>Constructor.cs</FileName>
-      <HashCode>AAAAAAAAgAABAAAAAAAAAAQAAAAAAAAAAAAAAAAEgAA=</HashCode>
+      <HashCode>AAAAAAAAAAABAAAAAAAAAAQAAAAAAAAAAAAAAAAEAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.CppCliRenderer" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="2.25" Y="42.75" Width="1.5" />
+    <Position X="2.25" Y="11.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>CppCliRenderer.cs</FileName>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAA=</HashCode>
@@ -277,124 +189,81 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.CSharpRenderer" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="2.25" Y="41.75" Width="1.5" />
+    <Position X="2.25" Y="10.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>CSharpRenderer.cs</FileName>
-      <HashCode>qAAEAAAwCAASAADAIWAAIQtAgAMBAIQAEQAQCAUAAAA=</HashCode>
+      <HashCode>qAAEAAAwCAASAATAIXABIwtCgAMJAIQAEQBQCQUAAAg=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
-  <Class Name="MetaphysicsIndustries.Build.Destructor" Collapsed="true">
-    <Position X="5.75" Y="12.75" Width="1.5" />
-    <TypeIdentifier>
-      <FileName>Destructor.cs</FileName>
-      <HashCode>AAAAAAAggAABAAAAAAAAAAQAACAAAAAAAAAAAAAEAAA=</HashCode>
-    </TypeIdentifier>
-  </Class>
   <Class Name="MetaphysicsIndustries.Build.DivisionAssignmentExpression" Collapsed="true">
-    <Position X="5.75" Y="29.5" Width="1.5" />
+    <Position X="6" Y="64.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>DivisionAssignmentExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.BinaryOperationExpression" ManuallyRouted="true">
-      <Path>
-        <Point X="1.25" Y="23.13" />
-        <Point X="1.25" Y="24.372" />
-        <Point X="2.122" Y="24.372" />
-        <Point X="2.122" Y="25.258" />
-        <Point X="3.872" Y="25.258" />
-        <Point X="3.872" Y="26.372" />
-        <Point X="5.622" Y="26.372" />
-        <Point X="5.622" Y="27.258" />
-        <Point X="5.628" Y="27.258" />
-        <Point X="5.628" Y="29.308" />
-        <Point X="6.5" Y="29.308" />
-        <Point X="6.5" Y="29.5" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.DivisionExpression" Collapsed="true">
-    <Position X="2.25" Y="30.5" Width="1.5" />
+    <Position X="2.25" Y="65.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>DivisionExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.DoubleLiteralExpression" Collapsed="true">
-    <Position X="2.25" Y="18" Width="1.5" />
+    <Position X="2.25" Y="49.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>DoubleLiteralExpression.cs</FileName>
-      <HashCode>IBAAEAAAACAAAAAAAAAAAAAAAEBAABEAAAAgAAAAAAA=</HashCode>
+      <HashCode>IBAgEAAAACAAAAAAAAAAAAAAAEBAABEAAAAgAAAAABA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.Expression" ManuallyRouted="true">
-      <Path>
-        <Point X="3" Y="15.38" />
-        <Point X="3" Y="15.705" />
-        <Point X="2.128" Y="15.705" />
-        <Point X="2.128" Y="17.808" />
-        <Point X="3" Y="17.808" />
-        <Point X="3" Y="18" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.DoWhileStatement" Collapsed="true">
-    <Position X="5.75" Y="7.25" Width="1.5" />
+    <Position X="6" Y="42" Width="1.5" />
     <TypeIdentifier>
       <FileName>DoWhileStatement.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.EqualExpression" Collapsed="true">
-    <Position X="0.5" Y="25.5" Width="1.5" />
+    <Position X="0.5" Y="60.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>EqualExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Event" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="0.5" Y="34.75" Width="1.5" />
+    <Position X="4.25" Y="18.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>Event.cs</FileName>
-      <HashCode>AAAAIAAgQoABAAIIEAAAAIYNACBAAAAAAAKAAAQABAA=</HashCode>
+      <HashCode>AAAAIAAgQoABAAIIEAAAAIYPACBAAAAAAAKAAAQABBA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.ProjectElement" ManuallyRouted="true">
-      <Path>
-        <Point X="8.25" Y="3.509" />
-        <Point X="8.25" Y="34.548" />
-        <Point X="1.25" Y="34.548" />
-        <Point X="1.25" Y="34.75" />
-      </Path>
-    </InheritanceLine>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.EventAccessExpression" Collapsed="true">
-    <Position X="0.5" Y="18" Width="1.5" />
+    <Position X="4.25" Y="48.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>EventAccessExpression.cs</FileName>
-      <HashCode>IBAAEAAAACAAAAAAABAAEAAAAEBAABEIAAAgEEAAAAA=</HashCode>
+      <HashCode>IBAAEAAAACAAAAAAABAAEIAAAEBAABEIAAAgEEAAABA=</HashCode>
     </TypeIdentifier>
     <InheritanceLine Type="MetaphysicsIndustries.Build.Expression" ManuallyRouted="true">
       <Path>
-        <Point X="3" Y="15.38" />
-        <Point X="3" Y="15.7" />
-        <Point X="0.372" Y="15.7" />
-        <Point X="0.372" Y="17.808" />
-        <Point X="1.25" Y="17.808" />
-        <Point X="1.25" Y="18" />
+        <Point X="4" Y="46.63" />
+        <Point X="4" Y="48.308" />
+        <Point X="5" Y="48.308" />
+        <Point X="5" Y="48.5" />
       </Path>
     </InheritanceLine>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.EventAccessor" Collapsed="true">
-    <Position X="2.25" Y="12.75" Width="1.5" />
+    <Position X="2.25" Y="34.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>EventAccessor.cs</FileName>
-      <HashCode>AQAAAAAAAAABAAAAAAAAAAQAAAAABAQACAAAAAAEAAA=</HashCode>
+      <HashCode>AQAAAAAAAAABAAAQAAAAAAQAAAAABAQACAAAAAAEABA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Expression" Collapsed="true">
-    <Position X="2.25" Y="14.75" Width="1.5" />
+    <Position X="3.25" Y="46" Width="1.5" />
     <TypeIdentifier>
       <FileName>Expression.cs</FileName>
       <HashCode>AAAAEAAAAiQAAAAIAAAAAAAAACBAABQAAAAAAAAAAAA=</HashCode>
@@ -402,223 +271,142 @@
     <Lollipop Position="0.277" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.ExpressionStatement" Collapsed="true">
-    <Position X="2.25" Y="7.25" Width="1.5" />
+    <Position X="2.25" Y="42" Width="1.5" />
     <TypeIdentifier>
       <FileName>ExpressionStatement.cs</FileName>
-      <HashCode>AAAAEAABACAAAAAAAgAAAAAAAAAAABCQCAAAgAAAAAA=</HashCode>
+      <HashCode>AAAAEAABACAAAAAAAgAAAAAAAACAABCQCAAAgAAAABA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.Statement" ManuallyRouted="true">
-      <Path>
-        <Point X="3" Y="5.13" />
-        <Point X="3" Y="5.451" />
-        <Point X="2.2" Y="5.451" />
-        <Point X="2.2" Y="6.95" />
-        <Point X="3" Y="6.95" />
-        <Point X="3" Y="7.25" />
-      </Path>
-    </InheritanceLine>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Field" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="2.25" Y="34.75" Width="1.5" />
+    <Position X="2.25" Y="18.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>Field.cs</FileName>
-      <HashCode>AAAAIABgAgBBAIIAAAAAAAQJADBAAAAAAAAAAADABAA=</HashCode>
+      <HashCode>AAAAIABgAgBBAIIAAAAAAAQJADBAAAAAAAAAAADABBA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.FieldAccessExpression" Collapsed="true">
-    <Position X="4" Y="18" Width="1.5" />
+    <Position X="6" Y="48.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>FieldAccessExpression.cs</FileName>
-      <HashCode>IBAAECAAACAAAQAAAACAAAAAAEBAADEAAQAgAAAAAAA=</HashCode>
+      <HashCode>IBAAECAAACAAAQAAAACAABAAAEBAADEAAQAgAAAAABA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.Expression" ManuallyRouted="true">
-      <Path>
-        <Point X="3" Y="15.38" />
-        <Point X="3" Y="15.711" />
-        <Point X="3.872" Y="15.711" />
-        <Point X="3.872" Y="17.808" />
-        <Point X="4.75" Y="17.808" />
-        <Point X="4.75" Y="18" />
-      </Path>
-    </InheritanceLine>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.ForeachStatement" Collapsed="true">
-    <Position X="0.5" Y="6" Width="1.5" />
+    <Position X="0.5" Y="40.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>ForeachStatement.cs</FileName>
-      <HashCode>QACEEAAAACEAQMAAAIAAgaAAAAAAABAABAQIgAAEAAA=</HashCode>
+      <HashCode>QACEEAAAACEAQMAAAIAAgaAAAAAAABAABEQIgAAEABA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.Statement" ManuallyRouted="true">
-      <Path>
-        <Point X="3" Y="5.13" />
-        <Point X="3" Y="5.45" />
-        <Point X="1.25" Y="5.45" />
-        <Point X="1.25" Y="6" />
-      </Path>
-    </InheritanceLine>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.ForStatement" Collapsed="true">
-    <Position X="2.25" Y="6" Width="1.5" />
+    <Position X="2.25" Y="40.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>ForStatement.cs</FileName>
-      <HashCode>AACGUAAABDCACIYBAAAIAQAAAAiQABAABAAAAAiEAEA=</HashCode>
+      <HashCode>AACGUAAABDCACMYBAAAIAQAAAAiQABAABAAAAAiEAFA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.GenericTypeParameter" Collapsed="true">
-    <Position X="2.25" Y="9.5" Width="1.5" />
+    <Position X="6" Y="27" Width="1.5" />
     <TypeIdentifier>
       <FileName>GenericTypeParameter.cs</FileName>
-      <HashCode>AAAAEAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAgAAA=</HashCode>
+      <HashCode>AAAAEAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAgABA=</HashCode>
     </TypeIdentifier>
+    <InheritanceLine Type="MetaphysicsIndustries.Build.Type" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="4" Y="26.38" />
+        <Point X="4" Y="26.625" />
+        <Point X="6.75" Y="26.625" />
+        <Point X="6.75" Y="27" />
+      </Path>
+    </InheritanceLine>
   </Class>
-  <Class Name="MetaphysicsIndustries.Build.GenericTypeParameterCollection" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="5.75" Y="32.75" Width="1.5" />
+  <Class Name="MetaphysicsIndustries.Build.GenericTypeArgumentCollection" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="2.25" Y="7.75" Width="1.5" />
     <TypeIdentifier>
-      <FileName>GenericTypeParameterCollection.cs</FileName>
-      <HashCode>AGIAAECAACEIAHgQCAsgBUSAJAAAAAAAaIQACABWIAA=</HashCode>
+      <FileName>GenericTypeArgumentCollection.cs</FileName>
+      <NewMemberFileName>GenericTypeParameterCollection.cs</NewMemberFileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
-    <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.GreaterOrEqualExpression" Collapsed="true">
-    <Position X="5.75" Y="27.5" Width="1.5" />
+    <Position X="6" Y="62.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>GreaterOrEqualExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.BinaryOperationExpression" ManuallyRouted="true">
-      <Path>
-        <Point X="1.25" Y="23.13" />
-        <Point X="1.25" Y="24.372" />
-        <Point X="5.622" Y="24.372" />
-        <Point X="5.622" Y="27.258" />
-        <Point X="6.5" Y="27.258" />
-        <Point X="6.5" Y="27.5" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.GreaterThanExpression" Collapsed="true">
-    <Position X="2.25" Y="24.5" Width="1.5" />
+    <Position X="2.25" Y="59.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>GreaterThanExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.GtpcCancelEventArgs" Collapsed="true">
-    <Position X="5.75" Y="0.5" Width="1.5" />
+    <Position X="6" Y="1.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>GtpcCancelEventArgs.cs</FileName>
       <HashCode>AAAAAAAAAAAAAAAAAAAgCAAAAAAAAAAAAAEAAAAABAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.GtpcEventArgs" Collapsed="true">
-    <Position X="4" Y="0.5" Width="1.5" />
+    <Position X="2.25" Y="1.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>GtpcEventArgs.cs</FileName>
       <HashCode>AAAAAAAAAAAAAAAAAAAgCAAAAAAAAAAAAAEAAAAABAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.GtpcSetCancelEventArgs" Collapsed="true">
-    <Position X="5.75" Y="1.5" Width="1.5" />
+    <Position X="6" Y="2.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>GtpcSetCancelEventArgs.cs</FileName>
       <HashCode>AAAAAAAAAIAAAAAAAAAAAAQAAAAAAAAQAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.GtpcSetEventArgs" Collapsed="true">
-    <Position X="4" Y="1.5" Width="1.5" />
+    <Position X="2.25" Y="2.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>GtpcSetEventArgs.cs</FileName>
       <HashCode>AAAAAAAAAIAAAAAAAAAAAAQAAAAAAAAQAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
-  <Class Name="MetaphysicsIndustries.Build.HeaderFile" Collapsed="true">
-    <Position X="0.5" Y="1.5" Width="1.5" />
-    <TypeIdentifier>
-      <FileName>HeaderFile.cs</FileName>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAA=</HashCode>
-    </TypeIdentifier>
-  </Class>
   <Class Name="MetaphysicsIndustries.Build.IfStatement" Collapsed="true">
-    <Position X="0.5" Y="7.25" Width="1.5" />
+    <Position X="4.25" Y="40.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>IfStatement.cs</FileName>
-      <HashCode>AACGEAAAADCAAIYEAQAIAQAAAAgAAhBABAAAAAAEAEA=</HashCode>
+      <HashCode>AACGEAAAADCAAIYEAQAIAQAAAAgAAhBABAAAAAAEAFA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.Statement" ManuallyRouted="true">
-      <Path>
-        <Point X="3" Y="5.13" />
-        <Point X="3" Y="5.456" />
-        <Point X="2.175" Y="5.456" />
-        <Point X="2.175" Y="6.95" />
-        <Point X="1.25" Y="6.95" />
-        <Point X="1.25" Y="7.25" />
-      </Path>
-    </InheritanceLine>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.IntegerLiteralExpression" Collapsed="true">
-    <Position X="2.25" Y="19" Width="1.5" />
+    <Position X="0.5" Y="48.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>IntegerLiteralExpression.cs</FileName>
-      <HashCode>IBAAEAAAACAAAAAAAAAAAAAAAEBAABEAAAAgAAAAAAA=</HashCode>
+      <HashCode>IBAAEAAAACAAAAAAAAAAEAAAAEBAABEAAAAgAAAAABA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.Expression" ManuallyRouted="true">
-      <Path>
-        <Point X="3" Y="15.38" />
-        <Point X="3" Y="15.69" />
-        <Point X="2.128" Y="15.69" />
-        <Point X="2.128" Y="18.808" />
-        <Point X="3" Y="18.808" />
-        <Point X="3" Y="19" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Interface" Collapsed="true">
-    <Position X="4" Y="9.5" Width="1.5" />
+    <Position X="2.25" Y="29.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>Interface.cs</FileName>
-      <HashCode>AAAAEAAAACAIAAAAAAAAAAAAEAAAABEAAAAAAAABAAA=</HashCode>
+      <HashCode>AAAAAgAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.TypeFieldChildrenCollection" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="4" Y="36.75" Width="1.5" />
+    <Position X="2.25" Y="6" Width="1.5" />
     <TypeIdentifier>
       <FileName>TypeFieldChildrenCollection.cs</FileName>
       <HashCode>ACIAAAAAACAQABAQAAAABAQQAAAAAAAAAAAAAABQIAA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
-  <Class Name="MetaphysicsIndustries.Build.InterfaceInheritance" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="0.5" Y="35.75" Width="1.5" />
-    <TypeIdentifier>
-      <FileName>InterfaceInheritance.cs</FileName>
-      <HashCode>AAAAAAAAAgAAAAAAQAAAAAAAACBAAAAAAAAAkQAAAAA=</HashCode>
-    </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.ProjectElement" ManuallyRouted="true">
-      <Path>
-        <Point X="8.25" Y="3.509" />
-        <Point X="8.25" Y="35.495" />
-        <Point X="1.25" Y="35.495" />
-        <Point X="1.25" Y="35.75" />
-      </Path>
-    </InheritanceLine>
-    <Lollipop Position="0.2" Collapsed="true" />
-  </Class>
-  <Class Name="MetaphysicsIndustries.Build.InterfaceInterfaceInheritanceChildrenCollection" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="4" Y="37.75" Width="1.5" />
-    <TypeIdentifier>
-      <FileName>InterfaceInterfaceInheritanceChildrenCollection.cs</FileName>
-      <HashCode>ACIAAAAAACAAABBQAAQABAQAAAAAAAAAAAAAAABQIAA=</HashCode>
-    </TypeIdentifier>
-    <Lollipop Position="0.2" Collapsed="true" />
-  </Class>
   <Class Name="MetaphysicsIndustries.Build.TypeEventChildrenCollection" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="5.75" Y="36.75" Width="1.5" />
+    <Position X="4.25" Y="6" Width="1.5" />
     <TypeIdentifier>
       <FileName>TypeEventChildrenCollection.cs</FileName>
       <HashCode>ACIAAAAAACAAABIQAAQABAQAAAAAAAAAAAAAAABQIAA=</HashCode>
@@ -626,37 +414,29 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.TypeConstructorChildrenCollection" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="5.75" Y="34.75" Width="1.5" />
+    <Position X="6" Y="4.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>TypeConstructorChildrenCollection.cs</FileName>
-      <HashCode>ACIAAAAAACAAABBQAAQABAQAAAAAAAAAAAAAAABQIAA=</HashCode>
+      <HashCode>ACIAAAAAACAQABAQAAAABAQQAAAAAAAAAAAAAABQIAA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Interlinking" Collapsed="true">
-    <Position X="2.25" Y="35.75" Width="1.5" />
+    <Position X="6" Y="16.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>Interlinking.cs</FileName>
-      <HashCode>AAAAAEAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>EEQKwYgDgiDCABgwGBSAgABwQTRSRQBoHQCALCoAhEA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.ProjectElement" ManuallyRouted="true">
-      <Path>
-        <Point X="8.25" Y="3.509" />
-        <Point X="8.25" Y="35.537" />
-        <Point X="3" Y="35.537" />
-        <Point X="3" Y="35.75" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Interrelation" Collapsed="true">
-    <Position X="0.5" Y="37.75" Width="1.5" />
+    <Position X="2.25" Y="16.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>Interrelation.cs</FileName>
-      <HashCode>AAAAAEAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.IStatementContainerStatementOrderedChildrenCollection" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="4" Y="35.75" Width="1.5" />
+    <Position X="0.5" Y="5.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>IStatementContainerStatementOrderedChildrenCollection.cs</FileName>
       <HashCode>AGIAAkAAACAAABBQCAAABAQAAAAAAAAACAAAAABUIAA=</HashCode>
@@ -664,82 +444,58 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.LessOrEqualExpression" Collapsed="true">
-    <Position X="5.75" Y="25.5" Width="1.5" />
+    <Position X="6" Y="60.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>LessOrEqualExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.BinaryOperationExpression" ManuallyRouted="true">
-      <Path>
-        <Point X="1.25" Y="23.13" />
-        <Point X="1.25" Y="24.372" />
-        <Point X="2.122" Y="24.372" />
-        <Point X="2.122" Y="25.258" />
-        <Point X="3.789" Y="25.258" Type="JumpStart" />
-        <Point X="3.955" Y="25.258" Type="JumpEnd" />
-        <Point X="5.539" Y="25.258" Type="JumpStart" />
-        <Point X="5.705" Y="25.258" Type="JumpEnd" />
-        <Point X="6.5" Y="25.258" />
-        <Point X="6.5" Y="25.5" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.LessThanExpression" Collapsed="true">
-    <Position X="0.5" Y="28.5" Width="1.5" />
+    <Position X="0.5" Y="63.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>LessThanExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.LogicalAndExpression" Collapsed="true">
-    <Position X="4" Y="28.5" Width="1.5" />
+    <Position X="4.25" Y="63.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>LogicalAndExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.BinaryOperationExpression" ManuallyRouted="true">
-      <Path>
-        <Point X="1.25" Y="23.13" />
-        <Point X="1.25" Y="24.372" />
-        <Point X="3.872" Y="24.372" />
-        <Point X="3.872" Y="28.308" />
-        <Point X="4.75" Y="28.308" />
-        <Point X="4.75" Y="28.5" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.LogicalNotExpression" Collapsed="true">
-    <Position X="4" Y="21.5" Width="1.5" />
+    <Position X="4.25" Y="53.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>LogicalNotExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAQAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.LogicalOrExpression" Collapsed="true">
-    <Position X="2.25" Y="29.5" Width="1.5" />
+    <Position X="2.25" Y="64.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>LogicalOrExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Method" Collapsed="true">
-    <Position X="2.25" Y="11.75" Width="1.5" />
+    <Position X="3.25" Y="33.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>Method.cs</FileName>
-      <HashCode>ABAgMAAgAjwFgAIAEAIAAIQLAiBABBCAAoIAAAAEFAQ=</HashCode>
+      <HashCode>ABAgMABgAjwFgAIAEAISAIQLAiBABBCAAoIAAAAEFBQ=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.MethodCallExpression" Collapsed="true">
-    <Position X="0.5" Y="16" Width="1.5" />
+    <Position X="4.25" Y="47.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>MethodCallExpression.cs</FileName>
-      <HashCode>IBAAEEEAACAAgAAAAAAAAAAAAlBAABEAYAAgAAAAAAA=</HashCode>
+      <HashCode>IBAAMMEBACAAgAAAAAAAAEAAAlBAABEAYAAggAAAABA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.MethodParameterOrderedChildrenCollection" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="4" Y="33.75" Width="1.5" />
+    <Position X="2.25" Y="4.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>MethodParameterOrderedChildrenCollection.cs</FileName>
       <HashCode>AGIAAEAAACAAABAQCAAABAQQAAAAAAAASAAAAABQIAA=</HashCode>
@@ -747,43 +503,35 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.ModAssignmentExpression" Collapsed="true">
-    <Position X="0.5" Y="24.5" Width="1.5" />
+    <Position X="0.5" Y="59.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>ModAssignmentExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.ModExpression" Collapsed="true">
-    <Position X="2.25" Y="26.5" Width="1.5" />
+    <Position X="2.25" Y="61.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>ModExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.MultiplicationAssignmentExpression" Collapsed="true">
-    <Position X="4" Y="24.5" Width="1.5" />
+    <Position X="4.25" Y="59.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>MultiplicationAssignmentExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.MultiplicationExpression" Collapsed="true">
-    <Position X="5.75" Y="26.5" Width="1.5" />
+    <Position X="6" Y="61.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>MultiplicationExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
-  <Class Name="MetaphysicsIndustries.Build.Namespace" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="2.25" Y="36.75" Width="1.5" />
-    <TypeIdentifier>
-      <FileName>Namespace.cs</FileName>
-      <HashCode>CgAAIEEQAiAAAAQAAAACACQAACBCAACAAAAAEABAAAA=</HashCode>
-    </TypeIdentifier>
-    <Lollipop Position="0.2" Collapsed="true" />
-  </Class>
   <Class Name="MetaphysicsIndustries.Build.MethodLocalVarChildrenCollection" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="5.75" Y="33.75" Width="1.5" />
+    <Position X="4.25" Y="4.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>MethodLocalVarChildrenCollection.cs</FileName>
       <HashCode>ACIAAAAAACAAABBQAAQABAQAAAAAAAAAAAAAAABQIAA=</HashCode>
@@ -791,7 +539,7 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.NamespaceNamespaceChildrenCollection" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="5.75" Y="35.75" Width="1.5" />
+    <Position X="2.25" Y="5.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>NamespaceNamespaceChildrenCollection.cs</FileName>
       <HashCode>ACIAAAAAACAAABBQAAQABAQAAAAAAAAAAAAAAABQIAA=</HashCode>
@@ -799,108 +547,73 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.NopStatement" Collapsed="true">
-    <Position X="4" Y="7.25" Width="1.5" />
+    <Position X="4.25" Y="43.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>NopStatement.cs</FileName>
       <HashCode>AAAAEAAAACAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.Statement" ManuallyRouted="true">
-      <Path>
-        <Point X="3" Y="5.13" />
-        <Point X="3" Y="5.467" />
-        <Point X="3.8" Y="5.467" />
-        <Point X="3.8" Y="6.95" />
-        <Point X="4.75" Y="6.95" />
-        <Point X="4.75" Y="7.25" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.NotEqualExpression" Collapsed="true">
-    <Position X="0.5" Y="31.5" Width="1.5" />
+    <Position X="0.5" Y="66.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>NotEqualExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Parameter" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="0.5" Y="40" Width="1.5" />
+    <Position X="2.5" Y="23" Width="1.5" />
     <TypeIdentifier>
       <FileName>Parameter.cs</FileName>
       <HashCode>AAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.ParameterAccessExpression" Collapsed="true">
-    <Position X="0.5" Y="17" Width="1.5" />
+    <Position X="0.5" Y="51.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>ParameterAccessExpression.cs</FileName>
-      <HashCode>AAAAkAIQACAAAAEQAAAAAAAAAAAAQBAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAkAIQACAAAAEQAAAEAAAAAAAAQBAAAAAAAAAAABA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Project" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="0.5" Y="32.75" Width="1.5" />
+    <Position X="0.5" Y="7.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>Project.cs</FileName>
-      <HashCode>EAAAIAABACAAAAACgAAAAAQAACBAAAAAACAABAAAAAI=</HashCode>
+      <HashCode>EAAAIAABASAAAAACgEIAAAQAACBAAAAAACAABAAAAAI=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Property" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="0.5" Y="36.75" Width="1.5" />
+    <Position X="0.5" Y="18.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>Property.cs</FileName>
-      <HashCode>AAAAIAAgAgABAAIAkAgAAAQJAGBAAAAAAAIKAAAABAA=</HashCode>
+      <HashCode>AAAAIAAgAgABAAIAkAgAAAQJAGBAAAAAAAIKCAAABBA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.ProjectElement" ManuallyRouted="true">
-      <Path>
-        <Point X="8.25" Y="3.509" />
-        <Point X="8.25" Y="36.621" />
-        <Point X="1.25" Y="36.621" />
-        <Point X="1.25" Y="36.75" />
-      </Path>
-    </InheritanceLine>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.PropertyAccessExpression" Collapsed="true">
-    <Position X="5.75" Y="19" Width="1.5" />
+    <Position X="6" Y="47.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>PropertyAccessExpression.cs</FileName>
-      <HashCode>IBAAEBAAAGABAAAAAAAAAAAAAEhAQDEAAAAgAAAAAAA=</HashCode>
+      <HashCode>IBAAEBAAAGABCAAAAAAAAAAAAEhAQDEAAAAgAAAAABA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.PropertyAccessor" Collapsed="true">
-    <Position X="4" Y="12.75" Width="1.5" />
+    <Position X="0.5" Y="34.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>PropertyAccessor.cs</FileName>
-      <HashCode>AAAAAQAAAAABAAAAAAAAAAQAAAAABAAAAAQAAQAEAAA=</HashCode>
+      <HashCode>AAAAAQAAAAABAAAAAAAAAAQAAAAABAQAAAAAAQAMABA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.SingleLiteralExpression" Collapsed="true">
-    <Position X="2.25" Y="17" Width="1.5" />
+    <Position X="2.25" Y="48.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>SingleLiteralExpression.cs</FileName>
-      <HashCode>IBAAEAAAACAAAAAAAAAAAAAAAEBAABEAAAAgAAAAAAA=</HashCode>
-    </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.Expression" ManuallyRouted="true">
-      <Path>
-        <Point X="3" Y="15.38" />
-        <Point X="3" Y="15.669" />
-        <Point X="2.128" Y="15.669" />
-        <Point X="2.128" Y="16.808" />
-        <Point X="3" Y="16.808" />
-        <Point X="3" Y="17" />
-      </Path>
-    </InheritanceLine>
-  </Class>
-  <Class Name="MetaphysicsIndustries.Build.SourceFile" Collapsed="true">
-    <Position X="2.25" Y="1.5" Width="1.5" />
-    <TypeIdentifier>
-      <FileName>SourceFile.cs</FileName>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAA=</HashCode>
+      <HashCode>IBAAEAAAACAAAAAAAAAAAAAAAEBAABEAAAAgBAAAABA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Statement" Collapsed="true">
-    <Position X="2.25" Y="4.5" Width="1.5" />
+    <Position X="3.25" Y="39.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>Statement.cs</FileName>
       <HashCode>AAAAEIAAAiAACAAAAAAAAQBCAKBAABAAAgQAAAAAAEA=</HashCode>
@@ -908,259 +621,1623 @@
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.StatementList" Collapsed="true">
-    <Position X="4" Y="6" Width="1.5" />
+    <Position X="0.5" Y="42" Width="1.5" />
     <TypeIdentifier>
       <FileName>StatementList.cs</FileName>
-      <HashCode>AAAAEAAAACAAAAAAAAAAAAAAAAAABBAAAAAAAAAAAAQ=</HashCode>
+      <HashCode>AAAAEAAAAKAAAAAAAAAAAAAAAAAABBAAAAAAAAAAABQ=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.StaticConstructor" Collapsed="true">
-    <Position X="0.5" Y="13.75" Width="1.5" />
+    <Position X="2.25" Y="36.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>StaticConstructor.cs</FileName>
-      <HashCode>AAAAAAAggAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAgAAABAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.StringLiteralExpression" Collapsed="true">
-    <Position X="5.75" Y="16" Width="1.5" />
+    <Position X="0.5" Y="47.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>StringLiteralExpression.cs</FileName>
-      <HashCode>IBAAEAAAACAAAAAAAAAAAAAAAEBAABEAAAAgAAAAAAA=</HashCode>
+      <HashCode>IBAAEAAAACAAAAAAAAAAAAAAAEBAABEAAAAgAAAAABA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.SubtractionAssignmentExpression" Collapsed="true">
-    <Position X="5.75" Y="24.5" Width="1.5" />
+    <Position X="6" Y="59.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>SubtractionAssignmentExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.SubtractionExpression" Collapsed="true">
-    <Position X="4" Y="26.5" Width="1.5" />
+    <Position X="4.25" Y="61.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>SubtractionExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.SystemType" Collapsed="true">
-    <Position X="5.75" Y="9.5" Width="1.5" />
+    <Position X="2.25" Y="27" Width="1.5" />
     <TypeIdentifier>
       <FileName>SystemType.cs</FileName>
-      <HashCode>AAAAAAAABAAAAAAAAAAAAAQAAiBAAAgAQCIAAAAmgEA=</HashCode>
+      <HashCode>AAAAAQAABAAACAIggRAAgBAAAECgAAAAAAQACAAAAAg=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.TernaryConditionalExpression" Collapsed="true">
-    <Position X="4" Y="16" Width="1.5" />
+    <Position X="6" Y="49.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>TernaryConditionalExpression.cs</FileName>
-      <HashCode>AAJAEoAAACgJAAAAAAAIAAEgAAAAABACAAABAkAUgAA=</HashCode>
+      <HashCode>AAJAEoAAACgJAAAAAAAJAAEgAAAAABACAAABAkAUgBA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.ThisExpression" Collapsed="true">
-    <Position X="4" Y="17" Width="1.5" />
+    <Position X="0.5" Y="50.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>ThisExpression.cs</FileName>
       <HashCode>AAAAEAAAACAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.Expression" ManuallyRouted="true">
-      <Path>
-        <Point X="3" Y="15.38" />
-        <Point X="3" Y="15.7" />
-        <Point X="3.872" Y="15.7" />
-        <Point X="3.872" Y="16.758" />
-        <Point X="4.75" Y="16.758" />
-        <Point X="4.75" Y="17" />
-      </Path>
-    </InheritanceLine>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Type" Collapsed="true">
-    <Position X="2.25" Y="8.5" Width="1.5" />
+    <Position X="3.25" Y="25.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>Type.cs</FileName>
-      <HashCode>BEACOAAAAiAgGIAEAACACAQAUiBCYBAAQABBAEIqgFA=</HashCode>
+      <HashCode>hEAiOkACBjAwGICFIICQAAQMViDCYBCCQABhAEI6lFE=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.TypeOfExpression" Collapsed="true">
-    <Position X="5.75" Y="21.5" Width="1.5" />
+    <Position X="4.25" Y="55.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>TypeOfExpression.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAQAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.TypeOfType" Collapsed="true">
-    <Position X="0.5" Y="10.5" Width="1.5" />
+    <Position X="4.25" Y="27" Width="1.5" />
     <TypeIdentifier>
       <FileName>TypeOfType.cs</FileName>
-      <HashCode>AAAAEAAAAAAAAAQAAAAAAAQAAAEAABAAAAAAAAAgAAA=</HashCode>
+      <HashCode>AAAAEAAAAAAAAAQAAAAAAAQAAAEAABAAAAAAAAAgABA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.TypeSelectionForm" Collapsed="true">
-    <Position X="0.5" Y="43.75" Width="1.5" />
+    <Position X="0.5" Y="14.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>TypeSelectionForm.cs</FileName>
       <HashCode>mZAGiQIQJTY0JDaOAKD0QgUnQEBIk5EEgGYwQRIEZWA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.UnaryOperationExpression" Collapsed="true">
-    <Position X="4" Y="20" Width="1.5" />
+    <Position X="5.25" Y="52.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>UnaryOperationExpression.cs</FileName>
-      <HashCode>AAIAMAAAACAAAAAAAAAAAAAAAACIQBAAAAAAAAEACAA=</HashCode>
+      <HashCode>AAIAMAAIACAAAAAAAAAAAAAAAACIQBAAAAAAAAEACBA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.Expression" ManuallyRouted="true">
-      <Path>
-        <Point X="3" Y="15.38" />
-        <Point X="3" Y="15.69" />
-        <Point X="3.872" Y="15.69" />
-        <Point X="3.872" Y="18.808" />
-        <Point X="4.75" Y="18.808" />
-        <Point X="4.75" Y="20" />
-      </Path>
-    </InheritanceLine>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.ValueType" Collapsed="true">
-    <Position X="4" Y="10.5" Width="1.5" />
+    <Position X="4.25" Y="29.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>ValueType.cs</FileName>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAgAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.WhileStatement" Collapsed="true">
-    <Position X="5.75" Y="6" Width="1.5" />
+    <Position X="6" Y="40.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>WhileStatement.cs</FileName>
-      <HashCode>AACGEAAAADCAAIAAAAAIAQAAAAgAABAABAAAAAAEAEA=</HashCode>
+      <HashCode>AQCGEAAAADCAAIAAAAAIAQAAAAgAABAABAAAAAAEAFA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Verifier" Collapsed="true">
-    <Position X="0.5" Y="41.75" Width="1.5" />
+    <Position X="0.5" Y="10.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>Verifier.cs</FileName>
       <HashCode>t5+Gnp8P0uozD70//nf+9aHh6r0qPZa141VmOfr+ltc=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.CSharpVerifier" Collapsed="true">
-    <Position X="0.5" Y="42.75" Width="1.5" />
+    <Position X="0.5" Y="11.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>CSharpVerifier.cs</FileName>
       <HashCode>AAAAAAAAAAAAAAAAABAAAAAAAgAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.Variable" Collapsed="true">
-    <Position X="2.25" Y="38.75" Width="1.5" />
+    <Position X="4.25" Y="21.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>Variable.cs</FileName>
-      <HashCode>AAAAMAAAAgAACAQAAAAgAAQAACBAABAAAQAAAAAAAAA=</HashCode>
+      <HashCode>AAAAMAAAAgAACAQAAAAgAAQAACBAABAAAQAAAIAAABA=</HashCode>
     </TypeIdentifier>
-    <InheritanceLine Type="MetaphysicsIndustries.Build.ProjectElement" ManuallyRouted="true">
-      <Path>
-        <Point X="8.25" Y="3.509" />
-        <Point X="8.25" Y="38.474" />
-        <Point X="3" Y="38.474" />
-        <Point X="3" Y="38.75" />
-      </Path>
-    </InheritanceLine>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.LocalVar" Collapsed="true">
-    <Position X="2.25" Y="40" Width="1.5" />
+    <Position X="6" Y="23" Width="1.5" />
     <TypeIdentifier>
       <FileName>LocalVar.cs</FileName>
-      <HashCode>AAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAQAAABAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAQAAAFABA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.ProjectElement" Collapsed="true">
-    <Position X="7.5" Y="3" Width="1.5" />
+    <Position X="7.5" Y="13.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>ProjectElement.cs</FileName>
-      <HashCode>IAAAAgAAAyAAAgAAAEAAQAAAAAAAAAAAAAAAAEAAAAA=</HashCode>
+      <HashCode>IAAAAkAAAyAAAgBAAEAQQAAAAAAAAAAAAAAQAEAAABA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="MetaphysicsIndustries.Build.IncrementExpression" Collapsed="true">
-    <Position X="4" Y="22.5" Width="1.5" />
+    <Position X="4.25" Y="54.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>IncrementExpression.cs</FileName>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAACAA=</HashCode>
+      <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAQAAAAAAAAAAACAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.DecrementExpression" Collapsed="true">
-    <Position X="5.75" Y="22.5" Width="1.5" />
+    <Position X="6.25" Y="54.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>DecrementExpression.cs</FileName>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAACAA=</HashCode>
+      <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAQAAAAAAAAAAACAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.AddIlStatement" Collapsed="true">
+    <Position X="0.5" Y="70.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>AddIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.IlStatement" Collapsed="true">
+    <Position X="7.5" Y="68.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>IlStatement.cs</FileName>
+      <HashCode>EQCAEQAAAiAAAQgAAAQAAAAAACBAABAAAAAAAAgAAAQ=</HashCode>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.AndIlStatement" Collapsed="true">
+    <Position X="2.25" Y="70.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>AndIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.AddOverflowIlStatement" Collapsed="true">
+    <Position X="0.5" Y="72.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>AddOverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.AddOverflowUnsignedIlStatement" Collapsed="true">
+    <Position X="4.25" Y="70.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>AddOverflowUnsignedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ArgListIlStatement" Collapsed="true">
+    <Position X="0.5" Y="73.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ArgListIlStatement.cs</FileName>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BoxIlStatement" Collapsed="true">
+    <Position X="2.25" Y="72.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BoxIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAgAAAIRAAAAAAAAAAACAABAAAQAAAAIAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchIlStatement" Collapsed="true">
+    <Position X="3.25" Y="96.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchIlStatement.cs</FileName>
+      <HashCode>AQABkAAAAAAAAAAACAQgACAAQAAAQBAABAAAAChAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchOnEqualIlStatement" Collapsed="true">
+    <Position X="0.5" Y="98.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchOnEqualIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAQAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchOnFalseIlStatement" Collapsed="true">
+    <Position X="0.5" Y="100.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchOnFalseIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAQAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchOnGreaterEqualIlStatement" Collapsed="true">
+    <Position X="4.25" Y="99.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchOnGreaterEqualIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAQAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchOnGreaterEqualUnsignedIlStatement" Collapsed="true">
+    <Position X="6" Y="99.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchOnGreaterEqualUnsignedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAQAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchOnGreaterIlStatement" Collapsed="true">
+    <Position X="2.25" Y="100.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchOnGreaterIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAQAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchOnGreaterUnsignedIlStatement" Collapsed="true">
+    <Position X="4.25" Y="98.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchOnGreaterUnsignedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAQAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchOnLessEqualIlStatement" Collapsed="true">
+    <Position X="6" Y="98.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchOnLessEqualIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAQAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchOnLessEqualUnsignedIlStatement" Collapsed="true">
+    <Position X="4.25" Y="100.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchOnLessEqualUnsignedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAQAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchOnLessIlStatement" Collapsed="true">
+    <Position X="6" Y="100.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchOnLessIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAQAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchOnLessUnsignedIlStatement" Collapsed="true">
+    <Position X="2.25" Y="99.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchOnLessUnsignedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAQAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchOnNotEqualUnsignedIlStatement" Collapsed="true">
+    <Position X="0.5" Y="99.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchOnNotEqualUnsignedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAQAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BranchOnTrueIlStatement" Collapsed="true">
+    <Position X="2.25" Y="98.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BranchOnTrueIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAQAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BreakIlStatement" Collapsed="true">
+    <Position X="4.25" Y="72.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BreakIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CallMethodIlStatement" Collapsed="true">
+    <Position X="0.5" Y="75.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CallMethodIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAAAAAIAAAABgAAAAQACAABAAAAAAAAAAARQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CallMethodIndirectIlStatement" Collapsed="true">
+    <Position X="4.25" Y="75.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CallMethodIndirectIlStatement.cs</FileName>
+      <HashCode>AAAAECAAAAAAAIAAAABgAAAAQACAABAAAAAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CallVirtualIlStatement" Collapsed="true">
+    <Position X="6" Y="74.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CallVirtualIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAAAAAIAAAABgAAACQACAABAAAAAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CastClassIlStatement" Collapsed="true">
+    <Position X="4.25" Y="73.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CastClassIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAgAAAIRAAAAAAAAAAACAABAAAQAAAAAAgBQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CheckFiniteIlStatement" Collapsed="true">
+    <Position X="6" Y="70.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CheckFiniteIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CompareEqualIlStatement" Collapsed="true">
+    <Position X="2.25" Y="73.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CompareEqualIlStatement.cs</FileName>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CompareGreaterIlStatement" Collapsed="true">
+    <Position X="6" Y="72.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CompareGreaterIlStatement.cs</FileName>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CompareGreaterUnsignedIlStatement" Collapsed="true">
+    <Position X="2.25" Y="75.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CompareGreaterUnsignedIlStatement.cs</FileName>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CompareLessIlStatement" Collapsed="true">
+    <Position X="6" Y="73.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CompareLessIlStatement.cs</FileName>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CompareLessUnsignedIlStatement" Collapsed="true">
+    <Position X="6" Y="75.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CompareLessUnsignedIlStatement.cs</FileName>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertFloat32IlStatement" Collapsed="true">
+    <Position X="4.25" Y="118" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertFloat32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertFloat64IlStatement" Collapsed="true">
+    <Position X="2.25" Y="118" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertFloat64IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertIlStatement" Collapsed="true">
+    <Position X="3.25" Y="115.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertInt16IlStatement" Collapsed="true">
+    <Position X="6" Y="118" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertInt16IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertInt16OverflowIlStatement" Collapsed="true">
+    <Position X="6" Y="125.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertInt16OverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertInt16OverflowUnisgnedIlStatement" Collapsed="true">
+    <Position X="2.25" Y="130.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertInt16OverflowUnisgnedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertInt32IlStatement" Collapsed="true">
+    <Position X="0.5" Y="118" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertInt32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertInt32OverflowIlStatement" Collapsed="true">
+    <Position X="2.25" Y="125.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertInt32OverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertInt32OverflowUnisgnedIlStatement" Collapsed="true">
+    <Position X="0.5" Y="130.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertInt32OverflowUnisgnedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertInt64IlStatement" Collapsed="true">
+    <Position X="6" Y="119" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertInt64IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CopyObjectIlStatement" Collapsed="true">
+    <Position X="0.5" Y="76.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CopyObjectIlStatement.cs</FileName>
+      <HashCode>AAAAEQAAAgAAAIRAAAAAAAAAAACAABAAAQAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertInt64OverflowIlStatement" Collapsed="true">
+    <Position X="4.25" Y="125.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertInt64OverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertInt64OverflowUnisgnedIlStatement" Collapsed="true">
+    <Position X="4.25" Y="131.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertInt64OverflowUnisgnedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertInt8IlStatement" Collapsed="true">
+    <Position X="4.25" Y="121" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertInt8IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertInt8OverflowIlStatement" Collapsed="true">
+    <Position X="6" Y="126.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertInt8OverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertInt8OverflowUnisgnedIlStatement" Collapsed="true">
+    <Position X="6" Y="130.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertInt8OverflowUnisgnedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertNativeIntIlStatement" Collapsed="true">
+    <Position X="0.5" Y="120" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertNativeIntIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertNativeIntOverflowIlStatement" Collapsed="true">
+    <Position X="2.25" Y="119" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertNativeIntOverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertNativeIntOverflowUnisgnedIlStatement" Collapsed="true">
+    <Position X="2.25" Y="131.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertNativeIntOverflowUnisgnedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertNativeUIntIlStatement" Collapsed="true">
+    <Position X="2.25" Y="121" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertNativeUintIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertNativeUIntOverflowIlStatement" Collapsed="true">
+    <Position X="0.5" Y="121" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertNativeUintOverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertNativeUIntOverflowUnisgnedIlStatement" Collapsed="true">
+    <Position X="4.25" Y="129.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertNativeUintOverflowUnisgnedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertOverflowIlStatement" Collapsed="true">
+    <Position X="3.25" Y="122.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertOverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertOverFlowUnisgnedIlStatement" Collapsed="true">
+    <Position X="3.25" Y="128.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertOverFlowUnisgnedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUInt16IlStatement" Collapsed="true">
+    <Position X="2.25" Y="120" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUInt16IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUInt16OverflowIlStatement" Collapsed="true">
+    <Position X="0.5" Y="126.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUInt16OverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUInt16OverflowUnisgnedIlStatement" Collapsed="true">
+    <Position X="6" Y="129.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUInt16OverflowUnisgnedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUInt32IlStatement" Collapsed="true">
+    <Position X="4.25" Y="119" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUInt32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUInt32OverflowIlStatement" Collapsed="true">
+    <Position X="4.25" Y="126.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUInt32OverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUInt32OverflowUnisgnedIlStatement" Collapsed="true">
+    <Position X="2.25" Y="129.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUInt32OverflowUnisgnedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUInt64IlStatement" Collapsed="true">
+    <Position X="4.25" Y="120" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUInt64IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUInt64OverflowIlStatement" Collapsed="true">
+    <Position X="2.25" Y="126.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUInt64OverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUInt64OverflowUnisgnedIlStatement" Collapsed="true">
+    <Position X="0.5" Y="129.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUInt64OverflowUnisgnedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUInt8IlStatement" Collapsed="true">
+    <Position X="0.5" Y="119" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUInt8IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUInt8OverflowIlStatement" Collapsed="true">
+    <Position X="0.5" Y="125.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUInt8OverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUInt8OverflowUnisgnedIlStatement" Collapsed="true">
+    <Position X="4.25" Y="130.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUInt8OverflowUnisgnedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ConvertUIntToFloatIlStatement" Collapsed="true">
+    <Position X="6" Y="120" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ConvertUintToFloatIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CopyBlockIlStatement" Collapsed="true">
+    <Position X="2.25" Y="76.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CopyBlockIlStatement.cs</FileName>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.DivIlStatement" Collapsed="true">
+    <Position X="0.5" Y="71.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>DivIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.DivUnsignedIlStatement" Collapsed="true">
+    <Position X="6" Y="71.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>DivUnsignedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.DupIlStatement" Collapsed="true">
+    <Position X="2.25" Y="74.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>DupIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.InitBlockIlStatement" Collapsed="true">
+    <Position X="2.25" Y="71.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>InitBlockIlStatement.cs</FileName>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.InitializeObjectIlStatement" Collapsed="true">
+    <Position X="0.5" Y="74.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>InitializeObjectIlStatement.cs</FileName>
+      <HashCode>EAAAEAAAAgAAAIRAAAACAAAAAACAABAAAQAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.IsInstanceIlStatement" Collapsed="true">
+    <Position X="4.25" Y="74.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>IsInstanceIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAgAAAIRAAEAAAAAAAACAABAAAQAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.JumpIlStatement" Collapsed="true">
+    <Position X="4.25" Y="71.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>JumpIlStatement.cs</FileName>
+      <HashCode>AAAAEAAQAAAAAIAAAABgAAAAQACAABAAAAAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadArgumentAddressIlStatement" Collapsed="true">
+    <Position X="0.5" Y="77.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadArgumentAddressIlStatement.cs</FileName>
+      <HashCode>IQAAEAAoAAAAAQAAAAAAQAAgAAAAABAAIAAAAAgAABw=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadVirtualMethodPointerIlStatement" Collapsed="true">
+    <Position X="0.5" Y="80.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadVirtualMethodPointerIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAAAAAIAAAABgAAAAQACAABAACAAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadArgumentIlStatement" Collapsed="true">
+    <Position X="2.25" Y="84.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadArgumentIlStatement.cs</FileName>
+      <HashCode>MQAAEAAIAAAAAAAACAAAQAAgAAAAABAAIAAAAAgAABw=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadArrayLengthIlStatement" Collapsed="true">
+    <Position X="2.25" Y="78.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadArrayLengthIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementAddressIlStatement" Collapsed="true">
+    <Position X="2.25" Y="81.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementAddressIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAgAAAIRAAAAAAAAAAACABBAAAQAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementFloat32IlStatement" Collapsed="true">
+    <Position X="0.5" Y="79.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementFloat32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementFloat64IlStatement" Collapsed="true">
+    <Position X="2.25" Y="82.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementFloat64IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementIlStatement" Collapsed="true">
+    <Position X="2.25" Y="77.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAgAAIIRAAAAAAAAAAACAABAAAQAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementInt16IlStatement" Collapsed="true">
+    <Position X="2.25" Y="80.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementInt16IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementInt32IlStatement" Collapsed="true">
+    <Position X="4.25" Y="84.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementInt32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementInt64IlStatement" Collapsed="true">
+    <Position X="4.25" Y="78.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementInt64IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementInt8IlStatement" Collapsed="true">
+    <Position X="4.25" Y="81.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementInt8IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementNativeIntIlStatement" Collapsed="true">
+    <Position X="2.25" Y="79.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementNativeIntIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementObjectRefIlStatement" Collapsed="true">
+    <Position X="4.25" Y="82.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementObjectRefIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementUInt16IlStatement" Collapsed="true">
+    <Position X="4.25" Y="77.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementUInt16IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementUInt32IlStatement" Collapsed="true">
+    <Position X="4.25" Y="80.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementUInt32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadElementUInt8IlStatement" Collapsed="true">
+    <Position X="6" Y="84.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadElementUInt8IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadFieldAddressIlStatement" Collapsed="true">
+    <Position X="6" Y="78.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadFieldAddressIlStatement.cs</FileName>
+      <HashCode>AAAAEFAAAAAAAgAAAAABAAAEAAAAABACAAAAAAAAgBQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadFieldIlStatement" Collapsed="true">
+    <Position X="6" Y="81.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadFieldIlStatement.cs</FileName>
+      <HashCode>AAAAEFAAAAAAAAAAAAABAAgEAAAAABACAAAAAAAAgBQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadFloat32NumericConstantIlStatement" Collapsed="true">
+    <Position X="4.25" Y="79.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadFloat32NumericConstantIlStatement.cs</FileName>
+      <HashCode>IBAAEACAAAAAAAAAAAAAAAAAAEBAABEAAAAgAAAAABA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadFloat64NumericConstantIlStatement" Collapsed="true">
+    <Position X="0.5" Y="83.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadFloat64NumericConstantIlStatement.cs</FileName>
+      <HashCode>IBAAEAAAAAAAgAAAAAAAAAAAAEBAABEAAAAgAAAAABA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIndirectFloat32IlStatement" Collapsed="true">
+    <Position X="2.25" Y="113" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIndirectFloat32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIndirectFloat64IlStatement" Collapsed="true">
+    <Position X="6" Y="113" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIndirectFloat64IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIndirectIlStatement" Collapsed="true">
+    <Position X="3.25" Y="109.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIndirectIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIndirectInt16IlStatement" Collapsed="true">
+    <Position X="4.25" Y="111" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIndirectInt16IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIndirectInt32IlStatement" Collapsed="true">
+    <Position X="0.5" Y="112" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIndirectInt32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIndirectInt64IlStatement" Collapsed="true">
+    <Position X="4.25" Y="112" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIndirectInt64IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIndirectInt8IlStatement" Collapsed="true">
+    <Position X="6" Y="112" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIndirectInt8IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIndirectNativeIntIlStatement" Collapsed="true">
+    <Position X="4.25" Y="113" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIndirectNativeIntIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIndirectObjectRefIlStatement" Collapsed="true">
+    <Position X="0.5" Y="111" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIndirectObjectRefIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIndirectUInt16IlStatement" Collapsed="true">
+    <Position X="2.25" Y="111" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIndirectUInt16IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIndirectUInt32IlStatement" Collapsed="true">
+    <Position X="6" Y="111" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIndirectUInt32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIndirectUInt8IlStatement" Collapsed="true">
+    <Position X="2.25" Y="112" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIndirectUInt8IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadIntNumericConstantIlStatement" Collapsed="true">
+    <Position X="6" Y="79.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadIntNumericConstantIlStatement.cs</FileName>
+      <HashCode>IRAAEAAAAAAAAAAAAAAAAAAAAEhAABEAAAAgAAgAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadLocalVarAddressIlStatement" Collapsed="true">
+    <Position X="2.25" Y="83.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadLocalVarAddressIlStatement.cs</FileName>
+      <HashCode>EQBAEAABAAAAAIAAAAAgAAAAAQAAABAAAAEAAAgAABY=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadLocalVarIlStatement" Collapsed="true">
+    <Position X="6" Y="77.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadLocalVarIlStatement.cs</FileName>
+      <HashCode>EQBAEAABAAAAAAAAAAAgAAAAAQAAABAAAAEgAAgAABY=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadMethodPointerIlStatement" Collapsed="true">
+    <Position X="6" Y="80.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadMethodPointerIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAAAAAIAAAABgAAAAQACAABAAAAAAQAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadNullIlStatement" Collapsed="true">
+    <Position X="0.5" Y="78.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadNullIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadObjectIlStatement" Collapsed="true">
+    <Position X="0.5" Y="81.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadObjectIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAgAAAIRAAAAAAAAAAACAABAAAQAAAAAgABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadStaticFieldAddressIlStatement" Collapsed="true">
+    <Position X="0.5" Y="84.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadStaticFieldAddressIlStatement.cs</FileName>
+      <HashCode>AAAAEFAAAAAAAAAAAAABAAAEAAAAABACAAAAAAAAiBQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadStaticFieldIlStatement" Collapsed="true">
+    <Position X="0.5" Y="82.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadStaticFieldIlStatement.cs</FileName>
+      <HashCode>AAAAENAAAAAAAAAAAAABAAAEAAAAABACAAAAAAAAgBQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LoadStringIlStatement" Collapsed="true">
+    <Position X="0.5" Y="91.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LoadStringIlStatement.cs</FileName>
+      <HashCode>QAAAEAIAAAAAAAIAQAAAAAAAAAAAABAEAAQAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.MulIlStatement" Collapsed="true">
+    <Position X="4.25" Y="83.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>MulIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.MulOverflowIlStatement" Collapsed="true">
+    <Position X="6" Y="82.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>MulOverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.MulOverflowUnsignedIlStatement" Collapsed="true">
+    <Position X="6" Y="83.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>MulOverflowUnsignedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.NegateIlStatement" Collapsed="true">
+    <Position X="0.5" Y="85.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>NegateIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.NopIlStatement" Collapsed="true">
+    <Position X="4.25" Y="85.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>NopIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.NewArrayIlStatement" Collapsed="true">
+    <Position X="2.25" Y="85.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>NewArrayIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAgAAAIRAAAAAAAAAAACCABAAAQAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.NewObjectIlStatement" Collapsed="true">
+    <Position X="6" Y="85.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>NewObjectIlStatement.cs</FileName>
+      <HashCode>AAAAECAAAgAAAIRAAAAAAAAAAACAABAAAQAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.NotIlStatement" Collapsed="true">
+    <Position X="0.5" Y="86.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>NotIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.OrIlStatement" Collapsed="true">
+    <Position X="4.25" Y="86.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>OrIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.PopIlStatement" Collapsed="true">
+    <Position X="2.25" Y="86.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>PopIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.PrefixIlStatement" Collapsed="true">
+    <Position X="6" Y="86.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>PrefixIlStatement.cs</FileName>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.RemIlStatement" Collapsed="true">
+    <Position X="0.5" Y="87.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>RemIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.RemUnsignedIlStatement" Collapsed="true">
+    <Position X="6" Y="87.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>RemUnsignedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.RethrowIlStatement" Collapsed="true">
+    <Position X="4.25" Y="88.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>RethrowIlStatement.cs</FileName>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ReturnIlStatement" Collapsed="true">
+    <Position X="2.25" Y="87.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ReturnIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ShiftLeftIlStatement" Collapsed="true">
+    <Position X="0.5" Y="88.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ShiftLeftIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ShiftRightIlStatement" Collapsed="true">
+    <Position X="6" Y="88.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ShiftRightIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ShiftRightUnsignedIlStatement" Collapsed="true">
+    <Position X="4.25" Y="87.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ShiftRightUnsignedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SizeOfIlStatement" Collapsed="true">
+    <Position X="2.25" Y="88.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SizeOfIlStatement.cs</FileName>
+      <HashCode>EAAAEAAAAgAAAIRAAAAAAAAAAACAEBAAAQAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreArgumentIlStatement" Collapsed="true">
+    <Position X="0.5" Y="89.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreArgumentIlStatement.cs</FileName>
+      <HashCode>EQBAEAABAAAAAAAAAAAgAAAAAQAAABAAAAEEAAgAABY=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreStaticFieldIlStatement" Collapsed="true">
+    <Position X="6" Y="89.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreStaticFieldIlStatement.cs</FileName>
+      <HashCode>AABAEFAAAAAAAAAAAAABAAAEAAAAABACAAAAAAAAgBQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreElementFloat32IlStatement" Collapsed="true">
+    <Position X="0.5" Y="90.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreElementFloat32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreElementFloat64IlStatement" Collapsed="true">
+    <Position X="6" Y="90.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreElementFloat64IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreElementIlStatement" Collapsed="true">
+    <Position X="4.25" Y="92.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreElementIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAgAAAIRAAACAAAAAAACAABAAAQAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreElementInt16IlStatement" Collapsed="true">
+    <Position X="2.25" Y="89.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreElementInt16IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreElementInt32IlStatement" Collapsed="true">
+    <Position X="2.25" Y="91.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreElementInt32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreElementInt64IlStatement" Collapsed="true">
+    <Position X="2.25" Y="90.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreElementInt64IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreElementInt8IlStatement" Collapsed="true">
+    <Position X="2.25" Y="92.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreElementInt8IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreElementNativeIntIlStatement" Collapsed="true">
+    <Position X="6" Y="92.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreElementNativeIntIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreElementObjectRefIlStatement" Collapsed="true">
+    <Position X="4.25" Y="89.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreElementObjectRefIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreFieldIlStatement" Collapsed="true">
+    <Position X="4.25" Y="91.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreFieldIlStatement.cs</FileName>
+      <HashCode>AAAAEFAAAAAAAAAAAAABAAAEAAAAABAKAAAAAAAAgBQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreIndirectFloat32IlStatement" Collapsed="true">
+    <Position X="6" Y="105.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreIndirectFloat32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreIndirectFloat64IlStatement" Collapsed="true">
+    <Position X="2.25" Y="106.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreIndirectFloat64IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreIndirectIlStatement" Collapsed="true">
+    <Position X="3.25" Y="103.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreIndirectIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreIndirectInt16IlStatement" Collapsed="true">
+    <Position X="0.5" Y="105.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreIndirectInt16IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreIndirectInt32IlStatement" Collapsed="true">
+    <Position X="4.25" Y="105.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreIndirectInt32IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreIndirectInt64IlStatement" Collapsed="true">
+    <Position X="0.5" Y="106.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreIndirectInt64IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreIndirectInt8IlStatement" Collapsed="true">
+    <Position X="4.25" Y="106.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreIndirectInt8IlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreIndirectNativeIntIlStatement" Collapsed="true">
+    <Position X="6" Y="106.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreIndirectNativeIntIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreIndirectObjectRefIlStatement" Collapsed="true">
+    <Position X="2.25" Y="105.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreIndirectObjectRefIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreLocalVarIlStatement" Collapsed="true">
+    <Position X="6" Y="91.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreLocalVarIlStatement.cs</FileName>
+      <HashCode>EQBAEAABAAAAAAAAAAAgAAAAAQAAABAAAAEAAAoAABY=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.StoreObjectIlStatement" Collapsed="true">
+    <Position X="4.25" Y="90.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>StoreObjectIlStatement.cs</FileName>
+      <HashCode>AAAAEAAAAgAAAIRAAQAAAAAAAACAABAAAQAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SubIlStatement" Collapsed="true">
+    <Position X="4.25" Y="76.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SubIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SubOverflowUnsignedIlStatement" Collapsed="true">
+    <Position X="6" Y="93.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SubOverflowUnsignedIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SubOverflowIlStatement" Collapsed="true">
+    <Position X="6" Y="76.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SubOverflowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ThrowIlStatement" Collapsed="true">
+    <Position X="0.5" Y="92.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ThrowIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.UnboxAnyIlStatement" Collapsed="true">
+    <Position X="0.5" Y="93.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>UnboxAnyIlStatement.cs</FileName>
+      <HashCode>AAAAEAQAAgAAAIRAAAAAAAAAAACAABAAAQAAAAAAABQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.UnboxIlStatement" Collapsed="true">
+    <Position X="4.25" Y="93.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>UnboxIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.XorIlStatement" Collapsed="true">
+    <Position X="2.25" Y="93.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>XorIlStatement.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.NullExpression" Collapsed="true">
+    <Position X="2.25" Y="50.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>NullExpression.cs</FileName>
+      <HashCode>AAAAEAAAACAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemEvent" Collapsed="true">
+    <Position X="4.25" Y="19.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemEvent.cs</FileName>
+      <HashCode>AAAAEAAAAAAAAAAAQgEQAAwEAiBAAAAAAAABAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemField" Collapsed="true">
+    <Position X="2.25" Y="19.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemField.cs</FileName>
+      <HashCode>AAAABABgAABBAIAACAASABwIACBAAAAAABgAABAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemProperty" Collapsed="true">
+    <Position X="0.5" Y="19.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemProperty.cs</FileName>
+      <HashCode>AAgAAAAgAAAAQQAAAAAUAAQIACBBAAAgAAACAAABAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemMethod" Collapsed="true">
+    <Position X="4.25" Y="34.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemMethod.cs</FileName>
+      <HashCode>WAAgCIAgAFBDAAABIAEhEY2IGCBABCQgAIYAAECEAAA=</HashCode>
+    </TypeIdentifier>
+    <InheritanceLine Type="MetaphysicsIndustries.Build.Method" ManuallyRouted="true">
+      <Path>
+        <Point X="4" Y="33.88" />
+        <Point X="4" Y="34.2" />
+        <Point X="5" Y="34.2" />
+        <Point X="5" Y="34.5" />
+      </Path>
+    </InheritanceLine>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.VerificationReport" Collapsed="true">
+    <Position X="0.5" Y="12.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>VerificationReport.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.VerificationReportEntry" Collapsed="true">
+    <Position X="0.5" Y="13.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>VerificationReportEntry.cs</FileName>
+      <HashCode>AAAAAAAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAIgAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.BreakStatement" Collapsed="true">
+    <Position X="4.25" Y="42" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>BreakStatement.cs</FileName>
+      <HashCode>AAAAEAAAACAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ContinueStatement" Collapsed="true">
+    <Position X="2.25" Y="43.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ContinueStatement.cs</FileName>
+      <HashCode>AAAAEAAAACAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.ReturnStatement" Collapsed="true">
+    <Position X="0.5" Y="43.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ReturnStatement.cs</FileName>
+      <HashCode>IBAAEAAAACAAAAAAAAAAAAAAAEBAABEAQAAgAAAAABA=</HashCode>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.EnumType" Collapsed="true">
+    <Position X="6" Y="29.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>EnumType.cs</FileName>
+      <HashCode>AAAgAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.Namespace" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="6" Y="18.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>Namespace.cs</FileName>
+      <HashCode>CgAAIEEQAiAAAAQgAEACACQAACBCAACAAAAAEABAABA=</HashCode>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.LocalVarAccessExpression" Collapsed="true">
+    <Position X="2.25" Y="51.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>LocalVarAccessExpression.cs</FileName>
+      <HashCode>QAAAEAAAACEAAAAAAAAAACAAAAAAARAAAAQIgAAAABA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemPropertyAccessor" Collapsed="true">
+    <Position X="0.5" Y="35.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemPropertyAccessor.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemMethodAutomator" Collapsed="true">
+    <Position X="6" Y="34.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemMethodAutomator.cs</FileName>
+      <HashCode>AgAACIAAAEICAAAAAAAxAAUAACBAAABAAAAAAACEABA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.NewExpression" Collapsed="true">
+    <Position X="4.25" Y="50.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>NewExpression.cs</FileName>
+      <HashCode>AAAAEAAAACgAAAQQAAAAAAAAAAAAABAAAQAAAAAQABA=</HashCode>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemClass" Collapsed="true">
+    <Position X="0.5" Y="30.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemClass.cs</FileName>
+      <HashCode>AEAAAkAgBAAgAgAAAgARCAQQAgAAAAAAUAAAAAAmhEA=</HashCode>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemInterface" Collapsed="true">
+    <Position X="2.25" Y="30.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemInterface.cs</FileName>
+      <HashCode>QEAAAkAgBAAiAgAAAAARAAQQAgAAAAAAQACAAAAmhEA=</HashCode>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemValueType" Collapsed="true">
+    <Position X="4.25" Y="30.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemValueType.cs</FileName>
+      <HashCode>gEAAAkAgBQAgAgAAABARAAQQAgAAAAAAQAAAAAAmhEA=</HashCode>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemEnumType" Collapsed="true">
+    <Position X="6" Y="30.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemEnumType.cs</FileName>
+      <HashCode>AEAAA0AgBAAgAgAAAAARAAQQAgAIAAAAQBAAAAAmhEA=</HashCode>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemGenericTypeParameter" Collapsed="true">
+    <Position X="6" Y="28" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemGenericTypeParameter.cs</FileName>
+      <HashCode>AEAAAkAgBAAgAgAQAAAFAAQQAgAAAAABQAAAAAAmhEA=</HashCode>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemConstructor" Collapsed="true">
+    <Position X="4.25" Y="36.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemConstructor.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemTypes" Collapsed="true">
+    <Position X="5.5" Y="25.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemTypes.cs</FileName>
+      <HashCode>hAAAAAAACQAAAAAkwAIAAACAAAACAAAAUgQAAACCEAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemParameter" Collapsed="true">
+    <Position X="2.5" Y="24" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemParameter.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemVariable" Collapsed="true">
+    <Position X="4.25" Y="23" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemVariable.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemLocalVar" Collapsed="true">
+    <Position X="6" Y="24" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemLocalVar.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.SystemNamespace" Collapsed="true">
+    <Position X="6" Y="19.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>SystemNamespace.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Interface Name="MetaphysicsIndustries.Build.IRenderer" Collapsed="true">
-    <Position X="0.5" Y="46" Width="1.5" />
+    <Position X="2.25" Y="9.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>IRenderer.cs</FileName>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Interface>
   <Interface Name="MetaphysicsIndustries.Build.IStatementContainer" Collapsed="true">
-    <Position X="4" Y="46" Width="1.5" />
+    <Position X="4.25" Y="7.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>IStatementContainer.cs</FileName>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Interface>
+  <Interface Name="MetaphysicsIndustries.Build.ISystemType" Collapsed="true">
+    <Position X="0.5" Y="25.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ISystemType.cs</FileName>
+      <HashCode>AEAAAmAABAAgAAAAAAACAAQAAgACAAACAAAASAAGgEA=</HashCode>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="MetaphysicsIndustries.Build.ISystemMethod" Collapsed="true">
+    <Position X="0.5" Y="33.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>ISystemMethod.cs</FileName>
+      <HashCode>AiAgCAAgAFQBACAACAAAAIQIAAAABAAAAIKCUAEECAA=</HashCode>
+    </TypeIdentifier>
+  </Interface>
   <Enum Name="MetaphysicsIndustries.Build.EventAccessorType" Collapsed="true">
-    <Position X="0.5" Y="46.75" Width="1.5" />
+    <Position X="6" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>EventAccessorType.cs</FileName>
       <HashCode>AAIAAAAAAAAAAIAAAAAABAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Enum>
   <Enum Name="MetaphysicsIndustries.Build.MemberAccessibility" Collapsed="true">
-    <Position X="2.25" Y="46.75" Width="1.5" />
+    <Position X="2.25" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>MemberAccessibility.cs</FileName>
       <HashCode>AAAAAAAAAAAABAAAAIEAAAAAEAABAAAAAAAAAAAAQAA=</HashCode>
     </TypeIdentifier>
   </Enum>
   <Enum Name="MetaphysicsIndustries.Build.PropertyAccessorType" Collapsed="true">
-    <Position X="4" Y="46.75" Width="1.5" />
+    <Position X="4.25" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>PropertyAccessorType.cs</FileName>
       <HashCode>AAAAAAAAAAAABABAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Enum>
   <Enum Name="MetaphysicsIndustries.Build.TypeVisibility" Collapsed="true">
-    <Position X="5.75" Y="46.75" Width="1.5" />
+    <Position X="0.5" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>TypeVisibility.cs</FileName>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAQAA=</HashCode>
     </TypeIdentifier>
   </Enum>
   <Delegate Name="MetaphysicsIndustries.Build.GtpcCancelEventHandler" Collapsed="true">
-    <Position X="0.5" Y="47.5" Width="1.5" />
+    <Position X="4.25" Y="1.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>GtpcCancelEventArgs.cs</FileName>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAQAAAAAAIAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Delegate>
   <Delegate Name="MetaphysicsIndustries.Build.GtpcEventHandler" Collapsed="true">
-    <Position X="2.25" Y="47.5" Width="1.5" />
+    <Position X="0.5" Y="1.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>GtpcEventArgs.cs</FileName>
       <HashCode>AAAAAAIAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Delegate>
   <Delegate Name="MetaphysicsIndustries.Build.GtpcSetCancelEventHandler" Collapsed="true">
-    <Position X="4" Y="47.5" Width="1.5" />
+    <Position X="4.25" Y="2.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>GtpcSetCancelEventArgs.cs</FileName>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAQAAAAAAIAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Delegate>
   <Delegate Name="MetaphysicsIndustries.Build.GtpcSetEventHandler" Collapsed="true">
-    <Position X="5.75" Y="47.5" Width="1.5" />
+    <Position X="0.5" Y="2.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>GtpcSetEventArgs.cs</FileName>
       <HashCode>AAAAAAIAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAA=</HashCode>

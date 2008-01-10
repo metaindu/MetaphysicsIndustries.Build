@@ -31,6 +31,11 @@ namespace MetaphysicsIndustries.Build
 			
         //}
 
+        //public override ProjectElement BeginClone()
+        //{
+        //    return new StaticConstructor();
+        //}
+
         //public override string CalcBodyStatic()
         //{
         //    return "static ";
@@ -55,18 +60,24 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		public override Class ParentClass
+        public override Type ParentType
 		{
 			set
 			{
-                if (ParentClass != value)
-				{
-                    base.ParentClass = value;
-                    if (value != null)
-					{
-                        value.StaticConstructor = this;
-					}
-				}
+                if (ParentType != value)
+                {
+                    if (ParentType != null)
+                    {
+                        ParentType.StaticConstructor = null;
+                    }
+
+                    SetParentType(value);
+
+                    if (ParentType != null)
+                    {
+                        ParentType.StaticConstructor = this;
+                    }
+                }
 			}
 		}
 

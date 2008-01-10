@@ -29,7 +29,7 @@ namespace MetaphysicsIndustries.Build
 			_types = new NamespaceTypeChildrenCollection(this);
 		}
 
-		public  void Dispose()
+		public override void Dispose()
 		{
             _namespaces.Clear();
 			_namespaces.Dispose();
@@ -38,7 +38,28 @@ namespace MetaphysicsIndustries.Build
             _types.Clear();
 			_types.Dispose();
 			_types = null;
+
+            base.Dispose();
 		}
+
+        public override ProjectElement Clone()
+        {
+            Namespace dest = (Namespace)base.Clone();
+
+            CloneNamespace(dest, this);
+
+            return dest;
+        }
+
+        protected static void CloneNamespace(Namespace dest, Namespace source)
+        {
+            dest.Name = source.Name;
+            foreach (Namespace ns in source.Namespaces)
+            {
+                dest.Namespaces.Add((Namespace)ns.Clone());
+            }
+
+        }
 
 		public virtual void Serialize(SerializationContext ser)
 		{
@@ -61,6 +82,21 @@ namespace MetaphysicsIndustries.Build
             DeserializeTypes(des, lines);
 		}
 
+        public void GatherTypes(ICollection<Type> types)
+        {
+            if (types == null) { throw new ArgumentNullException("types"); }
+
+            foreach (Type t in Types)
+            {
+                types.Add(t);
+            }
+
+            foreach (Namespace ns in Namespaces)
+            {
+                ns.GatherTypes(types);
+            }
+        }
+
         public string CalcExpression()
         {
             Namespace n;
@@ -79,9 +115,9 @@ namespace MetaphysicsIndustries.Build
 
         public void SetParentProject(Project project)
         {
-            if (_parentProject != project)
+            if (base.ParentProject != project)
             {
-                _parentProject = project;
+                base.ParentProject = project;
             }
         }
 
@@ -93,7 +129,7 @@ namespace MetaphysicsIndustries.Build
 			}
 			set
 			{
-                if (value != null && _parentProject != null)
+                if (value != null && ParentProject != null)
                 {
                     throw new InvalidOperationException("The global namespace can't be added to any other namespace.");
                 }
@@ -154,9 +190,12 @@ namespace MetaphysicsIndustries.Build
 				}
 				else
 				{
-					return _parentProject;
+                    return base.ParentProject;
 				}
 			}
+            set
+            {
+            }
 		}
 
         protected virtual void SerializeTypes(SerializationContext ser)
@@ -194,7 +233,7 @@ namespace MetaphysicsIndustries.Build
         }
 
         private Namespace                               _parentNamespace;
-        private Project                                 _parentProject;
+        //private Project                                 _parentProject;
         private NamespaceTypeChildrenCollection         _types;
         private string                                  _name;
         private NamespaceNamespaceChildrenCollection    _namespaces;

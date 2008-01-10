@@ -29,13 +29,13 @@ namespace MetaphysicsIndustries.Build
 
 		public  void Dispose()
 		{
-			this.Clear();
+			Clear();
 			_set = null;
 		}
 
 		public virtual void Add(Method method)
 		{
-			if (!this.Contains(method))
+			if (!Contains(method))
 			{
 				method.ParentType = null;
 				_set.Add(method);
@@ -49,7 +49,7 @@ namespace MetaphysicsIndustries.Build
             CopyTo(r, 0);
 			foreach (Method method in r)
 			{
-				this.Remove(method);
+				Remove(method);
 			}
 			_set.Clear();
 		}

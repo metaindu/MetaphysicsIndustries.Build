@@ -31,10 +31,10 @@ namespace MetaphysicsIndustries.Build
         //}
 
 
-        private Project _parentProject;
-        public override Project ParentProject
-        {
-            get { return _parentProject; }
-        }
+        //private Project _parentProject;
+        //public override Project ParentProject
+        //{
+        //    get { return _parentProject; }
+        //}
     }
 }

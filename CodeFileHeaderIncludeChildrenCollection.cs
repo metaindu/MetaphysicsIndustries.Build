@@ -29,13 +29,13 @@ namespace MetaphysicsIndustries.Build
 
 		public  void Dispose()
 		{
-			this.Clear();
+			Clear();
 			set = null;
 		}
 
 		public virtual void Add(HeaderInclude hi)
 		{
-			if (!this.Contains(hi))
+			if (!Contains(hi))
 			{
 				hi.ParentCodeFile = null;
 				set.Add(hi);
@@ -53,7 +53,7 @@ namespace MetaphysicsIndustries.Build
 			}
 			foreach (HeaderInclude hi in list)
 			{
-				this.Remove(hi);
+				Remove(hi);
 			}
 			set.Clear();
 		}

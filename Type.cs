@@ -29,42 +29,173 @@ namespace MetaphysicsIndustries.Build
                      typeof(System.Drawing.Design.UITypeEditor))]
     [TypeConverterAttribute("MetaphysicsIndustries.Build.TypeConverter")]
     public abstract class Type : ProjectElement, ISerializable, IDisposable
-	{
-		public Type()
-		{
-			_genericTypeParameters = new GenericTypeParameterCollection();
+    {
+        private static Dictionary<KeyValuePair<Type, Type>, Type> _singleArgumentConstructedTypes = new Dictionary<KeyValuePair<Type, Type>, Type>();
+        private static Dictionary<KeyValuePair<Type, KeyValuePair<Type, Type>>, Type> _doubleArgumentConstructedTypes = new Dictionary<KeyValuePair<Type, KeyValuePair<Type, Type>>, Type>();
+
+        public static Type MakeConstructedType(Type genericTypeDefinition, params Type[] genericTypeArguments)
+        {
+            return MakeConstructedType(genericTypeDefinition, Array.AsReadOnly(genericTypeArguments));
+        }
+
+        public static Type MakeConstructedType(Type genericTypeDefinition, IList<Type> genericTypeArguments)
+        {
+            int count = genericTypeArguments.Count;
+
+            if (count == 1)
+            {
+                KeyValuePair<Type, Type> kvp = new KeyValuePair<Type, Type>(genericTypeDefinition, genericTypeArguments[0]);
+                if (_singleArgumentConstructedTypes.ContainsKey(kvp))
+                {
+                    return _singleArgumentConstructedTypes[kvp];
+                }
+
+                Type ret = MakeConstructedType2(genericTypeDefinition, genericTypeArguments);
+                _singleArgumentConstructedTypes[kvp] = ret;
+                return ret;
+            }
+            else if (count == 2)
+            {
+                KeyValuePair<Type, KeyValuePair<Type, Type>> kvp = new KeyValuePair<Type, KeyValuePair<Type, Type>>(genericTypeDefinition, new KeyValuePair<Type, Type>(genericTypeArguments[0], genericTypeArguments[1]));
+                if (_doubleArgumentConstructedTypes.ContainsKey(kvp))
+                {
+                    return _doubleArgumentConstructedTypes[kvp];
+                }
+
+                Type ret = MakeConstructedType2(genericTypeDefinition, genericTypeArguments);
+                _doubleArgumentConstructedTypes[kvp] = ret;
+                return ret;
+            }
+            else
+            {
+                throw new NotImplementedException();
+            }
+        }
+
+        private static Type MakeConstructedType2(Type genericTypeDefinition, IList<Type> genericTypeArguments)
+        {
+            if (genericTypeDefinition.GenericTypeArguments.Count != genericTypeArguments.Count)
+            {
+                throw new InvalidOperationException("incorrect number of generic type arguments");
+            }
+
+            Type t = null;
+
+            if (genericTypeDefinition is Class)
+            {
+                t = (Class)genericTypeDefinition.Clone();
+            }
+            else if (genericTypeDefinition is Interface)
+            {
+                t = (Interface)genericTypeDefinition.Clone();
+            }
+            else if (genericTypeDefinition is ValueType)
+            {
+                t = (ValueType)genericTypeDefinition.Clone();
+            }
+            else if (genericTypeDefinition is EnumType)
+            {
+                t = (EnumType)genericTypeDefinition.Clone();
+            }
+            else
+            {
+                throw new NotImplementedException();
+            }
+
+            t.GenericTypeArguments.Clear();
+
+            foreach (Type arg in genericTypeArguments)
+            {
+                t.GenericTypeArguments.Add(arg);
+            }
+
+            return t;
+        }
+
+        public Type()
+        {
+            //_genericTypeParameters = new GenericTypeParameterCollection();
 
             _methods = new TypeMethodChildrenCollection(this);
             _properties = new TypePropertyChildrenCollection(this);
             _events = new TypeEventChildrenCollection(this);
             _fields = new TypeFieldChildrenCollection(this);
+
+            _constructors = new TypeConstructorChildrenCollection(this);
         }
 
-		public virtual void Dispose()
-		{
+        public override void Dispose()
+        {
             _methods.Clear();
-            _methods.Dispose();
-            _methods = null;
+            //_methods.Dispose();
+            //_methods = null;
 
             _properties.Clear();
-            _properties.Dispose();
-            _properties = null;
+            //_properties.Dispose();
+            //_properties = null;
 
             _events.Clear();
-            _events.Dispose();
-            _events = null;
+            //_events.Dispose();
+            //_events = null;
 
             _fields.Clear();
-            _fields.Dispose();
-            _fields = null;
+            //_fields.Dispose();
+            //_fields = null;
 
-            _genericTypeParameters.Clear();
-            _genericTypeParameters.Dispose();
-            _genericTypeParameters = null;
+            _genericTypeArguments.Clear();
+            //_genericTypeParameters.Dispose();
+            //_genericTypeParameters = null;
+
+            _constructors.Clear();
+            _constructors.Dispose();
+            //_constructors = null;
+
+            base.Dispose();
         }
 
-		public virtual void Serialize(SerializationContext ser)
-		{
+        //public override ProjectElement BeginClone()
+        //{
+        //    return base.BeginClone();
+        //}
+        public override ProjectElement Clone()
+        {
+            Type dest = (Type)base.Clone();
+
+            CloneType(dest, this);
+
+            return dest;
+        }
+
+        protected static void CloneType(Type dest, Type source)
+        {
+            dest.Description = source.Description;
+
+            foreach (Event ee in source.Events)
+            {
+                dest.Events.Add((Event)ee.Clone());
+            }
+            foreach (Field f in source.Fields)
+            {
+                dest.Fields.Add((Field)f.Clone());
+            }
+            //foreach (GenericTypeParameter gtp in source.GenericTypeParameters)
+            //{
+            //    dest.GenericTypeParameters.Add((GenericTypeParameter)gtp.Clone());
+            //}
+            foreach (Method m in source.Methods)
+            {
+                dest.Methods.Add((Method)m.Clone());
+            }
+            dest.Name = source.Name;
+            foreach (Property p in source.Properties)
+            {
+                dest.Properties.Add((Property)p.Clone());
+            }
+            dest.Visibility = source.Visibility;
+        }
+
+        public virtual void Serialize(SerializationContext ser)
+        {
             ser.WriteLine(Name);
             ser.WriteLine(Description);
             ser.WriteLine(Visibility.ToString());
@@ -73,10 +204,10 @@ namespace MetaphysicsIndustries.Build
             SerializeProperties(ser);
             SerializeEvents(ser);
             SerializeFields(ser);
-			SerializeGenericTypeParameters(ser);
+            SerializeGenericTypeParameters(ser);
 
-			InternalSerialize(ser);
-		}
+            InternalSerialize(ser);
+        }
 
         protected virtual void SerializeFields(SerializationContext ser)
         {
@@ -114,20 +245,15 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-		public virtual Type Clone()
-		{
-			throw new NotImplementedException(/*__WCODESIG__*/);
-		}
-
-		public virtual void Deserialize(DeserializationContext des)
-		{
-			StringEnumerator lines = des.GetLines();
+        public virtual void Deserialize(DeserializationContext des)
+        {
+            StringEnumerator lines = des.GetLines();
 
             Methods.Clear();
             Properties.Clear();
             Events.Clear();
             Fields.Clear();
-            GenericTypeParameters.Clear();
+            GenericTypeArguments.Clear();
 
             Name = lines.GetNext();
             Description = lines.GetNext();
@@ -137,10 +263,10 @@ namespace MetaphysicsIndustries.Build
             DeserializeProperties(des, lines);
             DeserializeEvents(des, lines);
             DeserializeFields(des, lines);
-			DeserializeGenericTypeParameters(des, lines);
+            DeserializeGenericTypeParameters(des, lines);
 
             InternalDeserialize(des, lines);
-		}
+        }
 
         protected virtual void DeserializeMethods(DeserializationContext des, StringEnumerator lines)
         {
@@ -190,16 +316,21 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-		public virtual GenericTypeParameterCollection GenericTypeParameters
-		{
-			get
-			{
-				return _genericTypeParameters;
-			}
-		}
+        public virtual GenericTypeArgumentCollection GenericTypeArguments
+        {
+            get { return _genericTypeArguments; }
+            protected set { _genericTypeArguments = value; }
+        }
+
+        private TypeConstructorChildrenCollection _constructors;
+        public virtual TypeConstructorChildrenCollection Constructors
+        {
+            get { return _constructors; }
+            protected set { _constructors = value; }
+        }
 
         public virtual string Name
-		{
+        {
             get
             {
                 return _name;
@@ -215,7 +346,7 @@ namespace MetaphysicsIndustries.Build
                     OnNameChanged(new EventArgs());
                 }
             }
-		}
+        }
 
         public virtual string Description
         {
@@ -236,20 +367,20 @@ namespace MetaphysicsIndustries.Build
         {
             get
             {
-                return _parentnamespace;
+                return _parentNamespace;
             }
             set
             {
-                if (_parentnamespace != value)
+                if (_parentNamespace != value)
                 {
-                    if (_parentnamespace != null)
+                    if (_parentNamespace != null)
                     {
-                        _parentnamespace.Types.Remove(this);
+                        _parentNamespace.Types.Remove(this);
                     }
-                    _parentnamespace = value;
-                    if (_parentnamespace != null)
+                    _parentNamespace = value;
+                    if (_parentNamespace != null)
                     {
-                        _parentnamespace.Types.Add(this);
+                        _parentNamespace.Types.Add(this);
                     }
                 }
             }
@@ -284,6 +415,27 @@ namespace MetaphysicsIndustries.Build
                     _visibility = value;
                 }
             }
+        }
+
+        private bool _isSealed;
+        public virtual bool IsSealed
+        {
+            get { return _isSealed; }
+            set { _isSealed = value; }
+        }
+
+        private bool _isAbstract;
+        public virtual bool IsAbstract
+        {
+            get { return _isAbstract; }
+            set { _isAbstract = value; }
+        }
+
+        private bool _isStatic;
+        public virtual bool IsStatic
+        {
+            get { return _isStatic; }
+            set { _isStatic = value; }
         }
 
         public virtual TypeFieldChildrenCollection Fields
@@ -362,49 +514,194 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-		protected virtual void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
-		{
-		}
+        protected virtual void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
+        {
+        }
 
-		protected virtual void InternalSerialize(SerializationContext ser)
-		{
-		}
+        protected virtual void InternalSerialize(SerializationContext ser)
+        {
+        }
 
-		protected virtual void DeserializeGenericTypeParameters(DeserializationContext des, StringEnumerator lines)
-		{
-			int	i;
-			int	count;
-			GenericTypeParameterCollection	gtpc = new GenericTypeParameterCollection();
-			count = int.Parse(lines.GetNext());
-			for (i = 0; i < count; i++)
-			{
-				gtpc.Add((GenericTypeParameter)des.GetObjectFromId(int.Parse(lines.GetNext())));
-			}
-			_genericTypeParameters.Clear();
-			foreach (GenericTypeParameter g in gtpc)
-			{
-				_genericTypeParameters.Add(g);
-			}
-		}
+        protected virtual void DeserializeGenericTypeParameters(DeserializationContext des, StringEnumerator lines)
+        {
+            int i;
+            int count;
+            GenericTypeArgumentCollection args = new GenericTypeArgumentCollection();
+            count = int.Parse(lines.GetNext());
+            for (i = 0; i < count; i++)
+            {
+                args.Add((Type)des.GetObjectFromId(int.Parse(lines.GetNext())));
+            }
+            GenericTypeArguments.Clear();
+            foreach (Type arg in args)
+            {
+                GenericTypeArguments.Add(arg);
+            }
+        }
 
-		protected virtual void SerializeGenericTypeParameters(SerializationContext ser)
-		{
-			ser.WriteLine(GenericTypeParameters.Count.ToString());
-			int	i;
-			for (i = 0; i < GenericTypeParameters.Count; i++)
-			{
-				ser.WriteLine(ser.GetIdFromObject(GenericTypeParameters[i]).ToString());
-			}
-		}
+        protected virtual void SerializeGenericTypeParameters(SerializationContext ser)
+        {
+            ser.WriteLine(GenericTypeArguments.Count.ToString());
+            int i;
+            for (i = 0; i < GenericTypeArguments.Count; i++)
+            {
+                ser.WriteLine(ser.GetIdFromObject(GenericTypeArguments[i]).ToString());
+            }
+        }
 
-        private GenericTypeParameterCollection  _genericTypeParameters;
-        private Namespace                       _parentnamespace;
-        private TypeFieldChildrenCollection     _fields;
-        private TypeMethodChildrenCollection    _methods;
-        private TypeEventChildrenCollection     _events;
-        private TypePropertyChildrenCollection  _properties;
-        private string                          _name;
-        private string                          _description;
-        private TypeVisibility                  _visibility;
+        public virtual Method FindDisposer()
+        {
+            foreach (Method m in Methods)
+            {
+                if (m.Name == "Dispose" &&
+                    m.ReturnType == SystemTypes.Void &&
+                    m.Parameters.Count < 1)
+                {
+                    return m;
+                }
+            }
+
+            return null;
+        }
+
+        public virtual Method GenerateDisposer()
+        {
+            Method ret = FindDisposer();
+
+            if (ret != null) { return ret; }
+
+            //if (!InterfaceInheritances.Contains(SystemType.GetSystemType2(typeof(IDisposable))))
+            //{
+            //    InterfaceInheritances.Add(SystemType.GetSystemType2(typeof(IDisposable))));
+            //}
+
+            ret = new Method();
+            ret.Name = "Dispose";
+            ret.IsVirtual = true;
+            ret.Accessibility = MemberAccessibility.Public;
+            Methods.Add(ret);
+
+            return ret;
+        }
+
+        public Method FindFirstMethod(string name)
+        {
+            foreach (Method m in FindMethods(name))
+            {
+                return m;
+            }
+
+            return null;
+        }
+
+        public IEnumerable<Method> FindMethods(string name)
+        {
+            return FindMethods(name, false);
+        }
+
+        public IEnumerable<Method> FindMethods(string name, bool ignoreCase)
+        {
+            List<Method> methods = new List<Method>();
+
+            foreach (Method m in Methods)
+            {
+                if (string.Compare(name, m.Name, ignoreCase) == 0)
+                {
+                    methods.Add(m);
+                }
+            }
+
+            return methods;
+        }
+
+
+        public Property FindFirstProperty(string name)
+        {
+            foreach (Property p in FindProperties(name))
+            {
+                return p;
+            }
+
+            return null;
+        }
+
+        public IEnumerable<Property> FindProperties(string name)
+        {
+            return FindProperties(name, false);
+        }
+
+        public IEnumerable<Property> FindProperties(string name, bool ignoreCase)
+        {
+            List<Property> properties = new List<Property>();
+
+            foreach (Property p in Properties)
+            {
+                if (string.Compare(name, p.Name, ignoreCase) == 0)
+                {
+                    properties.Add(p);
+                }
+            }
+
+            return properties;
+        }
+
+        //private TypeInterfaceParentChildrenCollection _interfaces;
+        //public TypeInterfaceParentChildrenCollection Interfaces
+        //{
+        //    get { return _interfaces; }
+        //}
+
+        private Class _baseClass;
+        public virtual Class BaseClass
+        {
+            get
+            {
+                return _baseClass;
+            }
+            set
+            {
+                _baseClass = value;
+            }
+        }
+
+        private ICollection<Interface> _inheritedInterfaces = new Set<Interface>();
+        public virtual ICollection<Interface> InheritedInterfaces
+        {
+            get { return _inheritedInterfaces; }
+            protected set { _inheritedInterfaces = value; }
+        }
+
+        private StaticConstructor _staticConstructor;
+        public virtual StaticConstructor StaticConstructor
+        {
+            get
+            {
+                return _staticConstructor;
+            }
+            set
+            {
+                if (StaticConstructor != value)
+                {
+                    if (StaticConstructor != null) { StaticConstructor.ParentType = null; }
+                    SetStaticConstructor(value);
+                    if (StaticConstructor != null) { StaticConstructor.ParentType = this; }
+                }
+            }
+        }
+
+        protected void SetStaticConstructor(StaticConstructor value)
+        {
+            _staticConstructor = value;
+        }
+
+        private GenericTypeArgumentCollection _genericTypeArguments = new GenericTypeArgumentCollection();
+        private Namespace _parentNamespace;
+        private TypeFieldChildrenCollection _fields;
+        private TypeMethodChildrenCollection _methods;
+        private TypeEventChildrenCollection _events;
+        private TypePropertyChildrenCollection _properties;
+        private string _name;
+        private string _description;
+        private TypeVisibility _visibility;
     }
 }

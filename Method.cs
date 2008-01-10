@@ -25,14 +25,14 @@ namespace MetaphysicsIndustries.Build
 	{
 		public Method()
 		{
-            _returnType = SystemType.GetSystemType(typeof(void));
+            _returnType = SystemTypes.Void;
 
 			_parameters = new MethodParameterOrderedChildrenCollection(this);
             _localVars = new MethodLocalVarChildrenCollection(this);
 			_statements = new IStatementContainerStatementOrderedChildrenCollection(this);
 		}
 
-		public  void Dispose()
+		public override void Dispose()
 		{
             if (_parameters != null)
             {
@@ -54,7 +54,48 @@ namespace MetaphysicsIndustries.Build
                 _statements.Dispose();
                 _statements = null;
             }
+
+            base.Dispose();
 		}
+
+        public override ProjectElement BeginClone()
+        {
+            return new Method();
+        }
+        public override ProjectElement Clone()
+        {
+            Method dest = (Method)base.Clone();
+
+            CloneMethod(dest, this);
+
+            return dest;
+        }
+
+        protected static void CloneMethod(Method dest, Method source)
+        {
+            dest.Accessibility = source.Accessibility;
+            dest.IsAbstract = source.IsAbstract;
+            dest.IsOverridden = source.IsOverridden;
+            dest.IsSealed = source.IsSealed;
+            dest.IsStatic = source.IsStatic;
+            dest.IsVirtual = source.IsVirtual;
+            foreach (LocalVar localVar in source.LocalVars)
+            {
+                dest.LocalVars.Add((LocalVar)localVar.Clone());
+            }
+            dest.Name = source.Name;
+            foreach (Parameter parameter in source.Parameters)
+            {
+                dest.Parameters.Add((Parameter)parameter.Clone());
+            }
+            //parent project
+            //parent type
+            dest.ReturnType = source.ReturnType;
+            foreach (Statement statement in source.Statements)
+            {
+                dest.Statements.Add((Statement)statement.Clone());
+            }
+        }
 
 		public virtual void Serialize(SerializationContext ser)
 		{
@@ -288,11 +329,16 @@ namespace MetaphysicsIndustries.Build
                 if (ParentType != value)
 				{
 					if (ParentType != null) { ParentType.Methods.Remove(this); }
-                    _parentType = value;
+                    SetParentType(value);
 					if (ParentType != null) { ParentType.Methods.Add(this); }
 				}
 			}
 		}
+
+        protected void SetParentType(Type value)
+        {
+            _parentType = value;
+        }
 
         //public virtual string DisplayName
         //{
@@ -430,13 +476,22 @@ namespace MetaphysicsIndustries.Build
         {
             get
             {
-                return this._localVars;
+                return _localVars;
             }
             protected set
             {
                 _localVars = value;
             }
         }
+
+        //ew...
+        private bool _isExplicitInterfaceImplementation = false;
+        public virtual bool IsExplicitInterfaceImplementation
+        {
+            get { return _isExplicitInterfaceImplementation; }
+            set { _isExplicitInterfaceImplementation = value; }
+        }
+
 
         private IStatementContainerStatementOrderedChildrenCollection _statements;
         private bool _isStatic;

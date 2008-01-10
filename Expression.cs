@@ -31,8 +31,9 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
-		public virtual void Dispose()
+		public override void Dispose()
 		{
+            base.Dispose();
 		}
 
 		public virtual void Serialize(SerializationContext ser)

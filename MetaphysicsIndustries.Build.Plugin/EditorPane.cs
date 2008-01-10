@@ -15,6 +15,7 @@ using Microsoft.VisualStudio.Shell;
 using MetaphysicsIndustries.Build;
 using MetaphysicsIndustries.Collections;
 using MetaphysicsIndustries.Serialization;
+using MetaphysicsIndustries.Build.Zirconia;
 
 using IServiceProvider = System.IServiceProvider;
 using IOleServiceProvider = Microsoft.VisualStudio.OLE.Interop.IServiceProvider;
@@ -37,13 +38,18 @@ namespace MetaphysicsIndustries.Build.Plugin
                                 IVsWindowPane,
                                 IVsFindTarget,
                                 IVsDocDataFileChangeControl,
-                                IVsFileChangeEvents
+                                IVsFileChangeEvents,
+                                IZirconiaContainer
 
     {
         private const uint myFormat = 0;
         private const string myExtension = ".mibuild";
 
 
+        public bool ProvidesExtendedServices
+        {
+            get { return true; }
+        }
 
         private IVsHierarchy hier;
         public IVsHierarchy Hier
@@ -72,7 +78,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         // This flag is true when we are asking the QueryEditQuerySave service if we can edit the
         // file. It is used to avoid to have more than one request queued.
         private bool gettingCheckoutStatus;
-        private MyEditor editor;
+        private ZirconiaControl editor;
 
         // Find and replace related variables
         private object findState = null;
@@ -218,7 +224,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.editor = new MetaphysicsIndustries.Build.Plugin.MyEditor();
+            this.editor = new MetaphysicsIndustries.Build.Zirconia.ZirconiaControl();
             this.reloadTimer = new System.Windows.Forms.Timer(this.components);
             this.generateButton = new System.Windows.Forms.Button();
             this.buildButton = new System.Windows.Forms.Button();
@@ -567,13 +573,14 @@ namespace MetaphysicsIndustries.Build.Plugin
                     //des.LoadContentsFromTextReader(sr);
                     Project proj = (Project)des.Deserialize();
 
+                    Debug.Fail("editor.Project = proj;");
                     if (proj != null)
                     {
-                        editor.Project = proj;
+                        //editor.Project = proj;
                     }
                     else
                     {
-                        editor.Project = new Project();
+                        //editor.Project = new Project();
                     }
 
                     //build filename translation table for rename and remove

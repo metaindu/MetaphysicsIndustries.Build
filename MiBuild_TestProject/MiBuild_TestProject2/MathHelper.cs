@@ -3,7 +3,7 @@
 /*****************************************************************************
  *                                                                           *
  *  MathHelper.cs                                                            *
- *  18 December 2007                                                         *
+ *  22 December 2007                                                         *
  *  Project: Unnamed Project                                                 *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -21,7 +21,7 @@ namespace Utilities
 
 			for (index = 0; index < count; index++)
 			{
-				if (numbersToPrint[index] >= limit)
+				if (numbersToPrint[index] >= count)
 				{
 					this.PrintSingleNumber();
 				}

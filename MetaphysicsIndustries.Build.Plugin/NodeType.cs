@@ -35,7 +35,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 		CodeRegion,
 		Constructor,
 		DecrementExpression,
-		Destructor,
 		DivisionAssignmentExpression,
 		DivisionExpression,
 		DoWhileStatement,
@@ -97,6 +96,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 		Type,
 		TypeOfExpression,
 		UnaryOperationExpression,
+		ValueExpression,
 		WhileStatement,
 		ExtraNode,
 

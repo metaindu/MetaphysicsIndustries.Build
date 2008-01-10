@@ -122,6 +122,38 @@ namespace MetaphysicsIndustries.Build.Plugin
 			SortNodes(tn);
 		}
 
+		private void AddInterlinkingToNamespace_Click(object sender, EventArgs e)
+		{
+			MarkAsDirty();
+
+			TreeNode tn = treeView1.SelectedNode;
+
+			if (tn == null)
+			{
+				return;
+			}
+
+			object obj = tn.Tag;
+			obj = UnwrapObject(obj);
+
+			if (!(obj is Namespace))
+			{
+				Debug.Fail("Selected node's tag is not a Namespace object");
+				return;
+			}
+
+			Interlinking child;
+			child = new Interlinking();
+
+			(obj as Namespace).ParentProject.Interlinkings.Add(child);
+			treeView1_AfterSelect(this, new TreeViewEventArgs(treeView1.SelectedNode));
+
+			TreeNode tn2 = GenerateInterlinkingNode(child);
+			tn.Nodes.Add(tn2);
+			tn.Expand();
+			SortNodes(tn);
+		}
+
 		private void AddStaticConstructorToClass_Click(object sender, EventArgs e)
 		{
 			MarkAsDirty();
@@ -183,40 +215,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 			treeView1_AfterSelect(this, new TreeViewEventArgs(treeView1.SelectedNode));
 
 			TreeNode tn2 = GenerateConstructorNode(child);
-			tn.Nodes.Add(tn2);
-			tn.Expand();
-			SortNodes(tn);
-		}
-
-		private void AddDestructorToClass_Click(object sender, EventArgs e)
-		{
-			MarkAsDirty();
-
-			TreeNode tn = treeView1.SelectedNode;
-
-			if (tn == null)
-			{
-				return;
-			}
-
-			object obj = tn.Tag;
-			obj = UnwrapObject(obj);
-
-			if (!(obj is Class))
-			{
-				Debug.Fail("Selected node's tag is not a Class object");
-				return;
-			}
-
-			Destructor child;
-			child = new Destructor();
-
-			child.Name = "UnnamedDestructor";
-
-			(obj as Class).Destructor = child;
-			treeView1_AfterSelect(this, new TreeViewEventArgs(treeView1.SelectedNode));
-
-			TreeNode tn2 = GenerateDestructorNode(child);
 			tn.Nodes.Add(tn2);
 			tn.Expand();
 			SortNodes(tn);
@@ -888,6 +886,48 @@ namespace MetaphysicsIndustries.Build.Plugin
 			SortNodes(tn);
 		}
 
+		private void SetPropertyRepWrapperBaseToValueExpression_Click(object sender, EventArgs e)
+		{
+			MarkAsDirty();
+
+			TreeNode tn = treeView1.SelectedNode;
+
+			if (tn == null)
+			{
+				return;
+			}
+
+			object obj = tn.Tag;
+			obj = UnwrapObject(obj);
+
+			if (!(obj is PropertyRepWrapperBase))
+			{
+				Debug.Fail("Selected node's tag is not a PropertyRepWrapperBase object");
+				return;
+			}
+
+            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
+
+            if (rep.PropertyBase != null)
+            {
+                object oldObject = rep.PropertyBase;
+                rep.PropertyBase = null;
+                NodeTags[oldObject].Parent.Nodes.Remove(NodeTags[oldObject]);
+                NodeTags.Remove(oldObject);
+            }
+
+			ValueExpression child;
+			child = new ValueExpression();
+
+			rep.PropertyBase = child;
+			treeView1_AfterSelect(this, new TreeViewEventArgs(treeView1.SelectedNode));
+
+			TreeNode tn2 = GenerateValueExpressionNode(child);
+			tn.Nodes.Add(tn2);
+			tn.Expand();
+			SortNodes(tn);
+		}
+
 		private void SetPropertyRepWrapperBaseToBooleanLiteralExpression_Click(object sender, EventArgs e)
 		{
 			MarkAsDirty();
@@ -1471,6 +1511,48 @@ namespace MetaphysicsIndustries.Build.Plugin
 			treeView1_AfterSelect(this, new TreeViewEventArgs(treeView1.SelectedNode));
 
 			TreeNode tn2 = GenerateTernaryConditionalExpressionNode(child);
+			tn.Nodes.Add(tn2);
+			tn.Expand();
+			SortNodes(tn);
+		}
+
+		private void SetPropertyRepWrapperBaseToClass_Click(object sender, EventArgs e)
+		{
+			MarkAsDirty();
+
+			TreeNode tn = treeView1.SelectedNode;
+
+			if (tn == null)
+			{
+				return;
+			}
+
+			object obj = tn.Tag;
+			obj = UnwrapObject(obj);
+
+			if (!(obj is PropertyRepWrapperBase))
+			{
+				Debug.Fail("Selected node's tag is not a PropertyRepWrapperBase object");
+				return;
+			}
+
+            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
+
+            if (rep.PropertyBase != null)
+            {
+                object oldObject = rep.PropertyBase;
+                rep.PropertyBase = null;
+                NodeTags[oldObject].Parent.Nodes.Remove(NodeTags[oldObject]);
+                NodeTags.Remove(oldObject);
+            }
+
+			Class child;
+			child = new Class();
+
+			rep.PropertyBase = child;
+			treeView1_AfterSelect(this, new TreeViewEventArgs(treeView1.SelectedNode));
+
+			TreeNode tn2 = GenerateClassNode(child);
 			tn.Nodes.Add(tn2);
 			tn.Expand();
 			SortNodes(tn);
@@ -2952,6 +3034,14 @@ namespace MetaphysicsIndustries.Build.Plugin
             return item;
 		}
 
+		private ToolStripMenuItem PropertRepClassMenuHandler()
+		{
+            ToolStripMenuItem item = new ToolStripMenuItem("Classes");
+            item.DropDownItems.Add(new ToolStripMenuItem("Dummy Placeholder"));
+            item.DropDownOpening += new EventHandler(PropertRepClassMenuHandler_DropDownOpening);
+            return item;
+		}
+
 		private void AddDoWhileStatementToIStatementContainer_Click(object sender, EventArgs e)
 		{
 			MarkAsDirty();
@@ -3376,6 +3466,29 @@ namespace MetaphysicsIndustries.Build.Plugin
 			SortNodes(tn);
 		}
 
+		public TreeNode GenerateInterlinkingNode(MetaphysicsIndustries.Build.Interlinking interlinking)
+		{
+			TreeNode	node;
+
+			if (interlinking == null) { throw new ArgumentNullException("interlinking"); }
+
+			node = new TreeNode();
+			ObjectWrapper objectWrapper = new InterlinkingWrapper(interlinking, node, NodeImageIndex);
+			//objectWrapper.Node = node;
+			//objectWrapper.InitExtraNodes(node);
+			NodeTags[interlinking] = node;
+			node.Text = objectWrapper.GetNodeText();
+			if (NodeImageIndex.ContainsKey(NodeType.Interlinking))
+			{
+				node.ImageIndex = NodeImageIndex[NodeType.Interlinking];
+				node.SelectedImageIndex = NodeImageIndex[NodeType.Interlinking];
+			}
+
+			node.ExpandAll();
+
+			return node;
+		}
+
 		public TreeNode GenerateThisExpressionNode(MetaphysicsIndustries.Build.ThisExpression te)
 		{
 			TreeNode	node;
@@ -3456,7 +3569,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[constructor] = node;
-			node.Text = constructor.ParentClass.Name + "()";
+			node.Text = constructor.ParentType.Name + "()";
 			if (NodeImageIndex.ContainsKey(NodeType.Constructor))
 			{
 				node.ImageIndex = NodeImageIndex[NodeType.Constructor];
@@ -3814,6 +3927,29 @@ namespace MetaphysicsIndustries.Build.Plugin
 			return node;
 		}
 
+		public TreeNode GenerateValueExpressionNode(MetaphysicsIndustries.Build.ValueExpression ve)
+		{
+			TreeNode	node;
+
+			if (ve == null) { throw new ArgumentNullException("ve"); }
+
+			node = new TreeNode();
+			ObjectWrapper objectWrapper = new ValueExpressionWrapper(ve, node, NodeImageIndex);
+			//objectWrapper.Node = node;
+			//objectWrapper.InitExtraNodes(node);
+			NodeTags[ve] = node;
+			node.Text = "this";
+			if (NodeImageIndex.ContainsKey(NodeType.ValueExpression))
+			{
+				node.ImageIndex = NodeImageIndex[NodeType.ValueExpression];
+				node.SelectedImageIndex = NodeImageIndex[NodeType.ValueExpression];
+			}
+
+			node.ExpandAll();
+
+			return node;
+		}
+
 		public TreeNode GeneratePropertyAccessExpressionNode(MetaphysicsIndustries.Build.PropertyAccessExpression pae)
 		{
 			TreeNode	node;
@@ -3988,7 +4124,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			//objectWrapper.Node = node;
 			//objectWrapper.InitExtraNodes(node);
 			NodeTags[sc] = node;
-			node.Text = "static " + sc.ParentClass.Name + "()";
+			node.Text = "static " + sc.ParentType.Name + "()";
 			if (NodeImageIndex.ContainsKey(NodeType.StaticConstructor))
 			{
 				node.ImageIndex = NodeImageIndex[NodeType.StaticConstructor];
@@ -4508,29 +4644,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 			return node;
 		}
 
-		public TreeNode GenerateDestructorNode(MetaphysicsIndustries.Build.Destructor destructor)
-		{
-			TreeNode	node;
-
-			if (destructor == null) { throw new ArgumentNullException("destructor"); }
-
-			node = new TreeNode();
-			ObjectWrapper objectWrapper = new DestructorWrapper(destructor, node, NodeImageIndex);
-			//objectWrapper.Node = node;
-			//objectWrapper.InitExtraNodes(node);
-			NodeTags[destructor] = node;
-			node.Text = "~" + destructor.ParentClass.Name + "()";
-			if (NodeImageIndex.ContainsKey(NodeType.Destructor))
-			{
-				node.ImageIndex = NodeImageIndex[NodeType.Destructor];
-				node.SelectedImageIndex = NodeImageIndex[NodeType.Destructor];
-			}
-
-			node.ExpandAll();
-
-			return node;
-		}
-
 		public TreeNode GenerateBitshiftLeftExpressionNode(MetaphysicsIndustries.Build.BitshiftLeftExpression ble)
 		{
 			TreeNode	node;
@@ -4922,6 +5035,29 @@ namespace MetaphysicsIndustries.Build.Plugin
 			return node;
 		}
 
+		public TreeNode GenerateDoubleLiteralExpressionNode(MetaphysicsIndustries.Build.DoubleLiteralExpression dle)
+		{
+			TreeNode	node;
+
+			if (dle == null) { throw new ArgumentNullException("dle"); }
+
+			node = new TreeNode();
+			ObjectWrapper objectWrapper = new DoubleLiteralExpressionWrapper(dle, node, NodeImageIndex);
+			//objectWrapper.Node = node;
+			//objectWrapper.InitExtraNodes(node);
+			NodeTags[dle] = node;
+			node.Text = "DoubleLiteralExpression";
+			if (NodeImageIndex.ContainsKey(NodeType.DoubleLiteralExpression))
+			{
+				node.ImageIndex = NodeImageIndex[NodeType.DoubleLiteralExpression];
+				node.SelectedImageIndex = NodeImageIndex[NodeType.DoubleLiteralExpression];
+			}
+
+			node.ExpandAll();
+
+			return node;
+		}
+
 		public TreeNode GenerateEventAccessExpressionNode(MetaphysicsIndustries.Build.EventAccessExpression eae)
 		{
 			TreeNode	node;
@@ -4939,29 +5075,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 			{
 				node.ImageIndex = NodeImageIndex[NodeType.EventAccessExpression];
 				node.SelectedImageIndex = NodeImageIndex[NodeType.EventAccessExpression];
-			}
-
-			node.ExpandAll();
-
-			return node;
-		}
-
-		public TreeNode GenerateDoubleLiteralExpressionNode(MetaphysicsIndustries.Build.DoubleLiteralExpression dle)
-		{
-			TreeNode	node;
-
-			if (dle == null) { throw new ArgumentNullException("dle"); }
-
-			node = new TreeNode();
-			ObjectWrapper objectWrapper = new DoubleLiteralExpressionWrapper(dle, node, NodeImageIndex);
-			//objectWrapper.Node = node;
-			//objectWrapper.InitExtraNodes(node);
-			NodeTags[dle] = node;
-			node.Text = "DoubleLiteralExpression";
-			if (NodeImageIndex.ContainsKey(NodeType.DoubleLiteralExpression))
-			{
-				node.ImageIndex = NodeImageIndex[NodeType.DoubleLiteralExpression];
-				node.SelectedImageIndex = NodeImageIndex[NodeType.DoubleLiteralExpression];
 			}
 
 			node.ExpandAll();
@@ -5112,15 +5225,17 @@ namespace MetaphysicsIndustries.Build.Plugin
 			ContextMenuStrip menu = new ContextMenuStrip();
 			ToolStripMenuItem item;
 
+
+
 			if (obj is Event)
 			{
 				item = new ToolStripMenuItem("Add add");
-				item.Click += new EventHandler(this.AddAddEventAccessorToEvent_Click);
+				item.Click += new EventHandler(AddAddEventAccessorToEvent_Click);
 				menu.Items.Add(item);
 				item.Enabled = ((obj as Event).AddAccessor == null);
 
 				item = new ToolStripMenuItem("Add remove");
-				item.Click += new EventHandler(this.AddRemoveEventAccessorToEvent_Click);
+				item.Click += new EventHandler(AddRemoveEventAccessorToEvent_Click);
 				menu.Items.Add(item);
 				item.Enabled = ((obj as Event).RemoveAccessor == null);
 
@@ -5129,11 +5244,11 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (obj is Method)
 			{
 				item = new ToolStripMenuItem("Add Parameter");
-				item.Click += new EventHandler(this.AddParameterToMethod_Click);
+				item.Click += new EventHandler(AddParameterToMethod_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add LocalVar");
-				item.Click += new EventHandler(this.AddLocalVarToMethod_Click);
+				item.Click += new EventHandler(AddLocalVarToMethod_Click);
 				menu.Items.Add(item);
 
 			}
@@ -5141,12 +5256,12 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (obj is Property)
 			{
 				item = new ToolStripMenuItem("Add get");
-				item.Click += new EventHandler(this.AddGetPropertyAccessorToProperty_Click);
+				item.Click += new EventHandler(AddGetPropertyAccessorToProperty_Click);
 				menu.Items.Add(item);
 				item.Enabled = ((obj as Property).GetAccessor == null);
 
 				item = new ToolStripMenuItem("Add set");
-				item.Click += new EventHandler(this.AddSetPropertyAccessorToProperty_Click);
+				item.Click += new EventHandler(AddSetPropertyAccessorToProperty_Click);
 				menu.Items.Add(item);
 				item.Enabled = ((obj as Property).SetAccessor == null);
 
@@ -5155,15 +5270,15 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (obj is Type)
 			{
 				item = new ToolStripMenuItem("Add Method");
-				item.Click += new EventHandler(this.AddMethodToType_Click);
+				item.Click += new EventHandler(AddMethodToType_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add Property");
-				item.Click += new EventHandler(this.AddPropertyToType_Click);
+				item.Click += new EventHandler(AddPropertyToType_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add Event");
-				item.Click += new EventHandler(this.AddEventToType_Click);
+				item.Click += new EventHandler(AddEventToType_Click);
 				menu.Items.Add(item);
 
 			}
@@ -5171,39 +5286,39 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (obj is IStatementContainer)
 			{
 				item = new ToolStripMenuItem("Add do while loop");
-				item.Click += new EventHandler(this.AddDoWhileStatementToIStatementContainer_Click);
+				item.Click += new EventHandler(AddDoWhileStatementToIStatementContainer_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add basic statement");
-				item.Click += new EventHandler(this.AddExpressionStatementToIStatementContainer_Click);
+				item.Click += new EventHandler(AddExpressionStatementToIStatementContainer_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add foreach loop");
-				item.Click += new EventHandler(this.AddForeachStatementToIStatementContainer_Click);
+				item.Click += new EventHandler(AddForeachStatementToIStatementContainer_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add for loop");
-				item.Click += new EventHandler(this.AddForStatementToIStatementContainer_Click);
+				item.Click += new EventHandler(AddForStatementToIStatementContainer_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add if block");
-				item.Click += new EventHandler(this.AddIfStatementToIStatementContainer_Click);
+				item.Click += new EventHandler(AddIfStatementToIStatementContainer_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add no operation");
-				item.Click += new EventHandler(this.AddNopStatementToIStatementContainer_Click);
+				item.Click += new EventHandler(AddNopStatementToIStatementContainer_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add while loop");
-				item.Click += new EventHandler(this.AddWhileStatementToIStatementContainer_Click);
+				item.Click += new EventHandler(AddWhileStatementToIStatementContainer_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add statement list");
-				item.Click += new EventHandler(this.AddStatementListToIStatementContainer_Click);
+				item.Click += new EventHandler(AddStatementListToIStatementContainer_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add return");
-				item.Click += new EventHandler(this.AddReturnStatementToIStatementContainer_Click);
+				item.Click += new EventHandler(AddReturnStatementToIStatementContainer_Click);
 				menu.Items.Add(item);
 
 			}
@@ -5211,15 +5326,19 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (obj is Namespace)
 			{
 				item = new ToolStripMenuItem("Add Namespace");
-				item.Click += new EventHandler(this.AddNamespaceToNamespace_Click);
+				item.Click += new EventHandler(AddNamespaceToNamespace_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add Class");
-				item.Click += new EventHandler(this.AddClassToNamespace_Click);
+				item.Click += new EventHandler(AddClassToNamespace_Click);
 				menu.Items.Add(item);
 
 				item = new ToolStripMenuItem("Add Interface");
-				item.Click += new EventHandler(this.AddInterfaceToNamespace_Click);
+				item.Click += new EventHandler(AddInterfaceToNamespace_Click);
+				menu.Items.Add(item);
+
+				item = new ToolStripMenuItem("Add Interlinking");
+				item.Click += new EventHandler(AddInterlinkingToNamespace_Click);
 				menu.Items.Add(item);
 
 			}
@@ -5227,21 +5346,16 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (obj is Class)
 			{
 				item = new ToolStripMenuItem("Add Static Constructor");
-				item.Click += new EventHandler(this.AddStaticConstructorToClass_Click);
+				item.Click += new EventHandler(AddStaticConstructorToClass_Click);
 				menu.Items.Add(item);
 				item.Enabled = ((obj as Class).StaticConstructor == null);
 
 				item = new ToolStripMenuItem("Add Constructor");
-				item.Click += new EventHandler(this.AddConstructorToClass_Click);
+				item.Click += new EventHandler(AddConstructorToClass_Click);
 				menu.Items.Add(item);
-
-				item = new ToolStripMenuItem("Add Destructor");
-				item.Click += new EventHandler(this.AddDestructorToClass_Click);
-				menu.Items.Add(item);
-				item.Enabled = ((obj as Class).Destructor == null);
 
 				item = new ToolStripMenuItem("Add Field");
-				item.Click += new EventHandler(this.AddFieldToClass_Click);
+				item.Click += new EventHandler(AddFieldToClass_Click);
 				menu.Items.Add(item);
 
 			}
@@ -5257,15 +5371,11 @@ namespace MetaphysicsIndustries.Build.Plugin
                     type = rep.PropertyBase.GetType();
                 }
 
-				if (rep.PropertyType == typeof(LocalVar))
+				if (rep.PropertyType == typeof(Interlinking))
 				{
-					item = PropertyRepLocalVarMenuHandler();
-					menu.Items.Add(item);
-
-				}
-				else if (rep.PropertyType == typeof(Field))
-				{
-					item = PropertyRepFieldMenuHandler();
+					item = new ToolStripMenuItem("Class");
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToClass_Click);
+					if (type != null && type == typeof(Class)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 				}
@@ -5275,82 +5385,87 @@ namespace MetaphysicsIndustries.Build.Plugin
 					ToolStripMenuItem binaryOperationExpressionMenu = new ToolStripMenuItem("BinaryOperationExpression");
 
 					item = new ToolStripMenuItem("null");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToNullExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToNullExpression_Click);
 					if (type != null && type == typeof(NullExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("this");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToThisExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToThisExpression_Click);
 					if (type != null && type == typeof(ThisExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
+					item = new ToolStripMenuItem("value");
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToValueExpression_Click);
+					if (type != null && type == typeof(ValueExpression)) { item.Checked = true; }
+					menu.Items.Add(item);
+
 					item = new ToolStripMenuItem("true/false");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToBooleanLiteralExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToBooleanLiteralExpression_Click);
 					if (type != null && type == typeof(BooleanLiteralExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("\"...\"");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToStringLiteralExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToStringLiteralExpression_Click);
 					if (type != null && type == typeof(StringLiteralExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("'a'");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToCharLiteralExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToCharLiteralExpression_Click);
 					if (type != null && type == typeof(CharLiteralExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("123");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToIntegerLiteralExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToIntegerLiteralExpression_Click);
 					if (type != null && type == typeof(IntegerLiteralExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("3.14");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToDoubleLiteralExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToDoubleLiteralExpression_Click);
 					if (type != null && type == typeof(DoubleLiteralExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("3.14f");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToSingleLiteralExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToSingleLiteralExpression_Click);
 					if (type != null && type == typeof(SingleLiteralExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("obj.Method()");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToMethodCallExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToMethodCallExpression_Click);
 					if (type != null && type == typeof(MethodCallExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("obj.Property");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToPropertyAccessExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToPropertyAccessExpression_Click);
 					if (type != null && type == typeof(PropertyAccessExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("obj.Event(this, e)");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToEventAccessExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToEventAccessExpression_Click);
 					if (type != null && type == typeof(EventAccessExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("obj.Field");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToFieldAccessExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToFieldAccessExpression_Click);
 					if (type != null && type == typeof(FieldAccessExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("LocalVar");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToLocalVarAccessExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToLocalVarAccessExpression_Click);
 					if (type != null && type == typeof(LocalVarAccessExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("Parameter");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToParameterAccessExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToParameterAccessExpression_Click);
 					if (type != null && type == typeof(ParameterAccessExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("array[index]");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToArrayElementAccessExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToArrayElementAccessExpression_Click);
 					if (type != null && type == typeof(ArrayElementAccessExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("? :");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToTernaryConditionalExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToTernaryConditionalExpression_Click);
 					if (type != null && type == typeof(TernaryConditionalExpression)) { item.Checked = true; }
 					menu.Items.Add(item);
 
@@ -5361,172 +5476,172 @@ namespace MetaphysicsIndustries.Build.Plugin
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("+=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToAdditionAssignmentExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToAdditionAssignmentExpression_Click);
 					if (type != null && type == typeof(AdditionAssignmentExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("+");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToAdditionExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToAdditionExpression_Click);
 					if (type != null && type == typeof(AdditionExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToAssignmentExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToAssignmentExpression_Click);
 					if (type != null && type == typeof(AssignmentExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("<<=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToBitshiftLeftAssignmentExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToBitshiftLeftAssignmentExpression_Click);
 					if (type != null && type == typeof(BitshiftLeftAssignmentExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("<<");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToBitshiftLeftExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToBitshiftLeftExpression_Click);
 					if (type != null && type == typeof(BitshiftLeftExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem(">>=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToBitshiftRightAssignmentExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToBitshiftRightAssignmentExpression_Click);
 					if (type != null && type == typeof(BitshiftRightAssignmentExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem(">>");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToBitshiftRightExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToBitshiftRightExpression_Click);
 					if (type != null && type == typeof(BitshiftRightExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("&&=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToBitwiseAndAssignmentExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToBitwiseAndAssignmentExpression_Click);
 					if (type != null && type == typeof(BitwiseAndAssignmentExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("&&");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToBitwiseAndExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToBitwiseAndExpression_Click);
 					if (type != null && type == typeof(BitwiseAndExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("|=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToBitwiseOrAssignmentExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToBitwiseOrAssignmentExpression_Click);
 					if (type != null && type == typeof(BitwiseOrAssignmentExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("|");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToBitwiseOrExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToBitwiseOrExpression_Click);
 					if (type != null && type == typeof(BitwiseOrExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("^=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToBitwiseXorAssignmentExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToBitwiseXorAssignmentExpression_Click);
 					if (type != null && type == typeof(BitwiseXorAssignmentExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("^");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToBitwiseXorExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToBitwiseXorExpression_Click);
 					if (type != null && type == typeof(BitwiseXorExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("/=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToDivisionAssignmentExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToDivisionAssignmentExpression_Click);
 					if (type != null && type == typeof(DivisionAssignmentExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("/");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToDivisionExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToDivisionExpression_Click);
 					if (type != null && type == typeof(DivisionExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("==");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToEqualExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToEqualExpression_Click);
 					if (type != null && type == typeof(EqualExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem(">=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToGreaterOrEqualExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToGreaterOrEqualExpression_Click);
 					if (type != null && type == typeof(GreaterOrEqualExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem(">");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToGreaterThanExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToGreaterThanExpression_Click);
 					if (type != null && type == typeof(GreaterThanExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("<=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToLessOrEqualExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToLessOrEqualExpression_Click);
 					if (type != null && type == typeof(LessOrEqualExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("<");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToLessThanExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToLessThanExpression_Click);
 					if (type != null && type == typeof(LessThanExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("&&&&");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToLogicalAndExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToLogicalAndExpression_Click);
 					if (type != null && type == typeof(LogicalAndExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("||");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToLogicalOrExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToLogicalOrExpression_Click);
 					if (type != null && type == typeof(LogicalOrExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("%=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToModAssignmentExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToModAssignmentExpression_Click);
 					if (type != null && type == typeof(ModAssignmentExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("%");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToModExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToModExpression_Click);
 					if (type != null && type == typeof(ModExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("*=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToMultiplicationAssignmentExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToMultiplicationAssignmentExpression_Click);
 					if (type != null && type == typeof(MultiplicationAssignmentExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("*");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToMultiplicationExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToMultiplicationExpression_Click);
 					if (type != null && type == typeof(MultiplicationExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("!=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToNotEqualExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToNotEqualExpression_Click);
 					if (type != null && type == typeof(NotEqualExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("-=");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToSubtractionAssignmentExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToSubtractionAssignmentExpression_Click);
 					if (type != null && type == typeof(SubtractionAssignmentExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("-");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToSubtractionExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToSubtractionExpression_Click);
 					if (type != null && type == typeof(SubtractionExpression)) { item.Checked = true; }
 					binaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("~");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToBitwiseNotExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToBitwiseNotExpression_Click);
 					if (type != null && type == typeof(BitwiseNotExpression)) { item.Checked = true; }
 					unaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("!");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToLogicalNotExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToLogicalNotExpression_Click);
 					if (type != null && type == typeof(LogicalNotExpression)) { item.Checked = true; }
 					unaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("typeof");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToTypeOfExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToTypeOfExpression_Click);
 					if (type != null && type == typeof(TypeOfExpression)) { item.Checked = true; }
 					unaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("++");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToIncrementExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToIncrementExpression_Click);
 					if (type != null && type == typeof(IncrementExpression)) { item.Checked = true; }
 					unaryOperationExpressionMenu.DropDownItems.Add(item);
 
 					item = new ToolStripMenuItem("--");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToDecrementExpression_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToDecrementExpression_Click);
 					if (type != null && type == typeof(DecrementExpression)) { item.Checked = true; }
 					unaryOperationExpressionMenu.DropDownItems.Add(item);
 
@@ -5543,62 +5658,80 @@ namespace MetaphysicsIndustries.Build.Plugin
 					menu.Items.Add(item);
 
 				}
-				else if (rep.PropertyType == typeof(Parameter))
-				{
-					item = PropertyRepParameterMenuHandler();
-					menu.Items.Add(item);
-
-				}
 				else if (rep.PropertyType == typeof(Property))
 				{
 					item = PropertyRepPropertyMenuHandler();
 					menu.Items.Add(item);
 
 				}
+				else if (rep.PropertyType == typeof(LocalVar))
+				{
+					item = PropertyRepLocalVarMenuHandler();
+					menu.Items.Add(item);
+
+				}
+				else if (rep.PropertyType == typeof(Field))
+				{
+					item = PropertyRepFieldMenuHandler();
+					menu.Items.Add(item);
+
+				}
+				else if (rep.PropertyType == typeof(Parameter))
+				{
+					item = PropertyRepParameterMenuHandler();
+					menu.Items.Add(item);
+
+				}
+				else if (rep.PropertyType == typeof(Class))
+				{
+					item = PropertRepClassMenuHandler();
+					menu.Items.Add(item);
+
+				}
 				else if (rep.PropertyType == typeof(Statement))
 				{
 					item = new ToolStripMenuItem("do while loop");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToDoWhileStatement_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToDoWhileStatement_Click);
 					if (type != null && type == typeof(DoWhileStatement)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("basic statement");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToExpressionStatement_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToExpressionStatement_Click);
 					if (type != null && type == typeof(ExpressionStatement)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("foreach loop");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToForeachStatement_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToForeachStatement_Click);
 					if (type != null && type == typeof(ForeachStatement)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("for loop");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToForStatement_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToForStatement_Click);
 					if (type != null && type == typeof(ForStatement)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("if block");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToIfStatement_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToIfStatement_Click);
 					if (type != null && type == typeof(IfStatement)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("no operation");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToNopStatement_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToNopStatement_Click);
 					if (type != null && type == typeof(NopStatement)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("while loop");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToWhileStatement_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToWhileStatement_Click);
 					if (type != null && type == typeof(WhileStatement)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("statement list");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToStatementList_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToStatementList_Click);
 					if (type != null && type == typeof(StatementList)) { item.Checked = true; }
 					menu.Items.Add(item);
 
 					item = new ToolStripMenuItem("return");
-					item.Click += new EventHandler(this.SetPropertyRepWrapperBaseToReturnStatement_Click);
+					item.Click += new EventHandler(SetPropertyRepWrapperBaseToReturnStatement_Click);
 					if (type != null && type == typeof(ReturnStatement)) { item.Checked = true; }
 					menu.Items.Add(item);
 
@@ -5824,6 +5957,13 @@ namespace MetaphysicsIndustries.Build.Plugin
                         SyncTreeToProject(node2);
                         (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
                     }
+                    foreach (Interlinking child in parent.ParentProject.Interlinkings)
+                    {
+                        node2 = GenerateInterlinkingNode(child);
+                        syncNode.Nodes.Add(node2);
+                        SyncTreeToProject(node2);
+                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+                    }
                     foreach (Type child in parent.Types)
                     {
                         if (child is Class)
@@ -5865,13 +6005,6 @@ namespace MetaphysicsIndustries.Build.Plugin
                     foreach (Constructor child in parent.Constructors)
                     {
                         node2 = GenerateConstructorNode(child);
-                        syncNode.Nodes.Add(node2);
-                        SyncTreeToProject(node2);
-                        (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
-                    }
-                    if (parent.Destructor != null)
-                    {
-                        node2 = GenerateDestructorNode(parent.Destructor);
                         syncNode.Nodes.Add(node2);
                         SyncTreeToProject(node2);
                         (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
@@ -5971,6 +6104,13 @@ namespace MetaphysicsIndustries.Build.Plugin
 						else if (type == typeof(ThisExpression))
 						{
                             node2 = GenerateThisExpressionNode(prop as ThisExpression);
+                            syncNode.Nodes.Add(node2);
+                            SyncTreeToProject(node2);
+                            (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+						}
+						else if (type == typeof(ValueExpression))
+						{
+                            node2 = GenerateValueExpressionNode(prop as ValueExpression);
                             syncNode.Nodes.Add(node2);
                             SyncTreeToProject(node2);
                             (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
@@ -6083,6 +6223,13 @@ namespace MetaphysicsIndustries.Build.Plugin
 						else if (type == typeof(BinaryOperationExpression))
 						{
                             node2 = GenerateBinaryOperationExpressionNode(prop as BinaryOperationExpression);
+                            syncNode.Nodes.Add(node2);
+                            SyncTreeToProject(node2);
+                            (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
+						}
+						else if (type == typeof(Class))
+						{
+                            node2 = GenerateClassNode(prop as Class);
                             syncNode.Nodes.Add(node2);
                             SyncTreeToProject(node2);
                             (node2.Tag as ObjectWrapper).SyncExtraNodes(this);
@@ -6334,14 +6481,14 @@ namespace MetaphysicsIndustries.Build.Plugin
             }
             else
             {
-                this.treeView1.Nodes.Clear();
+                treeView1.Nodes.Clear();
                 NodeTags.Clear();
 
-                TreeNode    node = GenerateNamespaceNode(this.Project.GlobalNamespace);
+                TreeNode    node = GenerateNamespaceNode(Project.GlobalNamespace);
                 node.Text = "[Global Namespace]";
                 treeView1.Nodes.Add(node);
 
-                this.SyncTreeToProject(node);
+                SyncTreeToProject(node);
             }
         }
     }

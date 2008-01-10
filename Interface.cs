@@ -25,73 +25,21 @@ namespace MetaphysicsIndustries.Build
 	{
 		public Interface()
 		{
-			_interfaceinheritances = new InterfaceInterfaceInheritanceChildrenCollection(this);
 		}
 
-        public override void Dispose()
-		{
-            _interfaceinheritances.Clear();
-			_interfaceinheritances.Dispose();
-			_interfaceinheritances = null;
-		}
-
-        //public virtual bool IsPartial
-        //{
-        //    get
-        //    {
-        //        return _ispartial;
-        //    }
-        //    set
-        //    {
-        //        if (IsPartial != value)
-        //        {
-        //            _ispartial = value;
-        //        }
-        //    }
-        //}
-
-		public virtual InterfaceInterfaceInheritanceChildrenCollection InterfaceInheritances
-		{
-			get
-			{
-				return _interfaceinheritances;
-			}
-		}
-
-		protected override void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
-		{
-            InterfaceInheritances.Clear();
-
-            DeserializeInterfaceInheritances(des, lines);
-		}
-
-        protected void DeserializeInterfaceInheritances(DeserializationContext des, StringEnumerator lines)
+        public override Class BaseClass
         {
-            int i;
-            int j;
-
-            j = int.Parse(lines.GetNext());
-            for (i = 0; i < j; i++)
+            get
             {
-                InterfaceInheritances.Add((InterfaceInheritance)des.GetObjectFromId(int.Parse(lines.GetNext())));
+                return null;
             }
+            set { }
         }
 
-		protected override void InternalSerialize(SerializationContext ser)
-		{
-            SerializeInterfaceInheritances(ser);
-		}
-
-        protected virtual void SerializeInterfaceInheritances(SerializationContext ser)
+        public override StaticConstructor StaticConstructor
         {
-            ser.WriteLine(InterfaceInheritances.Count);
-            foreach (InterfaceInheritance ii in InterfaceInheritances)
-            {
-                ser.WriteLineId(ii);
-            }
+            get { return null; }
+            set { }
         }
-
-        private InterfaceInterfaceInheritanceChildrenCollection _interfaceinheritances;
-        //private bool _ispartial;
 	}
 }

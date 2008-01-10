@@ -27,6 +27,58 @@ namespace MetaphysicsIndustries.Build
 			
 		}
 
+        public static string Pluralize(string noun)
+        {
+            string end = string.Empty;
+            int len = noun.Length;
+
+            if (len < 3)
+            {
+                return noun + "s";
+            }
+
+            char ch1 = noun[len - 1];
+            char ch2 = noun[len - 2];
+
+            if (string.Compare(noun, "child", true) == 0)
+            {
+                end = "ren";
+            }
+            else if (ch1 == 's' || ch1 == 'x' || ch1 == 'z')
+            {
+                end = "es";
+            }
+            else if ((ch2 == 'a' || ch2 == 'e' || ch2 == 'i' ||
+                      ch2 == 'o' || ch2 == 'u' || ch2 == 'd' ||
+                      ch2 == 'g' || ch2 == 'k' || ch2 == 'p' ||
+                      ch2 == 'r' || ch2 == 't') && ch1 == 'h')
+            {
+                end = "es";
+            }
+            else if ((ch2 == 'a' || ch2 == 'e' || ch2 == 'i' ||
+                      ch2 == 'o' || ch2 == 'u') && ch1 == 'y')
+            {
+                noun = noun.Substring(0, len - 1);
+                end = "ies";
+            }
+            else if ((ch2 == 'a' || ch2 == 'e' || ch2 == 'i' ||
+                      ch2 == 'o' || ch2 == 'u') && ch1 == 'o')
+            {
+                end = "es";
+            }
+            else
+            {
+                end = "s";
+            }
+
+            if (noun.CompareTo(noun.ToUpper()) == 0)
+            {
+                end = end.ToUpper();
+            }
+
+            return noun + end;
+        }
+
         public virtual object RenderProject(Project project)
         {
             Dictionary<Type, string> files = new Dictionary<Type,string>();
@@ -54,10 +106,20 @@ namespace MetaphysicsIndustries.Build
                 sb.AppendLine(headerLine);
             }
             sb.AppendLine();
-            sb.Append("namespace ");
-            sb.Append(type.NamespaceName);
+
+            sb.AppendLine("using System;");
+            sb.AppendLine("using System.Collections.Generic;");
+            sb.AppendLine("using MetaphysicsIndustries.Collections;");
+
             sb.AppendLine();
-            sb.AppendLine("{");
+
+            if (type.ParentNamespace != null && !string.IsNullOrEmpty(type.NamespaceName))
+            {
+                sb.Append("namespace ");
+                sb.Append(type.NamespaceName);
+                sb.AppendLine();
+                sb.AppendLine("{");
+            }
 
             if (type is Class)
             {
@@ -82,14 +144,18 @@ namespace MetaphysicsIndustries.Build
                 throw new InvalidOperationException("Unknown kind of object: " + type.ToString());
             }
 
-            sb.AppendLine("}");
+            if (type.ParentNamespace != null && !string.IsNullOrEmpty(type.NamespaceName))
+            {
+                sb.AppendLine("}");
+            }
 
             return sb.ToString();
         }
 
-        protected virtual string RenderTypeCommon(Type type, string kind, bool renderBaseClass, bool renderFields)
+        protected virtual string RenderTypeCommon(Type type, string kind, bool renderFields)
         {
             StringBuilder sb = new StringBuilder();
+            bool renderBaseClass = !(type is ValueType || type is EnumType);
 
             sb.Append("\t");
             sb.Append(RenderVisibility(type.Visibility));
@@ -97,25 +163,40 @@ namespace MetaphysicsIndustries.Build
             sb.Append(" ");
             sb.Append(type.Name);
 
-            //if ((type.Base != null && renderBaseClass) || type.InterfaceInheritances.Count > 0)
-            //{
-            //    sb.Append(" : ");
+            bool first = true;
 
-            //    if (type.Base != null && renderBaseClass)
-            //    {
-            //        RenderTypeReference(cc.Base.InheritedClass, type.ParentNamespace, sb);
+            if ((type.BaseClass != null && renderBaseClass) || type.InheritedInterfaces.Count > 0)
+            {
+                sb.Append(" : ");
 
-            //        //if (type.InterfaceInheritances.Count > 0)
-            //        //{
-            //        //    sb.Append(", ");
-            //        //}
-            //    }
-            //    //if (type.InterfaceInheritances.Count > 0)
-            //    //{
-            //    //    Array.ConvertAll<InterfaceInheritance
-            //    //    (new List<InterfaceInheritance>(type.InterfaceInheritances)).ToArray()
-            //    //}
-            //}
+                if (type.BaseClass != null && renderBaseClass)
+                {
+                    RenderTypeReference(type.BaseClass, type.ParentNamespace, sb);
+
+                    if (type.InheritedInterfaces.Count > 0)
+                    {
+                        sb.Append(", ");
+                    }
+
+                    first = false;
+                }
+                if (type.InheritedInterfaces.Count > 0)
+                {
+                    foreach (Interface ii in type.InheritedInterfaces)
+                    {
+                        if (first) 
+                        {
+                            first = false;
+                        }
+                        else
+                        {
+                            sb.Append(", ");
+                        }
+
+                        RenderTypeReference(ii, type.ParentNamespace, sb);
+                    }
+                }
+            }
 
             sb.AppendLine();
             sb.AppendLine("    {");
@@ -129,50 +210,83 @@ namespace MetaphysicsIndustries.Build
                                             MemberAccessibility.ProtectedPrivate,
                                             MemberAccessibility.Private};
 
-            bool processed;
-            processed = false;
+            //bool processed;
+            //processed = false;
+
+            first = true;
 
             foreach (MemberAccessibility access in accesses)
             {
-                if (processed) { sb.AppendLine(); processed = false; }
+                //if (processed) { sb.AppendLine(); processed = false; }
+                foreach (Constructor constructor in type.Constructors)
+                {
+                    if (constructor.Accessibility == access)
+                    {
+                        if (first) { first = false; } else { sb.AppendLine(); }
+                        RenderMethod(constructor, sb);
+                        //processed = true;
+                    }
+                }
+
+                //if (processed) { sb.AppendLine(); processed = false; }
                 foreach (Method method in type.Methods)
                 {
                     if (method.Accessibility == access)
                     {
+                        if (first) { first = false; } else { sb.AppendLine(); }
                         RenderMethod(method, sb);
-                        processed = true;
+                        //processed = true;
                     }
                 }
-                if (processed) { sb.AppendLine(); processed = false; }
+
+                //if (processed) { sb.AppendLine(); processed = false; }
                 foreach (Property prop in type.Properties)
                 {
                     if (prop.Accessibility == access)
                     {
+                        if (first) { first = false; } else { sb.AppendLine(); }
                         RenderProperty(prop, sb);
-                        processed = true;
+                        //processed = true;
                     }
                 }
-                if (processed) { sb.AppendLine(); processed = false; }
+
+                //if (processed) { sb.AppendLine(); processed = false; }
                 foreach (Event ev in type.Events)
                 {
                     if (ev.Accessibility == access)
                     {
+                        if (first) { first = false; } else { sb.AppendLine(); }
                         RenderEvent(ev, sb);
-                        processed = true;
+                        //processed = true;
                     }
                 }
-                if (renderFields)
+
+
+
+                //if (processed) { sb.AppendLine(); processed = false; }
+                Field accessField = null;
+                foreach (Field field in type.Fields)
                 {
-                    if (processed) { sb.AppendLine(); processed = false; }
+                    if (field.Accessibility == access)
+                    {
+                        accessField = field;
+                        break;
+                    }
+                }
+                if (accessField != null)
+                {
+                    if (first) { first = false; } else { sb.AppendLine(); }
+
                     foreach (Field field in type.Fields)
                     {
                         if (field.Accessibility == access)
                         {
                             RenderField(field, sb);
-                            processed = true;
+                            //processed = true;
                         }
                     }
                 }
+
             }
 
 
@@ -181,9 +295,9 @@ namespace MetaphysicsIndustries.Build
             return sb.ToString();
         }
 
-        public virtual object RenderInterface(Interface ii)
+        public virtual string RenderInterface(Interface ii)
         {
-            return RenderTypeCommon(ii, "interface", false, false);
+            return RenderTypeCommon(ii, "interface", false);
         }
 
         public virtual string RenderVisibility(TypeVisibility typeVisibility)
@@ -198,14 +312,14 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        public virtual object RenderValueType(ValueType valueType)
+        public virtual string RenderValueType(ValueType valueType)
         {
-            return RenderTypeCommon(valueType, "struct", true, true);
+            return RenderTypeCommon(valueType, "struct", true);
         }
 
-        public virtual object RenderClass(Class cc)
+        public virtual string RenderClass(Class cc)
         {
-            return RenderTypeCommon(cc, "class", true, true);
+            return RenderTypeCommon(cc, "class", true);
         }
 
         public virtual void RenderField(Field field, StringBuilder sb)
@@ -401,7 +515,7 @@ namespace MetaphysicsIndustries.Build
 
             sb.Append(indent);
 
-            if (!(method.ParentType is Interface))
+            if (!(method.ParentType is Interface) && !method.IsExplicitInterfaceImplementation)
             {
                 sb.Append(RenderAccessibility(method.Accessibility));
                 sb.Append(" ");
@@ -428,8 +542,11 @@ namespace MetaphysicsIndustries.Build
                 sb.Append("sealed ");
             }
 
-            RenderTypeReference(method.ReturnType, method.ParentType.ParentNamespace, sb);
-            sb.Append(" ");
+            if (!(method is Constructor))
+            {
+                RenderTypeReference(method.ReturnType, method.ParentType.ParentNamespace, sb);
+                sb.Append(" ");
+            }
             sb.Append(method.Name);
             sb.Append("(");
             List<string> paramlist = new List<string>();
@@ -474,13 +591,13 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        public virtual void RenderTypeReference(Type type, Namespace parentNamespace, StringBuilder sb)
+        public virtual void RenderTypeReference(Type type, Namespace currentNamespace, StringBuilder sb)
         {
             bool keyword = false;
 
             if (type is SystemType)
             {
-                System.Type internalType = (type as SystemType).InternalType;
+                System.Type internalType = (type as ISystemType).InternalType;
 
                 keyword = true;
 
@@ -556,12 +673,32 @@ namespace MetaphysicsIndustries.Build
 
             if (!keyword)
             {
-                if (type.ParentNamespace != parentNamespace)
+                if ((type.ParentNamespace != currentNamespace || currentNamespace == null) &&
+                    !string.IsNullOrEmpty(type.NamespaceName))
                 {
                     sb.Append(type.NamespaceName);
                     sb.Append(".");
                 }
                 sb.Append(type.Name);
+
+                if (type.GenericTypeArguments.Count > 0)
+                {
+                    sb.Append("<");
+                    bool first = true;
+                    foreach (Type arg in type.GenericTypeArguments)
+                    {
+                        if (first)
+                        {
+                            first = false;
+                        }
+                        else
+                        {
+                            sb.Append(", ");
+                        }
+                        RenderTypeReference(arg, currentNamespace, sb);
+                    }
+                    sb.Append(">");
+                }
             }
         }
 
@@ -795,7 +932,16 @@ namespace MetaphysicsIndustries.Build
         {
             StringBuilder sb = new StringBuilder();
 
-            RenderTypeReference(variable.Type, variable.ParentMethod.ParentType.ParentNamespace, sb);
+            Namespace ns = null;
+
+            if (variable != null &&
+                variable.ParentMethod != null &&
+                variable.ParentMethod.ParentType != null)
+            {
+                ns = variable.ParentMethod.ParentType.ParentNamespace;
+            }
+
+            RenderTypeReference(variable.Type, ns, sb);
 
             sb.Append(" ");
             sb.Append(variable.Name);
@@ -846,25 +992,11 @@ namespace MetaphysicsIndustries.Build
         public virtual void RenderExpression(Expression expression, StringBuilder sb)
         {
             int prec = GetExpressionPrecedence(expression);
-            int prec2;
+            //int prec2;
 
             if (expression is ArrayElementAccessExpression)
             {
-                ArrayElementAccessExpression aeae = expression as ArrayElementAccessExpression;
-
-                prec2 = GetExpressionPrecedence(aeae.Value);
-                if (prec > prec2)
-                {
-                    sb.Append("(");
-                }
-                RenderExpression(aeae.Value, sb);
-                if (prec > prec2)
-                {
-                    sb.Append(")");
-                }
-                sb.Append("[");
-                RenderExpression(aeae.Index, sb);
-                sb.Append("]");
+                RenderArrayElementAccessExpression(expression as ArrayElementAccessExpression, sb, prec);
             }
             else if (expression is BooleanLiteralExpression)
             {
@@ -895,37 +1027,11 @@ namespace MetaphysicsIndustries.Build
             }
             else if (expression is EventAccessExpression)
             {
-                EventAccessExpression eae = expression as EventAccessExpression;
-
-                prec2 = GetExpressionPrecedence(eae.Value);
-                if (prec > prec2)
-                {
-                    sb.Append("(");
-                }
-                RenderExpression(eae.Value, sb);
-                if (prec > prec2)
-                {
-                    sb.Append(")");
-                }
-                sb.Append(".");
-                sb.Append(eae.MemberEvent.Name);
+                RenderEventAccessExpression(expression as EventAccessExpression, sb, prec);
             }
             else if (expression is FieldAccessExpression)
             {
-                FieldAccessExpression fae = expression as FieldAccessExpression;
-
-                prec2 = GetExpressionPrecedence(fae.Value);
-                if (prec > prec2)
-                {
-                    sb.Append("(");
-                }
-                RenderExpression(fae.Value, sb);
-                if (prec > prec2)
-                {
-                    sb.Append(")");
-                }
-                sb.Append(".");
-                sb.Append(fae.MemberField.Name);
+                RenderFieldAccessExpression(expression as FieldAccessExpression, sb, prec);
             }
             else if (expression is IntegerLiteralExpression)
             {
@@ -941,33 +1047,7 @@ namespace MetaphysicsIndustries.Build
             }
             else if (expression is MethodCallExpression)
             {
-                MethodCallExpression mce = expression as MethodCallExpression;
-
-                prec2 = GetExpressionPrecedence(mce.Value);
-                if (prec > prec2)
-                {
-                    sb.Append("(");
-                }
-                RenderExpression(mce.Value, sb);
-                if (prec > prec2)
-                {
-                    sb.Append(")");
-                }
-
-                sb.Append(".");
-                sb.Append(mce.MemberMethod.Name);
-                sb.Append("(");
-
-                int i;
-                for (i = 0; i < mce.Arguments.Count; i++)
-                {
-                    RenderExpression(mce.Arguments[i], sb);
-                    if (i < mce.Arguments.Count - 1)
-                    {
-                        sb.Append(", ");
-                    }
-                }
-                sb.Append(")");
+                RenderMethodCallExpression(expression as MethodCallExpression, sb, prec);
             }
             else if (expression is ParameterAccessExpression)
             {
@@ -977,20 +1057,7 @@ namespace MetaphysicsIndustries.Build
             }
             else if (expression is PropertyAccessExpression)
             {
-                PropertyAccessExpression pae = expression as PropertyAccessExpression;
-
-                prec2 = GetExpressionPrecedence(pae.Value);
-                if (prec > prec2)
-                {
-                    sb.Append("(");
-                }
-                RenderExpression(pae.Value, sb);
-                if (prec > prec2)
-                {
-                    sb.Append(")");
-                }
-                sb.Append(".");
-                sb.Append(pae.MemberProperty.Name);
+                RenderPropertyAccessExpression(expression as PropertyAccessExpression, sb, prec);
             }
             else if (expression is SingleLiteralExpression)
             {
@@ -1008,15 +1075,7 @@ namespace MetaphysicsIndustries.Build
             }
             else if (expression is TernaryConditionalExpression)
             {
-                TernaryConditionalExpression tce = expression as TernaryConditionalExpression;
-
-                sb.Append("(");
-                RenderExpression(tce.Conditional, sb);
-                sb.Append(")?(");
-                RenderExpression(tce.TrueExpression, sb);
-                sb.Append("):(");
-                RenderExpression(tce.FalseExpression, sb);
-                sb.Append(")");
+                RenderTernaryConditionalExpression(expression as TernaryConditionalExpression, sb);
             }
             else if (expression is ThisExpression)
             {
@@ -1032,67 +1091,248 @@ namespace MetaphysicsIndustries.Build
             }
             else if (expression is BinaryOperationExpression)
             {
-                BinaryOperationExpression boe = expression as BinaryOperationExpression;
-
-                prec2 = GetExpressionPrecedence(boe.LeftOperand);
-                if (prec > prec2)
-                {
-                    sb.Append("(");
-                }
-                RenderExpression(boe.LeftOperand, sb);
-                if (prec > prec2)
-                {
-                    sb.Append(")");
-                }
-
-                sb.Append(" ");
-                sb.Append(boe.Symbol);
-                sb.Append(" ");
-
-                prec2 = GetExpressionPrecedence(boe.RightOperand);
-                if (prec > prec2)
-                {
-                    sb.Append("(");
-                }
-                RenderExpression(boe.RightOperand, sb);
-                if (prec > prec2)
-                {
-                    sb.Append(")");
-                }
+                RenderBinaryOperationExpression(expression as BinaryOperationExpression, sb, prec);
             }
             else if (expression is UnaryOperationExpression)
             {
-                UnaryOperationExpression uoe = expression as UnaryOperationExpression;
-
-                if (uoe.IsPrefix)
-                {
-                    sb.Append(uoe.Symbol);
-                }
-
-                prec2 = GetExpressionPrecedence(uoe.Operand);
-                if (prec > prec2)
-                {
-                    sb.Append("(");
-                }
-                RenderExpression(uoe.Operand, sb);
-                if (prec > prec2)
-                {
-                    sb.Append(")");
-                }
-
-                if (!uoe.IsPrefix)
-                {
-                    sb.Append(uoe.Symbol);
-                }
+                RenderUnaryOperationExpression(expression as UnaryOperationExpression, sb, prec);
             }
             else if (expression is NullExpression)
             {
                 sb.Append("null");
             }
+            else if (expression is ValueExpression)
+            {
+                sb.Append("value");
+            }
+            else if (expression is NewExpression)
+            {
+                RenderNewExpression(expression as NewExpression, sb);
+            }
+            else if (expression is NewArrayExpression)
+            {
+                RenderNewArrayExpression(expression as NewArrayExpression, sb);
+            }
             else
             {
                 throw new InvalidOperationException("Unknown kind of expression: \r\n" + expression.ToString());
             }
+        }
+
+        public virtual void RenderEventAccessExpression(EventAccessExpression eae, StringBuilder sb, int prec)
+        {
+            if (!(eae.Value is ThisExpression))
+            {
+                int prec2;
+                prec2 = GetExpressionPrecedence(eae.Value);
+                if (prec > prec2)
+                {
+                    sb.Append("(");
+                }
+                RenderExpression(eae.Value, sb);
+                if (prec > prec2)
+                {
+                    sb.Append(")");
+                }
+                sb.Append(".");
+            }
+            sb.Append(eae.MemberEvent.Name);
+        }
+
+        public virtual void RenderFieldAccessExpression(FieldAccessExpression fae, StringBuilder sb, int prec)
+        {
+            if (!(fae.Value is ThisExpression))
+            {
+                int prec2;
+                prec2 = GetExpressionPrecedence(fae.Value);
+                if (prec > prec2)
+                {
+                    sb.Append("(");
+                }
+                RenderExpression(fae.Value, sb);
+                if (prec > prec2)
+                {
+                    sb.Append(")");
+                }
+                sb.Append(".");
+            }
+            sb.Append(fae.MemberField.Name);
+        }
+
+        public virtual void RenderMethodCallExpression(MethodCallExpression mce, StringBuilder sb, int prec)
+        {
+            if (!(mce.Value is ThisExpression))
+            {
+                int prec2;
+
+                prec2 = GetExpressionPrecedence(mce.Value);
+                if (prec > prec2)
+                {
+                    sb.Append("(");
+                }
+                RenderExpression(mce.Value, sb);
+                if (prec > prec2)
+                {
+                    sb.Append(")");
+                }
+
+                sb.Append(".");
+            }
+            sb.Append(mce.MemberMethod.Name);
+            sb.Append("(");
+
+            List<Expression> args = new List<Expression>();
+
+            if (mce.Arg0 != null)
+            {
+                args.Add(mce.Arg0);
+            }
+            if (mce.Arg1 != null)
+            {
+                args.Add(mce.Arg1);
+            }
+            args.AddRange(mce.Arguments);
+
+            int i;
+            for (i = 0; i < args.Count; i++)
+            {
+                RenderExpression(args[i], sb);
+                if (i < args.Count - 1)
+                {
+                    sb.Append(", ");
+                }
+            }
+            sb.Append(")");
+        }
+
+        public virtual void RenderPropertyAccessExpression(PropertyAccessExpression pae, StringBuilder sb, int prec)
+        {
+            if (!(pae.Value is ThisExpression))
+            {
+                int prec2;
+
+                prec2 = GetExpressionPrecedence(pae.Value);
+                if (prec > prec2)
+                {
+                    sb.Append("(");
+                }
+                RenderExpression(pae.Value, sb);
+                if (prec > prec2)
+                {
+                    sb.Append(")");
+                }
+                sb.Append(".");
+            }
+
+            sb.Append(pae.MemberProperty.Name);
+        }
+
+        public virtual void RenderTernaryConditionalExpression(TernaryConditionalExpression tce, StringBuilder sb)
+        {
+            sb.Append("(");
+            RenderExpression(tce.Conditional, sb);
+            sb.Append(")?(");
+            RenderExpression(tce.TrueExpression, sb);
+            sb.Append("):(");
+            RenderExpression(tce.FalseExpression, sb);
+            sb.Append(")");
+        }
+
+        public virtual void RenderBinaryOperationExpression(BinaryOperationExpression boe, StringBuilder sb, int prec)
+        {
+            int prec2;
+
+            prec2 = GetExpressionPrecedence(boe.LeftOperand);
+            if (prec > prec2)
+            {
+                sb.Append("(");
+            }
+            RenderExpression(boe.LeftOperand, sb);
+            if (prec > prec2)
+            {
+                sb.Append(")");
+            }
+
+            sb.Append(" ");
+            sb.Append(boe.Symbol);
+            sb.Append(" ");
+
+            prec2 = GetExpressionPrecedence(boe.RightOperand);
+            if (prec > prec2)
+            {
+                sb.Append("(");
+            }
+            RenderExpression(boe.RightOperand, sb);
+            if (prec > prec2)
+            {
+                sb.Append(")");
+            }
+        }
+
+        public virtual void RenderUnaryOperationExpression(UnaryOperationExpression uoe, StringBuilder sb, int prec)
+        {
+            int prec2;
+
+            if (uoe.IsPrefix)
+            {
+                sb.Append(uoe.Symbol);
+            }
+
+            prec2 = GetExpressionPrecedence(uoe.Operand);
+            if (prec > prec2)
+            {
+                sb.Append("(");
+            }
+            RenderExpression(uoe.Operand, sb);
+            if (prec > prec2)
+            {
+                sb.Append(")");
+            }
+
+            if (!uoe.IsPrefix)
+            {
+                sb.Append(uoe.Symbol);
+            }
+        }
+
+        public virtual void RenderNewExpression(NewExpression newExpression, StringBuilder sb)
+        {
+            sb.Append("new ");
+            RenderTypeReference(newExpression.Type, newExpression.ParentStatement.ParentMethod.ParentType.ParentNamespace, sb);
+            sb.Append("(");
+            if (newExpression.ConstructorArgument != null)
+            {
+                RenderExpression(newExpression.ConstructorArgument, sb);
+            }
+            sb.Append(")");
+        }
+
+        public virtual void RenderNewArrayExpression(NewArrayExpression newArrayExpression, StringBuilder sb)
+        {
+            sb.Append("new ");
+            RenderTypeReference(newArrayExpression.ElementType, newArrayExpression.ParentStatement.ParentMethod.ParentType.ParentNamespace, sb);
+            sb.Append("[");
+            RenderExpression(newArrayExpression.Length, sb);
+            sb.Append("]");
+        }
+
+        public virtual void RenderArrayElementAccessExpression(ArrayElementAccessExpression arrayElementAccessExpression, StringBuilder sb, int prec)
+        {
+            int prec2;
+
+            prec2 = GetExpressionPrecedence(arrayElementAccessExpression.Value);
+            if (prec > prec2)
+            {
+                sb.Append("(");
+            }
+            RenderExpression(arrayElementAccessExpression.Value, sb);
+            if (prec > prec2)
+            {
+                sb.Append(")");
+            }
+            sb.Append("[");
+            RenderExpression(arrayElementAccessExpression.Index, sb);
+            sb.Append("]");
         }
 
         public virtual string RenderStringLiteral(StringLiteralExpression stringLiteralExpression)
@@ -1144,6 +1384,7 @@ namespace MetaphysicsIndustries.Build
                 expression is NullExpression ||
                 expression is ParameterAccessExpression ||
                 expression is LocalVarAccessExpression ||
+                expression is ValueExpression || 
                 false)
             {
                 return 1600;
@@ -1156,7 +1397,10 @@ namespace MetaphysicsIndustries.Build
                 expression is ArrayElementAccessExpression ||
                 expression is TypeOfExpression ||
                 expression is IncrementExpression ||
-                expression is DecrementExpression)
+                expression is DecrementExpression ||
+                expression is NewExpression ||
+                expression is NewArrayExpression ||
+                false)
             {
                 return 1500;
             }

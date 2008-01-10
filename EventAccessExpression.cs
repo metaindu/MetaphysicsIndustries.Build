@@ -3,7 +3,7 @@
  *                                                                           *
  *  EventAccessExpression.cs                                                 *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -37,6 +37,13 @@ namespace MetaphysicsIndustries.Build
 
 		public override void Dispose()
 		{
+		}
+
+		public override ProjectElement Clone()
+		{
+			EventAccessExpression dest = (EventAccessExpression)base.Clone();
+			CloneEventAccessExpression(dest, this);
+			return dest;
 		}
 
 		public virtual Expression Value
@@ -88,8 +95,8 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Value).ToString());
-			ser.WriteLine(ser.GetIdFromObject(this.MemberEvent).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Value).ToString());
+			ser.WriteLine(ser.GetIdFromObject(MemberEvent).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
@@ -97,6 +104,14 @@ namespace MetaphysicsIndustries.Build
 			StringEnumerator lines = des.GetLines();
 			Value = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
 			MemberEvent = (Event)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneEventAccessExpression(EventAccessExpression dest, EventAccessExpression source)
+		{
+			if (source.Value != null){;
+			dest.Value = (Expression)source.Value.Clone();
+			};
+			dest.MemberEvent = source.MemberEvent;
 		}
 
 		protected virtual void OnValueChanging(EventArgs e)

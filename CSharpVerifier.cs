@@ -8,7 +8,7 @@ namespace MetaphysicsIndustries.Build
     {
         public override void VerifyName(string name, object parentObject, VerificationReport report)
         {
-            if (name.Length > 0)
+            if (!string.IsNullOrEmpty(name))
             {
                 if (char.IsNumber(name[0]))
                 {
@@ -20,16 +20,16 @@ namespace MetaphysicsIndustries.Build
                 report.Add(new VerificationReportEntry("The name is empty", parentObject));
             }
 
-            if (!(parentObject is Destructor))
-            {
-                foreach (char ch in name)
-                {
-                    if (!(char.IsLetterOrDigit(ch) || ch == '_'))
-                    {
-                        report.Add(new VerificationReportEntry("Invalid characters in name", parentObject));
-                    }
-                }
-            }
+            //if (!(parentObject is Destructor))
+            //{
+            //    foreach (char ch in name)
+            //    {
+            //        if (!(char.IsLetterOrDigit(ch) || ch == '_'))
+            //        {
+            //            report.Add(new VerificationReportEntry("Invalid characters in name", parentObject));
+            //        }
+            //    }
+            //}
         }
 
         public Type GetExpressionType(Expression expression)
@@ -42,7 +42,7 @@ namespace MetaphysicsIndustries.Build
 
             if (expression is NullExpression)
             {
-                return SystemType.GetSystemType(typeof(void));
+                return SystemTypes.Void;
             }
 
             if (expression is ThisExpression)
@@ -53,34 +53,44 @@ namespace MetaphysicsIndustries.Build
                 return parentType;
             }
 
+            if (expression is ValueExpression)
+            {
+                Statement parentStatement = expression.ParentStatement;
+                Method parentMethod = parentStatement.ParentMethod;
+                PropertyAccessor parentAccessor = (PropertyAccessor)parentMethod;
+                Property parentProperty = parentAccessor.ParentProperty;
+
+                return parentProperty.PropertyType;
+            }
+
             if (expression is BooleanLiteralExpression)
             {
-                return SystemType.GetSystemType(typeof(bool));
+                return SystemType.GetSystemType2(typeof(bool));
             }
 
             if (expression is StringLiteralExpression)
             {
-                return SystemType.GetSystemType(typeof(string));
+                return SystemType.GetSystemType2(typeof(string));
             }
 
             if (expression is CharLiteralExpression)
             {
-                return SystemType.GetSystemType(typeof(char));
+                return SystemType.GetSystemType2(typeof(char));
             }
 
             if (expression is IntegerLiteralExpression)
             {
-                return SystemType.GetSystemType(typeof(long));
+                return SystemType.GetSystemType2(typeof(long));
             }
 
             if (expression is SingleLiteralExpression)
             {
-                return SystemType.GetSystemType(typeof(Single));
+                return SystemType.GetSystemType2(typeof(Single));
             }
 
             if (expression is DoubleLiteralExpression)
             {
-                return SystemType.GetSystemType(typeof(Double));
+                return SystemType.GetSystemType2(typeof(Double));
             }
 
             if (expression is EqualExpression ||
@@ -90,7 +100,7 @@ namespace MetaphysicsIndustries.Build
                 expression is LessOrEqualExpression ||
                 expression is LessThanExpression)
             {
-                return SystemType.GetSystemType(typeof(bool));
+                return SystemType.GetSystemType2(typeof(bool));
             }
 
             //if (expression is para
@@ -131,8 +141,8 @@ namespace MetaphysicsIndustries.Build
                 {
                     return mce.MemberMethod.ReturnType;
                 }
-                
-                return SystemType.GetSystemType(typeof(void));
+
+                return SystemTypes.Void;
             }
 
             if (expression is PropertyAccessExpression)
@@ -144,7 +154,7 @@ namespace MetaphysicsIndustries.Build
                     return pae.MemberProperty.PropertyType;
                 }
 
-                return SystemType.GetSystemType(typeof(void));
+                return SystemTypes.Void;
             }
 
             if (expression is ParameterAccessExpression)
@@ -156,7 +166,7 @@ namespace MetaphysicsIndustries.Build
                     return pae.Param.Type;
                 }
 
-                return SystemType.GetSystemType(typeof(void));
+                return SystemTypes.Void;
             }
 
             if (expression is LocalVarAccessExpression)
@@ -168,10 +178,10 @@ namespace MetaphysicsIndustries.Build
                     return lvae.Variable.Type;
                 }
 
-                return SystemType.GetSystemType(typeof(void));
+                return SystemTypes.Void;
             }
 
-            return SystemType.GetSystemType(typeof(object));
+            return SystemTypes.Object;
             //throw new InvalidOperationException("Unknown kind of expression: " + expression.ToString());
         }
     }

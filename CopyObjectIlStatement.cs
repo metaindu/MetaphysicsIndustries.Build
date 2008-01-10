@@ -3,7 +3,7 @@
  *                                                                           *
  *  CopyObjectIlStatement.cs                                                 *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -34,6 +34,13 @@ namespace MetaphysicsIndustries.Build
 			_type = initialType;
 		}
 
+
+		public override ProjectElement Clone()
+		{
+			CopyObjectIlStatement dest = (CopyObjectIlStatement)base.Clone();
+			CloneCopyObjectIlStatement(dest, this);
+			return dest;
+		}
 
 		public override byte IlByte
 		{
@@ -67,13 +74,18 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Type).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Type).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
 		{
 			StringEnumerator lines = des.GetLines();
 			Type = (Type)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneCopyObjectIlStatement(CopyObjectIlStatement dest, CopyObjectIlStatement source)
+		{
+			dest.Type = source.Type;
 		}
 
 		protected virtual void OnTypeChanging(EventArgs e)

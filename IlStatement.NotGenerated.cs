@@ -19,7 +19,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public abstract partial class IlStatement : ISerializable, IDisposable
+    public abstract partial class IlStatement : ProjectElement, ISerializable, IDisposable
     {
         public virtual Byte[] GetBytes(CilRenderingManager man)
         {
@@ -93,6 +93,12 @@ namespace MetaphysicsIndustries.Build
         public abstract byte IlByte
         {
             get;
+        }
+
+        public override Project ParentProject
+        {
+            get { throw new Exception("The method or operation is not implemented."); }
+            set { throw new NotImplementedException(); }
         }
     }
 }

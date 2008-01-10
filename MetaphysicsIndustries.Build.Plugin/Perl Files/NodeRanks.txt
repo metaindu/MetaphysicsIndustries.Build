@@ -10,7 +10,7 @@ Class`150
 
 StaticConstructor`140
 Constructor`130
-Destructor`120
+#Destructor`120
 Method`110
 Property`100
 Event`90

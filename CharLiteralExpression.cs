@@ -3,7 +3,7 @@
  *                                                                           *
  *  CharLiteralExpression.cs                                                 *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -38,6 +38,13 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
+		public override ProjectElement Clone()
+		{
+			CharLiteralExpression dest = (CharLiteralExpression)base.Clone();
+			CloneCharLiteralExpression(dest, this);
+			return dest;
+		}
+
 		public virtual char Value
 		{
 			get
@@ -70,6 +77,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			StringEnumerator lines = des.GetLines();
 			Value = char.Parse(lines.GetNext());
+		}
+
+		protected static void CloneCharLiteralExpression(CharLiteralExpression dest, CharLiteralExpression source)
+		{
+			dest.Value = source.Value;
 		}
 
 		protected virtual void OnValueChanging(EventArgs e)

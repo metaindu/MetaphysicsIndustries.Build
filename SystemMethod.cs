@@ -9,7 +9,7 @@ using MetaphysicsIndustries.Collections;
 namespace MetaphysicsIndustries.Build
 {
     [SerializationCreatorMethodAttribute("CreateSystemMethodForDeserialization")]
-    public class SystemMethod : Method
+    public class SystemMethod : Method, ISystemMethod
     {
         public static SystemMethod GetSystemMethod(System.Type parentType, MethodInfo method)
         {
@@ -19,8 +19,8 @@ namespace MetaphysicsIndustries.Build
             }
 
             SystemMethod newMethod = new SystemMethod(method);
-            SystemMethods[method] = newMethod;
-            newMethod.ParentType = SystemType.GetSystemType(parentType);
+            //SystemMethods[method] = newMethod;
+            newMethod.ParentType = SystemType.GetSystemType2(parentType);
             return newMethod;
         }
 
@@ -66,7 +66,7 @@ namespace MetaphysicsIndustries.Build
 
         public override void Serialize(SerializationContext ser)
         {
-            ser.WriteLine(FormatMethodName((ParentType as SystemType).InternalType, InternalMethod));
+            ser.WriteLine(FormatMethodName((ParentType as ISystemType).InternalType, InternalMethod));
         }
 
         public string FormatMethodName(System.Type parentType, MethodInfo methodInfo)
@@ -99,28 +99,214 @@ namespace MetaphysicsIndustries.Build
         {
             if (internalMethod == null) { throw new ArgumentNullException("internalMethod"); }
 
-            Parameters = null;
-            LocalVars = null;
-            Statements = null;
-            ReturnType = null;
-
+            SystemMethods[internalMethod] = this;
             _internalMethod = internalMethod;
+
+            ExtractMethodInfo(this);
+
+            //ExtractParameters();
+            //ExtractLocalVars();
+            //Statements = null;
+            //ExtractReturnType();
+            //base.ReturnType = SystemType.GetSystemType2(InternalMethod.ReturnType);
         }
+
+        private MethodInfo _internalMethod;
+
+
+
+
+
+
+        public static void ExtractMethodInfo(ISystemMethod systemMethod)
+        {
+            //InternalMethod
+            MethodInfo internalMethod = systemMethod.InternalMethod;
+
+            //Name
+            systemMethod.SetName(SystemType.FilterGenericName(internalMethod.Name));
+
+            //Accessibility
+            MemberAccessibility access;
+            if (internalMethod.IsAssembly)
+            {
+                access = MemberAccessibility.Internal;
+            }
+            else if (internalMethod.IsPublic)
+            {
+                access = MemberAccessibility.Public;
+            }
+            else if (internalMethod.IsPrivate)
+            {
+                access = MemberAccessibility.Private;
+            }
+            else if (internalMethod.IsFamilyAndAssembly)
+            {
+                access = MemberAccessibility.ProtectedPrivate;
+            }
+            else if (internalMethod.IsFamilyOrAssembly)
+            {
+                access = MemberAccessibility.PublicProtected;
+            }
+            else if (internalMethod.IsFamily)
+            {
+                access = MemberAccessibility.Protected;
+            }
+            else
+            {
+                throw new InvalidOperationException("Unknown method accessibility");
+            }
+            systemMethod.SetAccessibility(access);
+
+            //ParentType
+            systemMethod.SetParentType(SystemType.GetSystemType2(internalMethod.ReflectedType));
+
+            //IsStatic
+            systemMethod.SetIsStatic(internalMethod.IsStatic);
+
+            //IsSealed
+            systemMethod.SetIsStatic(internalMethod.IsFinal);
+
+            //IsVirtual
+            systemMethod.SetIsVirtual(internalMethod.IsVirtual);
+
+            //IsAbstract
+            systemMethod.SetIsAbstract(internalMethod.IsAbstract);
+
+            //IsOverridden?
+
+            //IsExplicitInterfaceImplementation?
+
+            //other
+            systemMethod.SetReturnType(null);
+            systemMethod.SetParameters(null);
+            systemMethod.SetLocalVars(null);
+            systemMethod.SetStatements(null);
+        }
+
+        private static void ExtractParameters(ISystemMethod systemMethod)
+        {
+            ParameterInfo[] parameterInfos = systemMethod.InternalMethod.GetParameters();
+            MethodParameterOrderedChildrenCollection parameters = new MethodParameterOrderedChildrenCollection((Method)(systemMethod));
+
+            systemMethod.SetParameters(parameters);
+
+            foreach (ParameterInfo pi in parameterInfos)
+            {
+                Parameter prop = new Parameter(SystemType.GetSystemType2(pi.ParameterType), pi.Name);
+                parameters.Add(prop);
+            }
+
+        }
+
+        private static void ExtractReturnType(ISystemMethod systemMethod)
+        {
+            systemMethod.SetReturnType(SystemTypes.Void);
+            systemMethod.SetReturnType(SystemType.GetSystemType2(systemMethod.InternalMethod.ReturnType));
+        }
+
+        public static void ExtractMethodBody(ISystemMethod systemMethod)
+        {
+            MethodBody body = systemMethod.InternalMethod.GetMethodBody();
+
+            if (body != null)
+            {
+                ExtractLocalVars(systemMethod, body);
+                ExtractStatements(systemMethod, body);
+            }
+            else
+            {
+                systemMethod.SetLocalVars(new MethodLocalVarChildrenCollection((Method)systemMethod));
+                systemMethod.SetStatements(new IStatementContainerStatementOrderedChildrenCollection((Method)systemMethod));
+
+                Debug.WriteLine("body is null in SystemMethod.ExtractMethodBody: " + systemMethod.InternalMethod.ReflectedType.Name + "." + systemMethod.InternalMethod.Name);
+            }
+        }
+
+        protected static void ExtractStatements(ISystemMethod systemMethod, MethodBody methodBody)
+        {
+            IStatementContainerStatementOrderedChildrenCollection statements = new IStatementContainerStatementOrderedChildrenCollection((Method)systemMethod);
+            
+            systemMethod.SetStatements(statements);
+
+            //throw new NotImplementedException();
+        }
+
+        private static void ExtractLocalVars(ISystemMethod systemMethod, MethodBody methodBody)
+        {
+            MethodLocalVarChildrenCollection localVars = new MethodLocalVarChildrenCollection((Method)systemMethod);
+
+            systemMethod.SetLocalVars(localVars);
+
+            //foreach (LocalVariableInfo lvi in methodBody.LocalVariables)
+            //{
+            //    LocalVar localVar = new LocalVar(SystemType.GetSystemType2(lvi.LocalType), "localVar" + lvi.LocalIndex.ToString());
+            //    localVars.Add(localVar);
+            //}
+        }
+
+
+
+        #region ISystemMethod Members
 
         public MethodInfo InternalMethod
         {
-            get
-            {
-                return _internalMethod;
-            }
+            get { return _internalMethod; }
+            protected set { _internalMethod = value; }
         }
 
         public override string Name
         {
-            get
-            {
-                return InternalMethod.Name;
-            }
+            get { return base.Name; }
+            set { }
+        }
+
+        public override MemberAccessibility Accessibility
+        {
+            get { return base.Accessibility; }
+            set { }
+        }
+
+        public override Type ParentType
+        {
+            get { return base.ParentType; }
+            set { }
+        }
+
+        public override bool IsStatic
+        {
+            get { return base.IsStatic; }
+            set { }
+        }
+
+        public override bool IsSealed
+        {
+            get { return base.IsSealed; }
+            set { }
+        }
+
+        public override bool IsVirtual
+        {
+            get { return base.IsVirtual; }
+            set { }
+        }
+
+        public override bool IsAbstract
+        {
+            get { return base.IsAbstract; }
+            set { }
+        }
+
+        public override bool IsOverridden
+        {
+            get { return base.IsOverridden; }
+            set { }
+        }
+
+        public override bool IsExplicitInterfaceImplementation
+        {
+            get { return base.IsExplicitInterfaceImplementation; }
+            set { }
         }
 
         public override MethodParameterOrderedChildrenCollection Parameters
@@ -129,39 +315,10 @@ namespace MetaphysicsIndustries.Build
             {
                 if (base.Parameters == null)
                 {
-                    MethodParameterOrderedChildrenCollection parameters = new MethodParameterOrderedChildrenCollection(this);
-                    base.Parameters = parameters;
-
-                    ParameterInfo[] parameterInfos = InternalMethod.GetParameters();
-                    foreach (ParameterInfo pi in parameterInfos)
-                    {
-                        Parameter p = new Parameter(SystemType.GetSystemType(pi.ParameterType), pi.Name);
-                        parameters.Add(p);
-                    }
+                    SystemMethod.ExtractParameters(this);
                 }
 
                 return base.Parameters;
-            }
-        }
-
-        public override MethodLocalVarChildrenCollection LocalVars
-        {
-            get
-            {
-                if (base.LocalVars == null)
-                {
-                    MethodLocalVarChildrenCollection localVars = new MethodLocalVarChildrenCollection(this);
-                    base.LocalVars = localVars;
-
-                    MethodBody body = InternalMethod.GetMethodBody();
-                    foreach (LocalVariableInfo lvi in body.LocalVariables)
-                    {
-                        LocalVar localVar = new LocalVar(SystemType.GetSystemType(lvi.LocalType), "localVar" + lvi.LocalIndex.ToString());
-                        localVars.Add(localVar);
-                    }
-                }
-
-                return base.LocalVars;
             }
         }
 
@@ -171,10 +328,23 @@ namespace MetaphysicsIndustries.Build
             {
                 if (base.Statements == null)
                 {
-                    base.Statements = new IStatementContainerStatementOrderedChildrenCollection(this);
+                    SystemMethod.ExtractMethodBody(this);
                 }
 
                 return base.Statements;
+            }
+        }
+
+        public override MethodLocalVarChildrenCollection LocalVars
+        {
+            get
+            {
+                if (base.LocalVars == null)
+                {
+                    SystemMethod.ExtractMethodBody(this);
+                }
+
+                return base.LocalVars;
             }
         }
 
@@ -184,16 +354,80 @@ namespace MetaphysicsIndustries.Build
             {
                 if (base.ReturnType == null)
                 {
-                    base.ReturnType = SystemType.GetSystemType(InternalMethod.ReturnType);
-                } 
+                    ExtractReturnType(this);
+                }
 
                 return base.ReturnType;
             }
-            set
-            {
-            }
+            set { }
         }
 
-        private MethodInfo _internalMethod;
+        void ISystemMethod.SetName(string name)
+        {
+            base.Name = name;
+        }
+
+        void ISystemMethod.SetAccessibility(MemberAccessibility accessibility)
+        {
+            base.Accessibility = accessibility;
+        }
+
+        void ISystemMethod.SetParentType(Type parentType)
+        {
+            base.ParentType = parentType;
+        }
+
+        void ISystemMethod.SetIsStatic(bool isStatic)
+        {
+            base.IsStatic = isStatic;
+        }
+
+        void ISystemMethod.SetIsSealed(bool isSealed)
+        {
+            base.IsSealed = IsSealed;
+        }
+
+        void ISystemMethod.SetIsVirtual(bool isVirtual)
+        {
+            base.IsVirtual = isVirtual;
+        }
+
+        void ISystemMethod.SetIsAbstract(bool isAbstract)
+        {
+            base.IsAbstract = isAbstract;
+        }
+
+        void ISystemMethod.SetIsOverridded(bool isOverridded)
+        {
+            base.IsOverridden = isOverridded;
+        }
+
+        void ISystemMethod.SetIsExplicitInterfaceImplementation(bool isExplicitInterfaceImplementation)
+        {
+            base.IsExplicitInterfaceImplementation = isExplicitInterfaceImplementation;
+        }
+
+        void ISystemMethod.SetReturnType(Type returnType)
+        {
+            base.ReturnType = returnType;
+        }
+
+        void ISystemMethod.SetParameters(MethodParameterOrderedChildrenCollection parameters)
+        {
+            base.Parameters = parameters;
+        }
+
+        void ISystemMethod.SetStatements(IStatementContainerStatementOrderedChildrenCollection statements)
+        {
+            base.Statements = statements;
+        }
+
+        void ISystemMethod.SetLocalVars(MethodLocalVarChildrenCollection localVars)
+        {
+            base.LocalVars = localVars;
+        }
+
+        #endregion
+
     }
 }

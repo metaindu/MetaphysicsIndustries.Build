@@ -31,17 +31,22 @@ namespace MetaphysicsIndustries.Build
 			
         //}
 
-		public override Type ParentType
-		{
-			get
-			{
-				return ParentClass;
-			}
-			set
-			{
-				ParentClass = (value as Class);
-			}
-		}
+        //public override ProjectElement BeginClone()
+        //{
+        //    return new Constructor();
+        //}
+
+        //public override Type ParentType
+        //{
+        //    get
+        //    {
+        //        return ParentClass;
+        //    }
+        //    set
+        //    {
+        //        ParentClass = (value as Class);
+        //    }
+        //}
 
 		public override Type ReturnType
 		{
@@ -55,24 +60,27 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		public virtual Class ParentClass
+		public override Type ParentType
 		{
-			get
-			{
-				return parentclass;
-			}
+            //get
+            //{
+            //    return _parentType;
+            //}
 			set
 			{
-                if (parentclass != value)
+                if (base.ParentType != value)
 				{
-					if (parentclass != null)
+                    if (ParentType != null)
 					{
-						parentclass.Constructors.Remove(this);
+                        ParentType.Constructors.Remove(this);
 					}
-                    parentclass = value;
-					if (parentclass != null)
+
+                    //base.ParentType = value;
+                    SetParentType(value);
+
+                    if (ParentType != null)
 					{
-						parentclass.Constructors.Add(this);
+                        ParentType.Constructors.Add(this);
 					}
 				}
 			}
@@ -82,7 +90,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return ParentClass.Name;
+				return ParentType.Name;
 			}
 			set
 			{
@@ -90,6 +98,6 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		private  Class parentclass;
+        //private Type _parentType;
 	}
 }

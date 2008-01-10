@@ -101,34 +101,57 @@
     <Compile Include="CilRenderer.cs" />
     <Compile Include="CilRenderingManager.cs" />
     <Compile Include="Class.cs" />
-    <Compile Include="ClassAutomatorChildrenCollection.cs" />
+    <Compile Include="CodeFile.cs" />
+    <Compile Include="CodeFileHeaderIncludeChildrenCollection.cs" />
     <Compile Include="ContinueStatement.cs" />
     <Compile Include="ContinueStatement.NotGenerated.cs" />
     <Compile Include="CSharpVerifier.cs" />
     <Compile Include="DecrementExpression.cs" />
+    <Compile Include="EnumType.cs" />
+    <Compile Include="GenericTypeArgumentCollection.cs" />
+    <Compile Include="HeaderFile.cs" />
+    <Compile Include="HeaderInclude.cs" />
     <Compile Include="IncrementExpression.cs" />
+    <Compile Include="InterfaceInheritance.cs" />
     <Compile Include="IProjectElement.cs" />
     <Compile Include="IExpressionContainer.cs" />
     <Compile Include="IlStatement.NotGenerated.cs" />
     <Compile Include="IStatementContainerBase.cs" />
+    <Compile Include="ISystemMethod.cs" />
+    <Compile Include="ISystemType.cs" />
     <Compile Include="LoadIntNumericConstantIlStatement.NotGenerated.cs" />
     <Compile Include="LocalVar.cs" />
     <Compile Include="LocalVarAccessExpression.cs" />
     <Compile Include="MethodLocalVarChildrenCollection.cs" />
+    <Compile Include="NewArrayExpression.cs" />
+    <Compile Include="NewExpression.cs" />
     <Compile Include="NullExpression.cs" />
     <Compile Include="ProjectElement.cs" />
     <Compile Include="ProjectElementProjectElementChildrenCollection.cs" />
+    <Compile Include="ProjectInterlinkingParentChildrenCollection.cs" />
     <Compile Include="ReturnStatement.cs" />
+    <Compile Include="SourceFile.cs" />
     <Compile Include="Statement.NotGenerated.cs" />
+    <Compile Include="SystemClass.cs" />
+    <Compile Include="SystemConstructor.cs" />
+    <Compile Include="SystemEnumType.cs" />
     <Compile Include="SystemEvent.cs" />
     <Compile Include="SystemField.cs" />
+    <Compile Include="SystemGenericTypeParameter.cs" />
+    <Compile Include="SystemInterface.cs" />
+    <Compile Include="SystemLocalVar.cs" />
     <Compile Include="SystemMethod.cs" />
+    <Compile Include="SystemMethodAutomator.cs" />
+    <Compile Include="SystemNamespace.cs" />
+    <Compile Include="SystemParameter.cs" />
     <Compile Include="SystemProperty.cs" />
+    <Compile Include="SystemPropertyAccessor.cs" />
+    <Compile Include="SystemTypes.cs" />
+    <Compile Include="SystemValueType.cs" />
+    <Compile Include="SystemVariable.cs" />
     <Compile Include="TypeConstructorChildrenCollection.cs" />
     <Compile Include="TypeConverter.cs" />
     <Compile Include="TypeFieldChildrenCollection.cs" />
-    <Compile Include="CodeFile.cs" />
-    <Compile Include="CodeFileHeaderIncludeChildrenCollection.cs" />
     <Compile Include="CodeRegion.cs" />
     <Compile Include="CompareEqualIlStatement.cs" />
     <Compile Include="CompareGreaterIlStatement.cs" />
@@ -176,7 +199,6 @@
     <Compile Include="CopyObjectIlStatement.cs" />
     <Compile Include="CppCliRenderer.cs" />
     <Compile Include="CSharpRenderer.cs" />
-    <Compile Include="Destructor.cs" />
     <Compile Include="DivIlStatement.cs" />
     <Compile Include="DivisionAssignmentExpression.cs" />
     <Compile Include="DivisionExpression.cs" />
@@ -203,8 +225,6 @@
     <Compile Include="GtpcEventArgs.cs" />
     <Compile Include="GtpcSetCancelEventArgs.cs" />
     <Compile Include="GtpcSetEventArgs.cs" />
-    <Compile Include="HeaderFile.cs" />
-    <Compile Include="HeaderInclude.cs" />
     <Compile Include="IfStatement.cs" />
     <Compile Include="IlStatement.cs" />
     <Compile Include="InitBlockIlStatement.cs" />
@@ -212,8 +232,6 @@
     <Compile Include="IntegerLiteralExpression.cs" />
     <Compile Include="Interface.cs" />
     <Compile Include="TypeEventChildrenCollection.cs" />
-    <Compile Include="InterfaceInheritance.cs" />
-    <Compile Include="InterfaceInterfaceInheritanceChildrenCollection.cs" />
     <Compile Include="TypeMethodChildrenCollection.cs" />
     <Compile Include="TypePropertyChildrenCollection.cs" />
     <Compile Include="Interlinking.cs" />
@@ -312,7 +330,6 @@
     <Compile Include="ShiftRightUnsignedIlStatement.cs" />
     <Compile Include="SingleLiteralExpression.cs" />
     <Compile Include="SizeOfIlStatement.cs" />
-    <Compile Include="SourceFile.cs" />
     <Compile Include="Statement.cs" />
     <Compile Include="StatementList.cs" />
     <Compile Include="StaticConstructor.cs" />
@@ -363,6 +380,7 @@
     <Compile Include="UnaryOperationExpression.cs" />
     <Compile Include="UnboxAnyIlStatement.cs" />
     <Compile Include="UnboxIlStatement.cs" />
+    <Compile Include="ValueExpression.cs" />
     <Compile Include="ValueType.cs" />
     <Compile Include="Variable.cs" />
     <Compile Include="VerificationReport.cs" />
@@ -381,12 +399,16 @@
   <ItemGroup>
     <Content Include="AutoClasses.pl.txt" />
     <Content Include="autogen.txt" />
+    <Content Include="ProposedChangesToPerlModule.txt" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="TypeSelectionForm.resx">
       <DependentUpon>TypeSelectionForm.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

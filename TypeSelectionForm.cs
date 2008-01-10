@@ -341,13 +341,13 @@ namespace MetaphysicsIndustries.Build
         private bool ConfirmValidConstructedParameters()
         {
             int i;
-            int j = _constructedSelection.GenericTypeParameters.Count;
+            int j = _constructedSelection.GenericTypeArguments.Count;
             for (i = 0; i < j; i++)
             {
-                if (!this.ConfirmValidParameterConstraints(_constructedSelection.GenericTypeParameters[i], _constructedParameters[i]))
-                {
-                    return false;
-                }
+                //if (!this.ConfirmValidParameterConstraints(_constructedSelection.GenericTypeArguments[i], _constructedParameters[i]))
+                //{
+                //    return false;
+                //}
             }
             return true;
         }
@@ -390,7 +390,7 @@ namespace MetaphysicsIndustries.Build
             TabPage page = this.tabControl1.SelectedTab;
             if (page == this.simplePage)
             {
-                Result = SystemType.GetSystemType(_simpleTypes[this.simpleTypeListBox.SelectedIndex]);
+                Result = SystemType.GetSystemType2(_simpleTypes[this.simpleTypeListBox.SelectedIndex]);
             }
             else if (page == this.projectPage)
             {
@@ -398,11 +398,11 @@ namespace MetaphysicsIndustries.Build
             }
             else if (page == this.loadedPage)
             {
-                Result = SystemType.GetSystemType(_loadedAssembliesTypes[_loadedAssemblies[loadedAssembliesAssemblyList.SelectedIndex]][this.loadedAssembliesTypeList.SelectedIndex]);
+                Result = SystemType.GetSystemType2(_loadedAssembliesTypes[_loadedAssemblies[loadedAssembliesAssemblyList.SelectedIndex]][this.loadedAssembliesTypeList.SelectedIndex]);
             }
             else if (page == this.browsePage)
             {
-                Result = SystemType.GetSystemType(_browseAssemblyTypes[this.browseTypeList.SelectedIndex]);
+                Result = SystemType.GetSystemType2(_browseAssemblyTypes[this.browseTypeList.SelectedIndex]);
             }
             else if (page == this.cachePage)
             {
@@ -421,11 +421,11 @@ namespace MetaphysicsIndustries.Build
                 }
                 else if (this.arrayOfRadio.Checked)
                 {
-                    Result = new ArrayOfType(_arraySelection);
+                    Result = ArrayOfType.GetArrayOfType(_arraySelection);
                 }
                 else if (this.gtpRadio.Checked)
                 {
-                    Result = _gtpSelection.GenericTypeParameters[this.gtpParameters.SelectedIndex];
+                    Result = _gtpSelection.GenericTypeArguments[this.gtpParameters.SelectedIndex];
                 }
                 else if (this.pointerRadio.Checked)
                 {
@@ -538,7 +538,7 @@ namespace MetaphysicsIndustries.Build
                 if (this.constructedTypeRadio.Checked)
                 {
                     return (_constructedSelection != null &&
-                        _constructedSelection.GenericTypeParameters.Count == _constructedParameters.Count &&
+                        _constructedSelection.GenericTypeArguments.Count == _constructedParameters.Count &&
                         this.ConfirmValidConstructedParameters());
                 }
                 else if (this.arrayOfRadio.Checked)

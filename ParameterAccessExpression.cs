@@ -3,7 +3,7 @@
  *                                                                           *
  *  ParameterAccessExpression.cs                                             *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -38,6 +38,13 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
+		public override ProjectElement Clone()
+		{
+			ParameterAccessExpression dest = (ParameterAccessExpression)base.Clone();
+			CloneParameterAccessExpression(dest, this);
+			return dest;
+		}
+
 		public virtual Parameter Param
 		{
 			get
@@ -63,13 +70,18 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Param).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Param).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
 		{
 			StringEnumerator lines = des.GetLines();
 			Param = (Parameter)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneParameterAccessExpression(ParameterAccessExpression dest, ParameterAccessExpression source)
+		{
+			dest.Param = source.Param;
 		}
 
 		protected virtual void OnParamChanging(EventArgs e)

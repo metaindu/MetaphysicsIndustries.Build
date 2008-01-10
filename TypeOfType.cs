@@ -30,6 +30,15 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
+        //public override ProjectElement BeginClone()
+        //{
+        //    return base.BeginClone();
+        //}
+        public override ProjectElement Clone()
+        {
+            return base.Clone();
+        }
+
         //public  void Dispose()
         //{
 			

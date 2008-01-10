@@ -28,9 +28,11 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
-		public  void Dispose()
+		public override void Dispose()
 		{
 			ParentClass = null;
+
+            base.Dispose();
 		}
 
 		public virtual void Serialize(SerializationContext tw)
@@ -51,18 +53,18 @@ namespace MetaphysicsIndustries.Build
 			}
 			set
 			{
-				if (ParentClass != value)
-				{
-					if (ParentClass != null)
-					{
-						ParentClass.Automators.Remove(this);
-					}
-                    parentclass = value;
-					if (ParentClass != null)
-					{
-						ParentClass.Automators.Add(this);
-					}
-				}
+                //if (ParentClass != value)
+                //{
+                //    if (ParentClass != null)
+                //    {
+                //        ParentClass.Automators.Remove(this);
+                //    }
+                //    parentclass = value;
+                //    if (ParentClass != null)
+                //    {
+                //        ParentClass.Automators.Add(this);
+                //    }
+                //}
 			}
 		}
 

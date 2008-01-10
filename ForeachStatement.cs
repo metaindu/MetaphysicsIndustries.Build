@@ -3,7 +3,7 @@
  *                                                                           *
  *  ForeachStatement.cs                                                      *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -38,6 +38,13 @@ namespace MetaphysicsIndustries.Build
 
 		public override void Dispose()
 		{
+		}
+
+		public override ProjectElement Clone()
+		{
+			ForeachStatement dest = (ForeachStatement)base.Clone();
+			CloneForeachStatement(dest, this);
+			return dest;
 		}
 
 		public virtual LocalVar Variable
@@ -113,9 +120,9 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Variable).ToString());
-			ser.WriteLine(ser.GetIdFromObject(this.Collection).ToString());
-			ser.WriteLine(ser.GetIdFromObject(this.Block).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Variable).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Collection).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Block).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
@@ -124,6 +131,17 @@ namespace MetaphysicsIndustries.Build
 			Variable = (LocalVar)des.GetObjectFromId(int.Parse(lines.GetNext()));
 			Collection = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
 			Block = (Statement)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneForeachStatement(ForeachStatement dest, ForeachStatement source)
+		{
+			dest.Variable = source.Variable;
+			if (source.Collection != null){;
+			dest.Collection = (Expression)source.Collection.Clone();
+			};
+			if (source.Block != null){;
+			dest.Block = (Statement)source.Block.Clone();
+			};
 		}
 
 		protected virtual void OnVariableChanging(EventArgs e)

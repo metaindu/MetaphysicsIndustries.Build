@@ -20,7 +20,7 @@ namespace MetaphysicsIndustries.Build
 
             SystemProperty newProperty = new SystemProperty(property);
             SystemProperties[property] = newProperty;
-            newProperty.ParentType = SystemType.GetSystemType(parentType);
+            newProperty.ParentType = SystemType.GetSystemType2(parentType);
             return newProperty;
         }
 
@@ -66,7 +66,7 @@ namespace MetaphysicsIndustries.Build
 
         public override void Serialize(SerializationContext ser)
         {
-            ser.WriteLine(FormatPropertyName((ParentType as SystemType).InternalType, InternalProperty));
+            ser.WriteLine(FormatPropertyName((ParentType as ISystemType).InternalType, InternalProperty));
         }
 
         public string FormatPropertyName(System.Type parentType, PropertyInfo propertyInfo)
@@ -99,10 +99,22 @@ namespace MetaphysicsIndustries.Build
         {
             if (internalProperty == null) { throw new ArgumentNullException("internalProperty"); }
 
-            base.PropertyType = null;
+            //base.ParentType = SystemType.GetSystemType2(parentType);
+            base.PropertyType = SystemType.GetSystemType2(internalProperty.PropertyType);
 
             _internalProperty = internalProperty;
+
+            MethodInfo[] accessors = _internalProperty.GetAccessors(true);
         }
+
+        public override ProjectElement BeginClone()
+        {
+            return new Property();
+        }
+        //public override ProjectElement Clone()
+        //{
+        //    throw new NotImplementedException();
+        //}
 
         public PropertyInfo InternalProperty
         {
@@ -125,10 +137,10 @@ namespace MetaphysicsIndustries.Build
         {
             get
             {
-                if (base.PropertyType == null)
-                {
-                    base.PropertyType = SystemType.GetSystemType(InternalProperty.PropertyType);
-                }
+                //if (base.PropertyType == null)
+                //{
+                //    base.PropertyType = SystemType.GetSystemType2(InternalProperty.PropertyType);
+                //}
 
                 return base.PropertyType;
             }
@@ -141,8 +153,9 @@ namespace MetaphysicsIndustries.Build
         {
             get
             {
-                return MemberAccessibility.Public;
+                //return MemberAccessibility.Public;
                 //return InternalProperty.Accessibility;
+                return base.Accessibility;
             }
             set
             {

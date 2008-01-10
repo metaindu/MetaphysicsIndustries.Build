@@ -29,7 +29,7 @@ namespace MetaphysicsIndustries.Build
 
 		public  void Dispose()
 		{
-			this.Clear();
+			Clear();
 			if (_list != null)
 			{
 				_list.Clear();
@@ -40,11 +40,11 @@ namespace MetaphysicsIndustries.Build
 		public virtual void Insert(int index, GenericTypeParameter item)
 		{
 			GtpcCancelEventArgs	e = new GtpcCancelEventArgs(item, index);
-			this.OnInserting(e);
+			OnInserting(e);
 			if (!e.Cancel)
 			{
 				_list.Insert(index, item);
-				this.OnInserted(new GtpcEventArgs(item, index));
+				OnInserted(new GtpcEventArgs(item, index));
 			}
 		}
 
@@ -56,23 +56,23 @@ namespace MetaphysicsIndustries.Build
 		public virtual void Clear()
 		{
 			CancelEventArgs	e = new CancelEventArgs();
-			this.OnClearing(e);
+			OnClearing(e);
 			if (!e.Cancel)
 			{
 				_list.Clear();
-				this.OnCleared(new EventArgs());
+				OnCleared(new EventArgs());
 			}
 		}
 
 		public virtual bool Remove(GenericTypeParameter item)
 		{
 			GtpcCancelEventArgs	e = new GtpcCancelEventArgs(item);
-			this.OnRemoving(e);
+			OnRemoving(e);
             if (!e.Cancel)
 			{
 				bool	ret;
 				ret = _list.Remove(item);
-				this.OnRemoved(new GtpcEventArgs(item));
+				OnRemoved(new GtpcEventArgs(item));
 				return ret;
 			}
 			return false;
@@ -86,11 +86,11 @@ namespace MetaphysicsIndustries.Build
 		public virtual void Add(GenericTypeParameter item)
 		{
 			GtpcCancelEventArgs	e = new GtpcCancelEventArgs(item);
-			this.OnAdding(e);
+			OnAdding(e);
             if (!e.Cancel)
 			{
 				_list.Add(item);
-				this.OnAdded(new GtpcEventArgs(item));
+				OnAdded(new GtpcEventArgs(item));
 			}
 		}
 
@@ -103,11 +103,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			GenericTypeParameter	item = _list[index];
 			GtpcCancelEventArgs	e = new GtpcCancelEventArgs(item, index);
-			this.OnRemovingAt(e);
+			OnRemovingAt(e);
             if (!e.Cancel)
 			{
 				_list.RemoveAt(index);
-				this.OnRemovedAt(new GtpcEventArgs(item, index));
+				OnRemovedAt(new GtpcEventArgs(item, index));
 			}
 		}
 
@@ -142,11 +142,11 @@ namespace MetaphysicsIndustries.Build
 			{
 				GenericTypeParameter	prevItem = _list[index];
                 GtpcSetCancelEventArgs e = new GtpcSetCancelEventArgs(value, prevItem, index);
-				this.OnSetting(e);
+				OnSetting(e);
 				if (!e.Cancel)
 				{
 					_list[index] = value;
-                    this.OnSetted(new GtpcSetEventArgs(value, prevItem, index));
+                    OnSetted(new GtpcSetEventArgs(value, prevItem, index));
 				}
 			}
 		}
@@ -177,33 +177,33 @@ namespace MetaphysicsIndustries.Build
 
 		protected virtual void OnClearing(CancelEventArgs e)
 		{
-            if (this.Clearing != null)
+            if (Clearing != null)
             {
-                this.Clearing(this, e);
+                Clearing(this, e);
             }
 		}
 
 		protected virtual void OnInserted(GtpcEventArgs e)
 		{
-            if (this.Inserted != null)
+            if (Inserted != null)
             {
-			    this.Inserted(this, e);
+			    Inserted(this, e);
             }
 		}
 
 		protected virtual void OnRemoving(GtpcCancelEventArgs e)
 		{
-            if (this.Removing != null)
+            if (Removing != null)
             {
-	    		this.Removing(this, e);
+	    		Removing(this, e);
             }
 		}
 
 		protected virtual void OnRemovingAt(GtpcCancelEventArgs e)
 		{
-            if (this.RemovingAt != null)
+            if (RemovingAt != null)
             {
-		    	this.RemovingAt(this, e);
+		    	RemovingAt(this, e);
             }
 		}
 
@@ -214,65 +214,65 @@ namespace MetaphysicsIndustries.Build
 
 		protected virtual void OnSetting(GtpcSetCancelEventArgs e)
 		{
-            if (this.Setting != null)
+            if (Setting != null)
             {
-	    		this.Setting(this, e);
+	    		Setting(this, e);
             }
 		}
 
 		protected virtual void OnAdding(GtpcCancelEventArgs e)
 		{
-            if (this.Adding != null)
+            if (Adding != null)
             {
-		    	this.Adding(this, e);
+		    	Adding(this, e);
             }
 		}
 
 		protected virtual void OnAdded(GtpcEventArgs e)
 		{
-            if (this.Added != null)
+            if (Added != null)
             {
-		    	this.Added(this, e);
+		    	Added(this, e);
             }
 		}
 
 		protected virtual void OnRemovedAt(GtpcEventArgs e)
 		{
-            if (this.RemovedAt != null)
+            if (RemovedAt != null)
             {
-		    	this.RemovedAt(this, e);
+		    	RemovedAt(this, e);
             }
 		}
 
 		protected virtual void OnCleared(EventArgs e)
 		{
-            if (this.Cleared != null)
+            if (Cleared != null)
             {
-			    this.Cleared(this, e);
+			    Cleared(this, e);
             }
 		}
 
 		protected virtual void OnSetted(GtpcSetEventArgs e)
 		{
-            if (this.Setted != null)
+            if (Setted != null)
             {
-		    	this.Setted(this, e);
+		    	Setted(this, e);
             }
 		}
 
 		protected virtual void OnRemoved(GtpcEventArgs e)
 		{
-            if (this.Removed != null)
+            if (Removed != null)
             {
-                this.Removed(this, e);
+                Removed(this, e);
             }
 		}
 
 		protected virtual void OnInserting(GtpcCancelEventArgs e)
 		{
-            if (this.Inserting != null)
+            if (Inserting != null)
             {
-	    		this.Inserting(this, e);
+	    		Inserting(this, e);
             }
 		}
 

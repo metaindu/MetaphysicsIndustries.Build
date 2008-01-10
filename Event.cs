@@ -25,12 +25,44 @@ namespace MetaphysicsIndustries.Build
 	{
 		public Event()
 		{
-			_eventType = SystemType.GetSystemType(typeof(System.EventHandler));
+			_eventType = SystemType.GetSystemType2(typeof(System.EventHandler));
 		}
 
         //public  void Dispose()
         //{
         //}
+
+        
+        public override ProjectElement Clone()
+        {
+            Event dest = (Event)base.Clone();
+
+            CloneEvent(dest, this);
+
+            return dest;
+        }
+
+        protected static void CloneEvent(Event dest, Event source)
+        {
+            dest.Accessibility = source.Accessibility;
+            if (source.AddAccessor != null)
+            {
+                dest.AddAccessor = (EventAccessor)source.AddAccessor.Clone();
+            }
+            dest.EventType = source.EventType;
+            dest.IsStatic = source.IsStatic;
+            dest.IsVirtual = source.IsVirtual;
+            dest.Name = source.Name;
+            if (source.RaiseAccessor != null)
+            {
+                dest.RaiseAccessor = (EventAccessor)source.RaiseAccessor.Clone();
+            }
+            if (source.RemoveAccessor != null)
+            {
+                dest.RemoveAccessor = (EventAccessor)source.RemoveAccessor.Clone();
+            }
+        }
+
 
 		public virtual void Serialize(SerializationContext tw)
 		{

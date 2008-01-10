@@ -56,33 +56,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AdditionAssignmentExpressionWrapper.cs" />
-    <Compile Include="AdditionExpressionWrapper.cs" />
-    <Compile Include="ArrayElementAccessExpressionWrapper.cs" />
-    <Compile Include="AssignmentExpressionWrapper.cs" />
-    <Compile Include="BinaryOperationExpressionWrapper.cs" />
-    <Compile Include="BitshiftLeftAssignmentExpressionWrapper.cs" />
-    <Compile Include="BitshiftLeftExpressionWrapper.cs" />
-    <Compile Include="BitshiftRightAssignmentExpressionWrapper.cs" />
-    <Compile Include="BitshiftRightExpressionWrapper.cs" />
-    <Compile Include="BitwiseAndAssignmentExpressionWrapper.cs" />
-    <Compile Include="BitwiseAndExpressionWrapper.cs" />
-    <Compile Include="BitwiseNotExpressionWrapper.cs" />
-    <Compile Include="BitwiseOrAssignmentExpressionWrapper.cs" />
-    <Compile Include="BitwiseOrExpressionWrapper.cs" />
-    <Compile Include="BitwiseXorAssignmentExpressionWrapper.cs" />
-    <Compile Include="BitwiseXorExpressionWrapper.cs" />
-    <Compile Include="BooleanLiteralExpressionWrapper.cs" />
-    <Compile Include="CharLiteralExpressionWrapper.cs" />
-    <Compile Include="ClassWrapper.cs" />
-    <Compile Include="ConstructorWrapper.cs" />
     <Compile Include="CustomCollectionEditor.cs" />
-    <Compile Include="DecrementExpressionWrapper.cs" />
-    <Compile Include="DestructorWrapper.cs" />
-    <Compile Include="DivisionAssignmentExpressionWrapper.cs" />
-    <Compile Include="DivisionExpressionWrapper.cs" />
-    <Compile Include="DoubleLiteralExpressionWrapper.cs" />
-    <Compile Include="DoWhileStatementWrapper.cs" />
     <Compile Include="EditorFactory.cs" />
     <Compile Include="EditorPane.ApplyTranslationTable.cs">
       <SubType>UserControl</SubType>
@@ -93,126 +67,25 @@
     <Compile Include="EditorPane.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="EqualExpressionWrapper.cs" />
-    <Compile Include="EventAccessExpressionWrapper.cs" />
-    <Compile Include="EventAccessExpressionWrapper.NotGenerated.cs" />
-    <Compile Include="EventAccessorWrapper.cs" />
-    <Compile Include="EventWrapper.cs" />
-    <Compile Include="ExpressionStatementWrapper.cs" />
-    <Compile Include="FieldAccessExpressionWrapper.cs" />
-    <Compile Include="FieldAccessExpressionWrapper.NotGenerated.cs" />
-    <Compile Include="FieldWrapper.cs" />
-    <Compile Include="ForeachStatementWrapper.cs" />
-    <Compile Include="ForStatementWrapper.cs" />
-    <Compile Include="GreaterOrEqualExpressionWrapper.cs" />
-    <Compile Include="GreaterThanExpressionWrapper.cs" />
     <Compile Include="Guids.cs" />
     <Compile Include="HierNodeInfo.cs" />
-    <Compile Include="IfStatementWrapper.cs" />
-    <Compile Include="IncrementExpressionWrapper.cs" />
-    <Compile Include="IntegerLiteralExpressionWrapper.cs" />
-    <Compile Include="InterfaceWrapper.cs" />
-    <Compile Include="IPropertyRepNoDummy.cs" />
-    <Compile Include="LessOrEqualExpressionWrapper.cs" />
-    <Compile Include="LessThanExpressionWrapper.cs" />
-    <Compile Include="LocalVarAccessExpressionWrapper.cs" />
-    <Compile Include="LocalVarAccessExpressionWrapper.NotGenerated.cs" />
-    <Compile Include="LocalVarWrapper.cs" />
-    <Compile Include="LocalVarWrapperList.cs" />
-    <Compile Include="LogicalAndExpressionWrapper.cs" />
-    <Compile Include="LogicalNotExpressionWrapper.cs" />
-    <Compile Include="LogicalOrExpressionWrapper.cs" />
-    <Compile Include="MethodCallExpressionWrapper.cs" />
-    <Compile Include="MethodCallExpressionWrapper.NotGenerated.cs" />
-    <Compile Include="MethodWrapper.cs" />
-    <Compile Include="ModAssignmentExpressionWrapper.cs" />
-    <Compile Include="ModExpressionWrapper.cs" />
-    <Compile Include="MultiplicationAssignmentExpressionWrapper.cs" />
-    <Compile Include="MultiplicationExpressionWrapper.cs" />
-    <Compile Include="MyEditor.CalcNodeType.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="MyEditor.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="MyEditor.Hydra.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="MyEditor.SetupImageLists.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="MyEditor.SortNodes.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="MyEditor.treeView1_AfterLabelEdit.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="MyEditor.treeView1_AfterSelect.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="MyEditor.treeView1_MouseUp.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="MyEditor.UpdatePropertyBrowser.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="NamespaceWrapper.cs" />
-    <Compile Include="NodeComparer.cs" />
     <Compile Include="NodeImages.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>NodeImages.resx</DependentUpon>
     </Compile>
-    <Compile Include="NodeType.cs" />
-    <Compile Include="NopStatementWrapper.cs" />
-    <Compile Include="NotEqualExpressionWrapper.cs" />
-    <Compile Include="NullExpressionWrapper.cs" />
-    <Compile Include="ObjectWrapper.cs" />
-    <Compile Include="ParameterAccessExpressionWrapper.cs" />
-    <Compile Include="ParameterAccessExpressionWrapper.NotGenerated.cs" />
-    <Compile Include="ParameterWrapper.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ParameterWrapperList.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="PropertyAccessExpressionWrapper.cs" />
-    <Compile Include="PropertyAccessExpressionWrapper.NotGenerated.cs" />
-    <Compile Include="PropertyAccessorWrapper.cs" />
-    <Compile Include="IPropertyRep.cs" />
-    <Compile Include="PropertyRepWrapper.cs" />
-    <Compile Include="PropertyRepWrapperBase.cs" />
-    <Compile Include="PropertyWrapper.cs" />
     <Compile Include="Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="ReturnStatementWrapper.cs" />
-    <Compile Include="SingleLiteralExpressionWrapper.cs" />
-    <Compile Include="StatementListWrapper.cs" />
-    <Compile Include="StatementWrapper.cs" />
-    <Compile Include="StaticConstructorWrapper.cs" />
-    <Compile Include="StringLiteralExpressionWrapper.cs" />
-    <Compile Include="SubtractionAssignmentExpressionWrapper.cs" />
-    <Compile Include="SubtractionExpressionWrapper.cs" />
-    <Compile Include="TernaryConditionalExpressionWrapper.cs" />
-    <Compile Include="ThisExpressionWrapper.cs" />
-    <Compile Include="TypeOfExpressionWrapper.cs" />
-    <Compile Include="TypeWrapper.cs" />
-    <Compile Include="UnaryOperationExpressionWrapper.cs" />
     <Compile Include="VsPkg.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="WhileStatementWrapper.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="EditorPane.resx">
       <SubType>Designer</SubType>
       <DependentUpon>EditorPane.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="MyEditor.resx">
-      <SubType>Designer</SubType>
-      <DependentUpon>MyEditor.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="NodeImages.resx">
       <SubType>Designer</SubType>
@@ -293,6 +166,13 @@
       <Project>{81E21BB7-DD6A-49AC-93DD-D53F55CF7C60}</Project>
       <Name>MetaphysicsIndustries.Build</Name>
     </ProjectReference>
+    <ProjectReference Include="..\MetaphysicsIndustries.Build.Zirconia\MetaphysicsIndustries.Build.Zirconia.csproj">
+      <Project>{30835C58-9ADD-4AA1-B559-9213157DA624}</Project>
+      <Name>MetaphysicsIndustries.Build.Zirconia</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
   </ItemGroup>
   <PropertyGroup>
     <TargetRegistryRoot>Software\Microsoft\VisualStudio\8.0Exp</TargetRegistryRoot>

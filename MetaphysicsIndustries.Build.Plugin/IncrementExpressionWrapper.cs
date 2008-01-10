@@ -1,0 +1,99 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  IncrementExpressionWrapper.cs                                            *
+ *  17 February 2007                                                         *
+ *  Date Generated: 27 December 2007                                         *
+ *  Project: MetaphysicsIndustries.Build.Plugin                              *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries                                  *
+ *                                                                           *
+ *  A wrapper class for IncrementExpression objects that exposes useful      *
+ *    properties to the component model and the Property Browser window.     *
+ *                                                                           *
+ *****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+using MetaphysicsIndustries.Build;
+using System.ComponentModel;
+using System.Windows.Forms;
+
+namespace MetaphysicsIndustries.Build.Plugin
+{
+    public partial class IncrementExpressionWrapper : ObjectWrapper,
+        IPropertyRep<Expression, IncrementExpressionWrapper.OperandDummyType>
+    {
+        private Build.IncrementExpression _incrementexpression;
+        [BrowsableAttribute(false)]
+        public override ProjectElement ProjectElement
+        {
+            get { return IncrementExpression; }
+        }
+        [BrowsableAttribute(false)]
+        public Build.IncrementExpression IncrementExpression
+        {
+            get { return _incrementexpression; }
+        }
+        public IncrementExpressionWrapper(Build.IncrementExpression __incrementexpression, TreeNode node, Dictionary<NodeType, int> nodeImageIndexes)
+        {
+            if (__incrementexpression == null) { throw new ArgumentNullException("__incrementexpression"); }
+            _incrementexpression = __incrementexpression;
+            Node = node;
+            InitExtraNodes(node, nodeImageIndexes);
+        }
+        public IncrementExpressionWrapper()
+        {
+            _incrementexpression = new Build.IncrementExpression();
+        }
+
+
+        public virtual Expression Operand
+        {
+            get { return IncrementExpression.Operand; }
+            set
+            {
+                if (IncrementExpression.Operand != value)
+                {
+                    IncrementExpression.Operand = value;
+
+                    OnOperandChanged(new EventArgs());
+                }
+            }
+        }
+        protected virtual void OnOperandChanged(EventArgs e)
+        {
+            if (OperandChanged != null)
+            {
+                OperandChanged(this, e);
+            }
+        }
+        public virtual event EventHandler OperandChanged;
+
+        private TreeNode _operandNode;
+        public TreeNode OperandNode
+        {
+            get { return _operandNode; }
+        }
+        public class OperandDummyType { }
+        Expression IPropertyRep<Expression, IncrementExpressionWrapper.OperandDummyType>.Property
+        {
+            get { return Operand; }
+            set { Operand = value; }
+        }
+        private PropertyRepWrapper<Expression, IncrementExpressionWrapper.OperandDummyType> _operandRepWrapper;
+
+        public override void InitExtraNodes(TreeNode parentNode, Dictionary<NodeType, int> nodeImageIndexes)
+        {
+            _operandNode = GetNewTreeNode("Operand");
+            _operandRepWrapper = new PropertyRepWrapper<Expression, IncrementExpressionWrapper.OperandDummyType>(this);
+            _operandNode.Tag = _operandRepWrapper;
+            parentNode.Nodes.Add(_operandNode);
+
+        }
+    }
+}
+
+
+

@@ -3,7 +3,7 @@
  *                                                                           *
  *  LoadLocalVarAddressIlStatement.cs                                        *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -40,6 +40,13 @@ namespace MetaphysicsIndustries.Build
 			if (Index > 255){return man.RenderUInt16(Index);
 			}else{return man.RenderUInt8(Index);
 			};
+		}
+
+		public override ProjectElement Clone()
+		{
+			LoadLocalVarAddressIlStatement dest = (LoadLocalVarAddressIlStatement)base.Clone();
+			CloneLoadLocalVarAddressIlStatement(dest, this);
+			return dest;
 		}
 
 		public virtual ushort Index
@@ -97,6 +104,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			StringEnumerator lines = des.GetLines();
 			Index = ushort.Parse(lines.GetNext());
+		}
+
+		protected static void CloneLoadLocalVarAddressIlStatement(LoadLocalVarAddressIlStatement dest, LoadLocalVarAddressIlStatement source)
+		{
+			dest.Index = source.Index;
 		}
 
 		protected virtual void OnIndexChanging(EventArgs e)

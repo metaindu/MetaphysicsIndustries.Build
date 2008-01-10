@@ -28,13 +28,13 @@ namespace MetaphysicsIndustries.Build
 
         public void Dispose()
         {
-            this.Clear();
+            Clear();
             _set = null;
         }
 
         public virtual void Add(ProjectElement item)
         {
-            if (!this.Contains(item))
+            if (!Contains(item))
             {
                 item.Controller = null;
                 _set.Add(item);
@@ -50,7 +50,7 @@ namespace MetaphysicsIndustries.Build
 
             foreach (ProjectElement _projectElement in r)
             {
-                this.Remove(_projectElement);
+                Remove(_projectElement);
             }
             _set.Clear();
         }

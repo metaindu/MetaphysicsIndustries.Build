@@ -35,8 +35,8 @@ namespace MetaphysicsIndustries.Build.Plugin
             NodeImageIndex[NodeType.Class] = il.Images.Count - 1;
             il.Images.Add(NodeImages.ConstructorImage);
             NodeImageIndex[NodeType.Constructor] = il.Images.Count - 1;
-            il.Images.Add(NodeImages.DestructorImage);
-            NodeImageIndex[NodeType.Destructor] = il.Images.Count - 1;
+            //il.Images.Add(NodeImages.DestructorImage);
+            //NodeImageIndex[NodeType.Destructor] = il.Images.Count - 1;
             il.Images.Add(NodeImages.EnumImage);
             //NodeImageIndex[NodeType.Enum] = il.Images.Count - 1;
             il.Images.Add(NodeImages.EventAccessorImage);

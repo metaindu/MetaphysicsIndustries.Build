@@ -3,7 +3,7 @@
  *                                                                           *
  *  ExpressionStatement.cs                                                   *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -38,6 +38,13 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
+		public override ProjectElement Clone()
+		{
+			ExpressionStatement dest = (ExpressionStatement)base.Clone();
+			CloneExpressionStatement(dest, this);
+			return dest;
+		}
+
 		public virtual Expression Expression
 		{
 			get
@@ -66,13 +73,20 @@ namespace MetaphysicsIndustries.Build
 
 		protected override void InternalSerialize(SerializationContext ser)
 		{
-			ser.WriteLine(ser.GetIdFromObject(this.Expression).ToString());
+			ser.WriteLine(ser.GetIdFromObject(Expression).ToString());
 		}
 
 		protected override void InternalDeserialize(DeserializationContext des)
 		{
 			StringEnumerator lines = des.GetLines();
 			Expression = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
+		}
+
+		protected static void CloneExpressionStatement(ExpressionStatement dest, ExpressionStatement source)
+		{
+			if (source.Expression != null){;
+			dest.Expression = (Expression)source.Expression.Clone();
+			};
 		}
 
 		protected virtual void OnExpressionChanging(EventArgs e)

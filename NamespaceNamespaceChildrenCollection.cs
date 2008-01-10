@@ -29,13 +29,13 @@ namespace MetaphysicsIndustries.Build
 
 		public  void Dispose()
 		{
-			this.Clear();
+			Clear();
 			set = null;
 		}
 
 		public virtual void Add(Namespace _namespace)
 		{
-			if (!this.Contains(_namespace))
+			if (!Contains(_namespace))
 			{
 				_namespace.ParentNamespace = null;
 				set.Add(_namespace);
@@ -53,7 +53,7 @@ namespace MetaphysicsIndustries.Build
 			}
 			foreach (Namespace _namespace in list)
 			{
-				this.Remove(_namespace);
+				Remove(_namespace);
 			}
 			set.Clear();
 		}

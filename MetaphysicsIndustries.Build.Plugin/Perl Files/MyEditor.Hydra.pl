@@ -413,6 +413,9 @@ $out .= "\t\tprivate ContextMenuStrip GenerateMenu(object obj)\n";
 $out .= "\t\t{\n";
 $out .= "\t\t\tContextMenuStrip menu = new ContextMenuStrip();\n";
 $out .= "\t\t\tToolStripMenuItem item;\n";
+$out .= "\n";
+#$out .= "\t\t\tGenerateMenuNotGenerated(obj, menu, item);\n";
+$out .= "\n";
 
 for $parentClassName (keys %itemsByParent)
 {

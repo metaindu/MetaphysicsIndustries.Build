@@ -24,12 +24,33 @@ namespace MetaphysicsIndustries.Build
 	{
 		public Field()
 		{
-            _fieldType = SystemType.GetSystemType(typeof(object));
+            _fieldType = null;// SystemType.GetSystemType2(typeof(object));
 		}
 
         //public  void Dispose()
         //{
         //}
+
+        
+        public override ProjectElement Clone()
+        {
+            Field dest = (Field)base.Clone();
+
+            CloneField(dest, this);
+
+            return dest;
+        }
+
+        protected static void CloneField(Field dest, Field source)
+        {
+            dest.Accessibility = source.Accessibility;
+            dest.FieldType = source.FieldType;
+            dest.IsInitOnly = source.IsInitOnly;
+            dest.IsLiteral = source.IsLiteral;
+            dest.IsStatic = source.IsStatic;
+            dest.Name = source.Name;
+        }
+
 
 		public virtual void Serialize(SerializationContext tw)
 		{

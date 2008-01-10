@@ -3,7 +3,7 @@
  *                                                                           *
  *  LoadIntNumericConstantIlStatement.cs                                     *
  *  12 April 2007                                                            *
- *  Date Generated: 17 December 2007                                         *
+ *  Date Generated: 8 January 2008                                           *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -34,6 +34,13 @@ namespace MetaphysicsIndustries.Build
 			_value = initialValue;
 		}
 
+
+		public override ProjectElement Clone()
+		{
+			LoadIntNumericConstantIlStatement dest = (LoadIntNumericConstantIlStatement)base.Clone();
+			CloneLoadIntNumericConstantIlStatement(dest, this);
+			return dest;
+		}
 
 		public virtual long Value
 		{
@@ -74,6 +81,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			StringEnumerator lines = des.GetLines();
 			Value = long.Parse(lines.GetNext());
+		}
+
+		protected static void CloneLoadIntNumericConstantIlStatement(LoadIntNumericConstantIlStatement dest, LoadIntNumericConstantIlStatement source)
+		{
+			dest.Value = source.Value;
 		}
 
 		protected virtual void OnValueChanging(EventArgs e)

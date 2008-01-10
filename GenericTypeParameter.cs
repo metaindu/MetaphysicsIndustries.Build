@@ -33,6 +33,16 @@ namespace MetaphysicsIndustries.Build
 			
         //}
 
+        //public override ProjectElement BeginClone()
+        //{
+        //    return new GenericTypeParameter();
+        //}
+
+        public override ProjectElement Clone()
+        {
+            return base.Clone();
+        }
+
         //public override string NameForDeclaration
         //{
         //    get { return Name; }

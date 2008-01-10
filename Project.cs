@@ -31,12 +31,17 @@ namespace MetaphysicsIndustries.Build
 			_company = "Metaphysics Industries, Inc.";
 			_globalNamespace = new Namespace();
 			_globalNamespace.SetParentProject(this);
+
+            _interlinkings = new ProjectInterlinkingParentChildrenCollection(this);
 		}
 
-		public  void Dispose()
+		public virtual void Dispose()
 		{
 			_globalNamespace.Dispose();
 			_globalNamespace = null;
+
+            _interlinkings.Dispose();
+            _interlinkings = null;
 		}
 
 		public virtual void Serialize(SerializationContext tw)
@@ -280,6 +285,22 @@ namespace MetaphysicsIndustries.Build
 				}
 			}
 		}
+
+        private ProjectInterlinkingParentChildrenCollection _interlinkings;
+        public virtual ProjectInterlinkingParentChildrenCollection Interlinkings
+        {
+            get
+            {
+                return _interlinkings;
+            }
+        }
+
+        public void GatherTypes(ICollection<Type> types)
+        {
+            if (types == null) { throw new ArgumentNullException("types"); }
+
+            GlobalNamespace.GatherTypes(types);
+        }
 
         private string _name;
         private string _author;

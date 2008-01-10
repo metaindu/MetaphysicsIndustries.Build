@@ -24,7 +24,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 			nodetyperank[NodeType.Class] = 150;
 			nodetyperank[NodeType.StaticConstructor] = 140;
 			nodetyperank[NodeType.Constructor] = 130;
-			nodetyperank[NodeType.Destructor] = 120;
 			nodetyperank[NodeType.Method] = 110;
 			nodetyperank[NodeType.PropertyAccessor] = 106;
 			nodetyperank[NodeType.EventAccessor] = 103;

@@ -65,10 +65,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 					{
 						NodeTags[c.StaticConstructor].Text = c.StaticConstructor.Name;
 					}
-					if (c.Destructor != null)
-					{
-						NodeTags[c.Destructor].Text = c.Destructor.Name;
-					}
 					break;
 
 				case NodeType.CodeFile:
@@ -90,13 +86,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 					MessageBox.Show("Can't edit the name of a Constructor.");
 					e.CancelEdit = true;
 					//(tn.Tag as ConstructorWrapper).Name = e.Label;
-					break;
-
-				case NodeType.Destructor:
-					//check for invalid destructor name here
-					MessageBox.Show("Can't edit the name of a Destructor.");
-					e.CancelEdit = true;
-					//(tn.Tag as DestructorWrapper).Name = e.Label;
 					break;
 
 				case NodeType.Event:
@@ -400,6 +389,13 @@ namespace MetaphysicsIndustries.Build.Plugin
 					MessageBox.Show("Can't edit the name of a ThisExpression.");
 					e.CancelEdit = true;
 					//(tn.Tag as ThisExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.ValueExpression:
+					//check for invalid valueexpression name here
+					MessageBox.Show("Can't edit the name of a ValueExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as ValueExpressionWrapper).Name = e.Label;
 					break;
 
 				case NodeType.BinaryOperationExpression:

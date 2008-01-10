@@ -62,7 +62,7 @@ $out .= "            switch (nt)\n";
 $out .= "            {\n";
 for $b (@a)
 {
-  next if $b =~ /^\s*$/ or $b =~ /^\s*\#/;
+  next if ($b =~ /^\s*$/ or $b =~ /^\s*\#/);
   
   my $flags = '';
   $b =~ s/^(\w+)\?//;
@@ -118,10 +118,10 @@ for $b (@a)
     $out .= "\t\t\t\t\t{\n";
     $out .= "\t\t\t\t\t\tNodeTags[c.StaticConstructor].Text = c.StaticConstructor.Name;\n";
     $out .= "\t\t\t\t\t}\n";
-    $out .= "\t\t\t\t\tif (c.Destructor != null)\n";
-    $out .= "\t\t\t\t\t{\n";
-    $out .= "\t\t\t\t\t\tNodeTags[c.Destructor].Text = c.Destructor.Name;\n";
-    $out .= "\t\t\t\t\t}\n";
+    #$out .= "\t\t\t\t\tif (c.Destructor != null)\n";
+    #$out .= "\t\t\t\t\t{\n";
+    #$out .= "\t\t\t\t\t\tNodeTags[c.Destructor].Text = c.Destructor.Name;\n";
+    #$out .= "\t\t\t\t\t}\n";
   }
   $out .= "\t\t\t\t\tbreak;\n\n";
 }

@@ -1,0 +1,263 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{30835C58-9ADD-4AA1-B559-9213157DA624}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MetaphysicsIndustries.Build.Zirconia</RootNamespace>
+    <AssemblyName>MetaphysicsIndustries.Build.Zirconia</AssemblyName>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>key.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MetaphysicsIndustries.Collections, Version=1.0.2908.20973, Culture=neutral, PublicKeyToken=31ed9843e1f1bd54, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="MetaphysicsIndustries.Serialization, Version=1.0.2908.20975, Culture=neutral, PublicKeyToken=45a32f4a522fe87c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.Serialization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Shell, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.VisualStudio.Shell.Interop, Version=7.1.40304.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+    <Reference Include="Microsoft.VisualStudio.Shell.Interop.8.0, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdditionAssignmentExpressionWrapper.cs" />
+    <Compile Include="AdditionExpressionWrapper.cs" />
+    <Compile Include="ArrayElementAccessExpressionWrapper.cs" />
+    <Compile Include="AssignmentExpressionWrapper.cs" />
+    <Compile Include="BinaryOperationExpressionWrapper.cs" />
+    <Compile Include="BitshiftLeftAssignmentExpressionWrapper.cs" />
+    <Compile Include="BitshiftLeftExpressionWrapper.cs" />
+    <Compile Include="BitshiftRightAssignmentExpressionWrapper.cs" />
+    <Compile Include="BitshiftRightExpressionWrapper.cs" />
+    <Compile Include="BitwiseAndAssignmentExpressionWrapper.cs" />
+    <Compile Include="BitwiseAndExpressionWrapper.cs" />
+    <Compile Include="BitwiseNotExpressionWrapper.cs" />
+    <Compile Include="BitwiseOrAssignmentExpressionWrapper.cs" />
+    <Compile Include="BitwiseOrExpressionWrapper.cs" />
+    <Compile Include="BitwiseXorAssignmentExpressionWrapper.cs" />
+    <Compile Include="BitwiseXorExpressionWrapper.cs" />
+    <Compile Include="BooleanLiteralExpressionWrapper.cs" />
+    <Compile Include="CharLiteralExpressionWrapper.cs" />
+    <Compile Include="ClassWrapper.cs" />
+    <Compile Include="ConstructorWrapper.cs" />
+    <Compile Include="DecrementExpressionWrapper.cs" />
+    <Compile Include="DivisionAssignmentExpressionWrapper.cs" />
+    <Compile Include="DivisionExpressionWrapper.cs" />
+    <Compile Include="DoubleLiteralExpressionWrapper.cs" />
+    <Compile Include="DoWhileStatementWrapper.cs" />
+    <Compile Include="EqualExpressionWrapper.cs" />
+    <Compile Include="EventAccessExpressionWrapper.cs" />
+    <Compile Include="EventAccessExpressionWrapper.NotGenerated.cs" />
+    <Compile Include="EventAccessorWrapper.cs" />
+    <Compile Include="EventWrapper.cs" />
+    <Compile Include="ExpressionStatementWrapper.cs" />
+    <Compile Include="FieldAccessExpressionWrapper.cs" />
+    <Compile Include="FieldAccessExpressionWrapper.NotGenerated.cs" />
+    <Compile Include="FieldWrapper.cs" />
+    <Compile Include="ForeachStatementWrapper.cs" />
+    <Compile Include="ForStatementWrapper.cs" />
+    <Compile Include="GreaterOrEqualExpressionWrapper.cs" />
+    <Compile Include="GreaterThanExpressionWrapper.cs" />
+    <Compile Include="IfStatementWrapper.cs" />
+    <Compile Include="IncrementExpressionWrapper.cs" />
+    <Compile Include="IntegerLiteralExpressionWrapper.cs" />
+    <Compile Include="InterfaceWrapper.cs" />
+    <Compile Include="InterlinkingWrapper.cs" />
+    <Compile Include="IPropertyRep.cs" />
+    <Compile Include="IPropertyRepNoDummy.cs" />
+    <Compile Include="IZirconiaContainer.cs" />
+    <Compile Include="LessOrEqualExpressionWrapper.cs" />
+    <Compile Include="LessThanExpressionWrapper.cs" />
+    <Compile Include="LocalVarAccessExpressionWrapper.cs" />
+    <Compile Include="LocalVarAccessExpressionWrapper.NotGenerated.cs" />
+    <Compile Include="LocalVarWrapper.cs" />
+    <Compile Include="LocalVarWrapperList.cs" />
+    <Compile Include="LogicalAndExpressionWrapper.cs" />
+    <Compile Include="LogicalNotExpressionWrapper.cs" />
+    <Compile Include="LogicalOrExpressionWrapper.cs" />
+    <Compile Include="MethodCallExpressionWrapper.cs" />
+    <Compile Include="MethodCallExpressionWrapper.NotGenerated.cs" />
+    <Compile Include="MethodWrapper.cs" />
+    <Compile Include="ModAssignmentExpressionWrapper.cs" />
+    <Compile Include="ModExpressionWrapper.cs" />
+    <Compile Include="MultiplicationAssignmentExpressionWrapper.cs" />
+    <Compile Include="MultiplicationExpressionWrapper.cs" />
+    <Compile Include="NamespaceWrapper.cs" />
+    <Compile Include="NodeComparer.cs" />
+    <Compile Include="NodeImages.Designer.cs">
+      <DependentUpon>NodeImages.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="NodeType.cs" />
+    <Compile Include="NopStatementWrapper.cs" />
+    <Compile Include="NotEqualExpressionWrapper.cs" />
+    <Compile Include="NullExpressionWrapper.cs" />
+    <Compile Include="ObjectWrapper.cs" />
+    <Compile Include="ParameterAccessExpressionWrapper.cs" />
+    <Compile Include="ParameterAccessExpressionWrapper.NotGenerated.cs" />
+    <Compile Include="ParameterWrapper.cs" />
+    <Compile Include="ParameterWrapperList.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PropertyAccessExpressionWrapper.cs" />
+    <Compile Include="PropertyAccessExpressionWrapper.NotGenerated.cs" />
+    <Compile Include="PropertyAccessorWrapper.cs" />
+    <Compile Include="PropertyRepWrapper.cs" />
+    <Compile Include="PropertyRepWrapperBase.cs" />
+    <Compile Include="PropertyWrapper.cs" />
+    <Compile Include="ReturnStatementWrapper.cs" />
+    <Compile Include="SingleLiteralExpressionWrapper.cs" />
+    <Compile Include="StatementListWrapper.cs" />
+    <Compile Include="StaticConstructorWrapper.cs" />
+    <Compile Include="StringLiteralExpressionWrapper.cs" />
+    <Compile Include="SubtractionAssignmentExpressionWrapper.cs" />
+    <Compile Include="SubtractionExpressionWrapper.cs" />
+    <Compile Include="TernaryConditionalExpressionWrapper.cs" />
+    <Compile Include="ThisExpressionWrapper.cs" />
+    <Compile Include="TypeOfExpressionWrapper.cs" />
+    <Compile Include="TypeWrapper.cs" />
+    <Compile Include="UnaryOperationExpressionWrapper.cs" />
+    <Compile Include="ValueExpressionWrapper.cs" />
+    <Compile Include="WhileStatementWrapper.cs" />
+    <Compile Include="ZirconiaControl.CalcNodeType.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ZirconiaControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ZirconiaControl.Designer.cs">
+      <DependentUpon>ZirconiaControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ZirconiaControl.Hydra.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ZirconiaControl.SetupImageLists.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ZirconiaControl.SortNodes.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ZirconiaControl.treeView1_AfterLabelEdit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ZirconiaControl.treeView1_AfterSelect.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ZirconiaControl.treeView1_MouseUp.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ZirconiaControl.UpdatePropertyBrowser.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ZirconiaElement.cs" />
+    <Service Include="{94E38DFF-614B-4cbd-B67C-F211BB35CE8B}" />
+    <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="NodeImages.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>NodeImages.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ZirconiaControl.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ZirconiaControl.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="key.snk" />
+    <None Include="Perl Files\autogen.pl" />
+    <None Include="Perl Files\ZirconiaControl.CalcNodeType.pl" />
+    <None Include="Perl Files\ZirconiaControl.Hydra.pl" />
+    <None Include="Perl Files\ZirconiaControl.treeView1_AfterLabelEdit.pl" />
+    <None Include="Perl Files\ZirconiaControl.treeView1_MouseUp.pl" />
+    <None Include="Perl Files\ZirconiaControl.UpdatePropertyBrowser.pl" />
+    <None Include="Perl Files\ZirconiaControl.WrapperDelegates.pl" />
+    <None Include="Perl Files\NodeComparer.pl" />
+    <None Include="Perl Files\NodeType.pl" />
+    <None Include="Perl Files\wrapper_classes.pl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MetaphysicsIndustries.Build.csproj">
+      <Project>{81E21BB7-DD6A-49AC-93DD-D53F55CF7C60}</Project>
+      <Name>MetaphysicsIndustries.Build</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Perl Files\AddNodeToNode.txt" />
+    <Content Include="Perl Files\AddNodeToNodeInfo.txt" />
+    <Content Include="Perl Files\ZirconiaControl.Hydra.pl.txt" />
+    <Content Include="Perl Files\NodeRanks.txt" />
+    <Content Include="Perl Files\NodeTypes.txt" />
+    <Content Include="Perl Files\simpletypes.txt" />
+    <Content Include="Perl Files\wrapper_classes.txt" />
+    <Content Include="Resources\File.ico" />
+    <Content Include="Resources\Package.ico" />
+    <None Include="Resources\UnknownNodeTypeImage.bmp" />
+    <None Include="Resources\SubItemImage.png" />
+    <None Include="Resources\StaticConstructorImage.bmp" />
+    <None Include="Resources\StatementImage.bmp" />
+    <None Include="Resources\SourceFileImage.bmp" />
+    <None Include="Resources\PropertyRepresentativeImage.bmp" />
+    <None Include="Resources\PropertyImage.bmp" />
+    <None Include="Resources\PropertyAccessorImage.bmp" />
+    <None Include="Resources\NamespaceImage.bmp" />
+    <None Include="Resources\MethodImage.bmp" />
+    <None Include="Resources\InterfaceInheritanceImage.bmp" />
+    <None Include="Resources\InterfaceImage.bmp" />
+    <None Include="Resources\HeaderFileImage.bmp" />
+    <None Include="Resources\FieldImage.bmp" />
+    <None Include="Resources\ExpressionImage.bmp" />
+    <None Include="Resources\EventImage.bmp" />
+    <None Include="Resources\EventAccessorImage.bmp" />
+    <None Include="Resources\EnumImage.bmp" />
+    <None Include="Resources\DestructorImage.bmp" />
+    <None Include="Resources\DefaultImage.png" />
+    <None Include="Resources\ConstructorImage.bmp" />
+    <None Include="Resources\ClassImage.bmp" />
+    <None Include="Resources\BaseClassInheritanceImage.bmp" />
+    <None Include="Resources\ValueClassImage.bmp" />
+    <None Include="Resources\AutomatorImage.bmp" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PostBuildEvent>perl -W "C:\Metaphysics Industries\Projects\Publish\publish.pl" $(ConfigurationName) "$(TargetPath)"</PostBuildEvent>
+    <PreBuildEvent>"C:\Program Files\Perl\bin\perl.exe" -W "../../Perl Files/autogen.pl"</PreBuildEvent>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,11 @@
+#
+#How flags work:
+#  Initial sequence of letters [a-zA-Z] and digits [\d], 
+#  followed by optional segments which are each a slash 
+#  followed by non-slashes. The digits indicate possible extra 
+#  info contained in the slash-delimited segments, as a 
+#  zero-based array. 
+#  Examples:
+#  vGSQCD? etc
+#  a? etc
+#  vGQc0/Expression?ExpressionCollection:Expressions

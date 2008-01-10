@@ -43,7 +43,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (tt == typeof(MetaphysicsIndustries.Build.CodeFile)) return NodeType.CodeFile;
 			if (tt == typeof(MetaphysicsIndustries.Build.CodeRegion)) return NodeType.CodeRegion;
 			if (tt == typeof(MetaphysicsIndustries.Build.Constructor)) return NodeType.Constructor;
-			if (tt == typeof(MetaphysicsIndustries.Build.Destructor)) return NodeType.Destructor;
 			if (tt == typeof(MetaphysicsIndustries.Build.Event)) return NodeType.Event;
 			if (tt == typeof(MetaphysicsIndustries.Build.EventAccessor)) return NodeType.EventAccessor;
 			if (tt == typeof(MetaphysicsIndustries.Build.Field)) return NodeType.Field;
@@ -88,6 +87,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (tt == typeof(MetaphysicsIndustries.Build.StringLiteralExpression)) return NodeType.StringLiteralExpression;
 			if (tt == typeof(MetaphysicsIndustries.Build.TernaryConditionalExpression)) return NodeType.TernaryConditionalExpression;
 			if (tt == typeof(MetaphysicsIndustries.Build.ThisExpression)) return NodeType.ThisExpression;
+			if (tt == typeof(MetaphysicsIndustries.Build.ValueExpression)) return NodeType.ValueExpression;
 			if (tt == typeof(MetaphysicsIndustries.Build.BinaryOperationExpression)) return NodeType.BinaryOperationExpression;
 			if (tt == typeof(MetaphysicsIndustries.Build.UnaryOperationExpression)) return NodeType.UnaryOperationExpression;
 			if (tt == typeof(MetaphysicsIndustries.Build.NullExpression)) return NodeType.NullExpression;
@@ -127,7 +127,6 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (tt == typeof(MetaphysicsIndustries.Build.DecrementExpression)) return NodeType.DecrementExpression;
 			if (tt == typeof(ClassWrapper)) return NodeType.Class;
 			if (tt == typeof(ConstructorWrapper)) return NodeType.Constructor;
-			if (tt == typeof(DestructorWrapper)) return NodeType.Destructor;
 			if (tt == typeof(EventWrapper)) return NodeType.Event;
 			if (tt == typeof(EventAccessorWrapper)) return NodeType.EventAccessor;
 			if (tt == typeof(FieldWrapper)) return NodeType.Field;
@@ -165,6 +164,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (tt == typeof(StringLiteralExpressionWrapper)) return NodeType.StringLiteralExpression;
 			if (tt == typeof(TernaryConditionalExpressionWrapper)) return NodeType.TernaryConditionalExpression;
 			if (tt == typeof(ThisExpressionWrapper)) return NodeType.ThisExpression;
+			if (tt == typeof(ValueExpressionWrapper)) return NodeType.ValueExpression;
 			if (tt == typeof(UnaryOperationExpressionWrapper)) return NodeType.UnaryOperationExpression;
 			if (tt == typeof(NullExpressionWrapper)) return NodeType.NullExpression;
 			if (tt == typeof(AdditionAssignmentExpressionWrapper)) return NodeType.AdditionAssignmentExpression;
@@ -201,6 +201,7 @@ namespace MetaphysicsIndustries.Build.Plugin
 			if (tt == typeof(TypeOfExpressionWrapper)) return NodeType.TypeOfExpression;
 			if (tt == typeof(IncrementExpressionWrapper)) return NodeType.IncrementExpression;
 			if (tt == typeof(DecrementExpressionWrapper)) return NodeType.DecrementExpression;
+			if (tt == typeof(InterlinkingWrapper)) return NodeType.Interlinking;
 
             Debug.Fail("Unknown NodeType");
             return NodeType.Unknown;
