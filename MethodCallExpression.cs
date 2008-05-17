@@ -3,7 +3,7 @@
  *                                                                           *
  *  MethodCallExpression.cs                                                  *
  *  12 April 2007                                                            *
- *  Date Generated: 8 January 2008                                           *
+ *  Date Generated: 29 February 2008                                         *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -17,7 +17,6 @@
 using System;
 using System.Collections.Generic;
 using MetaphysicsIndustries.Collections;
-using MetaphysicsIndustries.Serialization;
 
 
 
@@ -27,20 +26,24 @@ namespace MetaphysicsIndustries.Build
 	{
 		public MethodCallExpression()
 		{
+			_arguments = new List<Expression>();
 		}
 
 		public MethodCallExpression(Expression initialValue, Method initialMemberMethod, Expression initialArg0, Expression initialArg1)
 		{
-			_value = initialValue;
-			_memberMethod = initialMemberMethod;
-			_arg0 = initialArg0;
-			_arg1 = initialArg1;
+			_arguments = new List<Expression>();
+
+			Value = initialValue;
+			MemberMethod = initialMemberMethod;
+			Arg0 = initialArg0;
+			Arg1 = initialArg1;
 		}
 
 		public override void Dispose()
 		{
 			_arguments.Clear();
-			_arguments = null;
+
+            base.Dispose();
 		}
 
 		public override ProjectElement Clone()
@@ -139,23 +142,6 @@ namespace MetaphysicsIndustries.Build
 		public virtual event EventHandler ValueChanged;
 		public virtual event EventHandler MemberMethodChanging;
 		public virtual event EventHandler MemberMethodChanged;
-
-		protected override void InternalSerialize(SerializationContext ser)
-		{
-			ser.WriteLine(ser.GetIdFromObject(Value).ToString());
-			ser.WriteLine(ser.GetIdFromObject(MemberMethod).ToString());
-			ser.WriteLine(ser.GetIdFromObject(Arg0).ToString());
-			ser.WriteLine(ser.GetIdFromObject(Arg1).ToString());
-		}
-
-		protected override void InternalDeserialize(DeserializationContext des)
-		{
-			StringEnumerator lines = des.GetLines();
-			Value = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
-			MemberMethod = (Method)des.GetObjectFromId(int.Parse(lines.GetNext()));
-			Arg0 = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
-			Arg1 = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
-		}
 
 		protected static void CloneMethodCallExpression(MethodCallExpression dest, MethodCallExpression source)
 		{

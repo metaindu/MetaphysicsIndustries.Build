@@ -17,11 +17,11 @@ open STDERR, ">&STDOUT";
 			NodeComparer.pl
 			NodeType.pl
 			wrapper_classes.pl
-			ZirconiaControl.CalcNodeType.pl
-			ZirconiaControl.Hydra.pl
-			ZirconiaControl.treeView1_AfterLabelEdit.pl
-			ZirconiaControl.treeView1_MouseUp.pl
-			ZirconiaControl.UpdatePropertyBrowser.pl
+			ZirconiaTreeControl.CalcNodeType.pl
+			ZirconiaTreeControl.Hydra.pl
+			ZirconiaTreeControl.treeView1_AfterLabelEdit.pl
+			ZirconiaTreeControl.treeView1_MouseUp.pl
+			ZirconiaTreeControl.UpdatePropertyBrowser.pl
 			);
 
 print "__BEGINAUTOGEN__\n";

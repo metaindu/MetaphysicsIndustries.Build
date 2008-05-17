@@ -21,6 +21,7 @@ namespace MetaphysicsIndustries.Build
 {
 	public class TypeEventChildrenCollection : ICollection<Event>
 	{
+        private TypeEventChildrenCollection() { } 
 		public TypeEventChildrenCollection(Type parentType)
 		{
 			_parentType = parentType;
@@ -30,7 +31,7 @@ namespace MetaphysicsIndustries.Build
 		public  void Dispose()
 		{
 			Clear();
-			set = null;
+            //set = null;
 		}
 
 		public virtual void Add(Event __event)

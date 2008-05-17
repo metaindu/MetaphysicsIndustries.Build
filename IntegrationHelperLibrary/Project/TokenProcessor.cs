@@ -31,7 +31,7 @@ namespace Microsoft.VisualStudio.Package
     /// <summary>
     /// Contain a number of functions that handle token replacement
     /// </summary>
-    [CLSCompliant(false)]
+    //[CLSCompliant(false)]
     public class TokenProcessor
     {
         #region fields

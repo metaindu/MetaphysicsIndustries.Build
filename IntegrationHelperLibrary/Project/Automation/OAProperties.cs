@@ -26,7 +26,8 @@ namespace Microsoft.VisualStudio.Package.Automation
     /// <summary>
     /// This class defines automation support for properties.
     /// </summary>
-    [CLSCompliant(false), ComVisible(true)]
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
     public class OAProperties : EnvDTE.Properties
     {
         #region fields

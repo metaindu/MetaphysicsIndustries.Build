@@ -20,7 +20,8 @@ using MetaphysicsIndustries.Collections;
 namespace MetaphysicsIndustries.Build
 {
 	public class CodeFileHeaderIncludeChildrenCollection : ICollection<HeaderInclude>
-	{
+    {
+        private CodeFileHeaderIncludeChildrenCollection() { } 
 		public CodeFileHeaderIncludeChildrenCollection(CodeFile cf)
 		{
 			parent = cf;

@@ -21,15 +21,15 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public partial class BreakStatement : Statement, IExpressionContainer
+    public partial class BreakStatement : Statement
     {
-        protected override void InternalSerialize(SerializationContext ser)
-        {
-        }
+        //protected override void InternalSerialize(SerializationContext ser)
+        //{
+        //}
 
-        protected override void InternalDeserialize(DeserializationContext des)
-        {
-        }
+        //protected override void InternalDeserialize(DeserializationContext des)
+        //{
+        //}
     }
 }
 

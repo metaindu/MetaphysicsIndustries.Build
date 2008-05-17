@@ -4,7 +4,7 @@ using System.Text;
 
 namespace MetaphysicsIndustries.Build
 {
-    public interface IStatementContainerBase
-    {
-    }
+    //public interface IStatementContainerBase
+    //{
+    //}
 }

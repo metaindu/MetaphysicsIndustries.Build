@@ -11,19 +11,33 @@
 
 #### Statements ####
 
-MetaphysicsIndustries.Build`aPx?Statement:ProjectElement:ISerializable,IDisposable`v?void:Serialize(SerializationContext:ser){InternalSerialize(ser)}@v?void:Deserialize(DeserializationContext:des){InternalDeserialize(des)}@vpa?void:InternalSerialize(SerializationContext:ser){}@vpa?void:InternalDeserialize(DeserializationContext:des){}`GSQCD?IStatementContainer:ParentStatementContainer@QGS?IStatementContainerBase:ParentStatementContainerBase
-MetaphysicsIndustries.Build`DoWhileStatement:WhileStatement
-MetaphysicsIndustries.Build`ExpressionStatement:Statement:IExpressionContainer``vGSQCDu?Expression:Expression
-MetaphysicsIndustries.Build`ForeachStatement:Statement:IExpressionContainer,IStatementContainerBase``vGSQCDu?LocalVar:Variable@vGSQCDu?Expression:Collection@vGSQCD?Statement:Block
-MetaphysicsIndustries.Build`ForStatement:Statement:IExpressionContainer,IStatementContainerBase``vGSQCDuV?Expression:Initialization@vGSQCDV?Expression:Condition@vGSQCDV?Expression:Iteration@vGSQCD?Statement:Block
-MetaphysicsIndustries.Build`IfStatement:Statement:IExpressionContainer,IStatementContainerBase``vGSQCDu?Expression:Condition@vGSQCD?Statement:Block@vGSQCDW?Statement:ElseBlock
-MetaphysicsIndustries.Build`NopStatement:Statement`vop?void:InternalSerialize(SerializationContext:ser){}@vop?void:InternalDeserialize(DeserializationContext:des){}`
-MetaphysicsIndustries.Build`WhileStatement:Statement:IExpressionContainer,IStatementContainerBase``vGSQCDu?Expression:Condition@vGSQCD?Statement:Block
-MetaphysicsIndustries.Build`h?StatementList:Statement:IStatementContainer,IStatementContainerBase
-MetaphysicsIndustries.Build`ReturnStatement:Statement:IExpressionContainer``vGSQCDV?Expression:Value
-MetaphysicsIndustries.Build`P?BreakStatement:Statement:IExpressionContainer
-MetaphysicsIndustries.Build`P?ContinueStatement:Statement:IExpressionContainer
+MetaphysicsIndustries.Build`aPx?Statement:ProjectElement:IDisposable``GSQCD?IStatementContainer:ParentStatementContainer
+#ISerializable,
+#v?void:Serialize(SerializationContext:ser){InternalSerialize(ser)}@v?void:Deserialize(DeserializationContext:des){InternalDeserialize(des)}@vpa?void:InternalSerialize(SerializationContext:ser){}@vpa?void:InternalDeserialize(DeserializationContext:des){}
 
+#@QGS?IStatementContainerBase:ParentStatementContainerBase
+MetaphysicsIndustries.Build`P?DoWhileStatement:WhileStatement
+MetaphysicsIndustries.Build`P?ExpressionStatement:Statement:IExpressionContainer``vGSQCDu?Expression:Expression
+MetaphysicsIndustries.Build`P?ForeachStatement:LoopStatement:IExpressionContainer``vGSQCDu?LocalVar:Variable@vGSQCDu?Expression:Collection
+#@vGQtLl?IStatementContainerStatementOrderedChildrenCollection:Statements
+#@vGSQCD?Statement:Block
+MetaphysicsIndustries.Build`P?ForStatement:LoopStatement:IExpressionContainer``vGSQCDuV?Expression:Initialization@vGSQCDV?Expression:Condition@vGSQCDV?Expression:Iteration
+#@vGQtLl?IStatementContainerStatementOrderedChildrenCollection:Statements
+#@vGSQCD?Statement:Block
+MetaphysicsIndustries.Build`P?IfStatement:StatementContainerStatement:IExpressionContainer``vGSQCDu?Expression:Condition@vGQt?ElseBlock:Else
+#@vGQtLl?IStatementContainerStatementOrderedChildrenCollection:Statements
+#@vGSQCD?Statement:Block@vGSQCDW?Statement:ElseBlock
+MetaphysicsIndustries.Build`P?NopStatement:Statement``
+#vop?void:InternalSerialize(SerializationContext:ser){}@vop?void:InternalDeserialize(DeserializationContext:des){}
+MetaphysicsIndustries.Build`P?WhileStatement:LoopStatement:IExpressionContainer``vGSQCDu?Expression:Condition
+#@vGQtLl?IStatementContainerStatementOrderedChildrenCollection:Statements
+#@vGSQCD?Statement:Block
+MetaphysicsIndustries.Build`h?StatementList:StatementContainerStatement
+MetaphysicsIndustries.Build`P?ReturnStatement:Statement:IExpressionContainer``vGSQCDV?Expression:Value
+MetaphysicsIndustries.Build`P?BreakStatement:Statement
+MetaphysicsIndustries.Build`P?ContinueStatement:Statement:IExpressionContainer
+MetaphysicsIndustries.Build`aP?StatementContainerStatement:Statement:IStatementContainer``vGQtLl?IStatementContainerStatementOrderedChildrenCollection:Statements
+MetaphysicsIndustries.Build`aP?LoopStatement:StatementContainerStatement``
 
 
 
@@ -69,7 +83,7 @@ MetaphysicsIndustries.Build`LocalVarAccessExpression:Expression``vQGSCDu?LocalVa
 MetaphysicsIndustries.Build`LogicalAndExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "&&"}}
 MetaphysicsIndustries.Build`LogicalNotExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "!"}}@voGh?bool:IsPrefix{get{return true}}
 MetaphysicsIndustries.Build`LogicalOrExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "||"}}
-MetaphysicsIndustries.Build`MethodCallExpression:Expression:IExpressionContainer``vQGSCD?Expression:Value@vQGSCDu?Method:MemberMethod@vQGiLl?List<Expression>:Arguments@vGSQV?Expression:Arg0@vGSQV?Expression:Arg1
+MetaphysicsIndustries.Build`MethodCallExpression:Expression:IExpressionContainer``vQGSCD?Expression:Value@vQGSCDu?Method:MemberMethod@vQGiL?List<Expression>:Arguments@vGSQV?Expression:Arg0@vGSQV?Expression:Arg1
 MetaphysicsIndustries.Build`ModAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "%="}}
 MetaphysicsIndustries.Build`ModExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "%"}}
 MetaphysicsIndustries.Build`MultiplicationAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "*="}}
@@ -82,12 +96,15 @@ MetaphysicsIndustries.Build`StringLiteralExpression:Expression``vQGSCD?string:Va
 MetaphysicsIndustries.Build`SubtractionAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "-="}}
 MetaphysicsIndustries.Build`SubtractionExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "-"}}
 MetaphysicsIndustries.Build`TernaryConditionalExpression:Expression:IExpressionContainer``vQGSCD?Expression:Conditional@vQGSCD?Expression:TrueExpression@vQGSCD?Expression:FalseExpression
-MetaphysicsIndustries.Build`ThisExpression:Expression`po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
+MetaphysicsIndustries.Build`ThisExpression:Expression`
+#po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
 MetaphysicsIndustries.Build`TypeOfExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "typeof"}}@voGh?bool:IsPrefix{get{return true}}
 MetaphysicsIndustries.Build`a?BinaryOperationExpression:Expression:IExpressionContainer``vGSQCD?Expression:LeftOperand@vGSQCD?Expression:RightOperand@vaG?string:Symbol
 MetaphysicsIndustries.Build`a?UnaryOperationExpression:Expression:IExpressionContainer``vGSQCD?Expression:Operand@vaG?bool:IsPrefix@vaG?string:Symbol
-MetaphysicsIndustries.Build`ValueExpression:Expression`po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
-MetaphysicsIndustries.Build`NullExpression:Expression`po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
+MetaphysicsIndustries.Build`ValueExpression:Expression`
+#po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
+MetaphysicsIndustries.Build`NullExpression:Expression`
+#po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
 MetaphysicsIndustries.Build`IncrementExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "++"}}@voGh?bool:IsPrefix{get{return false}}
 MetaphysicsIndustries.Build`DecrementExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "--"}}@voGh?bool:IsPrefix{get{return false}}
 MetaphysicsIndustries.Build`NewExpression:Expression:IExpressionContainer``vGSQ?Type:Type@vGSQV?Expression:ConstructorArgument
@@ -98,7 +115,10 @@ MetaphysicsIndustries.Build`NewArrayExpression:Expression:IExpressionContainer``
 
 #### IL Statements ####
 
-MetaphysicsIndustries.Build`aP?IlStatement:ProjectElement:ISerializable, IDisposable`v?void:Serialize(SerializationContext:ser){InternalSerialize(ser)}@v?void:Deserialize(DeserializationContext:des){InternalDeserialize(des)}@vp?void:InternalSerialize(SerializationContext:ser){}@vp?void:InternalDeserialize(DeserializationContext:des){}
+MetaphysicsIndustries.Build`aP?IlStatement:ProjectElement:IDisposable`
+#ISerializable, 
+#v?void:Serialize(SerializationContext:ser){InternalSerialize(ser)}@v?void:Deserialize(DeserializationContext:des){InternalDeserialize(des)}@vp?void:InternalSerialize(SerializationContext:ser){}@vp?void:InternalDeserialize(DeserializationContext:des){}
+
 MetaphysicsIndustries.Build`x?AddIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}
 MetaphysicsIndustries.Build`x?AddOverflowIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}
 MetaphysicsIndustries.Build`x?AddOverflowUnsignedIlStatement:IlStatement``oG?byte:IlByte{get{return 0x58}}

@@ -25,8 +25,9 @@ using EnvDTE;
 
 namespace Microsoft.VisualStudio.Package.Automation
 {
-	[ComVisible(true), CLSCompliant(false)]
-	public class OAProject : EnvDTE.Project, EnvDTE.ISupportVSProperties
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class OAProject : EnvDTE.Project, EnvDTE.ISupportVSProperties
 	{
 		#region fields
 		private ProjectNode project;

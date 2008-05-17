@@ -18,7 +18,7 @@ using Microsoft.VisualStudio;
 using Microsoft.VisualStudio.Shell;
 using MetaphysicsIndustries.Build;
 using MetaphysicsIndustries.Collections;
-using MetaphysicsIndustries.Build.Zirconia;
+using MetaphysicsIndustries.Build.ZirconiaTreeControl;
 
 using IServiceProvider = System.IServiceProvider;
 using IOleServiceProvider = Microsoft.VisualStudio.OLE.Interop.IServiceProvider;
@@ -41,9 +41,9 @@ namespace MetaphysicsIndustries.Build.Plugin
                                 IVsFileChangeEvents,
                                 IZirconiaContainer
     {
-        Dictionary<CodeFile, HierNodeInfo> FileToInfo;
-        Dictionary<uint, HierNodeInfo> IdToInfo;
-        Dictionary<string, HierNodeInfo> FilenameToInfo;
+        //Dictionary<CodeFile, HierNodeInfo> FileToInfo;
+        //Dictionary<uint, HierNodeInfo> IdToInfo;
+        //Dictionary<string, HierNodeInfo> FilenameToInfo;
 
         public void GatherTypes(Namespace ns, Set<Type> types)
         {

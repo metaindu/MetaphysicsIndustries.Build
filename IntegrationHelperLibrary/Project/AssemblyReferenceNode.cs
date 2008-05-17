@@ -27,7 +27,7 @@ using Microsoft.Build.Utilities;
 
 namespace Microsoft.VisualStudio.Package
 {
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	[ComVisible(true)]
 	public class AssemblyReferenceNode : ReferenceNode
 	{

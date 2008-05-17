@@ -15,7 +15,7 @@ using Microsoft.VisualStudio.Shell;
 using MetaphysicsIndustries.Build;
 using MetaphysicsIndustries.Collections;
 using MetaphysicsIndustries.Serialization;
-using MetaphysicsIndustries.Build.Zirconia;
+using MetaphysicsIndustries.Build.ZirconiaTreeControl;
 
 using IServiceProvider = System.IServiceProvider;
 using IOleServiceProvider = Microsoft.VisualStudio.OLE.Interop.IServiceProvider;
@@ -78,7 +78,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         // This flag is true when we are asking the QueryEditQuerySave service if we can edit the
         // file. It is used to avoid to have more than one request queued.
         private bool gettingCheckoutStatus;
-        private ZirconiaControl editor;
+        private ZirconiaTreeControl.ZirconiaTreeControl editor;
 
         // Find and replace related variables
         private object findState = null;
@@ -224,7 +224,7 @@ namespace MetaphysicsIndustries.Build.Plugin
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.editor = new MetaphysicsIndustries.Build.Zirconia.ZirconiaControl();
+            this.editor = new MetaphysicsIndustries.Build.ZirconiaTreeControl.ZirconiaTreeControl();
             this.reloadTimer = new System.Windows.Forms.Timer(this.components);
             this.generateButton = new System.Windows.Forms.Button();
             this.buildButton = new System.Windows.Forms.Button();
@@ -568,10 +568,11 @@ namespace MetaphysicsIndustries.Build.Plugin
                 //textBox1.LoadFile(fileName, RichTextBoxStreamType.PlainText);
                 try
                 {
-                    Deserializer des;
-                    des = new Deserializer(fileName);
-                    //des.LoadContentsFromTextReader(sr);
-                    Project proj = (Project)des.Deserialize();
+                    //Deserializer des;
+                    //des = new Deserializer(fileName);
+                    ////des.LoadContentsFromTextReader(sr);
+                    //Project proj = (Project)des.Deserialize();
+                    Project proj = new Project();
 
                     Debug.Fail("editor.Project = proj;");
                     if (proj != null)
@@ -666,50 +667,50 @@ namespace MetaphysicsIndustries.Build.Plugin
 
                 try
                 {
-                    //this.textBox1.Project.Serialize(ser);
-                    ser.Serialize(this.editor.Project, null);
-                    ser.WriteContentsToTextWriter(sw);
+                    ////this.textBox1.Project.Serialize(ser);
+                    //ser.Serialize(this.editor.Project, null);
+                    //ser.WriteContentsToTextWriter(sw);
 
-                    //ApplyTranslationTable();
+                    ////ApplyTranslationTable();
 
-                    //if (true)
-                    //{
-                    //    //generate code and write to disk
+                    ////if (true)
+                    ////{
+                    ////    //generate code and write to disk
 
-                    //    Set<Type> types = new Set<Type>();
-                    //    GatherTypes(this.editor.Project.GlobalNamespace, types);
+                    ////    Set<Type> types = new Set<Type>();
+                    ////    GatherTypes(this.editor.Project.GlobalNamespace, types);
 
-                    //    Set<CodeFile> files;
-                    //    files = new Set<CodeFile>();
+                    ////    Set<CodeFile> files;
+                    ////    files = new Set<CodeFile>();
 
-                    //    //foreach (Interface i in ints)
-                    //    //{
-                    //    //    if (i is Class)
-                    //    //    {
-                    //    //        Class c = i as Class;
-                    //    //        files.Add(c.Source);
-                    //    //    }
-                    //    //    files.Add(i.Header);
+                    ////    //foreach (Interface i in ints)
+                    ////    //{
+                    ////    //    if (i is Class)
+                    ////    //    {
+                    ////    //        Class c = i as Class;
+                    ////    //        files.Add(c.Source);
+                    ////    //    }
+                    ////    //    files.Add(i.Header);
 
-                    //    //    i.GenerateCode();
-                    //    //}
+                    ////    //    i.GenerateCode();
+                    ////    //}
 
-                    //    //string directory;
-                    //    //(this.Hier as IVsProject).GetMkDocument(this.ItemId, out directory);
-                    //    //directory = System.IO.Path.GetDirectoryName(directory);
-                    //    //foreach (CodeFile cf in files)
-                    //    //{
-                    //    //    System.IO.FileStream fs2;
-                    //    //    fs2 = System.IO.File.Open(System.IO.Path.GetFullPath(directory + "\\" + cf.Filename), System.IO.FileMode.Create, System.IO.FileAccess.ReadWrite);
-                    //    //    System.IO.StreamWriter sw2;
-                    //    //    sw2 = new System.IO.StreamWriter(fs2);
-                    //    //    sw2.Write(cf.Text);
-                    //    //    sw2.Close();
-                    //    //    fs2.Close();
-                    //    //    sw2 = null;
-                    //    //    fs2 = null;
-                    //    //}
-                    //}
+                    ////    //string directory;
+                    ////    //(this.Hier as IVsProject).GetMkDocument(this.ItemId, out directory);
+                    ////    //directory = System.IO.Path.GetDirectoryName(directory);
+                    ////    //foreach (CodeFile cf in files)
+                    ////    //{
+                    ////    //    System.IO.FileStream fs2;
+                    ////    //    fs2 = System.IO.File.Open(System.IO.Path.GetFullPath(directory + "\\" + cf.Filename), System.IO.FileMode.Create, System.IO.FileAccess.ReadWrite);
+                    ////    //    System.IO.StreamWriter sw2;
+                    ////    //    sw2 = new System.IO.StreamWriter(fs2);
+                    ////    //    sw2.Write(cf.Text);
+                    ////    //    sw2.Close();
+                    ////    //    fs2.Close();
+                    ////    //    sw2 = null;
+                    ////    //    fs2 = null;
+                    ////    //}
+                    ////}
 
                     MarkAsNotDirty();
                 }

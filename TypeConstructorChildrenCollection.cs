@@ -21,6 +21,7 @@ namespace MetaphysicsIndustries.Build
 {
 	public class TypeConstructorChildrenCollection : ICollection<Constructor>
 	{
+        private TypeConstructorChildrenCollection() { } 
 		public TypeConstructorChildrenCollection(Type parent)
 		{
 			_parent = parent;

@@ -8,8 +8,8 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-    [SerializationCreatorMethodAttribute("CreateSystemEventForDeserialization")]
-    public class SystemEvent : Event
+    [CustomInstantiationAttribute("CreateSystemEventForDeserialization")]
+    public class SystemEvent : Event, ICustomSerialization
     {
         public static SystemEvent GetSystemEvent(System.Type parentType, EventInfo property)
         {
@@ -20,11 +20,11 @@ namespace MetaphysicsIndustries.Build
 
             SystemEvent newEvent = new SystemEvent(property);
             SystemEvents[property] = newEvent;
-            newEvent.ParentType = SystemType.GetSystemType2(parentType);
+            newEvent.ParentType = SystemType.GetSystemType(parentType);
             return newEvent;
         }
 
-        public static ISerializable CreateSystemEventForDeserialization(IEnumerable<string> lines)
+        public static SystemEvent CreateSystemEventForDeserialization(IEnumerable<string> lines)
         {
             StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
             KeyValuePair<System.Type, EventInfo> pair = ParseEventName(enu.GetNext());
@@ -39,9 +39,9 @@ namespace MetaphysicsIndustries.Build
                 Array.Resize(ref strings, strings.Length - 1);
             }
 
-            string parentTypeName = Serializer.UnMakeHex(strings[0]);
-            string propertyName = Serializer.UnMakeHex(strings[1]);
-            System.Type parentType = Serializer.ParseTypeName(parentTypeName);
+            string parentTypeName = Serializer.UnMakeHexS(strings[0]);
+            string propertyName = Serializer.UnMakeHexS(strings[1]);
+            System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
 
             if (strings.Length < 2)
             {
@@ -57,24 +57,24 @@ namespace MetaphysicsIndustries.Build
             int i;
             for (i = 2; i < strings.Length; i++)
             {
-                string parameterTypeName = Serializer.UnMakeHex(strings[i]);
-                parameterTypes[i - 2] = Serializer.ParseTypeName(parameterTypeName);
+                string parameterTypeName = Serializer.UnMakeHexS(strings[i]);
+                parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
             }
 
             return new KeyValuePair<System.Type, EventInfo>(parentType, parentType.GetEvent(propertyName));
         }
 
-        public override void Serialize(SerializationContext ser)
-        {
-            ser.WriteLine(FormatEventName((ParentType as ISystemType).InternalType, InternalEvent));
-        }
+        //public override void Serialize(SerializationContext ser)
+        //{
+        //    ser.WriteLine(FormatEventName((ParentType as ISystemType).InternalType, InternalEvent));
+        //}
 
         public string FormatEventName(System.Type parentType, EventInfo propertyInfo)
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, true)));
+            sb.Append(Serializer.MakeHexS(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
             sb.Append(",");
-            sb.Append(Serializer.MakeHex(propertyInfo.Name));
+            sb.Append(Serializer.MakeHexS(propertyInfo.Name));
             //sb.Append(",");
             //foreach (ParameterInfo pi in propertyInfo.GetIndexParameters())
             //{
@@ -85,9 +85,9 @@ namespace MetaphysicsIndustries.Build
 
         }
 
-        public override void Deserialize(DeserializationContext des)
-        {
-        }
+        //public override void Deserialize(DeserializationContext des)
+        //{
+        //}
 
         private static Dictionary<EventInfo, SystemEvent> _systemEvents = new Dictionary<EventInfo, SystemEvent>();
         protected static Dictionary<EventInfo, SystemEvent> SystemEvents
@@ -136,7 +136,7 @@ namespace MetaphysicsIndustries.Build
             {
                 if (base.EventType == null)
                 {
-                    base.EventType = SystemType.GetSystemType2(InternalEvent.EventHandlerType);
+                    base.EventType = SystemType.GetSystemType(InternalEvent.EventHandlerType);
                 }
 
                 return base.EventType;
@@ -147,5 +147,18 @@ namespace MetaphysicsIndustries.Build
         }
 
         private EventInfo _internalEvent;
+
+        #region ICustomSerialization Members
+
+        public void Deserialize(IEnumerable<string> lines)
+        {
+        }
+
+        public IEnumerable<string> Serialize()
+        {
+            return new string[] { FormatEventName((ParentType as ISystemType).InternalType, InternalEvent) };
+        }
+
+        #endregion
     }
 }

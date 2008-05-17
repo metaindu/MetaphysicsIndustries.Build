@@ -3,7 +3,7 @@
  *                                                                           *
  *  LoadVirtualMethodPointerIlStatement.cs                                   *
  *  12 April 2007                                                            *
- *  Date Generated: 8 January 2008                                           *
+ *  Date Generated: 29 February 2008                                         *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -17,7 +17,6 @@
 using System;
 using System.Collections.Generic;
 using MetaphysicsIndustries.Collections;
-using MetaphysicsIndustries.Serialization;
 
 
 
@@ -31,7 +30,8 @@ namespace MetaphysicsIndustries.Build
 
 		public LoadVirtualMethodPointerIlStatement(Method initialMethod)
 		{
-			_method = initialMethod;
+
+			Method = initialMethod;
 		}
 
 
@@ -71,17 +71,6 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual event EventHandler MethodChanging;
 		public virtual event EventHandler MethodChanged;
-
-		protected override void InternalSerialize(SerializationContext ser)
-		{
-			ser.WriteLine(ser.GetIdFromObject(Method).ToString());
-		}
-
-		protected override void InternalDeserialize(DeserializationContext des)
-		{
-			StringEnumerator lines = des.GetLines();
-			Method = (Method)des.GetObjectFromId(int.Parse(lines.GetNext()));
-		}
 
 		protected static void CloneLoadVirtualMethodPointerIlStatement(LoadVirtualMethodPointerIlStatement dest, LoadVirtualMethodPointerIlStatement source)
 		{

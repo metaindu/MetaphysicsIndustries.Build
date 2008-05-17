@@ -48,21 +48,21 @@ namespace MetaphysicsIndustries.Build
             {
                 end = "es";
             }
-            else if ((ch2 == 'a' || ch2 == 'e' || ch2 == 'i' ||
-                      ch2 == 'o' || ch2 == 'u' || ch2 == 'd' ||
-                      ch2 == 'g' || ch2 == 'k' || ch2 == 'p' ||
-                      ch2 == 'r' || ch2 == 't') && ch1 == 'h')
+            else if (ch2 != 'a' && ch2 != 'e' && ch2 != 'i' &&
+                      ch2 != 'o' && ch2 != 'u' && ch2 != 'd' &&
+                      ch2 != 'g' && ch2 != 'k' && ch2 != 'p' &&
+                      ch2 != 'r' && ch2 != 't' && ch1 == 'h')
             {
                 end = "es";
             }
-            else if ((ch2 == 'a' || ch2 == 'e' || ch2 == 'i' ||
-                      ch2 == 'o' || ch2 == 'u') && ch1 == 'y')
+            else if (ch2 != 'a' && ch2 != 'e' && ch2 != 'i' &&
+                      ch2 != 'o' && ch2 != 'u' && ch1 == 'y')
             {
                 noun = noun.Substring(0, len - 1);
                 end = "ies";
             }
-            else if ((ch2 == 'a' || ch2 == 'e' || ch2 == 'i' ||
-                      ch2 == 'o' || ch2 == 'u') && ch1 == 'o')
+            else if (ch2 != 'a' && ch2 != 'e' && ch2 != 'i' &&
+                      ch2 != 'o' && ch2 != 'u' && ch1 == 'o')
             {
                 end = "es";
             }
@@ -99,13 +99,19 @@ namespace MetaphysicsIndustries.Build
         {
             StringBuilder sb = new StringBuilder();
 
+            Project proj = type.ParentProject;
+
             sb.AppendLine();
-            string[] headerLines = type.ParentProject.GenerateHeader(type.Name + ".cs", type.Description);
-            foreach (string headerLine in headerLines)
+
+            if (proj != null)
             {
-                sb.AppendLine(headerLine);
+                string[] headerLines = proj.GenerateHeader(type.Name + ".cs", type.Description);
+                foreach (string headerLine in headerLines)
+                {
+                    sb.AppendLine(headerLine);
+                }
+                sb.AppendLine();
             }
-            sb.AppendLine();
 
             sb.AppendLine("using System;");
             sb.AppendLine("using System.Collections.Generic;");
@@ -581,13 +587,18 @@ namespace MetaphysicsIndustries.Build
                     sb.AppendLine();
                 }
 
-                foreach (Statement statement in method.Statements)
-                {
-                    RenderStatement(method, statement, sb, indent2);
-                }
+                RenderStatementsInStatementContainer(method, method, sb, indent2);
 
                 sb.Append(indent);
                 sb.AppendLine("}");
+            }
+        }
+
+        public virtual void RenderStatementsInStatementContainer(Method method, IStatementContainer statementContainer, StringBuilder sb, string indent)
+        {
+            foreach (Statement statement in statementContainer.Statements)
+            {
+                RenderStatement(method, statement, sb, indent);
             }
         }
 
@@ -595,7 +606,7 @@ namespace MetaphysicsIndustries.Build
         {
             bool keyword = false;
 
-            if (type is SystemType)
+            if (type is ISystemType)
             {
                 System.Type internalType = (type as ISystemType).InternalType;
 
@@ -789,10 +800,11 @@ namespace MetaphysicsIndustries.Build
             //}
 
             string indent2 = indent;// +"\t";
-            foreach (Statement st in statementList.Statements)
-            {
-                RenderStatement(method, st, sb, indent2);
-            }
+            //foreach (Statement st in statementList.Statements)
+            //{
+            //    RenderStatement(method, st, sb, indent2);
+            //}
+            RenderStatementsInStatementContainer(method, statementList, sb, indent2);
 
             //if (statementList.Statements.Count > 1)
             //{
@@ -817,13 +829,13 @@ namespace MetaphysicsIndustries.Build
                 sb.Append(indent);
                 sb.AppendLine("{");
 
-                string indent2 = indent;
-                if (!(whileStatement.Block is StatementList))
-                {
-                    indent2 += "\t";
-                }
+                string indent2 = indent + "\t";
+                //if (!(whileStatement.Block is StatementList))
+                //{
+                //    indent2 += "\t";
+                //}
 
-                RenderStatement(method, whileStatement.Block, sb, indent2);
+                RenderStatementsInStatementContainer(method, whileStatement, sb, indent2);
 
                 sb.Append(indent);
                 sb.AppendLine("}");
@@ -849,20 +861,22 @@ namespace MetaphysicsIndustries.Build
             sb.Append(indent);
             sb.AppendLine("{");
 
-            RenderStatement(method, ifStatement.Block, sb, indent + "\t");
+            RenderStatementsInStatementContainer(method, ifStatement, sb, indent + "\t");
 
             sb.Append(indent);
             sb.AppendLine("}");
 
-            if (ifStatement.ElseBlock != null && !(ifStatement.ElseBlock is NopStatement))
+            if (ifStatement.Else.Statements.Count > 0 &&
+                !((ifStatement.Else.Statements.Count == 1 && ifStatement.Else.Statements[0] is NopStatement))
+                )
             {
                 sb.Append(indent);
                 sb.Append("else");
 
-                if (ifStatement.ElseBlock is IfStatement)
+                if (ifStatement.Else.Statements.Count == 1 && ifStatement.Else.Statements[0] is IfStatement)
                 {
                     sb.Append(" ");
-                    RenderIfStatement(method, ifStatement.ElseBlock as IfStatement, sb, indent, false);
+                    RenderIfStatement(method, (IfStatement)(ifStatement.Else.Statements[0]), sb, indent, false);
                 }
                 else
                 {
@@ -871,7 +885,7 @@ namespace MetaphysicsIndustries.Build
                     sb.Append(indent);
                     sb.AppendLine("{");
 
-                    RenderStatement(method, ifStatement.ElseBlock, sb, indent + "\t");
+                    RenderStatementsInStatementContainer(method, ifStatement.Else, sb, indent + "\t");
 
                     sb.Append(indent);
                     sb.AppendLine("}");
@@ -902,7 +916,7 @@ namespace MetaphysicsIndustries.Build
             sb.Append(indent);
             sb.AppendLine("{");
 
-            RenderStatement(method, forStatement.Block, sb, indent + "\t");
+            RenderStatementsInStatementContainer(method, forStatement, sb, indent + "\t");
 
             sb.Append(indent);
             sb.AppendLine("}");
@@ -922,7 +936,7 @@ namespace MetaphysicsIndustries.Build
             sb.Append(indent);
             sb.AppendLine("{");
 
-            RenderStatement(method, foreachStatement.Block, sb, indent + "\t");
+            RenderStatementsInStatementContainer(method, foreachStatement, sb, indent + "\t");
 
             sb.Append(indent);
             sb.AppendLine("}");
@@ -970,7 +984,7 @@ namespace MetaphysicsIndustries.Build
 
             //if (dws.Block != null)
             //{
-                RenderStatement(method, doWhileStatement.Block, sb, indent + "\t");
+                RenderStatementsInStatementContainer(method, doWhileStatement, sb, indent + "\t");
             //}
 
             sb.Append(indent);

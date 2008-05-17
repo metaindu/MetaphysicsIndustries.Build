@@ -29,7 +29,7 @@ namespace Microsoft.VisualStudio.Package
 		IVsHierarchy dependentHierarchy = null;
 
 		#region ctors
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public NestedProjectBuildDependency(IVsHierarchy dependentHierarchy)
 		{
 			this.dependentHierarchy = dependentHierarchy;
@@ -57,7 +57,7 @@ namespace Microsoft.VisualStudio.Package
 			return VSConstants.S_OK;
 		}
 
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public int get_HelpContext(out uint helpContext)
 		{
 			helpContext = 0;

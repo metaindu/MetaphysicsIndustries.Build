@@ -54,7 +54,8 @@ namespace Microsoft.VisualStudio.Package
     /// To create your own localizable node properties, subclass this and add public properties
     /// decorated with your own localized display name, category and description attributes.
     /// </devdoc>
-    [CLSCompliant(false), ComVisible(true)]
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
     public class NodeProperties : Microsoft.VisualStudio.Package.LocalizableProperties,
         ISpecifyPropertyPages,
         IVsGetCfgProvider,
@@ -231,7 +232,8 @@ namespace Microsoft.VisualStudio.Package
         #endregion
     }
 
-    [CLSCompliant(false), ComVisible(true)]
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
     public class FileNodeProperties : NodeProperties
     {
         #region properties
@@ -323,7 +325,8 @@ namespace Microsoft.VisualStudio.Package
 
     }
 
-    [CLSCompliant(false), ComVisible(true)]
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
     public class ProjectNodeProperties : NodeProperties
     {
         #region properties
@@ -432,7 +435,8 @@ namespace Microsoft.VisualStudio.Package
         #endregion
     }
 
-    [CLSCompliant(false), ComVisible(true)]
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
     public class FolderNodeProperties : NodeProperties
     {
         #region properties
@@ -516,7 +520,8 @@ namespace Microsoft.VisualStudio.Package
         #endregion
     }
 
-    [CLSCompliant(false), ComVisible(true)]
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
     public class ReferenceNodeProperties : NodeProperties
     {
         #region properties

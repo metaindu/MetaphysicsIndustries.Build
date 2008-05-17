@@ -52,7 +52,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return null;
+				return null; //void?
 			}
 			set
 			{
@@ -90,6 +90,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
+                if (ParentType == null)
+                {
+                    return string.Empty;
+                }
+
 				return ParentType.Name;
 			}
 			set

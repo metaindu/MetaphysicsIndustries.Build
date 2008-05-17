@@ -166,9 +166,9 @@
       <Project>{81E21BB7-DD6A-49AC-93DD-D53F55CF7C60}</Project>
       <Name>MetaphysicsIndustries.Build</Name>
     </ProjectReference>
-    <ProjectReference Include="..\MetaphysicsIndustries.Build.Zirconia\MetaphysicsIndustries.Build.Zirconia.csproj">
-      <Project>{30835C58-9ADD-4AA1-B559-9213157DA624}</Project>
-      <Name>MetaphysicsIndustries.Build.Zirconia</Name>
+    <ProjectReference Include="..\MetaphysicsIndustries.Build.ZirconiaTreeControl\MetaphysicsIndustries.Build.ZirconiaTreeControl.csproj">
+      <Project>{EF6CA598-A643-4C47-BB0D-DEC85F492C6E}</Project>
+      <Name>MetaphysicsIndustries.Build.ZirconiaTreeControl</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

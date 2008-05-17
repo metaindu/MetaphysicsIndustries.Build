@@ -22,7 +22,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public class Automator : ProjectElement, ISerializable
+    public class Automator : ProjectElement//, ISerializable
 	{
 		public Automator()
 		{
@@ -33,16 +33,6 @@ namespace MetaphysicsIndustries.Build
 			ParentClass = null;
 
             base.Dispose();
-		}
-
-		public virtual void Serialize(SerializationContext tw)
-		{
-			Debug.WriteLine("Automator.Serialize not implemented" /*+ __WCODESIG__*/);
-		}
-
-		public virtual void Deserialize(DeserializationContext tr)
-		{
-			Debug.WriteLine("Automator.Deserialize not implemented" /*+ __WCODESIG__*/);
 		}
 
 		public virtual Class ParentClass
@@ -72,6 +62,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
+                if (ParentClass == null)
+                {
+                    return null;
+                }
+
 				return ParentClass.ParentProject;
 			}
 		}

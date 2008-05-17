@@ -6,7 +6,7 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-    public abstract class Variable : ProjectElement, ISerializable
+    public abstract class Variable : ProjectElement//, ISerializable
     {
         public Variable()
         {
@@ -32,22 +32,22 @@ namespace MetaphysicsIndustries.Build
             dest.Type = source.Type;
         }
 
-        public virtual void Serialize(SerializationContext tw)
-        {
-            tw.WriteLine(Name);
-            tw.WriteLine(tw.GetIdFromObject(Type).ToString());
+        //public virtual void Serialize(SerializationContext tw)
+        //{
+        //    tw.WriteLine(Name);
+        //    tw.WriteLine(tw.GetIdFromObject(Type).ToString());
 
-            InternalSerialize(tw);
-        }
+        //    InternalSerialize(tw);
+        //}
 
-        public virtual void Deserialize(DeserializationContext tr)
-        {
-            StringEnumerator lines = tr.GetLines();
-            Name = lines.GetNext();
-            Type = (Build.Type)tr.GetObjectFromId(int.Parse(lines.GetNext()));
+        //public virtual void Deserialize(DeserializationContext tr)
+        //{
+        //    StringEnumerator lines = tr.GetLines();
+        //    Name = lines.GetNext();
+        //    Type = (Build.Type)tr.GetObjectFromId(int.Parse(lines.GetNext()));
 
-            InternalDeserialize(tr);
-        }
+        //    InternalDeserialize(tr);
+        //}
 
         public virtual Method ParentMethod
         {
@@ -96,7 +96,7 @@ namespace MetaphysicsIndustries.Build
         {
             get
             {
-                return ParentMethod.ParentProject;
+                return ParentMethod != null ? ParentMethod.ParentProject : null;
             }
         }
 

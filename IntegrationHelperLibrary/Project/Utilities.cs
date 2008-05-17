@@ -44,7 +44,7 @@ namespace Microsoft.VisualStudio.Package
 		/// of MSBuild
 		/// </summary>
 		/// <returns></returns>
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public static string GetMsBuildPath(IServiceProvider serviceProvider)
 		{
 			string registryPath;
@@ -122,7 +122,7 @@ namespace Microsoft.VisualStudio.Package
 		/// </summary>
 		/// <param name="guids">An array of Guids.</param>
 		/// <returns>A semicolon delimited string, or null</returns>
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public static string CreateSemicolonDelimitedListOfStringFromGuids(Guid[] guids)
 		{
 			if (guids == null || guids.Length == 0)
@@ -203,7 +203,7 @@ namespace Microsoft.VisualStudio.Package
 		/// </summary>
 		/// <param name="guids"></param>
 		/// <returns>A CALPOLESTR that was created from the the list of strings.</returns>
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public static CALPOLESTR CreateCALPOLESTR(IList<string> strings)
 		{
 			CALPOLESTR calpolStr = new CALPOLESTR();
@@ -235,7 +235,7 @@ namespace Microsoft.VisualStudio.Package
 		/// </summary>
 		/// <param name="calpolStr">List of strings</param>
 		/// <returns>An IList<string> that was created from the CALPOLESTR.</returns>
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public static IList<string> CreateStringsFromCALPOLESTR(CALPOLESTR calpolStr)
 		{
 			IList<string> strings = new List<string>();
@@ -274,7 +274,7 @@ namespace Microsoft.VisualStudio.Package
 		/// </summary>
 		/// <param name="cadWord">List of flags</param>
 		/// <returns>A IList<tagVsSccFilesFlags> that was created from the CADWORD.</returns>
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public static IList<tagVsSccFilesFlags> CreateSccFlagsCADWORD(CADWORD cadWord)
 		{
 			IList<tagVsSccFilesFlags> flags = new List<tagVsSccFilesFlags>();
@@ -305,7 +305,7 @@ namespace Microsoft.VisualStudio.Package
 		/// </summary>
 		/// <param name="guids"></param>
 		/// <returns>A CADWORD created from the list of tagVsSccFilesFlags.</returns>
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public static CADWORD CreateCADWORD(IList<tagVsSccFilesFlags> flags)
 		{
 			CADWORD cadWord = new CADWORD();
@@ -545,7 +545,7 @@ namespace Microsoft.VisualStudio.Package
 		/// <param name="typeToConvert">The type to convert</param>
 		/// <param name="culture">The culture to use to read the localized strings</param>
 		/// <returns></returns>
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public static object ConvertToType<T>(T value, Type typeToConvert, CultureInfo culture)
 			where T : struct
 		{
@@ -569,7 +569,7 @@ namespace Microsoft.VisualStudio.Package
 		/// <param name="value"></param>
 		/// <param name="culture">The culture to use to read the localized strings</param>
 		/// <returns></returns>
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public static Nullable<T> ConvertFromType<T>(string value, CultureInfo culture)
 			where T : struct
 		{
@@ -608,7 +608,7 @@ namespace Microsoft.VisualStudio.Package
 		/// <typeparam name="T">The enum type</typeparam>
 		/// <param name="enumValue">The value of teh enum.</param>
 		/// <returns></returns>
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public static string SetStringValueFromConvertedEnum<T>(T enumValue, CultureInfo culture)
 			where T : struct
 		{

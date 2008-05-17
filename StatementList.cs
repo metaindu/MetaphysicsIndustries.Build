@@ -20,11 +20,10 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class StatementList : Statement, IStatementContainer
+    public class StatementList : StatementContainerStatement
 	{
 		public StatementList()
 		{
-			_statements = new IStatementContainerStatementOrderedChildrenCollection(this);
 		}
 
         public StatementList(IEnumerable<Statement> initialContents)
@@ -32,7 +31,7 @@ namespace MetaphysicsIndustries.Build
         {
             if (initialContents != null)
             {
-                _statements.AddRange(initialContents);
+                Statements.AddRange(initialContents);
             }
         }
 
@@ -41,16 +40,9 @@ namespace MetaphysicsIndustries.Build
         {
             if (initialContents != null)
             {
-                _statements.AddRange(initialContents);
+                Statements.AddRange(initialContents);
             }
         }
-
-		public override void Dispose()
-		{
-			_statements.Clear();
-			_statements.Dispose();
-			_statements = null;
-		}
 
         public override ProjectElement Clone()
         {
@@ -68,39 +60,39 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-		public virtual IStatementContainerStatementOrderedChildrenCollection Statements
-		{
-			get
-			{
-				return _statements;
-			}
-		}
+        //public virtual IStatementContainerStatementOrderedChildrenCollection Statements
+        //{
+        //    get
+        //    {
+        //        return _statements;
+        //    }
+        //}
 
-		protected override void InternalDeserialize(DeserializationContext des)
-		{
-            StringEnumerator lines = des.GetLines();
+        //protected override void InternalDeserialize(DeserializationContext des)
+        //{
+        //    StringEnumerator lines = des.GetLines();
 
-            int i;
-            int j;
+        //    int i;
+        //    int j;
 
-            Statements.Clear();
+        //    Statements.Clear();
 
-            j = int.Parse(lines.GetNext());
-            for (i = 0; i < j; i++)
-            {
-                Statements.Add((Statement)des.GetObjectFromId(int.Parse(lines.GetNext())));
-            }
-		}
+        //    j = int.Parse(lines.GetNext());
+        //    for (i = 0; i < j; i++)
+        //    {
+        //        Statements.Add((Statement)des.GetObjectFromId(int.Parse(lines.GetNext())));
+        //    }
+        //}
 
-        protected override void InternalSerialize(SerializationContext ser)
-		{
-            ser.WriteLine(Statements.Count);
-            foreach (Statement st in Statements)
-            {
-                ser.WriteLineId(st);
-            }
-		}
+        //protected override void InternalSerialize(SerializationContext ser)
+        //{
+        //    ser.WriteLine(Statements.Count);
+        //    foreach (Statement st in Statements)
+        //    {
+        //        ser.WriteLineId(st);
+        //    }
+        //}
 
-		private  IStatementContainerStatementOrderedChildrenCollection _statements;
+        //private  IStatementContainerStatementOrderedChildrenCollection _statements;
 	}
 }

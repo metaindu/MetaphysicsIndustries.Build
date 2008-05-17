@@ -25,5 +25,6 @@ namespace MetaphysicsIndustries.Build
         Add,
         Remove,
         Raise,
+        Unknown,
     }
 }

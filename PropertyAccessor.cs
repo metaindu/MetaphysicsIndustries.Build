@@ -25,9 +25,12 @@ namespace MetaphysicsIndustries.Build
 		{
         }
 
-        //public  void Dispose()
-        //{
-        //}
+        public override void Dispose()
+        {
+            ParentProperty = null;
+
+            base.Dispose();
+        }
 
         //public override ProjectElement BeginClone()
         //{
@@ -46,7 +49,7 @@ namespace MetaphysicsIndustries.Build
 
         protected static void ClonePropertyAccessor(PropertyAccessor dest, PropertyAccessor source)
         {
-            dest.AccessorType = source.AccessorType;
+            //dest.AccessorType = source.AccessorType;
         }
 
 
@@ -54,6 +57,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
+                if (ParentProperty == null)
+                {
+                    return null;
+                }
+
 				return ParentProperty.ParentType;
 			}
 			set
@@ -81,16 +89,32 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return _accessorType;
+                if (ParentProperty == null)
+                {
+                    return PropertyAccessorType.Unknown;
+                }
+
+                if (ParentProperty.GetAccessor == this)
+                {
+                    return PropertyAccessorType.Get;
+                }
+                else if (ParentProperty.SetAccessor == this)
+                {
+                    return PropertyAccessorType.Set;
+                }
+                else
+                {
+                    return PropertyAccessorType.Unknown;
+                }
 			}
-			set
-			{
-                if (_accessorType != value)
-				{
-					if (ParentProperty != null) { throw new InvalidOperationException("Can't change an accessor's type when it is attached to a property" /*+ __WCODESIG__*/); }
-                    _accessorType = value;
-				}
-			}
+            //set
+            //{
+            //    if (_accessorType != value)
+            //    {
+            //        if (ParentProperty != null) { throw new InvalidOperationException("Can't change an accessor's type when it is attached to a property" /*+ __WCODESIG__*/); }
+            //        _accessorType = value;
+            //    }
+            //}
 		}
 
         public override Type ReturnType
@@ -140,6 +164,6 @@ namespace MetaphysicsIndustries.Build
 		}
 
         protected Property _parentProperty;
-        protected PropertyAccessorType _accessorType;
+        //protected PropertyAccessorType _accessorType;
 	}
 }

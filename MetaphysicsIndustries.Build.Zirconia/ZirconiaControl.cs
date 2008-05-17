@@ -1,845 +1,346 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  ZirconiaControl.Input.cs                                                *
+ *  10 January 2008                                                          *
+ *  Project: Zirconia                                                        *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2008 Metaphysics Industries, Inc.                            *
+ *                                                                           *
+ *  A specialized form of the Crystalline control that constructs Build      *
+ *    projects.                                                              *
+ *                                                                           *
+ *****************************************************************************/
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
 using System.Data;
+using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using System.Diagnostics;
-using Microsoft.VisualStudio.Shell.Interop;
+using MetaphysicsIndustries.Crystalline;
+using MetaphysicsIndustries.Collections;
+using System.Drawing.Drawing2D;
 
 namespace MetaphysicsIndustries.Build.Zirconia
 {
-    public partial class ZirconiaControl : UserControl
+    public partial class ZirconiaControl : CrystallineControl
     {
         public ZirconiaControl()
+            : this(null)
         {
-            _random = new Random();
+        }
 
-            NodeTags = new Dictionary<object, TreeNode>();
-
+        public ZirconiaControl(ZirconiaElementBase root)
+        {
             InitializeComponent();
 
-            //BackColor = Color.Red;
 
+            if (root == null)
+            {
+                ZirconiaElement<Project> project;
+                project = new ZirconiaElement<Project>(new ProjectInfoManager());
+                project.ProjectElement.Name = "Unnamed Project";
+                project.ProjectElement.Author = "Richard Sartor";
+                project.ProjectElement.Company = "Metaphysics Industries, Inc.";
+                project.ProjectElement.Description = "Unnamed Project";
+                _rootElement = project;
+            }
+            else
+            {
+                _rootElement = root;
+            }
+
+            RootElement.Location = new PointF(25, 25);
+            AddElement(RootElement);
+
+            _connectionDashPen.DashStyle = DashStyle.Dash;
+
+            ShowPathJoints = false;
         }
 
-        private Project _project = new Project();
+        //protected override void OnLoad(EventArgs e)
+        //{
+        //    base.OnLoad(e);
+        //}
+
+        protected override void ProcessLoad()
+        {
+            base.ProcessLoad();
+
+            //SelectionRenderStyle = SelectionRenderStyle.Outline;
+        }
+
+        //ZirconiaElement<Project> _project;
+        ZirconiaElementBase _rootElement;
         public Project Project
         {
-            get { return _project; }
+            //get { return _project.ProjectElement; }
+            get { return _rootElement.ProjectElementBase.ParentProject; }
+        }
+        public ZirconiaElementBase RootElement
+        {
+            get { return _rootElement; }
+        }
+        public ProjectElement Root
+        {
+            get { return _rootElement.ProjectElementBase; }
         }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        //this.Controls.Add(this.treeView1);
-        private void treeView1_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        protected override Pen ChoosePenForElement(Element element)
         {
-            //e.Location
-        }
-
-        private void ZirconiaControl_Load(object sender, EventArgs e)
-        {
-            this.ParentPane = GetZirconiaContainer();
-            Debug.Assert(ParentPane != null);
-
-            SetupImageLists();
-
-            TreeNode node = GenerateNamespaceNode(Project.GlobalNamespace);
-            node.Text = "[Global Namespace]";
-            treeView1.Nodes.Add(node);
-
-            treeView1.AfterSelect += new TreeViewEventHandler(treeView1_AfterSelect);
-            treeView1.AfterLabelEdit += new NodeLabelEditEventHandler(treeView1_AfterLabelEdit);
-            treeView1.MouseUp += new MouseEventHandler(treeView1_MouseUp);
-
-            //SetupMenus();
-
-            //if (true)
-            //{
-            //    ToolStripMenuItem item;
-            //    item = new ToolStripMenuItem("Serialize");
-            //    item.Click += new EventHandler(Serialize_Click);
-            //    this.NamespaceMenu.Items.Add(item);
-            //}
-
-            //if (true)
-            //{
-            //    ToolStripMenuItem item;
-            //    item = new ToolStripMenuItem("Add Item to Hierarchy");
-            //    item.Click += new EventHandler(AddHierItem_Click);
-            //    this.NamespaceMenu.Items.Add(item);
-            //}
-
-            //if (true)
-            //{
-            //    ToolStripMenuItem item;
-            //    item = new ToolStripMenuItem("Select Type");
-            //    item.Click += new EventHandler(SelectTypeItem_Click);
-            //    this.NamespaceMenu.Items.Add(item);
-            //}
-        }
-
-        private IZirconiaContainer GetZirconiaContainer()
-        {
-            Control c = Parent;
-            while (c != null && !(c is IZirconiaContainer))
+            if (element == _connectionCandidate)
             {
-                if (c == c.Parent) { return null; }
-
-                c = c.Parent;
+                return _connectionPen;
             }
-
-            return c as IZirconiaContainer;
-        }
-
-        void SelectTypeItem_Click(object sender, EventArgs e)
-        {
-            //Form f;
-            //f = new MetaphysicsIndustries.Build.TypeSelectionForm();
-            //f.ShowDialog(this);
-        }
-
-        void AddHierItem_Click(object sender, EventArgs e)
-        {
-            string s;
-            s = "c:\\Metaphysics Industries\\Projects\\MetaphysicsIndustries.Build\\MetaphysicsIndustries_Build_TestApp\\test.cpp";
-            string[] sr = { s };
-            VSADDRESULT[] ar = new VSADDRESULT[1];
-            int ret;
-
-            IVsProject p;
-            p = (this.ParentPane.Hier as IVsProject);
-            ret = p.AddItem(this.ParentPane.ItemId, VSADDITEMOPERATION.VSADDITEMOP_OPENFILE, null, 1, sr, (IntPtr)0, ar);
-        }
-
-        void Serialize_Click(object sender, EventArgs e)
-        {
-            //System.IO.StringWriter sw;
-            //System.Text.StringBuilder sb;
-            //sb = new System.Text.StringBuilder();
-            //sw = new System.IO.StringWriter(sb);
-
-            //Serializer ser;
-            //ser = new Serializer();
-            ////this.Project.Serialize(ser);
-            //ser.Serialize(this.Project, null);
-
-            //MessageBox.Show(sb.ToString());
-        }
-
-        private void AddFileItem_Click(object sender, EventArgs e)
-        {
-            IZirconiaContainer ep;
-            IVsProject proj;
-
-            ep = Parent as IZirconiaContainer;
-
-            proj = ep.Hier as IVsProject;
-            if (proj != null)
+            else
             {
-                string s;
-                int ret;
-                ret = proj.GenerateUniqueItemName(ep.ItemId, ".cpp", "NewFile", out s);
-
-                string s2;
-                ret = ep.Hier.GetCanonicalName(ep.ItemId, out s2);
-                s2 = System.IO.Path.GetDirectoryName(s2);
-                s2 += "\\" + s;
-                System.IO.File.Create(s2).Close();
-
-                VSADDRESULT[] ar;
-                ar = new VSADDRESULT[1];
-                ret = proj.AddItem(ep.ItemId, VSADDITEMOPERATION.VSADDITEMOP_OPENFILE, s, 1, new string[] { s }, (IntPtr)0, ar);
-                ret = ep.Hier.ParseCanonicalName(s, out this.itemid);
+                return base.ChoosePenForElement(element);
             }
         }
 
-        private void RenameFileItem_Click(object sender, EventArgs e)
+        protected override Pen ChoosePenForPath(Path path)
         {
-            string s;
-            int ret;
-
-            IZirconiaContainer ep;
-            IVsProject2 proj;
-
-            ep = Parent as IZirconiaContainer;
-
-            if (ep != null)
+            if (path is ZirconiaPath)
             {
-                proj = ep.Hier as IVsProject2;
-                if (proj != null)
+                ZirconiaPath path2 = (ZirconiaPath)path;
+
+                if (path2.State == ZirconiaPathState.Controlling)
                 {
-                    //object o;
-                    //ret = ep.Hier.GetProperty(itemid, (int)__VSHPROPID.VSHPROPID_Name, out o);
-                    //s = o.ToString();
-                    //s += ".txt";
-                    //ret = ep.Hier.SetProperty(itemid, (int)__VSHPROPID.VSHPROPID_Name, s);
-
-                    ep.Hier.GetCanonicalName(this.itemid, out s);
-                    string s2;
-                    s2 = s + ".cpp";
-
-                    int result;
-
-                    ret = proj.RemoveItem(0, this.itemid, out result);
-                    System.IO.File.Move(s, s2);
-                    VSADDRESULT[] res;
-                    res = new VSADDRESULT[1];
-                    ret = proj.AddItem(ep.ItemId, VSADDITEMOPERATION.VSADDITEMOP_OPENFILE, s2, 1, new string[] { s2 }, (IntPtr)0, res);
+                    return Pens.Blue;
                 }
-            }
-        }
-
-        public void MarkAsDirty()
-        {
-            if (ParentPane.ProvidesExtendedServices)
-            {
-                ParentPane.MarkAsDirty();
-            }
-        }
-        public void MarkAsNotDirty()
-        {
-            if (ParentPane.ProvidesExtendedServices)
-            {
-                ParentPane.MarkAsNotDirty();
-            }
-        }
-
-        public void UpdateDisplayForVerificationErrors(VerificationReport report)
-        {
-            ResetDisplayForVerificationErrors();
-
-            foreach (VerificationReportEntry entry in report)
-            {
-                if (NodeTags.ContainsKey(entry.ObjectOfInterest))
+                else if (path2.State == ZirconiaPathState.Using)
                 {
-                    NodeTags[entry.ObjectOfInterest].BackColor = Color.Red;
+                    return Pens.Green;
                 }
+                //else if (path2.State == ZirconiaPathState.Connecting)
+                //{
+                //    return _connectionDashPen;
+                //}
             }
+
+            return base.ChoosePenForPath(path);
         }
 
-        private void ResetDisplayForVerificationErrors()
+        ZirconiaElementBase GetSelectedElementAtLocationInDocumentSpace(PointF locationInDocSpace)
         {
-            foreach (TreeNode node in treeView1.Nodes)
-            {
-                ResetDisplayForVerificationErrors(node);
-            }
-        }
+            if (SelectionElement.Count < 1) { return null; }
 
-        private void ResetDisplayForVerificationErrors(TreeNode node)
-        {
-            node.BackColor = treeView1.BackColor;
+            Set<Element> elementsAtLocation = GetElementsAtPoint(locationInDocSpace);
 
-            foreach (TreeNode node2 in node.Nodes)
+            foreach (Element elem in elementsAtLocation)
             {
-                ResetDisplayForVerificationErrors(node2);
-            }
-        }
-
-        private void treeView1_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.F2)
-            {
-                if (treeView1.SelectedNode != null)
+                if (elem is ZirconiaElementBase && SelectionElement.Contains(elem))
                 {
-                    treeView1.SelectedNode.BeginEdit();
-                }
-            }
-        }
-
-        public class PropertyRepMenuItemResponse
-        {
-            private ZirconiaControl _editor;
-            private object _obj;
-            public PropertyRepMenuItemResponse(ZirconiaControl editor, object obj)
-            {
-                if (editor == null) { throw new ArgumentNullException("treeView"); }
-                if (obj == null) { throw new ArgumentNullException("obj"); }
-                _editor = editor;
-                _obj = obj;
-            }
-
-            public void PropertyRepMenuHandler_Click(object sender, EventArgs e)
-            {
-                PropertyRepWrapperBase rep = (_editor.TreeView.SelectedNode.Tag as PropertyRepWrapperBase);
-                if (rep.PropertyBase != _obj)
-                {
-                    rep.PropertyBase = _obj;
-                    _editor.MarkAsDirty();
+                    return (ZirconiaElementBase)elem;
                 }
             }
 
+            return null;
         }
 
-        public TreeView TreeView
+        protected override void InternalRoutePath(Path path)
         {
-            get
+            if (IsPathRoutedNormally(path))
             {
-                return treeView1;
+                base.InternalRoutePath(path);
             }
-        }
-
-        private void PropertyRepMethodMenuHandler_DropDownOpening(object sender, EventArgs e)
-        {
-            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
-            ToolStripMenuItem item;
-
-            root.DropDownItems.Clear();
-
-            object obj = treeView1.SelectedNode.Tag;
-
-            obj = UnwrapObject(obj);
-
-            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
-
-            object parent = UnwrapObject(rep.ParentObject);
-
-            MethodCallExpression mce = parent as MethodCallExpression;
-
-            CSharpVerifier verifier = new CSharpVerifier();
-            CSharpRenderer renderer = new CSharpRenderer();
-
-            Build.Type type = verifier.GetExpressionType(mce.Value);
-
-            if (type.Methods.Count > 0)
+            else
             {
-                StringBuilder sb = new StringBuilder();
-                foreach (Method m in type.Methods)
+                InvalidateRectFromPath(path);
+
+                foreach (PathJoint pj in path.PathJoints)
                 {
-                    sb.Length = 0;
-
-                    sb.Append(m.ReturnType.Name);
-                    sb.Append(" ");
-                    sb.Append(m.Name);
-                    sb.Append("(");
-                    int i = m.Parameters.Count;
-                    foreach (Parameter parameter in m.Parameters)
-                    {
-                        if (parameter.Type != null)
-                        {
-                            sb.Append(parameter.Type.Name);
-                        }
-                        else
-                        {
-                            sb.Append("{No Type Specified}");
-                        }
-                        sb.Append(" ");
-                        sb.Append(parameter.Name);
-                        i--;
-                        if (i > 0)
-                        {
-                            sb.Append(", ");
-                        }
-                    }
-                    sb.Append(")");
-
-                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
-                    if (rep.PropertyBase == m)
-                    {
-                        item.Checked = true;
-                    }
-                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, m)).PropertyRepMenuHandler_Click);
-                    root.DropDownItems.Add(item);
+                    SelectionPathJoint.Remove(pj);
                 }
-            }
-            else
-            {
-                item = new ToolStripMenuItem("No methods available");
-                item.Enabled = false;
-                root.DropDownItems.Add(item);
-            }
-        }
+                path.PathJoints.Clear();
 
-        private void PropertyRepPropertyMenuHandler_DropDownOpening(object sender, EventArgs e)
-        {
-            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
-            ToolStripMenuItem item;
 
-            root.DropDownItems.Clear();
+                float x;
+                RectangleF fromRect = path.From.Rect;
+                RectangleF toRect = path.To.Rect;
+                float arrowSize = 3 * path.ArrowSize;
 
-            object obj = treeView1.SelectedNode.Tag;
-
-            obj = UnwrapObject(obj);
-
-            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
-
-            object parent = UnwrapObject(rep.ParentObject);
-
-            PropertyAccessExpression pae = parent as PropertyAccessExpression;
-
-            CSharpVerifier verifier = new CSharpVerifier();
-            CSharpRenderer renderer = new CSharpRenderer();
-
-            Build.Type type = verifier.GetExpressionType(pae.Value);
-
-            if (type.Properties.Count > 0)
-            {
-                StringBuilder sb = new StringBuilder();
-                foreach (Property prop in type.Properties)
+                if (IsPathOutboundOnLeft(path))
                 {
-                    sb.Length = 0;
-
-                    //sb.Append(prop.PropertyType.Name);
-                    //sb.Append(" ");
-                    sb.Append(prop.Name);
-
-                    //int i = prop.Parameters.Count;
-                    //if (i > 0)
-                    //{
-                    //    sb.Append("[");
-                    //    foreach (Parameter parameter in prop.Parameters)
-                    //    {
-                    //        sb.Append(parameter.Type.Name);
-                    //        sb.Append(" ");
-                    //        sb.Append(parameter.Name);
-                    //        i--;
-                    //        if (i > 0)
-                    //        {
-                    //            sb.Append(", ");
-                    //        }
-                    //    }
-                    //    sb.Append("]");
-                    //}
-
-                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
-                    if (rep.PropertyBase == prop)
-                    {
-                        item.Checked = true;
-                    }
-                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, prop)).PropertyRepMenuHandler_Click);
-                    root.DropDownItems.Add(item);
-                }
-            }
-            else
-            {
-                item = new ToolStripMenuItem("No properties available");
-                item.Enabled = false;
-                root.DropDownItems.Add(item);
-            }
-        }
-        private void PropertyRepEventMenuHandler_DropDownOpening(object sender, EventArgs e)
-        {
-            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
-            ToolStripMenuItem item;
-
-            root.DropDownItems.Clear();
-
-            object obj = treeView1.SelectedNode.Tag;
-
-            obj = UnwrapObject(obj);
-
-            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
-
-            object parent = UnwrapObject(rep.ParentObject);
-
-            EventAccessExpression eae = parent as EventAccessExpression;
-
-            CSharpVerifier verifier = new CSharpVerifier();
-            CSharpRenderer renderer = new CSharpRenderer();
-
-            Build.Type type = verifier.GetExpressionType(eae.Value);
-
-            if (type != null && type.Events.Count > 0)
-            {
-                StringBuilder sb = new StringBuilder();
-                foreach (Event ev in type.Events)
-                {
-                    sb.Length = 0;
-
-                    //sb.Append(prop.EventType.Name);
-                    //sb.Append(" ");
-                    sb.Append(ev.Name);
-
-                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
-                    if (rep.PropertyBase == ev)
-                    {
-                        item.Checked = true;
-                    }
-                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, ev)).PropertyRepMenuHandler_Click);
-                    root.DropDownItems.Add(item);
-                }
-            }
-            else
-            {
-                item = new ToolStripMenuItem("No events available");
-                item.Enabled = false;
-                root.DropDownItems.Add(item);
-            }
-        }
-        private void PropertyRepFieldMenuHandler_DropDownOpening(object sender, EventArgs e)
-        {
-            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
-            ToolStripMenuItem item;
-
-            root.DropDownItems.Clear();
-
-            object obj = treeView1.SelectedNode.Tag;
-
-            obj = UnwrapObject(obj);
-
-            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
-
-            object parent = UnwrapObject(rep.ParentObject);
-
-            FieldAccessExpression fae = parent as FieldAccessExpression;
-
-            CSharpVerifier verifier = new CSharpVerifier();
-            CSharpRenderer renderer = new CSharpRenderer();
-
-            Build.Type type = verifier.GetExpressionType(fae.Value);
-
-            if (type.Fields.Count > 0)
-            {
-                StringBuilder sb = new StringBuilder();
-                foreach (Field field in type.Fields)
-                {
-                    sb.Length = 0;
-
-                    //sb.Append(prop.FieldType.Name);
-                    //sb.Append(" ");
-                    sb.Append(field.Name);
-
-                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
-                    if (rep.PropertyBase == field)
-                    {
-                        item.Checked = true;
-                    }
-                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, field)).PropertyRepMenuHandler_Click);
-                    root.DropDownItems.Add(item);
-                }
-            }
-            else
-            {
-                item = new ToolStripMenuItem("No fields available");
-                item.Enabled = false;
-                root.DropDownItems.Add(item);
-            }
-        }
-
-        private void PropertyRepLocalVarMenuHandler_DropDownOpening(object sender, EventArgs e)
-        {
-            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
-            ToolStripMenuItem item;
-
-            root.DropDownItems.Clear();
-
-            object obj = treeView1.SelectedNode.Tag;
-
-            obj = UnwrapObject(obj);
-
-            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
-
-            object parent = UnwrapObject(rep.ParentObject);
-
-            CSharpVerifier verifier = new CSharpVerifier();
-            CSharpRenderer renderer = new CSharpRenderer();
-
-            Method parentMethod;
-            if (parent is Expression)
-            {
-
-                //LocalVarAccessExpression lvae = parent as LocalVarAccessExpression;
-                parentMethod = (parent as Expression).ParentStatement.ParentMethod;
-                //Build.Type type = verifier.GetExpressionType(pae.Value);
-            }
-            else if (parent is Statement)
-            {
-                parentMethod = (parent as Statement).ParentMethod;
-            }
-            else
-            {
-                throw new InvalidOperationException("");
-            }
-
-            if (parentMethod.LocalVars.Count > 0)
-            {
-                StringBuilder sb = new StringBuilder();
-                foreach (LocalVar localVar in parentMethod.LocalVars)
-                {
-                    sb.Length = 0;
-
-                    if (localVar.Type != null)
-                    {
-                        sb.Append(localVar.Type.Name);
-                        sb.Append(" ");
-                    }
-                    sb.Append(localVar.Name);
-
-                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
-                    if (rep.PropertyBase == localVar)
-                    {
-                        item.Checked = true;
-                    }
-                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, localVar)).PropertyRepMenuHandler_Click);
-                    root.DropDownItems.Add(item);
-                }
-            }
-            else
-            {
-                item = new ToolStripMenuItem("No local variables available");
-                item.Enabled = false;
-                root.DropDownItems.Add(item);
-            }
-        }
-        private void PropertyRepParameterMenuHandler_DropDownOpening(object sender, EventArgs e)
-        {
-            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
-            ToolStripMenuItem item;
-
-            root.DropDownItems.Clear();
-
-            object obj = treeView1.SelectedNode.Tag;
-
-            obj = UnwrapObject(obj);
-
-            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
-
-            object parent = UnwrapObject(rep.ParentObject);
-
-            ParameterAccessExpression lvae = parent as ParameterAccessExpression;
-
-            CSharpVerifier verifier = new CSharpVerifier();
-            CSharpRenderer renderer = new CSharpRenderer();
-
-            Method parentMethod = lvae.ParentStatement.ParentMethod;
-            //Build.Type type = verifier.GetExpressionType(pae.Value);
-
-            if (parentMethod.Parameters.Count > 0)
-            {
-                StringBuilder sb = new StringBuilder();
-                foreach (Parameter parameter in parentMethod.Parameters)
-                {
-                    sb.Length = 0;
-
-                    if (parameter.Type != null)
-                    {
-                        sb.Append(parameter.Type.Name);
-                        sb.Append(" ");
-                    }
-                    sb.Append(parameter.Name);
-
-                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
-                    if (rep.PropertyBase == parameter)
-                    {
-                        item.Checked = true;
-                    }
-                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, parameter)).PropertyRepMenuHandler_Click);
-                    root.DropDownItems.Add(item);
-                }
-            }
-            else
-            {
-                item = new ToolStripMenuItem("No local variables available");
-                item.Enabled = false;
-                root.DropDownItems.Add(item);
-            }
-        }
-
-        private void PropertRepClassMenuHandler_DropDownOpening(object sender, EventArgs e)
-        {
-            ToolStripMenuItem root = (ToolStripMenuItem)(ContextMenuStrip.Items[0]);
-            ToolStripMenuItem item;
-
-            root.DropDownItems.Clear();
-
-            object obj = treeView1.SelectedNode.Tag;
-
-            obj = UnwrapObject(obj);
-
-            PropertyRepWrapperBase rep = obj as PropertyRepWrapperBase;
-
-            object parent = UnwrapObject(rep.ParentObject);
-            Interlinking interlinking = parent as Interlinking;
-
-            ParameterAccessExpression lvae = parent as ParameterAccessExpression;
-
-            CSharpVerifier verifier = new CSharpVerifier();
-            CSharpRenderer renderer = new CSharpRenderer();
-
-            Project parentProject = interlinking.ParentProject;
-            List<Type> types = new List<Type>();
-            parentProject.GatherTypes(types);
-
-            List<Class> classes = new List<Class>();
-            foreach (Type t in types)
-            {
-                if (t is Class /* && !(t is SystemClass)*/)
-                {
-                    classes.Add((Class)t);
-                }
-            }
-
-            if (classes.Count > 0)
-            {
-                StringBuilder sb = new StringBuilder();
-                foreach (Class c in classes)
-                {
-                    sb.Length = 0;
-
-                    renderer.RenderTypeReference(c, null, sb);
-
-                    item = new ToolStripMenuItem(sb.ToString().Replace("&", "&&"));
-                    if (rep.PropertyBase == c)
-                    {
-                        item.Checked = true;
-                    }
-                    item.Click += new EventHandler((new PropertyRepMenuItemResponse(this, c)).PropertyRepMenuHandler_Click);
-                    root.DropDownItems.Add(item);
-                }
-            }
-            else
-            {
-                item = new ToolStripMenuItem("No classes available");
-                item.Enabled = false;
-                root.DropDownItems.Add(item);
-            }
-        }
-
-        private void ZirconiaControl_MethodCallExpression_MemberMethodChanged(object sender, EventArgs e)
-        {
-            MethodCallExpressionWrapper mcew = sender as MethodCallExpressionWrapper;
-            if (mcew.MemberMethod == null)
-            {
-                mcew.MemberMethodNode.Text = "MemberMethod";
-            }
-            else
-            {
-                mcew.MemberMethodNode.Text = "MemberMethod: " + mcew.MemberMethod.Name;
-            }
-        }
-        private void ZirconiaControl_PropertyAccessExpression_MemberPropertyChanged(object sender, EventArgs e)
-        {
-            PropertyAccessExpressionWrapper paew = sender as PropertyAccessExpressionWrapper;
-            if (paew.MemberProperty == null)
-            {
-                paew.MemberPropertyNode.Text = "MemberProperty";
-            }
-            else
-            {
-                paew.MemberPropertyNode.Text = "MemberProperty: " + paew.MemberProperty.Name;
-            }
-        }
-        private void ZirconiaControl_EventAccessExpression_MemberEventChanged(object sender, EventArgs e)
-        {
-            EventAccessExpressionWrapper eaew = sender as EventAccessExpressionWrapper;
-            if (eaew.MemberEvent == null)
-            {
-                eaew.MemberEventNode.Text = "MemberEvent";
-            }
-            else
-            {
-                eaew.MemberEventNode.Text = "MemberEvent: " + eaew.MemberEvent.Name;
-            }
-        }
-        private void ZirconiaControl_FieldAccessExpression_MemberFieldChanged(object sender, EventArgs e)
-        {
-            FieldAccessExpressionWrapper faew = sender as FieldAccessExpressionWrapper;
-            if (faew.MemberField == null)
-            {
-                faew.MemberFieldNode.Text = "MemberField";
-            }
-            else
-            {
-                faew.MemberFieldNode.Text = "MemberField: " + faew.MemberField.Name;
-            }
-        }
-        private void ZirconiaControl_ParameterAccessExpression_ParamChanged(object sender, EventArgs e)
-        {
-            ParameterAccessExpressionWrapper paew = sender as ParameterAccessExpressionWrapper;
-            if (paew.Param == null)
-            {
-                paew.ParamNode.Text = "Parameter";
-            }
-            else
-            {
-                paew.ParamNode.Text = "Parameter: " + paew.Param.Name;
-            }
-        }
-        private void ZirconiaControl_LocalVarAccessExpression_VariableChanged(object sender, EventArgs e)
-        {
-            LocalVarAccessExpressionWrapper lvaew = sender as LocalVarAccessExpressionWrapper;
-            if (lvaew.Variable == null)
-            {
-                lvaew.VariableNode.Text = "MemberLocalVar";
-            }
-            else
-            {
-                lvaew.VariableNode.Text = "MemberLocalVar: " + lvaew.Variable.Name;
-            }
-        }
-
-        private static object UnwrapObject(object obj)
-        {
-            while (obj is ObjectWrapper)
-            {
-                object obj2 = (obj as ObjectWrapper).ProjectElement;
-
-                if (obj != obj2)
-                {
-                    obj = obj2;
+                    x = Math.Min(fromRect.Left, toRect.Left) - arrowSize;
                 }
                 else
                 {
-                    break;
+                    x = Math.Max(fromRect.Right, toRect.Right) + arrowSize;
+                }
+
+                PointF fromPoint = path.From.GetOutboundConnectionPoint(path);
+                PointF toPoint = path.To.GetInboundConnectionPoint(path);
+
+                path.PathJoints.Add(new PathJoint(fromPoint));
+                path.PathJoints.Add(new PathJoint(x, fromPoint.Y));
+                path.PathJoints.Add(new PathJoint(x, toPoint.Y));
+                path.PathJoints.Add(new PathJoint(toPoint));
+
+                InvalidateRectFromPath(path);
+            }
+        }
+
+        public static bool IsPathRoutedNormally(Path path)
+        {
+            if (path.From == null || path.To == null)
+            {
+                return true;
+            }
+
+            RectangleF fromRect = path.From.Rect;
+            RectangleF toRect = path.To.Rect;
+            float arrowSize = path.ArrowSize;
+
+            fromRect.Inflate(arrowSize, 0);
+            toRect.Inflate(arrowSize, 0);
+
+            if (fromRect.Left > toRect.Right || fromRect.Right < toRect.Left)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public static bool IsPathInboundOnLeft(Path path)
+        {
+            if (path.From == null || path.To == null)
+            {
+                return true;
+            }
+
+            if (IsPathRoutedNormally(path))
+            {
+                return (path.From.Left - path.ArrowSize < path.To.Right + path.ArrowSize);
+            }
+
+            RectangleF fromRect = path.From.Rect;
+            RectangleF toRect = path.To.Rect;
+            float arrowSize = path.ArrowSize;
+
+            fromRect.Inflate(arrowSize, arrowSize);
+            toRect.Inflate(arrowSize, arrowSize);
+
+            if (fromRect.Left <= toRect.Right && fromRect.Right >= toRect.Left)
+            {
+                //intersect
+
+                float leftDiff = Math.Abs(fromRect.Left - toRect.Left);
+                float rightDiff = Math.Abs(fromRect.Right - toRect.Right);
+
+                if (leftDiff < rightDiff)
+                {
+                    return true;
                 }
             }
-            return obj;
+
+            return false;
         }
 
-        protected void GenerateMenuNotGenerated(object obj, ContextMenuStrip menu, ToolStripMenuItem item)
+        public static bool IsPathOutboundOnLeft(Path path)
         {
-            if (obj is Namespace && (obj as Namespace).ParentNamespace == null)
+            if (path.From == null || path.To == null)
             {
-                //item = new ToolStripMenuItem("Add Interlinking");
-                //item.
+                return false;
+            }
+
+            if (IsPathRoutedNormally(path))
+            {
+                return (path.From.Left - path.ArrowSize >= path.To.Right + path.ArrowSize);
+            }
+
+            RectangleF fromRect = path.From.Rect;
+            RectangleF toRect = path.To.Rect;
+            float arrowSize = path.ArrowSize;
+
+            fromRect.Inflate(arrowSize, arrowSize);
+            toRect.Inflate(arrowSize, arrowSize);
+
+            if (fromRect.Left <= toRect.Right && fromRect.Right >= toRect.Left)
+            {
+                //intersect
+
+                float leftDiff = Math.Abs(fromRect.Left - toRect.Left);
+                float rightDiff = Math.Abs(fromRect.Right - toRect.Right);
+
+                if (leftDiff < rightDiff)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        protected void InvalidateConnectionLine()
+        {
+            PointF cursorPos = LastMouseMoveInDocument;
+            PointF managerPos = GetConnectionManagerPoint();
+
+            InvalidateRectFromPointsInDocument(cursorPos, managerPos);
+        }
+
+        protected PointF GetConnectionManagerPoint()
+        {
+            PointF managerPos = _connectionManager.GetPosition();
+            managerPos.X += _connectionManager.Size.Width / 2;
+            managerPos.Y += _connectionManager.Size.Height / 2;
+            return managerPos;
+        }
+
+        //this needs to be moved down to Crystalline
+        protected PointF GetCenterOfElement(Element element)
+        {
+            PointF pt = element.Location;
+            pt.X += element.Width / 2;
+            pt.Y += element.Height / 2;
+            return pt;
+        }
+
+        protected override void ProcessPaint(PaintEventArgs e)
+        {
+            base.ProcessPaint(e);
+
+            if (_connecting)
+            {
+                PointF cursorPos = LastMouseMoveInDocument;
+                PointF managerPos = GetConnectionManagerPoint();
+
+                if (_connectionCandidate != null)
+                {
+                    //PointF candidatePos = GetCenterOfElement(_connectionCandidate);
+                    //e.Graphics.DrawLine(_connectionPen, managerPos, candidatePos);
+                    e.Graphics.DrawLine(_connectionPen, managerPos, cursorPos);
+                }
+                else
+                {
+                    e.Graphics.DrawLine(_connectionPen, managerPos, cursorPos);
+                }
             }
         }
 
+        //this needs to be moved down to Crystalline
+        public virtual void ResetContent()
+        {
+            SelectionElement.Clear();
+            SelectionPathingJunction.Clear();
+            SelectionPathJoint.Clear();
+            SelectionPathway.Clear();
+            Elements.Clear();
+            Paths.Clear();
+            PathingJunctions.Clear();
+            Pathways.Clear();
 
+            //Framework.ResetContent();
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-        //private TreeView treeView1;
-        private Random _random;
-        private uint itemid;
-        private IZirconiaContainer ParentPane;
-        //private TreeView treeView1;
-        //private ResourceManager NodeImagesResMan;
-        private Dictionary<NodeType, int> NodeImageIndex;
-
-
-
-
-
-
-
-
-
-
-
-
+        public void SetRootElement(ZirconiaElementBase elem)
+        {
+            _rootElement = elem;
+        }
     }
 }
+

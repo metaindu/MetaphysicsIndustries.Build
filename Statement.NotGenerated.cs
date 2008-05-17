@@ -19,12 +19,12 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public abstract partial class Statement : ProjectElement, ISerializable, IDisposable
+    public abstract partial class Statement : ProjectElement, IDisposable//, ISerializable
     {
         public override void Dispose()
         {
             ParentStatementContainer = null;
-            ParentStatementContainerBase = null;
+            //ParentStatementContainerBase = null;
 
             base.Dispose();
         }
@@ -33,47 +33,69 @@ namespace MetaphysicsIndustries.Build
         {
             get
             {
-                IStatementContainerBase sc;
-
-                if (ParentStatementContainer != null)
-                {
-                    sc = ParentStatementContainer;
-                }
-                else
-                {
-                    sc = ParentStatementContainerBase;
-                }
-
-                if (sc == null)
+                if (ParentStatementContainer == null)
                 {
                     return null;
                 }
 
-                while (sc is Statement)
+                if (ParentStatementContainer is Method)
                 {
-                    Statement st = sc as Statement;
-
-                    if (st.ParentStatementContainer != null)
-                    {
-                        sc = (sc as Statement).ParentStatementContainer;
-                    }
-                    else
-                    {
-                        sc = st.ParentStatementContainerBase;
-                    }
-
-                    if (sc == null)
-                    {
-                        return null;
-                    }
+                    return (Method)ParentStatementContainer;
                 }
 
-                if (sc is Method)
+                if (ParentStatementContainer is Statement)
                 {
-                    return sc as Method;
+                    return ((Statement)ParentStatementContainer).ParentMethod;
                 }
 
-                return null;
+                if (ParentStatementContainer is IfStatement.ElseBlock)
+                {
+                    return ((IfStatement.ElseBlock)ParentStatementContainer).Parent.ParentMethod;
+                }
+
+                throw new InvalidOperationException("unkown statement container");
+
+                //IStatementContainerBase sc;
+
+                //if (ParentStatementContainer != null)
+                //{
+                //    sc = ParentStatementContainer;
+                //}
+                //else
+                //{
+                //    sc = ParentStatementContainerBase;
+                //}
+
+                //if (sc == null)
+                //{
+                //    return null;
+                //}
+
+                //while (sc is Statement)
+                //{
+                //    Statement st = sc as Statement;
+
+                //    if (st.ParentStatementContainer != null)
+                //    {
+                //        sc = (sc as Statement).ParentStatementContainer;
+                //    }
+                //    else
+                //    {
+                //        sc = st.ParentStatementContainerBase;
+                //    }
+
+                //    if (sc == null)
+                //    {
+                //        return null;
+                //    }
+                //}
+
+                //if (sc is Method)
+                //{
+                //    return sc as Method;
+                //}
+
+                //return null;
             }
         }
 
@@ -83,7 +105,7 @@ namespace MetaphysicsIndustries.Build
         {
             get 
             {
-                return ParentMethod.ParentProject;
+                return ParentMethod != null ? ParentMethod.ParentProject : null;
             }
         }
 

@@ -28,7 +28,11 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="MetaphysicsIndustries.Collections, Version=1.0.2908.20973, Culture=neutral, PublicKeyToken=31ed9843e1f1bd54, processorArchitecture=MSIL">
+    <Reference Include="Crystalline, Version=1.0.3001.27399, Culture=neutral, PublicKeyToken=218c142be34d0c18, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Publish\Assembly\Debug\Crystalline.dll</HintPath>
+    </Reference>
+    <Reference Include="MetaphysicsIndustries.Collections, Version=1.0.3001.27393, Culture=neutral, PublicKeyToken=31ed9843e1f1bd54, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll</HintPath>
     </Reference>
@@ -53,11 +57,21 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Form2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form2.Designer.cs">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
       <SubType>Designer</SubType>
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form2.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Form2.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -84,6 +98,14 @@
     <ProjectReference Include="..\MetaphysicsIndustries.Build.csproj">
       <Project>{81E21BB7-DD6A-49AC-93DD-D53F55CF7C60}</Project>
       <Name>MetaphysicsIndustries.Build</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MetaphysicsIndustries.Build.Emerald\MetaphysicsIndustries.Build.Emerald.csproj">
+      <Project>{3ECA031A-F407-42C4-8CB6-18E359449B78}</Project>
+      <Name>MetaphysicsIndustries.Build.Emerald</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MetaphysicsIndustries.Build.Ruby\MetaphysicsIndustries.Build.Ruby.csproj">
+      <Project>{1E88E6D7-E168-4513-A585-52C3C486B93C}</Project>
+      <Name>MetaphysicsIndustries.Build.Ruby</Name>
     </ProjectReference>
     <ProjectReference Include="..\MetaphysicsIndustries.Build.Zirconia\MetaphysicsIndustries.Build.Zirconia.csproj">
       <Project>{30835C58-9ADD-4AA1-B559-9213157DA624}</Project>

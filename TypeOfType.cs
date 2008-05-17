@@ -90,15 +90,15 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		protected override void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
-		{
-			ReferencedType = ((des.GetObjectFromId(int.Parse(lines.GetNext()))) as Type);
-		}
+        //protected override void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
+        //{
+        //    ReferencedType = ((des.GetObjectFromId(int.Parse(lines.GetNext()))) as Type);
+        //}
 
-		protected override void InternalSerialize(SerializationContext ser)
-		{
-			ser.WriteLine(ser.GetIdFromObject(ReferencedType).ToString());
-		}
+        //protected override void InternalSerialize(SerializationContext ser)
+        //{
+        //    ser.WriteLine(ser.GetIdFromObject(ReferencedType).ToString());
+        //}
 
 		private  Build.Type _type;
 	}

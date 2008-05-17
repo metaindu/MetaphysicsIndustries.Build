@@ -1,0 +1,216 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{1E88E6D7-E168-4513-A585-52C3C486B93C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MetaphysicsIndustries.Build.Ruby</RootNamespace>
+    <AssemblyName>MetaphysicsIndustries.Build.Ruby</AssemblyName>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>key.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Crystalline, Version=1.0.2935.23310, Culture=neutral, PublicKeyToken=218c142be34d0c18, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Publish\Assembly\Debug\Crystalline.dll</HintPath>
+    </Reference>
+    <Reference Include="MetaphysicsIndustries.Collections, Version=1.0.2929.41362, Culture=neutral, PublicKeyToken=31ed9843e1f1bd54, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="MetaphysicsIndustries.Serialization, Version=1.0.2930.1947, Culture=neutral, PublicKeyToken=45a32f4a522fe87c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.Serialization.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ActionElement.cs" />
+    <Compile Include="ActionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ActionForm.Designer.cs">
+      <DependentUpon>ActionForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BreakElement.cs" />
+    <Compile Include="ConditionalElement.cs" />
+    <Compile Include="ConditionalForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ConditionalForm.Designer.cs">
+      <DependentUpon>ConditionalForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ConditionControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ConditionControl.Designer.cs">
+      <DependentUpon>ConditionControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ConditionType.cs" />
+    <Compile Include="ContinueElement.cs" />
+    <Compile Include="ControlElement.cs" />
+    <Compile Include="CSharpRenderer2.cs" />
+    <Compile Include="CSharpVerifier2.cs" />
+    <Compile Include="EndElement.cs" />
+    <Compile Include="FinisherElement.cs" />
+    <Compile Include="RubyElement.cs" />
+    <Compile Include="FlowCharterControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FlowCharterControl.Designer.cs">
+      <DependentUpon>FlowCharterControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FlowCharterForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FlowCharterForm.Designer.cs">
+      <DependentUpon>FlowCharterForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RubyPath.cs" />
+    <Compile Include="ForeachLoopElement.cs" />
+    <Compile Include="ForeachLoopForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ForeachLoopForm.Designer.cs">
+      <DependentUpon>ForeachLoopForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ForLoopElement.cs" />
+    <Compile Include="ForLoopForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ForLoopForm.Designer.cs">
+      <DependentUpon>ForLoopForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalVarElement.cs" />
+    <Compile Include="LoopElement.cs" />
+    <Compile Include="LoopFinisherElement.cs" />
+    <Compile Include="MethodInfoElement.cs" />
+    <Compile Include="MethodInfoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MethodInfoForm.Designer.cs">
+      <DependentUpon>MethodInfoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ParameterElement.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReturnElement.cs" />
+    <Compile Include="RubyControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="RubyControl.Designer.cs">
+      <DependentUpon>RubyControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SaveFile.cs" />
+    <Compile Include="StartElement.cs" />
+    <Compile Include="Terminal.cs" />
+    <Compile Include="VariableElement.cs" />
+    <Compile Include="VariableForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="VariableForm.Designer.cs">
+      <DependentUpon>VariableForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="VerificationError.cs" />
+    <Compile Include="WhileLoopElement.cs" />
+    <Compile Include="WhileLoopForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="WhileLoopForm.Designer.cs">
+      <DependentUpon>WhileLoopForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="key.snk" />
+    <None Include="Ruby.cd" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="ActionForm.resx">
+      <DependentUpon>ActionForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ConditionalForm.resx">
+      <DependentUpon>ConditionalForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ConditionControl.resx">
+      <DependentUpon>ConditionControl.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FlowCharterControl.resx">
+      <DependentUpon>FlowCharterControl.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FlowCharterForm.resx">
+      <DependentUpon>FlowCharterForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ForeachLoopForm.resx">
+      <DependentUpon>ForeachLoopForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ForLoopForm.resx">
+      <DependentUpon>ForLoopForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MethodInfoForm.resx">
+      <DependentUpon>MethodInfoForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RubyControl.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>RubyControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="VariableForm.resx">
+      <DependentUpon>VariableForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="WhileLoopForm.resx">
+      <DependentUpon>WhileLoopForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MetaphysicsIndustries.Build.csproj">
+      <Project>{81E21BB7-DD6A-49AC-93DD-D53F55CF7C60}</Project>
+      <Name>MetaphysicsIndustries.Build</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PostBuildEvent>perl -W "C:\Metaphysics Industries\Projects\Publish\publish.pl" $(ConfigurationName) "$(TargetPath)"</PostBuildEvent>
+  </PropertyGroup>
+</Project>

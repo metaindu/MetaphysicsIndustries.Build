@@ -24,8 +24,9 @@ using MSBuild = Microsoft.Build.BuildEngine;
 
 namespace Microsoft.VisualStudio.Package
 {
-	[CLSCompliant(false), ComVisible(true)]
-	public class ProjectConfig :
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class ProjectConfig :
 		IVsCfg,
 		IVsProjectCfg,
 		IVsProjectCfg2,
@@ -528,7 +529,7 @@ namespace Microsoft.VisualStudio.Package
 	// NOTE: advises on out of proc build execution to maximize
 	// future cross-platform targeting capabilities of the VS tools.
 
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	[ComVisible(true)]
 	public class BuildableProjectConfig : IVsBuildableProjectCfg
 	{

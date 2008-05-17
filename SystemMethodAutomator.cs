@@ -8,7 +8,7 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-    public class SystemMethodAutomator : Method
+    public class SystemMethodAutomator : Method, ISerializable
     {
         public static SystemMethodAutomator GetSystemMethodAutomator(System.Type parentType, MethodInfo method)
         {
@@ -19,7 +19,7 @@ namespace MetaphysicsIndustries.Build
 
             SystemMethodAutomator newMethod = new SystemMethodAutomator(method);
             SystemMethodAutomators[method] = newMethod;
-            newMethod.ParentType = SystemType.GetSystemType2(parentType);
+            newMethod.ParentType = SystemType.GetSystemType(parentType);
             return newMethod;
         }
 
@@ -38,9 +38,9 @@ namespace MetaphysicsIndustries.Build
                 Array.Resize(ref strings, strings.Length - 1);
             }
 
-            string parentTypeName = Serializer.UnMakeHex(strings[0]);
-            string methodName = Serializer.UnMakeHex(strings[1]);
-            System.Type parentType = Serializer.ParseTypeName(parentTypeName);
+            string parentTypeName = Serializer.UnMakeHexS(strings[0]);
+            string methodName = Serializer.UnMakeHexS(strings[1]);
+            System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
 
             if (strings.Length < 2)
             {
@@ -56,37 +56,37 @@ namespace MetaphysicsIndustries.Build
             int i;
             for (i = 2; i < strings.Length; i++)
             {
-                string parameterTypeName = Serializer.UnMakeHex(strings[i]);
-                parameterTypes[i - 2] = Serializer.ParseTypeName(parameterTypeName);
+                string parameterTypeName = Serializer.UnMakeHexS(strings[i]);
+                parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
             }
 
             return new KeyValuePair<System.Type, MethodInfo>(parentType, parentType.GetMethod(methodName, parameterTypes));
         }
 
-        public override void Serialize(SerializationContext ser)
-        {
-            ser.WriteLine(FormatMethodName((ParentType as ISystemType).InternalType, InternalMethod));
-        }
+        //public override void Serialize(SerializationContext ser)
+        //{
+        //    ser.WriteLine(FormatMethodName((ParentType as ISystemType).InternalType, InternalMethod));
+        //}
 
         public string FormatMethodName(System.Type parentType, MethodInfo methodInfo)
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, true)));
+            sb.Append(Serializer.MakeHexS(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
             sb.Append(",");
-            sb.Append(Serializer.MakeHex(methodInfo.Name));
+            sb.Append(Serializer.MakeHexS(methodInfo.Name));
             sb.Append(",");
             foreach (ParameterInfo pi in methodInfo.GetParameters())
             {
-                sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(pi.ParameterType, true)));
+                sb.Append(Serializer.MakeHexS(Serializer.FormatTypeName(pi.ParameterType, ProjectElement.DecideAssemblyVersion)));
                 sb.Append(",");
             }
             return sb.ToString();
 
         }
 
-        public override void Deserialize(DeserializationContext des)
-        {
-        }
+        //public override void Deserialize(DeserializationContext des)
+        //{
+        //}
 
         private static Dictionary<MethodInfo, SystemMethodAutomator> _systemMethodAutomators = new Dictionary<MethodInfo, SystemMethodAutomator>();
         protected static Dictionary<MethodInfo, SystemMethodAutomator> SystemMethodAutomators
@@ -152,7 +152,7 @@ namespace MetaphysicsIndustries.Build
             ParameterInfo[] parameterInfos = InternalMethod.GetParameters();
             foreach (ParameterInfo pi in parameterInfos)
             {
-                Parameter p = new Parameter(SystemType.GetSystemType2(pi.ParameterType), pi.Name);
+                Parameter p = new Parameter(SystemType.GetSystemType(pi.ParameterType), pi.Name);
                 Parameters.Add(p);
             }
         }
@@ -177,7 +177,7 @@ namespace MetaphysicsIndustries.Build
             MethodBody body = InternalMethod.GetMethodBody();
             foreach (LocalVariableInfo lvi in body.LocalVariables)
             {
-                LocalVar localVar = new LocalVar(SystemType.GetSystemType2(lvi.LocalType), "localVar" + lvi.LocalIndex.ToString());
+                LocalVar localVar = new LocalVar(SystemType.GetSystemType(lvi.LocalType), "localVar" + lvi.LocalIndex.ToString());
                 LocalVars.Add(localVar);
             }
         }
@@ -219,7 +219,7 @@ namespace MetaphysicsIndustries.Build
 
         private void ExtractReturnType()
         {
-            base.ReturnType = SystemType.GetSystemType2(InternalMethod.ReturnType);
+            base.ReturnType = SystemType.GetSystemType(InternalMethod.ReturnType);
         }
 
         private MethodInfo _internalMethod;

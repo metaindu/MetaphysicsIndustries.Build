@@ -33,7 +33,7 @@ using EnvDTE;
 namespace Microsoft.VisualStudio.Package
 {
 
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	[ComVisible(true)]
 	public class ConfigProvider : IVsCfgProvider2, IVsProjectCfgProvider, IVsExtensibleObject
 	{

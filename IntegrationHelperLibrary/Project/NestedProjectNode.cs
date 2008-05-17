@@ -34,8 +34,9 @@ using OleConstants = Microsoft.VisualStudio.OLE.Interop.Constants;
 
 namespace Microsoft.VisualStudio.Package
 {
-	[CLSCompliant(false), ComVisible(true)]
-	public class NestedProjectNode : HierarchyNode, IDisposable
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class NestedProjectNode : HierarchyNode, IDisposable
 	{
 
 		#region fields

@@ -25,7 +25,8 @@ using VSLangProj;
 
 namespace Microsoft.VisualStudio.Package.Automation
 {
-    [ComVisible(true), CLSCompliant(false)]
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
     public class OAVSProjectItem : VSProjectItem
     {
         #region fields

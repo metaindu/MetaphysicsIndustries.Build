@@ -106,14 +106,14 @@ namespace MetaphysicsIndustries.Build
 
 		private  Type _elementType;
 
-        protected override void InternalSerialize(MetaphysicsIndustries.Serialization.SerializationContext ser)
-        {
-            ser.WriteLineId(ElementType);
-        }
+        //protected override void InternalSerialize(MetaphysicsIndustries.Serialization.SerializationContext ser)
+        //{
+        //    ser.WriteLineId(ElementType);
+        //}
 
-        protected override void InternalDeserialize(MetaphysicsIndustries.Serialization.DeserializationContext des, StringEnumerator lines)
-        {
-            ElementType = (Type)des.GetObjectFromId(lines.GetNext());
-        }
+        //protected override void InternalDeserialize(MetaphysicsIndustries.Serialization.DeserializationContext des, StringEnumerator lines)
+        //{
+        //    ElementType = (Type)des.GetObjectFromId(lines.GetNext());
+        //}
 	}
 }

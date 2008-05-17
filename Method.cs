@@ -21,7 +21,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public class Method : ProjectElement, IStatementContainer, ISerializable
+    public class Method : ProjectElement, IStatementContainer//, ISerializable
 	{
 		public Method()
 		{
@@ -32,31 +32,19 @@ namespace MetaphysicsIndustries.Build
 			_statements = new IStatementContainerStatementOrderedChildrenCollection(this);
 		}
 
-		public override void Dispose()
-		{
-            if (_parameters != null)
-            {
-                _parameters.Clear();
-                _parameters.Dispose();
-                _parameters = null;
-            }
+        public override void Dispose()
+        {
+            //do not dispose the contents of the collections
+            //zirconia needs to be able to manage that
 
-            if (_localVars != null)
-            {
-                _localVars.Clear();
-                _localVars.Dispose();
-                _localVars = null;
-            }
-
-            if (_statements != null)
-            {
-                _statements.Clear();
-                _statements.Dispose();
-                _statements = null;
-            }
+            _parameters.Dispose();
+            _localVars.Dispose();
+            _statements.Dispose();
+            ParentType = null;
+            //ReturnType = null; ?
 
             base.Dispose();
-		}
+        }
 
         public override ProjectElement BeginClone()
         {
@@ -97,112 +85,112 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-		public virtual void Serialize(SerializationContext ser)
-		{
-			ser.WriteLine(Name);
-			ser.WriteLine(Accessibility.ToString());
-            ser.WriteLineId(ReturnType);
-
-			ser.WriteLine(IsVirtual.ToString());
-			ser.WriteLine(IsAbstract.ToString());
-			ser.WriteLine(IsSealed.ToString());
-			ser.WriteLine(IsOverridden.ToString());
-			ser.WriteLine(IsStatic.ToString());
-
-            SerializeParameters(ser);
-            SerializeLocalVars(ser);
-            SerializeStatements(ser);
-
-            InternalSerialize(ser);
-		}
-
-        protected virtual void InternalSerialize(SerializationContext ser)
-        {
-        }
-
-        protected virtual void SerializeLocalVars(SerializationContext ser)
-        {
-            ser.WriteCollection(LocalVars);
-        }
-
-        protected virtual void SerializeStatements(SerializationContext ser)
-        {
-            ser.WriteCollection(Statements);
-        }
-
-        protected virtual void SerializeParameters(SerializationContext ser)
-        {
-            ser.WriteCollection(Parameters);
-        }
-
-        //public virtual void UpdateParameterNames()
+        //public virtual void Serialize(SerializationContext ser)
         //{
-        //    Debug.Fail(new System.Diagnostics.StackFrame(true).ToString() /*__WCODESIG__*/);
+        //    ser.WriteLine(Name);
+        //    ser.WriteLine(Accessibility.ToString());
+        //    ser.WriteLineId(ReturnType);
+
+        //    ser.WriteLine(IsVirtual.ToString());
+        //    ser.WriteLine(IsAbstract.ToString());
+        //    ser.WriteLine(IsSealed.ToString());
+        //    ser.WriteLine(IsOverridden.ToString());
+        //    ser.WriteLine(IsStatic.ToString());
+
+        //    SerializeParameters(ser);
+        //    SerializeLocalVars(ser);
+        //    SerializeStatements(ser);
+
+        //    InternalSerialize(ser);
         //}
+
+        //protected virtual void InternalSerialize(SerializationContext ser)
+        //{
+        //}
+
+        //protected virtual void SerializeLocalVars(SerializationContext ser)
+        //{
+        //    ser.WriteCollection(LocalVars);
+        //}
+
+        //protected virtual void SerializeStatements(SerializationContext ser)
+        //{
+        //    ser.WriteCollection(Statements);
+        //}
+
+        //protected virtual void SerializeParameters(SerializationContext ser)
+        //{
+        //    ser.WriteCollection(Parameters);
+        //}
+
+        ////public virtual void UpdateParameterNames()
+        ////{
+        ////    Debug.Fail(new System.Diagnostics.StackFrame(true).ToString() /*__WCODESIG__*/);
+        ////}
         
-		public virtual void Deserialize(DeserializationContext des)
-		{
-			StringEnumerator	lines = des.GetLines();
+        //public virtual void Deserialize(DeserializationContext des)
+        //{
+        //    StringEnumerator	lines = des.GetLines();
 
-			Parameters.Clear();
-			Statements.Clear();
+        //    Parameters.Clear();
+        //    Statements.Clear();
 			
-			Name = lines.GetNext();
-			Accessibility = (MemberAccessibility)Enum.Parse(typeof(MemberAccessibility), lines.GetNext());
-			ReturnType = (Type)des.GetObjectFromId(lines.GetNext());
+        //    Name = lines.GetNext();
+        //    Accessibility = (MemberAccessibility)Enum.Parse(typeof(MemberAccessibility), lines.GetNext());
+        //    ReturnType = (Type)des.GetObjectFromId(lines.GetNext());
 
-			IsVirtual = bool.Parse(lines.GetNext());
-			IsAbstract = bool.Parse(lines.GetNext());
-			IsSealed = bool.Parse(lines.GetNext());
-			IsOverridden = bool.Parse(lines.GetNext());
-			IsStatic = bool.Parse(lines.GetNext());
+        //    IsVirtual = bool.Parse(lines.GetNext());
+        //    IsAbstract = bool.Parse(lines.GetNext());
+        //    IsSealed = bool.Parse(lines.GetNext());
+        //    IsOverridden = bool.Parse(lines.GetNext());
+        //    IsStatic = bool.Parse(lines.GetNext());
 
-            DeserializeParameters(des, lines);
-            DeserializeLocalVars(des, lines);
-            DeserializeStatements(des, lines);
+        //    DeserializeParameters(des, lines);
+        //    DeserializeLocalVars(des, lines);
+        //    DeserializeStatements(des, lines);
 
-            InternalDeserialize(des, lines);
-		}
+        //    InternalDeserialize(des, lines);
+        //}
 
-        protected virtual void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
-        {
-        }
+        //protected virtual void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
+        //{
+        //}
 
-        protected virtual void DeserializeLocalVars(DeserializationContext des, StringEnumerator lines)
-        {
-            int i;
-            int j;
+        //protected virtual void DeserializeLocalVars(DeserializationContext des, StringEnumerator lines)
+        //{
+        //    int i;
+        //    int j;
 
-            j = int.Parse(lines.GetNext());
-            for (i = 0; i < j; i++)
-            {
-                LocalVars.Add((LocalVar)des.GetObjectFromId(int.Parse(lines.GetNext())));
-            }
-        }
+        //    j = int.Parse(lines.GetNext());
+        //    for (i = 0; i < j; i++)
+        //    {
+        //        LocalVars.Add((LocalVar)des.GetObjectFromId(int.Parse(lines.GetNext())));
+        //    }
+        //}
 
-        protected virtual void DeserializeParameters(DeserializationContext des, StringEnumerator lines)
-        {
-            int i;
-            int j;
+        //protected virtual void DeserializeParameters(DeserializationContext des, StringEnumerator lines)
+        //{
+        //    int i;
+        //    int j;
 
-            j = int.Parse(lines.GetNext());
-            for (i = 0; i < j; i++)
-            {
-                Parameters.Add((Parameter)des.GetObjectFromId(int.Parse(lines.GetNext())));
-            }
-        }
+        //    j = int.Parse(lines.GetNext());
+        //    for (i = 0; i < j; i++)
+        //    {
+        //        Parameters.Add((Parameter)des.GetObjectFromId(int.Parse(lines.GetNext())));
+        //    }
+        //}
 
-        protected virtual void DeserializeStatements(DeserializationContext des, StringEnumerator lines)
-        {
-            int i;
-            int j;
+        //protected virtual void DeserializeStatements(DeserializationContext des, StringEnumerator lines)
+        //{
+        //    int i;
+        //    int j;
 
-            j = int.Parse(lines.GetNext());
-            for (i = 0; i < j; i++)
-            {
-                Statements.Add((Statement)des.GetObjectFromId(int.Parse(lines.GetNext())));
-            }
-        }
+        //    j = int.Parse(lines.GetNext());
+        //    for (i = 0; i < j; i++)
+        //    {
+        //        Statements.Add((Statement)des.GetObjectFromId(int.Parse(lines.GetNext())));
+        //    }
+        //}
 
         public virtual bool IsStatic
 		{
@@ -275,6 +263,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
+                if (ParentType == null)
+                {
+                    return null;
+                }
+
 				return ParentType.ParentProject;
 			}
 		}
@@ -328,9 +321,17 @@ namespace MetaphysicsIndustries.Build
 			{
                 if (ParentType != value)
 				{
-					if (ParentType != null) { ParentType.Methods.Remove(this); }
+                    if (ParentType != null)
+                    {
+                        ParentType.Methods.Remove(this);
+                    }
+
                     SetParentType(value);
-					if (ParentType != null) { ParentType.Methods.Add(this); }
+
+                    if (ParentType != null)
+                    {
+                        ParentType.Methods.Add(this);
+                    }
 				}
 			}
 		}

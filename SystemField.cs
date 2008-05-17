@@ -8,8 +8,8 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-    [SerializationCreatorMethodAttribute("CreateSystemFieldForDeserialization")]
-    public class SystemField : Field
+    [CustomInstantiationAttribute("CreateSystemFieldForDeserialization")]
+    public class SystemField : Field, ICustomSerialization
     {
         public static SystemField GetSystemField(System.Type parentType, FieldInfo field)
         {
@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build
             return newField;
         }
 
-        public static ISerializable CreateSystemFieldForDeserialization(IEnumerable<string> lines)
+        public static SystemField CreateSystemFieldForDeserialization(IEnumerable<string> lines)
         {
             StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
             KeyValuePair<System.Type, FieldInfo> pair = ParseFieldName(enu.GetNext());
@@ -39,9 +39,9 @@ namespace MetaphysicsIndustries.Build
                 Array.Resize(ref strings, strings.Length - 1);
             }
 
-            string parentTypeName = Serializer.UnMakeHex(strings[0]);
-            string propertyName = Serializer.UnMakeHex(strings[1]);
-            System.Type parentType = Serializer.ParseTypeName(parentTypeName);
+            string parentTypeName = Serializer.UnMakeHexS(strings[0]);
+            string propertyName = Serializer.UnMakeHexS(strings[1]);
+            System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
 
             if (strings.Length < 2)
             {
@@ -57,24 +57,24 @@ namespace MetaphysicsIndustries.Build
             int i;
             for (i = 2; i < strings.Length; i++)
             {
-                string parameterTypeName = Serializer.UnMakeHex(strings[i]);
-                parameterTypes[i - 2] = Serializer.ParseTypeName(parameterTypeName);
+                string parameterTypeName = Serializer.UnMakeHexS(strings[i]);
+                parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
             }
 
             return new KeyValuePair<System.Type, FieldInfo>(parentType, parentType.GetField(propertyName));
         }
 
-        public override void Serialize(SerializationContext ser)
-        {
-            ser.WriteLine(FormatFieldName((ParentType as ISystemType).InternalType, InternalField));
-        }
+        //public override void Serialize(SerializationContext ser)
+        //{
+        //    ser.WriteLine(FormatFieldName((ParentType as ISystemType).InternalType, InternalField));
+        //}
 
         public string FormatFieldName(System.Type parentType, FieldInfo propertyInfo)
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, true)));
+            sb.Append(Serializer.MakeHexS(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
             sb.Append(",");
-            sb.Append(Serializer.MakeHex(propertyInfo.Name));
+            sb.Append(Serializer.MakeHexS(propertyInfo.Name));
             //sb.Append(",");
             //foreach (ParameterInfo pi in propertyInfo.GetIndexParameters())
             //{
@@ -85,9 +85,9 @@ namespace MetaphysicsIndustries.Build
 
         }
 
-        public override void Deserialize(DeserializationContext des)
-        {
-        }
+        //public override void Deserialize(DeserializationContext des)
+        //{
+        //}
 
         private static Dictionary<FieldInfo, SystemField> _systemFields = new Dictionary<FieldInfo, SystemField>();
         protected static Dictionary<FieldInfo, SystemField> SystemFields
@@ -99,8 +99,8 @@ namespace MetaphysicsIndustries.Build
         {
             if (internalField == null) { throw new ArgumentNullException("internalField"); }
 
-            base.ParentType = SystemType.GetSystemType2(parentType);
-            base.FieldType = SystemType.GetSystemType2(internalField.FieldType);
+            base.ParentType = SystemType.GetSystemType(parentType);
+            base.FieldType = SystemType.GetSystemType(internalField.FieldType);
 
             _internalField = internalField;
 
@@ -193,5 +193,18 @@ namespace MetaphysicsIndustries.Build
         }
 
         private FieldInfo _internalField;
+
+        #region ICustomSerialization Members
+
+        public void Deserialize(IEnumerable<string> lines)
+        {
+        }
+
+        public IEnumerable<string> Serialize()
+        {
+            return new string[] { FormatFieldName((ParentType as ISystemType).InternalType, InternalField) };
+        }
+
+        #endregion
     }
 }

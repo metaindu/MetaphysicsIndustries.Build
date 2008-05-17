@@ -23,8 +23,9 @@ using Microsoft.VisualStudio.OLE.Interop;
 
 namespace Microsoft.VisualStudio.Package.Automation
 {
-	[ComVisible(true), CLSCompliant(false)]
-	public class OARreferenceItem : OAProjectItem<ReferenceNode>
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class OARreferenceItem : OAProjectItem<ReferenceNode>
 	{
 		#region ctors
 		public OARreferenceItem(OAProject proj, ReferenceNode node)

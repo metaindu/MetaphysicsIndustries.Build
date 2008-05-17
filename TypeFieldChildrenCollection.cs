@@ -21,6 +21,7 @@ namespace MetaphysicsIndustries.Build
 {
 	public class TypeFieldChildrenCollection : ICollection<Field>
 	{
+        private TypeFieldChildrenCollection() { } 
         public TypeFieldChildrenCollection(Type _type)
 		{
 			_parent = _type;
@@ -30,7 +31,7 @@ namespace MetaphysicsIndustries.Build
 		public  void Dispose()
 		{
 			Clear();
-			_set = null;
+            //_set = null;
 		}
 
 		public virtual void Add(Field field)

@@ -34,7 +34,7 @@ namespace Microsoft.VisualStudio.Package
 	/// <summary>
 	/// This class handles opening, saving of file items in the hierarchy.
 	/// </summary>
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	public class FileDocumentManager : DocumentManager
 	{
 		#region ctors

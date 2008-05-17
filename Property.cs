@@ -21,16 +21,20 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public class Property : ProjectElement, ISerializable
+    public class Property : ProjectElement//, ISerializable
 	{
 		public Property()
 		{
-            _propertyType = SystemType.GetSystemType2(typeof(object));
+            _propertyType = SystemType.GetSystemType(typeof(object));
 		}
 
-        //public  void Dispose()
-        //{
-        //}
+        public override void Dispose()
+        {
+            GetAccessor = null;
+            SetAccessor = null;
+            ParentType = null;
+            //PropertyType = null;
+        }
 
 
         public override ProjectElement Clone()
@@ -59,33 +63,6 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-		public virtual void Serialize(SerializationContext tw)
-		{
-			tw.WriteLine(Name);
-			tw.WriteLine(Accessibility.ToString());
-			tw.WriteLine(tw.GetIdFromObject(PropertyType).ToString());
-			if (GetAccessor != null)
-			{
-				tw.WriteLine(true.ToString());
-				tw.WriteLineId(GetAccessor);
-			}
-			else
-			{
-				tw.WriteLine(false.ToString());
-			}
-			if (SetAccessor != null)
-			{
-				tw.WriteLine(true.ToString());
-				tw.WriteLineId(SetAccessor);
-			}
-			else
-			{
-				tw.WriteLine(false.ToString());
-			}
-			tw.WriteLine(IsVirtual.ToString());
-			tw.WriteLine(IsStatic.ToString());
-		}
-
         //public virtual string[] CalcBody()
         //{
         //    List<string>			lines;
@@ -111,56 +88,83 @@ namespace MetaphysicsIndustries.Build
         //    return lines.ToArray();
         //}
 
-		public virtual void Deserialize(DeserializationContext tr)
-		{
-			StringEnumerator	lines = tr.GetLines();
-			Name = lines.GetNext();
-			Accessibility = (MemberAccessibility)Enum.Parse(typeof(MemberAccessibility), lines.GetNext());
-			PropertyType = (Build.Type)tr.GetObjectFromId(int.Parse(lines.GetNext()));
-			bool hasAccessor = bool.Parse(lines.GetNext());
-			if (hasAccessor)
-			{
+        //public virtual void Serialize(SerializationContext tw)
+        //{
+        //    tw.WriteLine(Name);
+        //    tw.WriteLine(Accessibility.ToString());
+        //    tw.WriteLine(tw.GetIdFromObject(PropertyType).ToString());
+        //    if (GetAccessor != null)
+        //    {
+        //        tw.WriteLine(true.ToString());
+        //        tw.WriteLineId(GetAccessor);
+        //    }
+        //    else
+        //    {
+        //        tw.WriteLine(false.ToString());
+        //    }
+        //    if (SetAccessor != null)
+        //    {
+        //        tw.WriteLine(true.ToString());
+        //        tw.WriteLineId(SetAccessor);
+        //    }
+        //    else
+        //    {
+        //        tw.WriteLine(false.ToString());
+        //    }
+        //    tw.WriteLine(IsVirtual.ToString());
+        //    tw.WriteLine(IsStatic.ToString());
+        //}
+
+        //public virtual void Deserialize(DeserializationContext tr)
+        //{
+        //    StringEnumerator	lines = tr.GetLines();
+        //    Name = lines.GetNext();
+        //    Accessibility = (MemberAccessibility)Enum.Parse(typeof(MemberAccessibility), lines.GetNext());
+        //    PropertyType = (Build.Type)tr.GetObjectFromId(int.Parse(lines.GetNext()));
+        //    bool hasAccessor = bool.Parse(lines.GetNext());
+        //    if (hasAccessor)
+        //    {
 				
 				
 				
 				
 				
-				GetAccessor = (PropertyAccessor)tr.GetObjectFromId(int.Parse(lines.GetNext()));
-			}
-			else
-			{
-				if (GetAccessor != null)
-				{
-					PropertyAccessor	pa;
-					pa = GetAccessor;
-					GetAccessor = null;
-					pa.Dispose();
-				}
-			}
+        //        GetAccessor = (PropertyAccessor)tr.GetObjectFromId(int.Parse(lines.GetNext()));
+        //    }
+        //    else
+        //    {
+        //        if (GetAccessor != null)
+        //        {
+        //            PropertyAccessor	pa;
+        //            pa = GetAccessor;
+        //            GetAccessor = null;
+        //            pa.Dispose();
+        //        }
+        //    }
 			
-			hasAccessor = bool.Parse(lines.GetNext());
-			if (hasAccessor)
-			{
+        //    hasAccessor = bool.Parse(lines.GetNext());
+        //    if (hasAccessor)
+        //    {
 				
 				
 				
 				
 				
-				SetAccessor = (PropertyAccessor)tr.GetObjectFromId(int.Parse(lines.GetNext()));
-			}
-			else
-			{
-				if (SetAccessor != null)
-				{
-					PropertyAccessor	pa;
-					pa = SetAccessor;
-					SetAccessor = null;
-					pa.Dispose();
-				}
-			}
-			IsVirtual = bool.Parse(lines.GetNext());
-			IsStatic = bool.Parse(lines.GetNext());
-		}
+        //        SetAccessor = (PropertyAccessor)tr.GetObjectFromId(int.Parse(lines.GetNext()));
+        //    }
+        //    else
+        //    {
+        //        if (SetAccessor != null)
+        //        {
+        //            PropertyAccessor	pa;
+        //            pa = SetAccessor;
+        //            SetAccessor = null;
+        //            pa.Dispose();
+        //        }
+        //    }
+        //    IsVirtual = bool.Parse(lines.GetNext());
+        //    IsStatic = bool.Parse(lines.GetNext());
+        //}
 
         //public virtual string[] CalcPropertyDeclaration()
         //{
@@ -221,7 +225,7 @@ namespace MetaphysicsIndustries.Build
                     if (value != null)
 					{
                         value.ParentProperty = null;
-                        value.AccessorType = PropertyAccessorType.Set;
+                        //value.AccessorType = PropertyAccessorType.Set;
                         value.ParentProperty = this;
 					}
 				}
@@ -274,7 +278,7 @@ namespace MetaphysicsIndustries.Build
                     if (value != null)
 					{
                         value.ParentProperty = null;
-                        value.AccessorType = PropertyAccessorType.Get;
+                        //value.AccessorType = PropertyAccessorType.Get;
                         value.ParentProperty = this;
 					}
 				}
@@ -285,6 +289,11 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
+                if (ParentType == null)
+                {
+                    return null;
+                }
+
 				return ParentType.ParentProject;
 			}
 		}

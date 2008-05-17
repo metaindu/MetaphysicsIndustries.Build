@@ -26,8 +26,9 @@ namespace Microsoft.VisualStudio.Package.Automation
 	/// <summary>
 	/// This can navigate a collection object only (partial implementation of ProjectItems interface)
 	/// </summary>
-	[ComVisible(true), CLSCompliant(false)]
-	public class OANavigableProjectItems : EnvDTE.ProjectItems
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class OANavigableProjectItems : EnvDTE.ProjectItems
 	{
 		#region fields
 		private OAProject project;

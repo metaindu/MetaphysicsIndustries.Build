@@ -75,15 +75,15 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-		protected override void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
-		{
+        //protected override void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
+        //{
 			
-		}
+        //}
 
-		protected override void InternalSerialize(SerializationContext ser)
-		{
+        //protected override void InternalSerialize(SerializationContext ser)
+        //{
 			
-		}
+        //}
 
         //private  string _name;
 	}

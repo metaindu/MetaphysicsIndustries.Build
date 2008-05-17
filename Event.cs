@@ -21,16 +21,23 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public class Event : ProjectElement, ISerializable
+    public class Event : ProjectElement//, ISerializable
 	{
 		public Event()
 		{
-			_eventType = SystemType.GetSystemType2(typeof(System.EventHandler));
+			_eventType = SystemType.GetSystemType(typeof(System.EventHandler));
 		}
 
-        //public  void Dispose()
-        //{
-        //}
+        public override void Dispose()
+        {
+            AddAccessor = null;
+            RemoveAccessor = null;
+            //EventType = null;
+            ParentType = null;
+            RaiseAccessor = null;
+
+            base.Dispose();
+        }
 
         
         public override ProjectElement Clone()
@@ -64,41 +71,41 @@ namespace MetaphysicsIndustries.Build
         }
 
 
-		public virtual void Serialize(SerializationContext tw)
-		{
-			tw.WriteLine(Name);
-			tw.WriteLine(Accessibility.ToString());
-			Debug.WriteLine("Event.Type" /*+ __WCODESIG__*/);
-			if (AddAccessor != null)
-			{
-				tw.WriteLine(true.ToString());
-				tw.WriteLineId(AddAccessor);
-			}
-			else
-			{
-				tw.WriteLine(false.ToString());
-			}
-			if (RemoveAccessor != null)
-			{
-				tw.WriteLine(true.ToString());
-				tw.WriteLineId(RemoveAccessor);
-			}
-			else
-			{
-				tw.WriteLine(false.ToString());
-			}
-			if (RaiseAccessor != null)
-			{
-				tw.WriteLine(true.ToString());
-				tw.WriteLineId(RaiseAccessor);
-			}
-			else
-			{
-				tw.WriteLine(false.ToString());
-			}
-			tw.WriteLine(IsVirtual.ToString());
-			tw.WriteLine(IsStatic.ToString());
-		}
+        //public virtual void Serialize(SerializationContext tw)
+        //{
+        //    tw.WriteLine(Name);
+        //    tw.WriteLine(Accessibility.ToString());
+        //    Debug.WriteLine("Event.Type" /*+ __WCODESIG__*/);
+        //    if (AddAccessor != null)
+        //    {
+        //        tw.WriteLine(true.ToString());
+        //        tw.WriteLineId(AddAccessor);
+        //    }
+        //    else
+        //    {
+        //        tw.WriteLine(false.ToString());
+        //    }
+        //    if (RemoveAccessor != null)
+        //    {
+        //        tw.WriteLine(true.ToString());
+        //        tw.WriteLineId(RemoveAccessor);
+        //    }
+        //    else
+        //    {
+        //        tw.WriteLine(false.ToString());
+        //    }
+        //    if (RaiseAccessor != null)
+        //    {
+        //        tw.WriteLine(true.ToString());
+        //        tw.WriteLineId(RaiseAccessor);
+        //    }
+        //    else
+        //    {
+        //        tw.WriteLine(false.ToString());
+        //    }
+        //    tw.WriteLine(IsVirtual.ToString());
+        //    tw.WriteLine(IsStatic.ToString());
+        //}
 
         //public virtual string[] CalcBody()
         //{
@@ -127,43 +134,43 @@ namespace MetaphysicsIndustries.Build
         //    return lines.ToArray();
         //}
 
-		public virtual void Deserialize(DeserializationContext tr)
-		{
-			StringEnumerator	lines = tr.GetLines();
-			Name = lines.GetNext();
-			Accessibility = (MemberAccessibility)Enum.Parse(typeof(MemberAccessibility), lines.GetNext());
-			Debug.WriteLine("Event.Type" /*+ __WCODESIG__*/);
-			bool	hasAccessor;
-			hasAccessor = bool.Parse(lines.GetNext());
-			if (hasAccessor)
-			{
-				AddAccessor = (EventAccessor)tr.GetObjectFromId(int.Parse(lines.GetNext()));
-			}
-			else
-			{
-				AddAccessor = null;
-			}
-			hasAccessor = bool.Parse(lines.GetNext());
-			if (hasAccessor)
-			{
-				RemoveAccessor = (EventAccessor)tr.GetObjectFromId(int.Parse(lines.GetNext()));
-			}
-			else
-			{
-				RemoveAccessor = null;
-			}
-			hasAccessor = bool.Parse(lines.GetNext());
-			if (hasAccessor)
-			{
-				RaiseAccessor = (EventAccessor)tr.GetObjectFromId(int.Parse(lines.GetNext()));
-			}
-			else
-			{
-				RaiseAccessor = null;
-			}
-			IsVirtual = bool.Parse(lines.GetNext());
-			IsStatic = bool.Parse(lines.GetNext());
-		}
+        //public virtual void Deserialize(DeserializationContext tr)
+        //{
+        //    StringEnumerator	lines = tr.GetLines();
+        //    Name = lines.GetNext();
+        //    Accessibility = (MemberAccessibility)Enum.Parse(typeof(MemberAccessibility), lines.GetNext());
+        //    Debug.WriteLine("Event.Type" /*+ __WCODESIG__*/);
+        //    bool	hasAccessor;
+        //    hasAccessor = bool.Parse(lines.GetNext());
+        //    if (hasAccessor)
+        //    {
+        //        AddAccessor = (EventAccessor)tr.GetObjectFromId(int.Parse(lines.GetNext()));
+        //    }
+        //    else
+        //    {
+        //        AddAccessor = null;
+        //    }
+        //    hasAccessor = bool.Parse(lines.GetNext());
+        //    if (hasAccessor)
+        //    {
+        //        RemoveAccessor = (EventAccessor)tr.GetObjectFromId(int.Parse(lines.GetNext()));
+        //    }
+        //    else
+        //    {
+        //        RemoveAccessor = null;
+        //    }
+        //    hasAccessor = bool.Parse(lines.GetNext());
+        //    if (hasAccessor)
+        //    {
+        //        RaiseAccessor = (EventAccessor)tr.GetObjectFromId(int.Parse(lines.GetNext()));
+        //    }
+        //    else
+        //    {
+        //        RaiseAccessor = null;
+        //    }
+        //    IsVirtual = bool.Parse(lines.GetNext());
+        //    IsStatic = bool.Parse(lines.GetNext());
+        //}
 
         //public virtual string[] CalcEventDeclaration()
         //{
@@ -269,7 +276,7 @@ namespace MetaphysicsIndustries.Build
                     if (value != null)
 					{
                         value.ParentEvent = null;
-                        value.AccessorType = EventAccessorType.Raise;
+                        //value.AccessorType = EventAccessorType.Raise;
                         value.ParentEvent = this;
 					}
 				}
@@ -290,7 +297,7 @@ namespace MetaphysicsIndustries.Build
                     if (value != null)
 					{
                         value.ParentEvent = null;
-                        value.AccessorType = EventAccessorType.Add;
+                        //value.AccessorType = EventAccessorType.Add;
                         value.ParentEvent = this;
 					}
 				}
@@ -301,7 +308,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return ParentType.ParentProject;
+				return ParentType != null ? ParentType.ParentProject : null;
 			}
 		}
 
@@ -366,7 +373,7 @@ namespace MetaphysicsIndustries.Build
                     if (value != null)
 					{
                         value.ParentEvent = null;
-                        value.AccessorType = EventAccessorType.Remove;
+                        //value.AccessorType = EventAccessorType.Remove;
                         value.ParentEvent = this;
 					}
 				}

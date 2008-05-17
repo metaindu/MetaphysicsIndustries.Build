@@ -29,8 +29,9 @@ using VsCommands2K = Microsoft.VisualStudio.VSConstants.VSStd2KCmdID;
 
 namespace Microsoft.VisualStudio.Package
 {
-	[CLSCompliant(false), ComVisible(true)]
-	public abstract class ReferenceNode : HierarchyNode
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public abstract class ReferenceNode : HierarchyNode
 	{
 		protected delegate void CannotAddReferenceErrorMessage();
 

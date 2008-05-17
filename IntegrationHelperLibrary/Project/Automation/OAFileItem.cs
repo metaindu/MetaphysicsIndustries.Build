@@ -23,8 +23,9 @@ using EnvDTE;
 
 namespace Microsoft.VisualStudio.Package.Automation
 {
-	[ComVisible(true), CLSCompliant(false)]
-	public class OAFileItem : OAProjectItem<FileNode>
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class OAFileItem : OAProjectItem<FileNode>
 	{
 		#region ctors
 		public OAFileItem(OAProject proj, FileNode node)

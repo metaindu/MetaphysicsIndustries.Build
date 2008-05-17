@@ -26,8 +26,9 @@ namespace Microsoft.VisualStudio.Package.Automation
 	/// <summary>
 	/// This object defines a so called null object that is returned as instead of null. This is because callers in VSCore usually crash if a null propery is returned for them.
 	/// </summary>
-	[CLSCompliant(false), ComVisible(true)]
-	public class OANullProperty : EnvDTE.Property
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class OANullProperty : EnvDTE.Property
 	{
 		#region fields
 		private OAProperties parent;

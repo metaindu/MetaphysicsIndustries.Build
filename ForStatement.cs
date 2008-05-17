@@ -3,12 +3,12 @@
  *                                                                           *
  *  ForStatement.cs                                                          *
  *  12 April 2007                                                            *
- *  Date Generated: 8 January 2008                                           *
+ *  Date Generated: 29 February 2008                                         *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
  *                                                                           *
- *  A class that represents a "for".                                         *
+ *  A class that represents a "for loop".                                    *
  *                                                                           *
  *****************************************************************************/
 
@@ -17,28 +17,29 @@
 using System;
 using System.Collections.Generic;
 using MetaphysicsIndustries.Collections;
-using MetaphysicsIndustries.Serialization;
 
 
 
 namespace MetaphysicsIndustries.Build
 {
-	public class ForStatement : Statement, IExpressionContainer, IStatementContainerBase
+	public partial class ForStatement : LoopStatement, IExpressionContainer
 	{
 		public ForStatement()
 		{
 		}
 
-		public ForStatement(Expression initialInitialization, Expression initialCondition, Expression initialIteration, Statement initialBlock)
+		public ForStatement(Expression initialInitialization, Expression initialCondition, Expression initialIteration)
 		{
-			_initialization = initialInitialization;
-			_condition = initialCondition;
-			_iteration = initialIteration;
-			_block = initialBlock;
+
+			Initialization = initialInitialization;
+			Condition = initialCondition;
+			Iteration = initialIteration;
 		}
 
 		public override void Dispose()
 		{
+
+            base.Dispose();
 		}
 
 		public override ProjectElement Clone()
@@ -114,28 +115,6 @@ namespace MetaphysicsIndustries.Build
 				}
 			}
 		}
-		public virtual Statement Block
-		{
-			get
-			{
-				return _block;
-			}
-
-			set
-			{
-				if (_block != value)
-				{
-					OnBlockChanging(new EventArgs());
-
-					if (Block != null) { Block.ParentStatementContainerBase = null;
-					} if (value != null) { value.ParentStatementContainerBase = this;
-					};
-					_block = value;
-
-					OnBlockChanged(new EventArgs());
-				}
-			}
-		}
 
 		public virtual event EventHandler InitializationChanging;
 		public virtual event EventHandler InitializationChanged;
@@ -143,25 +122,6 @@ namespace MetaphysicsIndustries.Build
 		public virtual event EventHandler ConditionChanged;
 		public virtual event EventHandler IterationChanging;
 		public virtual event EventHandler IterationChanged;
-		public virtual event EventHandler BlockChanging;
-		public virtual event EventHandler BlockChanged;
-
-		protected override void InternalSerialize(SerializationContext ser)
-		{
-			ser.WriteLine(ser.GetIdFromObject(Initialization).ToString());
-			ser.WriteLine(ser.GetIdFromObject(Condition).ToString());
-			ser.WriteLine(ser.GetIdFromObject(Iteration).ToString());
-			ser.WriteLine(ser.GetIdFromObject(Block).ToString());
-		}
-
-		protected override void InternalDeserialize(DeserializationContext des)
-		{
-			StringEnumerator lines = des.GetLines();
-			Initialization = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
-			Condition = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
-			Iteration = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
-			Block = (Statement)des.GetObjectFromId(int.Parse(lines.GetNext()));
-		}
 
 		protected static void CloneForStatement(ForStatement dest, ForStatement source)
 		{
@@ -173,9 +133,6 @@ namespace MetaphysicsIndustries.Build
 			};
 			if (source.Iteration != null){;
 			dest.Iteration = (Expression)source.Iteration.Clone();
-			};
-			if (source.Block != null){;
-			dest.Block = (Statement)source.Block.Clone();
 			};
 		}
 
@@ -221,24 +178,9 @@ namespace MetaphysicsIndustries.Build
 				IterationChanged(this, e);
 			}
 		}
-		protected virtual void OnBlockChanging(EventArgs e)
-		{
-			if (BlockChanging != null)
-			{
-				BlockChanging(this, e);
-			}
-		}
-		protected virtual void OnBlockChanged(EventArgs e)
-		{
-			if (BlockChanged != null)
-			{
-				BlockChanged(this, e);
-			}
-		}
 		private Expression _initialization;
 		private Expression _condition;
 		private Expression _iteration;
-		private Statement _block;
 
 	}
 }

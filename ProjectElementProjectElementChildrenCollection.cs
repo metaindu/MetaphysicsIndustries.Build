@@ -20,6 +20,8 @@ namespace MetaphysicsIndustries.Build
 {
     public class ProjectElementProjectElementChildrenCollection : ICollection<ProjectElement>
     {
+        private ProjectElementProjectElementChildrenCollection() { } 
+
         public ProjectElementProjectElementChildrenCollection(ProjectElement parent)
         {
             _parent = parent;
@@ -29,7 +31,7 @@ namespace MetaphysicsIndustries.Build
         public void Dispose()
         {
             Clear();
-            _set = null;
+            //_set = null;
         }
 
         public virtual void Add(ProjectElement item)

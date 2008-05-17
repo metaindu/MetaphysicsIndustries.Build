@@ -30,7 +30,8 @@ namespace Microsoft.VisualStudio.Package
     /// <summary>
     /// Defines the properties on the build property page and the logic the binds the properties to project data (load and save)
     /// </summary>
-    [CLSCompliant(false), ComVisible(true), Guid("9B3DEA40-7F29-4a17-87A4-00EE08E8241E")]
+    //[CLSCompliant(false)]
+    [ComVisible(true), Guid("9B3DEA40-7F29-4a17-87A4-00EE08E8241E")]
     public class BuildPropertyPage : SettingsPage
     {
         #region fields

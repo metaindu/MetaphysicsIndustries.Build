@@ -24,8 +24,9 @@ using EnvDTE;
 
 namespace Microsoft.VisualStudio.Package.Automation
 {
-	[CLSCompliant(false), ComVisible(true)]
-	public class OAProperty : EnvDTE.Property
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class OAProperty : EnvDTE.Property
 	{
 		#region fields
 		private OAProperties parent;

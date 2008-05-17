@@ -1453,7 +1453,7 @@ sub buildclass2_constructoutputs
     for $field (@fields)
     {
       $flags = $field->{'flags'};
-      next unless $flags =~ /i/;
+      next unless $flags =~ /[it]/;
       $name = $field->{'name'};
       $type = $field->{'type'};
       $fieldinits .= "\tthis->$name = gcnew $type\();\n";
@@ -1465,7 +1465,7 @@ sub buildclass2_constructoutputs
     for $prop (@properties)
     {
 	    $flags = $prop->{'flags'};
-	    next unless $flags =~ /i/ and $flags =~ /Q/;
+	    next unless $flags =~ /[it]/ and $flags =~ /Q/;
       $name = $prop->{'name'};
       $type = $prop->{'type'};
       $name =~ s/^([A-Z])/lc($1)/e;
@@ -2338,11 +2338,13 @@ sub buildclass2_cs_constructoutputs
 
     $fieldinits = '';
     $fielduninits = '';
+    $csfieldinits = '';
     $csfielduninits = '';
+    my $csfieldinits2 = '';
     for $field (@fields)
     {
       $flags = $field->{'flags'};
-      next unless $flags =~ /i/;
+      next unless $flags =~ /[it]/;
       $name = $field->{'name'};
       $type = $field->{'type'};
       $fieldinits .= "\tthis->$name = gcnew $type\();\n";
@@ -2353,13 +2355,13 @@ sub buildclass2_cs_constructoutputs
       
       $csfielduninits .= "\n" if length $csfielduninits;
       $csfielduninits .= "\t\t\t$name.Clear();\n" if $flags =~ /L/;
-      #$csfielduninits .= "\t\t\t$name.Dispose();\n" if $flags =~ /l/;
-      $csfielduninits .= "\t\t\t$name = null;\n";
+      $csfielduninits .= "\t\t\t$name.Dispose();\n" if $flags =~ /l/;
+      #$csfielduninits .= "\t\t\t$name = null;\n";
     }
     for $prop (@properties)
     {
 	    $flags = $prop->{'flags'};
-	    next unless $flags =~ /i/ and $flags =~ /Q/;
+	    next unless $flags =~ /[it]/ and $flags =~ /Q/;
       $name = $prop->{'name'};
       $type = $prop->{'type'};
       $name =~ s/^([A-Z])/lc($1)/e;
@@ -2371,10 +2373,12 @@ sub buildclass2_cs_constructoutputs
       $fielduninits .= "\tdelete this->$name;\n" if $flags =~ /l/;
       $fielduninits .= "\tthis->$name = nullptr;\n";
       
+      $csfieldinits .= "\t\t\t$name = new $type\(".($flags=~/t/?'this':'').");\n";
+      $csfieldinits2 .= "\t\t\t$name = new $type\(".($flags=~/t/?'this':'').");\n";
       $csfielduninits .= "\n" if length $csfielduninits;
       $csfielduninits .= "\t\t\t$name.Clear();\n" if $flags =~ /L/;
-      #$csfielduninits .= "\t\t\t$name.Dispose();\n" if $flags =~ /l/;
-      $csfielduninits .= "\t\t\t$name = null;\n";
+      $csfielduninits .= "\t\t\t$name.Dispose();\n" if $flags =~ /l/;
+      #$csfielduninits .= "\t\t\t$name = null;\n";
     }
     
     if ($classflags !~ /z/)
@@ -2387,6 +2391,7 @@ sub buildclass2_cs_constructoutputs
       
       $cssource .= "\t\tpublic $classname()\n";
       $cssource .= "\t\t{\n";
+      $cssource .= $csfieldinits2;
       $cssource .= "\t\t}\n\n";
     }
     
@@ -2470,7 +2475,7 @@ sub buildclass2_cs_constructoutputs
         $cssource .= ")";
       }
       #$source .= "\n{\n$fieldinits";
-      $cssource .= "\n\t\t{\n";
+      $cssource .= "\n\t\t{\n$csfieldinits\n";
       if (@virtualprops > 0)
       {
         for $i (0..@virtualprops-1)
@@ -2484,8 +2489,8 @@ sub buildclass2_cs_constructoutputs
           $paramname = "initial$name";
           
           $name2 = $name;
-          $name2 =~ s/^([A-Z])/lc($1)/e;
-          $name2 = "_$name2";
+#          $name2 =~ s/^([A-Z])/lc($1)/e;
+#          $name2 = "_$name2";
 
           $source .= "\tthis->$name2 = $paramname;\n";
           $cssource .= "\t\t\t$name2 = $paramname;\n";
@@ -2509,7 +2514,14 @@ sub buildclass2_cs_constructoutputs
       {
         $cssource .= "virtual"
       }
-      $cssource .= " void Dispose()\n\t\t{\n$csfielduninits\t\t}\n";
+      $cssource .= " void Dispose()\n\t\t{\n$csfielduninits";
+      
+      if ($baseclass =~ /(?:^|\W)\b[^I]/)
+      {
+        $cssource .= "\n            base.Dispose();\n";
+      }
+
+      $cssource .= "\t\t}\n";
     }
     $header .= "\n";
     $source .= "\n";
@@ -2563,7 +2575,7 @@ sub buildclass2_cs_constructoutputs
         {
           my $param = $params->[$i];
           $type = $param->{'type'};
-          my $type2 = $type;
+          $type2 = $type;
           $type2 =~ s/\^//g;
           $name = $param->{'name'};
           $paramlist .= "$type2 $name";
@@ -2632,7 +2644,7 @@ sub buildclass2_cs_constructoutputs
           if ($flags =~ /C/)
           {
             $header .= "\t";
-            my $prefix = '';
+            $prefix = '';
             if ($flags =~ /v/) { $prefix = 'virtual ' }
             elsif ($flags =~ /s/) { $prefix = 'static ' }
             $header .= $prefix;
@@ -2660,7 +2672,7 @@ sub buildclass2_cs_constructoutputs
           if ($flags =~ /D/)
           {
             $header .= "\t";
-            my $prefix = '';
+            $prefix = '';
             if ($flags =~ /v/) { $prefix = 'virtual ' }
             elsif ($flags =~ /s/) { $prefix = 'static ' }
             $header .= $prefix;
@@ -3024,6 +3036,7 @@ sub buildclass2_getformat
 # z - suppress default constructor
 # x - suppress default destructor
 # P - partial class
+# t - initialize in constructor with "this" as argument
 #
 #proposed new flags:
 #

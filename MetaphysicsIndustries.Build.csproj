@@ -111,6 +111,7 @@
     <Compile Include="GenericTypeArgumentCollection.cs" />
     <Compile Include="HeaderFile.cs" />
     <Compile Include="HeaderInclude.cs" />
+    <Compile Include="IfStatement.NotGenerated.cs" />
     <Compile Include="IncrementExpression.cs" />
     <Compile Include="InterfaceInheritance.cs" />
     <Compile Include="IProjectElement.cs" />
@@ -122,6 +123,7 @@
     <Compile Include="LoadIntNumericConstantIlStatement.NotGenerated.cs" />
     <Compile Include="LocalVar.cs" />
     <Compile Include="LocalVarAccessExpression.cs" />
+    <Compile Include="LoopStatement.cs" />
     <Compile Include="MethodLocalVarChildrenCollection.cs" />
     <Compile Include="NewArrayExpression.cs" />
     <Compile Include="NewExpression.cs" />
@@ -132,6 +134,7 @@
     <Compile Include="ReturnStatement.cs" />
     <Compile Include="SourceFile.cs" />
     <Compile Include="Statement.NotGenerated.cs" />
+    <Compile Include="StatementContainerStatement.cs" />
     <Compile Include="SystemClass.cs" />
     <Compile Include="SystemConstructor.cs" />
     <Compile Include="SystemEnumType.cs" />
@@ -393,7 +396,7 @@
   <ItemGroup>
     <None Include="AutoClasses.pl" />
     <None Include="autogen.pl" />
-    <None Include="ClassDiagram2.cd" />
+    <None Include="Build.cd" />
     <None Include="Key.snk" />
   </ItemGroup>
   <ItemGroup>

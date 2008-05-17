@@ -24,7 +24,9 @@ using MSBuild = Microsoft.Build.BuildEngine;
 
 namespace Microsoft.VisualStudio.Package
 {
-    [CLSCompliant(false), ComVisible(true)]
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+
     public class OutputGroup : IVsOutputGroup2
     {
         #region fields

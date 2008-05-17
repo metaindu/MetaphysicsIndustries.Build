@@ -23,7 +23,8 @@ using Microsoft.VisualStudio.OLE.Interop;
 
 namespace Microsoft.VisualStudio.Package.Automation
 {
-	[ComVisible(true), CLSCompliant(false)]
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
     public class OASolutionFolder<T> : EnvDTE80.SolutionFolder
 		where T : HierarchyNode
     {

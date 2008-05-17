@@ -28,13 +28,13 @@ Statement
 StaticConstructor
 #ValueClassType
 
-DoWhileStatement
+#DoWhileStatement
 ExpressionStatement
-ForeachStatement
-ForStatement
-IfStatement
+#ForeachStatement
+#ForStatement
+#IfStatement
 NopStatement
-WhileStatement
+#WhileStatement
 
 StatementList
 

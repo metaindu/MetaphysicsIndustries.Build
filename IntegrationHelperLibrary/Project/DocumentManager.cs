@@ -34,7 +34,7 @@ namespace Microsoft.VisualStudio.Package
 	/// <summary>
 	/// This abstract class handles opening, saving of items in the hierarchy.
 	/// </summary>
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	public abstract class DocumentManager
 	{
 		#region fields

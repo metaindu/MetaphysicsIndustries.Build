@@ -3,7 +3,7 @@
  *                                                                           *
  *  TernaryConditionalExpression.cs                                          *
  *  12 April 2007                                                            *
- *  Date Generated: 8 January 2008                                           *
+ *  Date Generated: 29 February 2008                                         *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -17,7 +17,6 @@
 using System;
 using System.Collections.Generic;
 using MetaphysicsIndustries.Collections;
-using MetaphysicsIndustries.Serialization;
 
 
 
@@ -31,13 +30,16 @@ namespace MetaphysicsIndustries.Build
 
 		public TernaryConditionalExpression(Expression initialConditional, Expression initialTrueExpression, Expression initialFalseExpression)
 		{
-			_conditional = initialConditional;
-			_trueExpression = initialTrueExpression;
-			_falseExpression = initialFalseExpression;
+
+			Conditional = initialConditional;
+			TrueExpression = initialTrueExpression;
+			FalseExpression = initialFalseExpression;
 		}
 
 		public override void Dispose()
 		{
+
+            base.Dispose();
 		}
 
 		public override ProjectElement Clone()
@@ -120,21 +122,6 @@ namespace MetaphysicsIndustries.Build
 		public virtual event EventHandler TrueExpressionChanged;
 		public virtual event EventHandler FalseExpressionChanging;
 		public virtual event EventHandler FalseExpressionChanged;
-
-		protected override void InternalSerialize(SerializationContext ser)
-		{
-			ser.WriteLine(ser.GetIdFromObject(Conditional).ToString());
-			ser.WriteLine(ser.GetIdFromObject(TrueExpression).ToString());
-			ser.WriteLine(ser.GetIdFromObject(FalseExpression).ToString());
-		}
-
-		protected override void InternalDeserialize(DeserializationContext des)
-		{
-			StringEnumerator lines = des.GetLines();
-			Conditional = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
-			TrueExpression = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
-			FalseExpression = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
-		}
 
 		protected static void CloneTernaryConditionalExpression(TernaryConditionalExpression dest, TernaryConditionalExpression source)
 		{

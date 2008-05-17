@@ -28,8 +28,9 @@ namespace Microsoft.VisualStudio.Package.Automation
 	/// <summary>
 	/// This class has a full implementation of ProjectItems interface
 	/// </summary>
-	[ComVisible(true), CLSCompliant(false)]
-	public class OAProjectItems : OANavigableProjectItems
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class OAProjectItems : OANavigableProjectItems
 	{
 		#region ctor
 		public OAProjectItems(OAProject proj, HierarchyNode nodeWithItems) 

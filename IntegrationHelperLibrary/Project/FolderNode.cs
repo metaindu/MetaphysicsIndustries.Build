@@ -27,7 +27,7 @@ using VsCommands2K = Microsoft.VisualStudio.VSConstants.VSStd2KCmdID;
 
 namespace Microsoft.VisualStudio.Package
 {
-    [CLSCompliant(false)]
+    //[CLSCompliant(false)]
     [ComVisible(true)]
     public class FolderNode : HierarchyNode
     {

@@ -28,7 +28,7 @@ namespace MetaphysicsIndustries.Build
     [Editor("MetaphysicsIndustries.Build.TypeSelectionEditor",
                      typeof(System.Drawing.Design.UITypeEditor))]
     [TypeConverterAttribute("MetaphysicsIndustries.Build.TypeConverter")]
-    public abstract class Type : ProjectElement, ISerializable, IDisposable
+    public abstract class Type : ProjectElement, IDisposable//, ISerializable
     {
         private static Dictionary<KeyValuePair<Type, Type>, Type> _singleArgumentConstructedTypes = new Dictionary<KeyValuePair<Type, Type>, Type>();
         private static Dictionary<KeyValuePair<Type, KeyValuePair<Type, Type>>, Type> _doubleArgumentConstructedTypes = new Dictionary<KeyValuePair<Type, KeyValuePair<Type, Type>>, Type>();
@@ -126,29 +126,15 @@ namespace MetaphysicsIndustries.Build
 
         public override void Dispose()
         {
-            _methods.Clear();
-            //_methods.Dispose();
-            //_methods = null;
-
-            _properties.Clear();
-            //_properties.Dispose();
-            //_properties = null;
-
-            _events.Clear();
-            //_events.Dispose();
-            //_events = null;
-
-            _fields.Clear();
-            //_fields.Dispose();
-            //_fields = null;
+            _methods.Dispose();
+            _properties.Dispose();
+            _events.Dispose();
+            _fields.Dispose();
 
             _genericTypeArguments.Clear();
-            //_genericTypeParameters.Dispose();
-            //_genericTypeParameters = null;
+            //_genericTypeArguments.Dispose();
 
-            _constructors.Clear();
             _constructors.Dispose();
-            //_constructors = null;
 
             base.Dispose();
         }
@@ -194,127 +180,127 @@ namespace MetaphysicsIndustries.Build
             dest.Visibility = source.Visibility;
         }
 
-        public virtual void Serialize(SerializationContext ser)
-        {
-            ser.WriteLine(Name);
-            ser.WriteLine(Description);
-            ser.WriteLine(Visibility.ToString());
+        //public virtual void Serialize(SerializationContext ser)
+        //{
+        //    ser.WriteLine(Name);
+        //    ser.WriteLine(Description);
+        //    ser.WriteLine(Visibility.ToString());
 
-            SerializeMethods(ser);
-            SerializeProperties(ser);
-            SerializeEvents(ser);
-            SerializeFields(ser);
-            SerializeGenericTypeParameters(ser);
+        //    SerializeMethods(ser);
+        //    SerializeProperties(ser);
+        //    SerializeEvents(ser);
+        //    SerializeFields(ser);
+        //    SerializeGenericTypeParameters(ser);
 
-            InternalSerialize(ser);
-        }
+        //    InternalSerialize(ser);
+        //}
 
-        protected virtual void SerializeFields(SerializationContext ser)
-        {
-            ser.WriteLine(Fields.Count.ToString());
-            foreach (Field field in Fields)
-            {
-                ser.WriteLine(ser.GetIdFromObject(field).ToString());
-            }
-        }
+        //protected virtual void SerializeFields(SerializationContext ser)
+        //{
+        //    ser.WriteLine(Fields.Count.ToString());
+        //    foreach (Field field in Fields)
+        //    {
+        //        ser.WriteLine(ser.GetIdFromObject(field).ToString());
+        //    }
+        //}
 
-        protected virtual void SerializeEvents(SerializationContext ser)
-        {
-            ser.WriteLine(Events.Count.ToString());
-            foreach (Event ev in Events)
-            {
-                ser.WriteLine(ser.GetIdFromObject(ev).ToString());
-            }
-        }
+        //protected virtual void SerializeEvents(SerializationContext ser)
+        //{
+        //    ser.WriteLine(Events.Count.ToString());
+        //    foreach (Event ev in Events)
+        //    {
+        //        ser.WriteLine(ser.GetIdFromObject(ev).ToString());
+        //    }
+        //}
 
-        protected virtual void SerializeProperties(SerializationContext ser)
-        {
-            ser.WriteLine(Properties.Count.ToString());
-            foreach (Property prop in Properties)
-            {
-                ser.WriteLine(ser.GetIdFromObject(prop).ToString());
-            }
-        }
+        //protected virtual void SerializeProperties(SerializationContext ser)
+        //{
+        //    ser.WriteLine(Properties.Count.ToString());
+        //    foreach (Property prop in Properties)
+        //    {
+        //        ser.WriteLine(ser.GetIdFromObject(prop).ToString());
+        //    }
+        //}
 
-        protected virtual void SerializeMethods(SerializationContext ser)
-        {
-            ser.WriteLine(Methods.Count.ToString());
-            foreach (Method method in Methods)
-            {
-                ser.WriteLine(ser.GetIdFromObject(method).ToString());
-            }
-        }
+        //protected virtual void SerializeMethods(SerializationContext ser)
+        //{
+        //    ser.WriteLine(Methods.Count.ToString());
+        //    foreach (Method method in Methods)
+        //    {
+        //        ser.WriteLine(ser.GetIdFromObject(method).ToString());
+        //    }
+        //}
 
-        public virtual void Deserialize(DeserializationContext des)
-        {
-            StringEnumerator lines = des.GetLines();
+        //public virtual void Deserialize(DeserializationContext des)
+        //{
+        //    StringEnumerator lines = des.GetLines();
 
-            Methods.Clear();
-            Properties.Clear();
-            Events.Clear();
-            Fields.Clear();
-            GenericTypeArguments.Clear();
+        //    Methods.Clear();
+        //    Properties.Clear();
+        //    Events.Clear();
+        //    Fields.Clear();
+        //    GenericTypeArguments.Clear();
 
-            Name = lines.GetNext();
-            Description = lines.GetNext();
-            Visibility = (TypeVisibility)Enum.Parse(typeof(TypeVisibility), lines.GetNext());
+        //    Name = lines.GetNext();
+        //    Description = lines.GetNext();
+        //    Visibility = (TypeVisibility)Enum.Parse(typeof(TypeVisibility), lines.GetNext());
 
-            DeserializeMethods(des, lines);
-            DeserializeProperties(des, lines);
-            DeserializeEvents(des, lines);
-            DeserializeFields(des, lines);
-            DeserializeGenericTypeParameters(des, lines);
+        //    DeserializeMethods(des, lines);
+        //    DeserializeProperties(des, lines);
+        //    DeserializeEvents(des, lines);
+        //    DeserializeFields(des, lines);
+        //    DeserializeGenericTypeParameters(des, lines);
 
-            InternalDeserialize(des, lines);
-        }
+        //    InternalDeserialize(des, lines);
+        //}
 
-        protected virtual void DeserializeMethods(DeserializationContext des, StringEnumerator lines)
-        {
-            int i;
-            int j;
+        //protected virtual void DeserializeMethods(DeserializationContext des, StringEnumerator lines)
+        //{
+        //    int i;
+        //    int j;
 
-            j = int.Parse(lines.GetNext());
-            for (i = 0; i < j; i++)
-            {
-                Methods.Add((Method)des.GetObjectFromId(int.Parse(lines.GetNext())));
-            }
-        }
+        //    j = int.Parse(lines.GetNext());
+        //    for (i = 0; i < j; i++)
+        //    {
+        //        Methods.Add((Method)des.GetObjectFromId(int.Parse(lines.GetNext())));
+        //    }
+        //}
 
-        protected virtual void DeserializeProperties(DeserializationContext des, StringEnumerator lines)
-        {
-            int i;
-            int j;
+        //protected virtual void DeserializeProperties(DeserializationContext des, StringEnumerator lines)
+        //{
+        //    int i;
+        //    int j;
 
-            j = int.Parse(lines.GetNext());
-            for (i = 0; i < j; i++)
-            {
-                Properties.Add((Property)des.GetObjectFromId(int.Parse(lines.GetNext())));
-            }
-        }
+        //    j = int.Parse(lines.GetNext());
+        //    for (i = 0; i < j; i++)
+        //    {
+        //        Properties.Add((Property)des.GetObjectFromId(int.Parse(lines.GetNext())));
+        //    }
+        //}
 
-        protected virtual void DeserializeEvents(DeserializationContext des, StringEnumerator lines)
-        {
-            int i;
-            int j;
+        //protected virtual void DeserializeEvents(DeserializationContext des, StringEnumerator lines)
+        //{
+        //    int i;
+        //    int j;
 
-            j = int.Parse(lines.GetNext());
-            for (i = 0; i < j; i++)
-            {
-                Events.Add((Event)des.GetObjectFromId(int.Parse(lines.GetNext())));
-            }
-        }
+        //    j = int.Parse(lines.GetNext());
+        //    for (i = 0; i < j; i++)
+        //    {
+        //        Events.Add((Event)des.GetObjectFromId(int.Parse(lines.GetNext())));
+        //    }
+        //}
 
-        protected virtual void DeserializeFields(DeserializationContext des, StringEnumerator lines)
-        {
-            int i;
-            int j;
+        //protected virtual void DeserializeFields(DeserializationContext des, StringEnumerator lines)
+        //{
+        //    int i;
+        //    int j;
 
-            j = int.Parse(lines.GetNext());
-            for (i = 0; i < j; i++)
-            {
-                Fields.Add((Field)des.GetObjectFromId(int.Parse(lines.GetNext())));
-            }
-        }
+        //    j = int.Parse(lines.GetNext());
+        //    for (i = 0; i < j; i++)
+        //    {
+        //        Fields.Add((Field)des.GetObjectFromId(int.Parse(lines.GetNext())));
+        //    }
+        //}
 
         public virtual GenericTypeArgumentCollection GenericTypeArguments
         {
@@ -491,6 +477,11 @@ namespace MetaphysicsIndustries.Build
         {
             get
             {
+                if (ParentNamespace == null)
+                {
+                    return null;
+                }
+
                 return ParentNamespace.ParentProject;
             }
         }
@@ -518,36 +509,36 @@ namespace MetaphysicsIndustries.Build
         {
         }
 
-        protected virtual void InternalSerialize(SerializationContext ser)
-        {
-        }
+        //protected virtual void InternalSerialize(SerializationContext ser)
+        //{
+        //}
 
-        protected virtual void DeserializeGenericTypeParameters(DeserializationContext des, StringEnumerator lines)
-        {
-            int i;
-            int count;
-            GenericTypeArgumentCollection args = new GenericTypeArgumentCollection();
-            count = int.Parse(lines.GetNext());
-            for (i = 0; i < count; i++)
-            {
-                args.Add((Type)des.GetObjectFromId(int.Parse(lines.GetNext())));
-            }
-            GenericTypeArguments.Clear();
-            foreach (Type arg in args)
-            {
-                GenericTypeArguments.Add(arg);
-            }
-        }
+        //protected virtual void DeserializeGenericTypeParameters(DeserializationContext des, StringEnumerator lines)
+        //{
+        //    int i;
+        //    int count;
+        //    GenericTypeArgumentCollection args = new GenericTypeArgumentCollection();
+        //    count = int.Parse(lines.GetNext());
+        //    for (i = 0; i < count; i++)
+        //    {
+        //        args.Add((Type)des.GetObjectFromId(int.Parse(lines.GetNext())));
+        //    }
+        //    GenericTypeArguments.Clear();
+        //    foreach (Type arg in args)
+        //    {
+        //        GenericTypeArguments.Add(arg);
+        //    }
+        //}
 
-        protected virtual void SerializeGenericTypeParameters(SerializationContext ser)
-        {
-            ser.WriteLine(GenericTypeArguments.Count.ToString());
-            int i;
-            for (i = 0; i < GenericTypeArguments.Count; i++)
-            {
-                ser.WriteLine(ser.GetIdFromObject(GenericTypeArguments[i]).ToString());
-            }
-        }
+        //protected virtual void SerializeGenericTypeParameters(SerializationContext ser)
+        //{
+        //    ser.WriteLine(GenericTypeArguments.Count.ToString());
+        //    int i;
+        //    for (i = 0; i < GenericTypeArguments.Count; i++)
+        //    {
+        //        ser.WriteLine(ser.GetIdFromObject(GenericTypeArguments[i]).ToString());
+        //    }
+        //}
 
         public virtual Method FindDisposer()
         {
@@ -680,11 +671,21 @@ namespace MetaphysicsIndustries.Build
             }
             set
             {
-                if (StaticConstructor != value)
+                if (_staticConstructor != value)
                 {
-                    if (StaticConstructor != null) { StaticConstructor.ParentType = null; }
+                    StaticConstructor temp = _staticConstructor;
+
                     SetStaticConstructor(value);
-                    if (StaticConstructor != null) { StaticConstructor.ParentType = this; }
+
+                    if (temp != null)
+                    {
+                        temp.ParentType = null;
+                    }
+
+                    if (_staticConstructor != null)
+                    {
+                        _staticConstructor.ParentType = this;
+                    }
                 }
             }
         }

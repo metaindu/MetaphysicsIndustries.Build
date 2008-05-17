@@ -595,7 +595,7 @@ for $t (@a)
     }
     $out .= "        }\n";
     
-#    $out .= "        public override void SyncExtraNodes(ZirconiaControl editor)\n";
+#    $out .= "        public override void SyncExtraNodes(ZirconiaTreeControl editor)\n";
 #    $out .= "        {\n";
 #    for $prop (@extraNodes)
 #    {

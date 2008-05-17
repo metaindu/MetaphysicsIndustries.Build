@@ -1,0 +1,151 @@
+
+#Ticks`ClassName`abstract`Inheritance`initGTP`constraint@constraint...`property@property@property...
+#SubElementOrSection|ZirconiaSubElement|Override|Type|Text/SectionType|PropName|SubElement/Section Type Name|menu item source class name
+# override 0 = none, 1 = virtual, 2 = override
+
+633387762431406250`ProjectInfoManager`0`InfoManager<Project>`Project``1|0|0|string|Author|Author|StringSubElement@1|0|0|string|Company|Company|StringSubElement@1|0|0|string|Description|Description|StringSubElement@0|1|0|Interlinking|InterlinkingElementSection|Interlinkings
+
+633387762431406250`NamespaceInfoManager`0`InfoManager<Namespace>`Namespace``0|0|0|Namespace|NamespaceElementSection|Namespaces@0|0|0|Type|TypeElementSection|Types
+
+633395418672968750`InterlinkingInfoManager`0`InfoManager<Interlinking>`Interlinking``1|1|0|Class|Parent Class|ParentClass@1|1|0|Class|Child Class|ChildClass@1|0|0|bool|Ordered|Ordered|BooleanSubElement
+
+633387762431406250`PropertyInfoManager`0`InfoManager<Property>`Property``1|0|0|MemberAccessibility|Accessibility|Accessibility|EnumSubElement<MemberAccessibility>@1|1|0|PropertyAccessor|Get Accessor|GetAccessor@1|0|0|bool|Static|IsStatic|BooleanSubElement@1|0|0|bool|Virtual|IsVirtual|BooleanSubElement@1|1|0|Type|Property Type|PropertyType||SelectTypeMenuItemSource@1|1|0|PropertyAccessor|Set Accessor|SetAccessor
+
+633387762431406250`EventInfoManager`0`InfoManager<Event>`Event``1|0|0|MemberAccessibility|Accessibility|Accessibility|EnumSubElement<MemberAccessibility>@1|1|0|EventAccessor|Add Accessor|AddAccessor@1|1|0|Type|Event Type|EventType||SelectTypeMenuItemSource@1|0|0|bool|Static|IsStatic|BooleanSubElement@1|0|0|bool|Virtual|IsVirtual|BooleanSubElement@1|1|0|EventAccessor|Remove Accessor|RemoveAccessor
+
+633387762431406250`FieldInfoManager`0`InfoManager<Field>`Field``1|0|0|MemberAccessibility|Accessibility|Accessibility|EnumSubElement<MemberAccessibility>@1|1|0|Type|Field Type|FieldType||SelectTypeMenuItemSource@1|0|0|bool|Static|IsStatic|BooleanSubElement@1|0|0|bool|Init Only|IsInitOnly|BooleanSubElement@1|0|0|bool|Literal|IsLiteral|BooleanSubElement
+
+633387762431406250`TypeInfoManager<T>`1`InfoManager<T>`T`T : Type`1|0|0|string|Description|Description|StringSubElement@1|0|0|TypeVisibility|Visibility|Visibility|EnumSubElement<TypeVisibility>@1|0|1|bool|Sealed|IsSealed|BooleanSubElement@1|0|1|bool|Abstract|IsAbstract|BooleanSubElement@1|0|1|bool|Static|IsStatic|BooleanSubElement@1|1|1|Class|Base Class|BaseClass@1|1|1|StaticConstructor|Static Constructor|StaticConstructor@0|1|1|Constructor|ConstructorElementSection|Constructors@0|1|0|Method|MethodElementSection|Methods@0|1|0|Property|PropertyElementSection|Properties@0|1|0|Event|EventElementSection|Events@0|1|1|Field|FieldElementSection|Fields
+
+633387762431406250`ClassInfoManager`0`TypeInfoManager<Class>`Class``
+633387762431406250`InterfaceInfoManager`0`TypeInfoManager<Interface>`Interface``1|1|2|Class|Base Class|BaseClass@1|1|2|StaticConstructor|Static Constructor|StaticConstructor@0|0|2|||Constructors@0|0|2|||Fields@1|0|2|bool|Sealed|IsSealed|BooleanSubElement@1|0|2|bool|Abstract|IsAbstract|BooleanSubElement@1|0|2|bool|Static|IsStatic|BooleanSubElement
+633387762431406250`ValueTypeInfoManager`0`TypeInfoManager<Build.ValueType>`Build.ValueType``1|1|2|Class|Base Class|BaseClass@1|0|2|bool|Sealed|IsSealed
+
+633387762431406250`EnumTypeInfoManager`0`TypeInfoManager<EnumType>`EnumType``1|1|2|Class|Base Class|BaseClass@1|0|2|bool|Sealed|IsSealed
+
+633387762431406250`MethodInfoManagerBase<T>`1`InfoManager<T>`T`T : Method`1|0|1|MemberAccessibility|Accessibility|Accessibility|EnumSubElement<MemberAccessibility>@1|0|1|bool|Abstract|IsAbstract|BooleanSubElement@1|0|1|bool|Overridden|IsOverridden|BooleanSubElement@1|0|1|bool|Sealed|IsSealed|BooleanSubElement@1|0|1|bool|Static|IsStatic|BooleanSubElement@1|0|1|bool|Virtual|IsVirtual|BooleanSubElement@1|1|1|Type|Return Type|ReturnType||SelectReturnTypeMenuItemSource@0|0|1|Parameter|ParameterElementSection|Parameters@0|0|0|LocalVar|LocalVarElementSection|LocalVars@0|0|0|Statement|StatementElementSection|Statements
+#633387762431406250`MethodElementBase` is explicit interface implementation?
+
+#### need menu item sources below here
+
+633387762431406250`ConstructorInfoManagerBase<T>`1`MethodInfoManagerBase<T>`T`T : Constructor`1|1|2|Type|Return Type|ReturnType@1|0|2|bool|Abstract|IsAbstract|BooleanSubElement@1|0|2|bool|Overridden|IsOverridden|BooleanSubElement@1|0|2|bool|Sealed|IsSealed|BooleanSubElement@1|0|2|bool|Static|IsStatic@1|0|2|bool|Virtual|IsVirtual|BooleanSubElement
+
+633387762431406250`MethodInfoManager`0`MethodInfoManagerBase<Method>`Method``
+633387762431406250`ConstructorInfoManager`0`ConstructorInfoManagerBase<Constructor>`Constructor``
+
+633387762431406250`StaticConstructorInfoManager`0`ConstructorInfoManagerBase<StaticConstructor>`StaticConstructor``1|0|2|bool|Virtual|IsVirtual@1|0|2|MemberAccessibility|Accessibility|Accessibility|EnumSubElement<MemberAccessibility>@0|0|2|Parameter|ParameterElementSection|Parameters
+
+633387762431406250`ExpressionStatementInfoManager`0`StatementInfoManager<ExpressionStatement>`ExpressionStatement``1|1|0|Expression|Expression|Expression
+
+633387762431406250`ForeachStatementInfoManager`0`LoopStatementInfoManager<ForeachStatement>`ForeachStatement``1|1|0|LocalVar|Local Variable|Variable@1|1|0|Expression|Collection|Collection
+#@0|0|0|Statement|StatementElementSection|Statements
+
+633387762431406250`ForStatementInfoManager`0`LoopStatementInfoManager<ForStatement>`ForStatement``1|1|0|Expression|Initialization|Initialization@1|1|0|Expression|Condition|Condition@1|1|0|Expression|Iteration|Iteration
+#@0|0|0|Statement|StatementElementSection|Statements
+
+633387762431406250`IfStatementInfoManager`0`StatementContainerStatementInfoManager<IfStatement>`IfStatement``1|1|0|Expression|Condition|Condition
+#@0|0|0|Statement|ElseStatementElementSection|Else
+
+633387762431406250`StatementContainerStatementInfoManager<T>`1`StatementInfoManager<T>`T`T : StatementContainerStatement`0|0|0|Statement|StatementElementSection|Statements
+
+633387762431406250`ReturnStatementInfoManager`0`StatementInfoManager<ReturnStatement>`ReturnStatement``1|1|0|Expression|Value|Value
+
+633387762431406250`WhileStatementInfoManagerBase<T>`1`LoopStatementInfoManager<T>`T`T : WhileStatement`1|1|0|Expression|Condition|Condition
+#@0|0|0|Statement|StatementElementSection|Statements
+
+633387762431406250`DoWhileStatementInfoManager`0`WhileStatementInfoManagerBase<DoWhileStatement>`DoWhileStatement``
+633387762431406250`NopStatementInfoManager`0`StatementInfoManager<NopStatement>`NopStatement``
+633387762431406250`WhileStatementInfoManager`0`WhileStatementInfoManagerBase<WhileStatement>`WhileStatement``
+633387762431406250`BreakStatementInfoManager`0`StatementInfoManager<BreakStatement>`BreakStatement``
+633387762431406250`ContinueStatementInfoManager`0`StatementInfoManager<ContinueStatement>`ContinueStatement``
+633387762431406250`StatementListInfoManager`0`StatementContainerStatementInfoManager<StatementList>`StatementList``
+
+633387762431406250`VariableInfoManager<T>`1`InfoManager<T>`T`T : Variable`1|1|0|Type|Type|Type
+633387762431406250`LocalVarInfoManager`0`VariableInfoManager<LocalVar>`LocalVar``
+633387762431406250`ParameterInfoManager`0`VariableInfoManager<Parameter>`Parameter``
+
+# Expressions
+
+633387762431406250`ExpressionInfoManager<T>`1`InfoManager<T>`T`T : Expression`
+
+# Unary operations
+
+633387762431406250`UnaryOperationExpressionInfoManager<T>`1`ExpressionInfoManager<T>`T`T : UnaryOperationExpression`1|1|1|Expression|Operand|Operand
+
+633387762431406250`BitwiseNotExpressionInfoManager`0`UnaryOperationExpressionInfoManager<BitwiseNotExpression>`BitwiseNotExpression``
+633387762431406250`DecrementExpressionInfoManager`0`UnaryOperationExpressionInfoManager<DecrementExpression>`DecrementExpression``
+633387762431406250`IncrementExpressionInfoManager`0`UnaryOperationExpressionInfoManager<IncrementExpression>`IncrementExpression``
+633387762431406250`LogicalNotExpressionInfoManager`0`UnaryOperationExpressionInfoManager<LogicalNotExpression>`LogicalNotExpression``
+633387762431406250`TypeOfExpressionInfoManager`0`UnaryOperationExpressionInfoManager<TypeOfExpression>`TypeOfExpression``
+
+# Binary operations
+
+633387762431406250`BinaryOperationExpressionInfoManager<T>`1`ExpressionInfoManager<T>`T`T : BinaryOperationExpression`1|1|1|Expression|LeftOperand|LeftOperand@1|1|1|Expression|RightOperand|RightOperand
+
+633387762431406250`AdditionAssignmentExpressionInfoManager`0`BinaryOperationExpressionInfoManager<AdditionAssignmentExpression>`AdditionAssignmentExpression``
+633387762431406250`AdditionExpressionInfoManager`0`BinaryOperationExpressionInfoManager<AdditionExpression>`AdditionExpression``
+633387762431406250`AssignmentExpressionInfoManager`0`BinaryOperationExpressionInfoManager<AssignmentExpression>`AssignmentExpression``
+633387762431406250`BitshiftLeftAssignmentExpressionInfoManager`0`BinaryOperationExpressionInfoManager<BitshiftLeftAssignmentExpression>`BitshiftLeftAssignmentExpression``
+633387762431406250`BitshiftLeftExpressionInfoManager`0`BinaryOperationExpressionInfoManager<BitshiftLeftExpression>`BitshiftLeftExpression``
+633387762431406250`BitshiftRightAssignmentExpressionInfoManager`0`BinaryOperationExpressionInfoManager<BitshiftRightAssignmentExpression>`BitshiftRightAssignmentExpression``
+633387762431406250`BitshiftRightExpressionInfoManager`0`BinaryOperationExpressionInfoManager<BitshiftRightExpression>`BitshiftRightExpression``
+633387762431406250`BitwiseAndAssignmentExpressionInfoManager`0`BinaryOperationExpressionInfoManager<BitwiseAndAssignmentExpression>`BitwiseAndAssignmentExpression``
+633387762431406250`BitwiseAndExpressionInfoManager`0`BinaryOperationExpressionInfoManager<BitwiseAndExpression>`BitwiseAndExpression``
+633387762431406250`BitwiseOrAssignmentExpressionInfoManager`0`BinaryOperationExpressionInfoManager<BitwiseOrAssignmentExpression>`BitwiseOrAssignmentExpression``
+633387762431406250`BitwiseOrExpressionInfoManager`0`BinaryOperationExpressionInfoManager<BitwiseOrExpression>`BitwiseOrExpression``
+633387762431406250`BitwiseXorAssignmentExpressionInfoManager`0`BinaryOperationExpressionInfoManager<BitwiseXorAssignmentExpression>`BitwiseXorAssignmentExpression``
+633387762431406250`BitwiseXorExpressionInfoManager`0`BinaryOperationExpressionInfoManager<BitwiseXorExpression>`BitwiseXorExpression``
+633387762431406250`DivisionAssignmentExpressionInfoManager`0`BinaryOperationExpressionInfoManager<DivisionAssignmentExpression>`DivisionAssignmentExpression``
+633387762431406250`DivisionExpressionInfoManager`0`BinaryOperationExpressionInfoManager<DivisionExpression>`DivisionExpression``
+633387762431406250`EqualExpressionInfoManager`0`BinaryOperationExpressionInfoManager<EqualExpression>`EqualExpression``
+633387762431406250`GreaterOrEqualExpressionInfoManager`0`BinaryOperationExpressionInfoManager<GreaterOrEqualExpression>`GreaterOrEqualExpression``
+633387762431406250`GreaterThanExpressionInfoManager`0`BinaryOperationExpressionInfoManager<GreaterThanExpression>`GreaterThanExpression``
+633387762431406250`LessOrEqualExpressionInfoManager`0`BinaryOperationExpressionInfoManager<LessOrEqualExpression>`LessOrEqualExpression``
+633387762431406250`LessThanExpressionInfoManager`0`BinaryOperationExpressionInfoManager<LessThanExpression>`LessThanExpression``
+633387762431406250`LogicalAndExpressionInfoManager`0`BinaryOperationExpressionInfoManager<LogicalAndExpression>`LogicalAndExpression``
+633387762431406250`LogicalOrExpressionInfoManager`0`BinaryOperationExpressionInfoManager<LogicalOrExpression>`LogicalOrExpression``
+633387762431406250`ModAssignmentExpressionInfoManager`0`BinaryOperationExpressionInfoManager<ModAssignmentExpression>`ModAssignmentExpression``
+633387762431406250`ModExpressionInfoManager`0`BinaryOperationExpressionInfoManager<ModExpression>`ModExpression``
+633387762431406250`MultiplicationAssignmentExpressionInfoManager`0`BinaryOperationExpressionInfoManager<MultiplicationAssignmentExpression>`MultiplicationAssignmentExpression``
+633387762431406250`MultiplicationExpressionInfoManager`0`BinaryOperationExpressionInfoManager<MultiplicationExpression>`MultiplicationExpression``
+633387762431406250`NotEqualExpressionInfoManager`0`BinaryOperationExpressionInfoManager<NotEqualExpression>`NotEqualExpression``
+633387762431406250`SubtractionAssignmentExpressionInfoManager`0`BinaryOperationExpressionInfoManager<SubtractionAssignmentExpression>`SubtractionAssignmentExpression``
+633387762431406250`SubtractionExpressionInfoManager`0`BinaryOperationExpressionInfoManager<SubtractionExpression>`SubtractionExpression``
+
+
+
+# Other expressions
+
+633387762431406250`ValueExpressionInfoManager`0`ExpressionInfoManager<ValueExpression>`ValueExpression``
+633387762431406250`NullExpressionInfoManager`0`ExpressionInfoManager<NullExpression>`NullExpression``
+633387762431406250`ThisExpressionInfoManager`0`ExpressionInfoManager<ThisExpression>`ThisExpression``
+
+633387762431406250`ArrayElementAccessExpressionInfoManager`0`ExpressionInfoManager<ArrayElementAccessExpression>`ArrayElementAccessExpression``1|1|0|Expression|Value|Value@1|1|0|Expression|Index|Index
+633387762431406250`BooleanLiteralExpressionInfoManager`0`ExpressionInfoManager<BooleanLiteralExpression>`BooleanLiteralExpression``1|0|0|bool|Value|Value|BooleanSubElement
+633387762431406250`CharLiteralExpressionInfoManager`0`ExpressionInfoManager<CharLiteralExpression>`CharLiteralExpression``1|0|0|char|Value|Value|PrimitiveSubElement<char>
+633387762431406250`DoubleLiteralExpressionInfoManager`0`ExpressionInfoManager<DoubleLiteralExpression>`DoubleLiteralExpression``1|0|0|double|Value|Value|PrimitiveSubElement<double>
+633387762431406250`EventAccessExpressionInfoManager`0`ExpressionInfoManager<EventAccessExpression>`EventAccessExpression``1|1|0|Expression|Value|Value@1|1|0|Event|MemberEvent|MemberEvent
+633387762431406250`FieldAccessExpressionInfoManager`0`ExpressionInfoManager<FieldAccessExpression>`FieldAccessExpression``1|1|0|Expression|Value|Value@1|1|0|Field|MemberField|MemberField
+633387762431406250`IntegerLiteralExpressionInfoManager`0`ExpressionInfoManager<IntegerLiteralExpression>`IntegerLiteralExpression``1|0|0|long|Value|Value|PrimitiveSubElement<long>
+633387762431406250`LocalVarAccessExpressionInfoManager`0`ExpressionInfoManager<LocalVarAccessExpression>`LocalVarAccessExpression``1|1|0|LocalVar|Variable|Variable
+633387762431406250`MethodCallExpressionInfoManager`0`ExpressionInfoManager<MethodCallExpression>`MethodCallExpression``1|1|0|Expression|Value|Value@1|1|0|Method|MemberMethod|MemberMethod@1|1|0|Expression|Arg0|Arg0@1|1|0|Expression|Arg1|Arg1
+633387762431406250`ParameterAccessExpressionInfoManager`0`ExpressionInfoManager<ParameterAccessExpression>`ParameterAccessExpression``1|1|0|Parameter|Param|Param
+633387762431406250`PropertyAccessExpressionInfoManager`0`ExpressionInfoManager<PropertyAccessExpression>`PropertyAccessExpression``1|1|0|Expression|Value|Value@1|1|0|Property|MemberProperty|MemberProperty
+633387762431406250`SingleLiteralExpressionInfoManager`0`ExpressionInfoManager<SingleLiteralExpression>`SingleLiteralExpression``1|0|0|float|Value|Value|PrimitiveSubElement<float>
+633387762431406250`StringLiteralExpressionInfoManager`0`ExpressionInfoManager<StringLiteralExpression>`StringLiteralExpression``1|0|0|string|Value|Value|StringSubElement
+633387762431406250`TernaryConditionalExpressionInfoManager`0`ExpressionInfoManager<TernaryConditionalExpression>`TernaryConditionalExpression``1|1|0|Expression|Conditional|Conditional@1|1|0|Expression|TrueExpression|TrueExpression@1|1|0|Expression|FalseExpression|FalseExpression
+633387762431406250`BinaryOperationExpressionInfoManager`0`ExpressionInfoManager<BinaryOperationExpression>`BinaryOperationExpression``1|1|0|Expression|LeftOperand|LeftOperand@1|1|0|Expression|RightOperand|RightOperand
+633387762431406250`UnaryOperationExpressionInfoManager`0`ExpressionInfoManager<UnaryOperationExpression>`UnaryOperationExpression``1|1|0|Expression|Operand|Operand
+633387762431406250`NewExpressionInfoManager`0`ExpressionInfoManager<NewExpression>`NewExpression``1|1|0|Type|Type|Type@1|1|0|Expression|ConstructorArgument|ConstructorArgument
+633387762431406250`NewArrayExpressionInfoManager`0`ExpressionInfoManager<NewArrayExpression>`NewArrayExpression``1|1|0|Type|ElementType|ElementType@1|1|0|Expression|Length|Length
+
+
+
+
+
+
+
+
+
+
+

@@ -35,7 +35,8 @@ namespace Microsoft.VisualStudio.Package
     /// <summary>
     /// Implements the configuration dependent properties interface
     /// </summary>
-    [CLSCompliant(false), ComVisible(true)]
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
     [ClassInterface(ClassInterfaceType.None)]
 	public class ProjectConfigProperties : IProjectConfigProperties
     {

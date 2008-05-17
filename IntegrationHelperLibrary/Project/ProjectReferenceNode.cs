@@ -28,8 +28,9 @@ using VSConstants = Microsoft.VisualStudio.VSConstants;
 
 namespace Microsoft.VisualStudio.Package
 {
-	[CLSCompliant(false), ComVisible(true)]
-	public class ProjectReferenceNode : ReferenceNode
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class ProjectReferenceNode : ReferenceNode
 	{
 		#region fieds
 		/// <summary>

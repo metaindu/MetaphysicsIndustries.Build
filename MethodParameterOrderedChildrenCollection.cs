@@ -21,6 +21,7 @@ namespace MetaphysicsIndustries.Build
 {
 	public class MethodParameterOrderedChildrenCollection : IList<Parameter>
 	{
+        private MethodParameterOrderedChildrenCollection() { } 
 		public MethodParameterOrderedChildrenCollection(Method method)
 		{
 			_parent = method;
@@ -30,7 +31,7 @@ namespace MetaphysicsIndustries.Build
 		public  void Dispose()
 		{
 			Clear();
-			_list = null;
+            //_list = null;
 		}
 
 		public virtual void Add(Parameter parameter)

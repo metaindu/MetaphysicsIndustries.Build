@@ -66,12 +66,14 @@ namespace MetaphysicsIndustries.Build
 			{
                 if (ParentType != value)
                 {
-                    if (ParentType != null)
-                    {
-                        ParentType.StaticConstructor = null;
-                    }
+                    Type temp = ParentType;
 
                     SetParentType(value);
+
+                    if (temp != null)
+                    {
+                        temp.StaticConstructor = null;
+                    }
 
                     if (ParentType != null)
                     {

@@ -41,7 +41,7 @@ namespace MetaphysicsIndustries.Build
         //    return newType;
         //}
 
-        public static Type GetSystemType2(System.Type type)
+        public static Type GetSystemType(System.Type type)
         {
             if (SystemTypes2.ContainsKey(type))
             {
@@ -52,7 +52,7 @@ namespace MetaphysicsIndustries.Build
 
             if (type.IsArray)
             {
-                Build.Type elementType = GetSystemType2(type.GetElementType());
+                Build.Type elementType = GetSystemType(type.GetElementType());
 
                 ret = ArrayOfType.GetArrayOfType(elementType);
             }
@@ -69,12 +69,12 @@ namespace MetaphysicsIndustries.Build
                     System.Type[] args = type.GetGenericArguments();
                     foreach (System.Type arg in args)
                     {
-                        genericTypeArguments.Add(SystemType.GetSystemType2(arg));
+                        genericTypeArguments.Add(SystemType.GetSystemType(arg));
                     }
 
                     if (type.IsGenericTypeDefinition)
                     {
-                        ret = GetSystemType2ByKind(type);
+                        ret = GetSystemTypeByKind(type);
 
                         ret.GenericTypeArguments.AddRange(genericTypeArguments);
                     }
@@ -82,14 +82,14 @@ namespace MetaphysicsIndustries.Build
                     {
                         System.Type genTypeDef = type.GetGenericTypeDefinition();
 
-                        Build.Type buildGenTypeDef = SystemType.GetSystemType2(genTypeDef);
+                        Build.Type buildGenTypeDef = SystemType.GetSystemType(genTypeDef);
 
                         ret = Build.Type.MakeConstructedType(buildGenTypeDef, genericTypeArguments);
                     }
                 }
                 else
                 {
-                    ret = GetSystemType2ByKind(type);
+                    ret = GetSystemTypeByKind(type);
                 }
             }
 
@@ -98,7 +98,7 @@ namespace MetaphysicsIndustries.Build
             return ret;
         }
 
-        private static Build.Type GetSystemType2ByKind(System.Type type)
+        private static Build.Type GetSystemTypeByKind(System.Type type)
         {
             ISystemType ret = null;
 
@@ -440,7 +440,7 @@ namespace MetaphysicsIndustries.Build
 
         public static void ExtractBaseClass(ISystemType type)
         {
-            SystemClass baseClass = (SystemClass)SystemType.GetSystemType2(type.InternalType.BaseType);
+            SystemClass baseClass = (SystemClass)SystemType.GetSystemType(type.InternalType.BaseType);
             type.SetBaseClass(baseClass);
         }
 
@@ -449,7 +449,7 @@ namespace MetaphysicsIndustries.Build
             type.InheritedInterfaces.Clear();
             foreach (System.Type ii in type.InternalType.GetInterfaces())
             {
-                type.InheritedInterfaces.Add((SystemInterface)SystemType.GetSystemType2(ii));
+                type.InheritedInterfaces.Add((SystemInterface)SystemType.GetSystemType(ii));
             }
         }
 

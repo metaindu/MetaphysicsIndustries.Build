@@ -55,8 +55,9 @@ namespace Microsoft.VisualStudio.Package
 	/// An object that deals with user interaction via a GUI in the form a hierarchy: a parent node with zero or more child nodes, each of which
 	/// can itself be a hierarchy.  
 	/// </summary>
-	[CLSCompliant(false), ComVisible(true)]
-	public abstract class HierarchyNode :
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public abstract class HierarchyNode :
 		IVsUIHierarchy,
 		IVsPersistHierarchyItem2,
 		Microsoft.VisualStudio.OLE.Interop.IOleCommandTarget,

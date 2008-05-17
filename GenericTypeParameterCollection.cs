@@ -30,11 +30,11 @@ namespace MetaphysicsIndustries.Build
 		public  void Dispose()
 		{
 			Clear();
-			if (_list != null)
-			{
+            //if (_list != null)
+            //{
 				_list.Clear();
-				_list = null;
-			}
+            //    _list = null;
+            //}
 		}
 
 		public virtual void Insert(int index, GenericTypeParameter item)

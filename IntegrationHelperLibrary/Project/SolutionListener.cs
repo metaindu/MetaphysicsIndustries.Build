@@ -32,7 +32,7 @@ using OleConstants = Microsoft.VisualStudio.OLE.Interop.Constants;
 namespace Microsoft.VisualStudio.Package
 {
 
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	public abstract class SolutionListener : IVsSolutionEvents3, IVsSolutionEvents4, IDisposable
 	{
 

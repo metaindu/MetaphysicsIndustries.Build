@@ -3,7 +3,7 @@
  *                                                                           *
  *  ArrayElementAccessExpression.cs                                          *
  *  12 April 2007                                                            *
- *  Date Generated: 8 January 2008                                           *
+ *  Date Generated: 29 February 2008                                         *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -18,7 +18,6 @@
 using System;
 using System.Collections.Generic;
 using MetaphysicsIndustries.Collections;
-using MetaphysicsIndustries.Serialization;
 
 
 
@@ -32,12 +31,15 @@ namespace MetaphysicsIndustries.Build
 
 		public ArrayElementAccessExpression(Expression initialValue, Expression initialIndex)
 		{
-			_value = initialValue;
-			_index = initialIndex;
+
+			Value = initialValue;
+			Index = initialIndex;
 		}
 
 		public override void Dispose()
 		{
+
+            base.Dispose();
 		}
 
 		public override ProjectElement Clone()
@@ -96,19 +98,6 @@ namespace MetaphysicsIndustries.Build
 		public virtual event EventHandler ValueChanged;
 		public virtual event EventHandler IndexChanging;
 		public virtual event EventHandler IndexChanged;
-
-		protected override void InternalSerialize(SerializationContext ser)
-		{
-			ser.WriteLine(ser.GetIdFromObject(Value).ToString());
-			ser.WriteLine(ser.GetIdFromObject(Index).ToString());
-		}
-
-		protected override void InternalDeserialize(DeserializationContext des)
-		{
-			StringEnumerator lines = des.GetLines();
-			Value = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
-			Index = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
-		}
 
 		protected static void CloneArrayElementAccessExpression(ArrayElementAccessExpression dest, ArrayElementAccessExpression source)
 		{

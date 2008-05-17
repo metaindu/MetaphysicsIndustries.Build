@@ -3,7 +3,7 @@
  *                                                                           *
  *  Verifier.Generated.cs                                                    *
  *  1 September 2007                                                         *
- *  Date Generated: 8 January 2008                                           *
+ *  Date Generated: 29 February 2008                                         *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -31,13 +31,9 @@ namespace MetaphysicsIndustries.Build
 			if (statement is BreakStatement){VerifyBreakStatement(statement as BreakStatement, report);
 			}else if (statement is ContinueStatement){VerifyContinueStatement(statement as ContinueStatement, report);
 			}else if (statement is ExpressionStatement){VerifyExpressionStatement(statement as ExpressionStatement, report);
-			}else if (statement is ForStatement){VerifyForStatement(statement as ForStatement, report);
-			}else if (statement is ForeachStatement){VerifyForeachStatement(statement as ForeachStatement, report);
-			}else if (statement is IfStatement){VerifyIfStatement(statement as IfStatement, report);
 			}else if (statement is NopStatement){VerifyNopStatement(statement as NopStatement, report);
 			}else if (statement is ReturnStatement){VerifyReturnStatement(statement as ReturnStatement, report);
-			}else if (statement is StatementList){VerifyStatementList(statement as StatementList, report);
-			}else if (statement is WhileStatement){VerifyWhileStatement(statement as WhileStatement, report);
+			}else if (statement is StatementContainerStatement){VerifyStatementContainerStatement(statement as StatementContainerStatement, report);
 			}else{throw new InvalidOperationException("Unknown kind of Statement: " + statement.ToString());
 			};
 		}
@@ -64,20 +60,11 @@ namespace MetaphysicsIndustries.Build
 			VerifyExpression(foreachStatement.Collection, report);
 			}else{;
 			report.Add(new VerificationReportEntry("ForeachStatement lacks a Collection", foreachStatement));
-			}if (foreachStatement.Block != null){;
-			VerifyStatement(foreachStatement.Block, report);
-			}else{;
-			report.Add(new VerificationReportEntry("ForeachStatement lacks a Block", foreachStatement));
 			};
 		}
 
 		public virtual void VerifyForStatement(ForStatement forStatement, VerificationReport report)
 		{
-			if (forStatement.Block != null){;
-			VerifyStatement(forStatement.Block, report);
-			}else{;
-			report.Add(new VerificationReportEntry("ForStatement lacks a Block", forStatement));
-			};
 		}
 
 		public virtual void VerifyIfStatement(IfStatement ifStatement, VerificationReport report)
@@ -86,12 +73,6 @@ namespace MetaphysicsIndustries.Build
 			VerifyExpression(ifStatement.Condition, report);
 			}else{;
 			report.Add(new VerificationReportEntry("IfStatement lacks a Condition", ifStatement));
-			}if (ifStatement.Block != null){;
-			VerifyStatement(ifStatement.Block, report);
-			}else{;
-			report.Add(new VerificationReportEntry("IfStatement lacks a Block", ifStatement));
-			}if (ifStatement.ElseBlock != null){;
-			VerifyStatement(ifStatement.ElseBlock, report);
 			};
 		}
 
@@ -105,10 +86,6 @@ namespace MetaphysicsIndustries.Build
 			VerifyExpression(whileStatement.Condition, report);
 			}else{;
 			report.Add(new VerificationReportEntry("WhileStatement lacks a Condition", whileStatement));
-			}if (whileStatement.Block != null){;
-			VerifyStatement(whileStatement.Block, report);
-			}else{;
-			report.Add(new VerificationReportEntry("WhileStatement lacks a Block", whileStatement));
 			}if (whileStatement is DoWhileStatement){VerifyDoWhileStatement(whileStatement as DoWhileStatement, report);
 			};
 		}
@@ -123,6 +100,24 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void VerifyContinueStatement(ContinueStatement continueStatement, VerificationReport report)
 		{
+		}
+
+		public virtual void VerifyStatementContainerStatement(StatementContainerStatement statementContainerStatement, VerificationReport report)
+		{
+			if (statementContainerStatement is IfStatement){VerifyIfStatement(statementContainerStatement as IfStatement, report);
+			}else if (statementContainerStatement is LoopStatement){VerifyLoopStatement(statementContainerStatement as LoopStatement, report);
+			}else if (statementContainerStatement is StatementList){VerifyStatementList(statementContainerStatement as StatementList, report);
+			}else{throw new InvalidOperationException("Unknown kind of StatementContainerStatement: " + statementContainerStatement.ToString());
+			};
+		}
+
+		public virtual void VerifyLoopStatement(LoopStatement loopStatement, VerificationReport report)
+		{
+			if (loopStatement is ForStatement){VerifyForStatement(loopStatement as ForStatement, report);
+			}else if (loopStatement is ForeachStatement){VerifyForeachStatement(loopStatement as ForeachStatement, report);
+			}else if (loopStatement is WhileStatement){VerifyWhileStatement(loopStatement as WhileStatement, report);
+			}else{throw new InvalidOperationException("Unknown kind of LoopStatement: " + loopStatement.ToString());
+			};
 		}
 
 		public virtual void VerifyAdditionAssignmentExpression(AdditionAssignmentExpression additionAssignmentExpression, VerificationReport report)

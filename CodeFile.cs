@@ -20,40 +20,38 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public abstract class CodeFile : ISerializable
+    public abstract class CodeFile// : ISerializable
 	{
 		public  void Dispose()
 		{
-			headerincludes.Clear();
 			headerincludes.Dispose();
-			headerincludes = null;
 		}
 
-		public virtual void Serialize(SerializationContext tw)
-		{
-			tw.WriteLine(Filename);
-			tw.WriteLine(HeaderIncludes.Count.ToString());
-			foreach (HeaderInclude hi in HeaderIncludes)
-			{
-				tw.WriteLine(tw.GetIdFromObject(hi).ToString());
-			}
-		}
+        //public virtual void Serialize(SerializationContext tw)
+        //{
+        //    tw.WriteLine(Filename);
+        //    tw.WriteLine(HeaderIncludes.Count.ToString());
+        //    foreach (HeaderInclude hi in HeaderIncludes)
+        //    {
+        //        tw.WriteLine(tw.GetIdFromObject(hi).ToString());
+        //    }
+        //}
 
-		public virtual void Deserialize(DeserializationContext tr)
-		{
-			int				i;
-			int				j;
-			HeaderInclude	hi;
-			StringEnumerator	lines = tr.GetLines();
-			Filename = lines.GetNext();
-			HeaderIncludes.Clear();
-			j = int.Parse(lines.GetNext());
-			for (i = 0; i < j; i++)
-			{
-				hi = (HeaderInclude)tr.GetObjectFromId(int.Parse(lines.GetNext()));
-				HeaderIncludes.Add(hi);
-			}
-		}
+        //public virtual void Deserialize(DeserializationContext tr)
+        //{
+        //    int				i;
+        //    int				j;
+        //    HeaderInclude	hi;
+        //    StringEnumerator	lines = tr.GetLines();
+        //    Filename = lines.GetNext();
+        //    HeaderIncludes.Clear();
+        //    j = int.Parse(lines.GetNext());
+        //    for (i = 0; i < j; i++)
+        //    {
+        //        hi = (HeaderInclude)tr.GetObjectFromId(int.Parse(lines.GetNext()));
+        //        HeaderIncludes.Add(hi);
+        //    }
+        //}
 
 		public virtual CodeFileHeaderIncludeChildrenCollection HeaderIncludes
 		{

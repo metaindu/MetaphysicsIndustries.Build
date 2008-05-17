@@ -32,7 +32,7 @@ using OleConstants = Microsoft.VisualStudio.OLE.Interop.Constants;
 namespace Microsoft.VisualStudio.Package
 {
 
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	public class SolutionListenerForProjectOpen : SolutionListener
 	{
 		public SolutionListenerForProjectOpen(IServiceProvider serviceProvider) : base(serviceProvider)

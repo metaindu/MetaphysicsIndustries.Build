@@ -65,32 +65,32 @@ namespace MetaphysicsIndustries.Build
 
             if (expression is BooleanLiteralExpression)
             {
-                return SystemType.GetSystemType2(typeof(bool));
+                return SystemType.GetSystemType(typeof(bool));
             }
 
             if (expression is StringLiteralExpression)
             {
-                return SystemType.GetSystemType2(typeof(string));
+                return SystemType.GetSystemType(typeof(string));
             }
 
             if (expression is CharLiteralExpression)
             {
-                return SystemType.GetSystemType2(typeof(char));
+                return SystemType.GetSystemType(typeof(char));
             }
 
             if (expression is IntegerLiteralExpression)
             {
-                return SystemType.GetSystemType2(typeof(long));
+                return SystemType.GetSystemType(typeof(long));
             }
 
             if (expression is SingleLiteralExpression)
             {
-                return SystemType.GetSystemType2(typeof(Single));
+                return SystemType.GetSystemType(typeof(Single));
             }
 
             if (expression is DoubleLiteralExpression)
             {
-                return SystemType.GetSystemType2(typeof(Double));
+                return SystemType.GetSystemType(typeof(Double));
             }
 
             if (expression is EqualExpression ||
@@ -100,7 +100,7 @@ namespace MetaphysicsIndustries.Build
                 expression is LessOrEqualExpression ||
                 expression is LessThanExpression)
             {
-                return SystemType.GetSystemType2(typeof(bool));
+                return SystemType.GetSystemType(typeof(bool));
             }
 
             //if (expression is para

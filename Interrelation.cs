@@ -20,7 +20,7 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class Interrelation : ProjectElement
+	public abstract class Interrelation : ProjectElement
 	{
 		public Interrelation()
 		{

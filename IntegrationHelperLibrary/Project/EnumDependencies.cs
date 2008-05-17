@@ -22,7 +22,7 @@ using System.IO;
 
 namespace Microsoft.VisualStudio.Package
 {
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	public class EnumDependencies : IVsEnumDependencies
 	{
 		private List<IVsDependency> dependencyList = new List<IVsDependency>();

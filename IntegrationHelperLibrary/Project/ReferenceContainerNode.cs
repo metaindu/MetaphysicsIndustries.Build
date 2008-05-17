@@ -30,8 +30,9 @@ using MSBuild = Microsoft.Build.BuildEngine;
 
 namespace Microsoft.VisualStudio.Package
 {
-	[CLSCompliant(false), ComVisible(true)]
-	public class ReferenceContainerNode : HierarchyNode, IReferenceContainer
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class ReferenceContainerNode : HierarchyNode, IReferenceContainer
 	{
 		#region fields
 		internal const string ReferencesNodeVirtualName = "References";

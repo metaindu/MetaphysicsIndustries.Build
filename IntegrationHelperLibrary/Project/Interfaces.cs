@@ -34,7 +34,7 @@ namespace Microsoft.VisualStudio.Package
 	/// </summary>
 	/// <remarks>Normally this should be an internal interface but since it shouldbe available for the aggregator it must be made public.</remarks>
 	[ComVisible(true)]
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	public interface IBuildDependencyOnProjectContainer
 	{
 		/// <summary>
@@ -59,7 +59,7 @@ namespace Microsoft.VisualStudio.Package
 	/// </summary>
 	/// <remarks>Normally this should be an internal interface but since it shouldbe available for the aggregator it must be made public.</remarks>
 	[ComVisible(true)]
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	public interface IBuildDependencyUpdate
 	{
 		/// <summary>

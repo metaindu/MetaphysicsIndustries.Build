@@ -13,6 +13,7 @@ namespace MetaphysicsIndustries.Build
     public partial class TypeSelectionForm : Form
     {
         public TypeSelectionForm()
+            : this(DefaultTypeInclusionCheck)
         {
             InitializeComponent();
         }
@@ -31,7 +32,19 @@ namespace MetaphysicsIndustries.Build
         //    set { _currentSelection = value; }
         //}
 
+        public TypeSelectionForm(TypeInclusionCheck inclusionCheck)
+        {
+            if (inclusionCheck == null) { throw new ArgumentNullException("inclusionCheck"); }
 
+            _inclusionCheck = inclusionCheck;
+        }
+
+        private TypeInclusionCheck _inclusionCheck;
+        public delegate bool TypeInclusionCheck(Type type);
+        protected static bool DefaultTypeInclusionCheck(Type type)
+        {
+            return true;
+        }
 
         class AssemblyByNameSorter : IComparer<System.Reflection.Assembly>
         {
@@ -184,7 +197,10 @@ namespace MetaphysicsIndustries.Build
             {
                 foreach (Build.Type t in ProjectTypes)
                 {
-                    _sortedProjectTypes.Add(t);
+                    if (_inclusionCheck(t))
+                    {
+                        _sortedProjectTypes.Add(t);
+                    }
                 }
             }
             _sortedProjectTypes.Sort(new TypeByNameSorter());
@@ -306,7 +322,17 @@ namespace MetaphysicsIndustries.Build
 
             if (!_loadedAssembliesTypes.ContainsKey(a))
             {
-                List<System.Type> list = new List<System.Type>(a.GetTypes());
+                System.Type[] typesInAssembly = a.GetTypes();
+                List<System.Type> list = new List<System.Type>(typesInAssembly.Length);
+
+                foreach (System.Type type in typesInAssembly)
+                {
+                    if (_inclusionCheck(SystemType.GetSystemType(type)))
+                    {
+                        list.Add(type);
+                    }
+                }
+
                 list.Sort(TypeNameComparison);
                 _loadedAssembliesTypes[a] = list;
             }
@@ -390,7 +416,7 @@ namespace MetaphysicsIndustries.Build
             TabPage page = this.tabControl1.SelectedTab;
             if (page == this.simplePage)
             {
-                Result = SystemType.GetSystemType2(_simpleTypes[this.simpleTypeListBox.SelectedIndex]);
+                Result = SystemType.GetSystemType(_simpleTypes[this.simpleTypeListBox.SelectedIndex]);
             }
             else if (page == this.projectPage)
             {
@@ -398,11 +424,11 @@ namespace MetaphysicsIndustries.Build
             }
             else if (page == this.loadedPage)
             {
-                Result = SystemType.GetSystemType2(_loadedAssembliesTypes[_loadedAssemblies[loadedAssembliesAssemblyList.SelectedIndex]][this.loadedAssembliesTypeList.SelectedIndex]);
+                Result = SystemType.GetSystemType(_loadedAssembliesTypes[_loadedAssemblies[loadedAssembliesAssemblyList.SelectedIndex]][this.loadedAssembliesTypeList.SelectedIndex]);
             }
             else if (page == this.browsePage)
             {
-                Result = SystemType.GetSystemType2(_browseAssemblyTypes[this.browseTypeList.SelectedIndex]);
+                Result = SystemType.GetSystemType(_browseAssemblyTypes[this.browseTypeList.SelectedIndex]);
             }
             else if (page == this.cachePage)
             {

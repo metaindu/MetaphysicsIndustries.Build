@@ -8,12 +8,13 @@ using System.Windows.Forms;
 using MetaphysicsIndustries.Serialization;
 using System.Reflection;
 using MetaphysicsIndustries.Collections;
-using MetaphysicsIndustries.Build.Zirconia;
+//using MetaphysicsIndustries.Build.Zirconia;
 using Microsoft.VisualStudio.Shell.Interop;
+//using MetaphysicsIndustries.Build.ZirconiaTreeControl;
 
 namespace MetaphysicsIndustries.Build.TestApp
 {
-    public partial class Form1 : Form, IZirconiaContainer
+    public partial class Form1 : Form//, IZirconiaContainer
     {
         public Form1()
         {
@@ -69,10 +70,10 @@ namespace MetaphysicsIndustries.Build.TestApp
             //type = typeof(Dictionary<int, TreeList<int>>);
 
             type = typeof(Set<>);
-            Build.Type type2 = SystemType.GetSystemType2(type);
+            Build.Type type2 = SystemType.GetSystemType(type);
 
             type = typeof(Set<Build.Type>);
-            type2 = SystemType.GetSystemType2(type);
+            type2 = SystemType.GetSystemType(type);
 
             type = typeof(TestClass);
 
@@ -95,7 +96,7 @@ namespace MetaphysicsIndustries.Build.TestApp
                 List<Build.Type> systemTypes = new List<Type>();
                 foreach (System.Type t in types)
                 {
-                    Build.Type bt = SystemType.GetSystemType2(t);
+                    Build.Type bt = SystemType.GetSystemType(t);
                     systemTypes.Add(bt);
                 }
             }

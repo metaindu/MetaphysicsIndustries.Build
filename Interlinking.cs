@@ -29,32 +29,51 @@ namespace MetaphysicsIndustries.Build
             GenerateChildItems();
 		}
 
-        //public  void Dispose()
-        //{
-        //}
+        public override void Dispose()
+        {
+            SetParentProject(null);
+            //Ordered = false; ?
+            ParentClass = null;
+            ChildClass = null;
 
-        //private Project _parentProject;
+            base.Dispose();
+        }
+
+        private string _name;
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; }
+        }
+
+
+        private Project _parentProject;
         public override Project ParentProject
         {
-            //get
-            //{
-            //    return _parentProject;
-            //}
-            set
+            get
             {
-                if (base.ParentProject != value)
+                return _parentProject;
+            }
+            //set
+            //{
+            //    SetParentProject(value);
+            //}
+        }
+
+        public void SetParentProject(Project value)
+        {
+            if (ParentProject != value)
+            {
+                if (ParentProject != null)
                 {
-                    if (base.ParentProject != null)
-                    {
-                        base.ParentProject.Interlinkings.Remove(this);
-                    }
+                    ParentProject.Interlinkings.Remove(this);
+                }
 
-                    base.ParentProject = value;
+                _parentProject = value;
 
-                    if (base.ParentProject != null)
-                    {
-                        base.ParentProject.Interlinkings.Add(this);
-                    }
+                if (ParentProject != null)
+                {
+                    ParentProject.Interlinkings.Add(this);
                 }
             }
         }
@@ -284,7 +303,7 @@ namespace MetaphysicsIndustries.Build
             }
 
             System.Type enuType = typeof(IEnumerator<>);
-            _collectionEnumerator.ReturnType = Type.MakeConstructedType(SystemType.GetSystemType2(enuType), ChildClass);
+            _collectionEnumerator.ReturnType = Type.MakeConstructedType(SystemType.GetSystemType(enuType), ChildClass);
 
             _collectionIndexer.PropertyType = ChildClass;
 
@@ -360,12 +379,12 @@ namespace MetaphysicsIndustries.Build
                     interfaceType2 = typeof(ICollection<>);
                 }
 
-                internalCollectionType = Type.MakeConstructedType(SystemType.GetSystemType2(internalCollectionType2), ChildClass);
-                interfaceType = (Interface)Type.MakeConstructedType(SystemType.GetSystemType2(interfaceType2), ChildClass);
+                internalCollectionType = Type.MakeConstructedType(SystemType.GetSystemType(internalCollectionType2), ChildClass);
+                interfaceType = (Interface)Type.MakeConstructedType(SystemType.GetSystemType(interfaceType2), ChildClass);
 
                 CollectionClass.InheritedInterfaces.Clear();
                 CollectionClass.InheritedInterfaces.Add(interfaceType);
-                CollectionClass.InheritedInterfaces.Add((Interface)SystemType.GetSystemType2(typeof(IDisposable)));
+                CollectionClass.InheritedInterfaces.Add((Interface)SystemType.GetSystemType(typeof(IDisposable)));
 
                 foreach (Variable var in _collectionChildVarRefs)
                 {
@@ -487,8 +506,8 @@ namespace MetaphysicsIndustries.Build
         {
             ExpressionStatement stmt;
 
-            Build.Type boolType = SystemType.GetSystemType2(typeof(bool));
-            Build.Type intType = SystemType.GetSystemType2(typeof(int));
+            Build.Type boolType = SystemType.GetSystemType(typeof(bool));
+            Build.Type intType = SystemType.GetSystemType(typeof(int));
 
             _collectionParentField.Name = "_parent";
             _collectionParentField.Accessibility = MemberAccessibility.Private;
@@ -644,23 +663,28 @@ namespace MetaphysicsIndustries.Build
                         new ThisExpression(),
                         containsMethod,
                         new ParameterAccessExpression(param),
-                        null)),
-                null,
-                null);
-            StatementList statementList = new StatementList();
-            ifs.Block = statementList;
-            statementList.Statements.Add(
+                        null))
+                //        ,
+                //null,
+                //null
+                );
+            //StatementList statementList = new StatementList();
+            //ifs.Block = statementList;
+            //statementList.Statements.Add(
+            ifs.Statements.Add(
                 new ExpressionStatement(
                     new AssignmentExpression(
                         new PropertyAccessExpression(
                             new ParameterAccessExpression(param),
                             PropertyInChildClass),
                         new NullExpression())));
-            statementList.Statements.Add(
+            //statementList.Statements.Add(
+            ifs.Statements.Add(
                 new ExpressionStatement(
                     _collectionAddCall));
             _collectionAddCall.Arg0 = new ParameterAccessExpression(param);
-            statementList.Statements.Add(
+            //statementList.Statements.Add(
+            ifs.Statements.Add(
                 new ExpressionStatement(
                     new AssignmentExpression(
                         new PropertyAccessExpression(
@@ -698,16 +722,18 @@ namespace MetaphysicsIndustries.Build
             enuVar.GenerateDeclaration = false;
             clearMethod.LocalVars.Add(enuVar);
             _collectionChildVarRefs.Add(enuVar);
-            clearMethod.Statements.Add(
+            ForeachStatement foreachStatement = 
                 new ForeachStatement(
                     enuVar,
-                    new LocalVarAccessExpression(arrayVar),
-                    new ExpressionStatement(
-                        new MethodCallExpression(
-                            new ThisExpression(),
-                            removeMethod,
-                            new LocalVarAccessExpression(enuVar),
-                            null))));
+                    new LocalVarAccessExpression(arrayVar));
+            foreachStatement.Statements.Add(
+                new ExpressionStatement(
+                    new MethodCallExpression(
+                        new ThisExpression(),
+                        removeMethod,
+                        new LocalVarAccessExpression(enuVar),
+                        null)));
+            clearMethod.Statements.Add(foreachStatement);
             clearMethod.Statements.Add(new ExpressionStatement(_collectionClearCall));
 
             containsMethod.ReturnType = boolType;
@@ -722,7 +748,7 @@ namespace MetaphysicsIndustries.Build
             param = new Parameter(null, "item");
             _collectionChildVarRefs.Add(param);
             removeMethod.Parameters.Add(param);
-            LocalVar retVar = new LocalVar(SystemType.GetSystemType2(typeof(bool)), "ret");
+            LocalVar retVar = new LocalVar(SystemType.GetSystemType(typeof(bool)), "ret");
             removeMethod.LocalVars.Add(retVar);
             removeMethod.Statements.Add(
                 new ExpressionStatement(
@@ -730,7 +756,7 @@ namespace MetaphysicsIndustries.Build
                         new LocalVarAccessExpression(retVar),
                         _collectionRemoveCall)));
             _collectionRemoveCall.Arg0 = new ParameterAccessExpression(param);
-            removeMethod.Statements.Add(
+            ifs = 
                 new IfStatement(
                     new LogicalAndExpression(
                         new LocalVarAccessExpression(retVar),
@@ -740,20 +766,22 @@ namespace MetaphysicsIndustries.Build
                                 PropertyInChildClass),
                             new FieldAccessExpression(
                                 new ThisExpression(),
-                                _collectionParentField))),
-                    new ExpressionStatement(
-                        new AssignmentExpression(
-                            new PropertyAccessExpression(
-                                new ParameterAccessExpression(param),
-                                PropertyInChildClass),
-                            new NullExpression())),
-                    null));
+                                _collectionParentField))));
+            ifs.Statements.Add(
+                new ExpressionStatement(
+                    new AssignmentExpression(
+                        new PropertyAccessExpression(
+                            new ParameterAccessExpression(param),
+                            PropertyInChildClass),
+                        new NullExpression())));
+            removeMethod.Statements.Add(ifs);
+
             removeMethod.Statements.Add(
                 new ReturnStatement(
                     new LocalVarAccessExpression(retVar)));
 
             param = new Parameter(null, "array");
-            Parameter param2 = new Parameter(SystemType.GetSystemType2(typeof(int)), "arrayIndex");
+            Parameter param2 = new Parameter(SystemType.GetSystemType(typeof(int)), "arrayIndex");
             copyToMethod.Parameters.Add(param);
             _collectionChildVarArrayRefs.Add(param);
             copyToMethod.Parameters.Add(param2);
@@ -777,7 +805,7 @@ namespace MetaphysicsIndustries.Build
                 new ReturnStatement(
                     _collectionCountAccess));
 
-            enumerator2Method.ReturnType = SystemType.GetSystemType2(typeof(System.Collections.IEnumerator));
+            enumerator2Method.ReturnType = SystemType.GetSystemType(typeof(System.Collections.IEnumerator));
             enumerator2Method.Statements.Add(
                 new ReturnStatement(
                     new MethodCallExpression(
@@ -794,38 +822,41 @@ namespace MetaphysicsIndustries.Build
                     _collectionIndexOfCall));
             _collectionIndexOfCall.Arg0 = new ParameterAccessExpression(param);
 
-            param = new Parameter(SystemType.GetSystemType2(typeof(int)), "index");
+            param = new Parameter(SystemType.GetSystemType(typeof(int)), "index");
             param2 = new Parameter(null, "item");
             _collectionChildVarRefs.Add(param2);
             insertMethod.Parameters.Add(param);
             insertMethod.Parameters.Add(param2);
-            insertMethod.Statements.Add(
+            ifs = 
                 new IfStatement(
                     new MethodCallExpression(
                         new ThisExpression(),
                         containsMethod,
                         new ParameterAccessExpression(param2),
-                        null),
-                    new StatementList(
-                        new IfStatement(
-                            new LessThanExpression(
-                                new MethodCallExpression(
-                                    new ThisExpression(),
-                                    indexOfMethod,
-                                    new ParameterAccessExpression(param2),
-                                    null),
-                                new ParameterAccessExpression(param)),
-                            new ExpressionStatement(
-                                new DecrementExpression(
-                                    new ParameterAccessExpression(param))),
+                        null));
+            IfStatement ifs2 = 
+                new IfStatement(
+                    new LessThanExpression(
+                        new MethodCallExpression(
+                            new ThisExpression(),
+                            indexOfMethod,
+                            new ParameterAccessExpression(param2),
                             null),
-                        new ExpressionStatement(
-                            new MethodCallExpression(
-                                new ThisExpression(),
-                                removeMethod,
-                                new ParameterAccessExpression(param2),
-                                null))),
-                    null));
+                        new ParameterAccessExpression(param)));
+            ifs2.Statements.Add(
+                new ExpressionStatement(
+                    new DecrementExpression(
+                        new ParameterAccessExpression(param))));
+            ifs.Statements.Add(ifs2);
+            ifs.Statements.Add(
+                new ExpressionStatement(
+                    new MethodCallExpression(
+                        new ThisExpression(),
+                        removeMethod,
+                        new ParameterAccessExpression(param2),
+                        null)));
+            insertMethod.Statements.Add(ifs);
+
             insertMethod.Statements.Add(
                 new ExpressionStatement(
                     new AssignmentExpression(
@@ -848,7 +879,7 @@ namespace MetaphysicsIndustries.Build
                             new ThisExpression(),
                             _collectionParentField))));
 
-            param = new Parameter(SystemType.GetSystemType2(typeof(int)), "index");
+            param = new Parameter(SystemType.GetSystemType(typeof(int)), "index");
             removeAtMethod.Parameters.Add(param);
             removeAtMethod.Statements.Add(
                 new ExpressionStatement(
@@ -931,55 +962,61 @@ namespace MetaphysicsIndustries.Build
 
             PropertyAccessor setAccessor = new PropertyAccessor();
             PropertyInChildClass.SetAccessor = setAccessor;
-            setAccessor.Statements.Add(
+            IfStatement ifs =
                 new IfStatement(
                     new NotEqualExpression(
                         new FieldAccessExpression(
                             new ThisExpression(),
                             FieldInChildClass),
-                        new ValueExpression()),
-                    new StatementList(
-                        new IfStatement(
-                            new NotEqualExpression(
-                                new FieldAccessExpression(
-                                    new ThisExpression(),
-                                    FieldInChildClass),
-                                new NullExpression()),
-                            new ExpressionStatement(
-                                new MethodCallExpression(
-                                    new PropertyAccessExpression(
-                                        new FieldAccessExpression(
-                                            new ThisExpression(),
-                                            FieldInChildClass),
-                                        PropertyInParentClass),
-                                    _collectionClassRemoveMethod,
-                                    new ThisExpression(),
-                                    null)),
-                            null),
-                        new ExpressionStatement(
-                            new AssignmentExpression(
-                                new FieldAccessExpression(
-                                    new ThisExpression(),
-                                    FieldInChildClass),
-                                new ValueExpression())),
-                        new IfStatement(
-                            new NotEqualExpression(
-                                new FieldAccessExpression(
-                                    new ThisExpression(),
-                                    FieldInChildClass),
-                                new NullExpression()),
-                            new ExpressionStatement(
-                                new MethodCallExpression(
-                                    new PropertyAccessExpression(
-                                        new FieldAccessExpression(
-                                            new ThisExpression(),
-                                            FieldInChildClass),
-                                        PropertyInParentClass),
-                                    _collectionClassAddMethod,
-                                    new ThisExpression(),
-                                    null)),
-                            null)),
-                    null));
+                        new ValueExpression()));
+            IfStatement ifs2 =
+                new IfStatement(
+                    new NotEqualExpression(
+                        new FieldAccessExpression(
+                            new ThisExpression(),
+                            FieldInChildClass),
+                        new NullExpression()));
+            ifs2.Statements.Add(
+                new ExpressionStatement(
+                    new MethodCallExpression(
+                        new PropertyAccessExpression(
+                            new FieldAccessExpression(
+                                new ThisExpression(),
+                                FieldInChildClass),
+                            PropertyInParentClass),
+                        _collectionClassRemoveMethod,
+                        new ThisExpression(),
+                        null)));
+
+            ifs.Statements.Add(ifs2);
+            ifs.Statements.Add(
+                new ExpressionStatement(
+                    new AssignmentExpression(
+                        new FieldAccessExpression(
+                            new ThisExpression(),
+                            FieldInChildClass),
+                        new ValueExpression())));
+
+            ifs2 =
+                new IfStatement(
+                    new NotEqualExpression(
+                        new FieldAccessExpression(
+                            new ThisExpression(),
+                            FieldInChildClass),
+                        new NullExpression()));
+            ifs.Statements.Add(ifs2);
+            ifs2.Statements.Add(
+                new ExpressionStatement(
+                    new MethodCallExpression(
+                        new PropertyAccessExpression(
+                            new FieldAccessExpression(
+                                new ThisExpression(),
+                                FieldInChildClass),
+                            PropertyInParentClass),
+                        _collectionClassAddMethod,
+                        new ThisExpression(),
+                        null)));
+            setAccessor.Statements.Add(ifs);
 
             ChildDisposerStatements.Statements.Add(
                 new ExpressionStatement(

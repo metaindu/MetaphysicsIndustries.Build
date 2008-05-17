@@ -27,7 +27,7 @@ namespace Microsoft.VisualStudio.Package
 	/// Defines abstract package.
 	/// </summary>
 	[ComVisible(true)]
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	public abstract class ProjectPackage : Microsoft.VisualStudio.Shell.Package
 	{
 		#region fields

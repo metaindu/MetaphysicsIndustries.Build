@@ -3,7 +3,7 @@
  *                                                                           *
  *  Statement.cs                                                             *
  *  12 April 2007                                                            *
- *  Date Generated: 8 January 2008                                           *
+ *  Date Generated: 29 February 2008                                         *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -17,28 +17,17 @@
 using System;
 using System.Collections.Generic;
 using MetaphysicsIndustries.Collections;
-using MetaphysicsIndustries.Serialization;
 
 
 
 namespace MetaphysicsIndustries.Build
 {
-	public abstract partial class Statement : ProjectElement, ISerializable, IDisposable
+	public abstract partial class Statement : ProjectElement, IDisposable
 	{
 		public Statement()
 		{
 		}
 
-
-		public virtual void Serialize(SerializationContext ser)
-		{
-			InternalSerialize(ser);
-		}
-
-		public virtual void Deserialize(DeserializationContext des)
-		{
-			InternalDeserialize(des);
-		}
 
 		public IStatementContainer ParentStatementContainer
 		{
@@ -59,27 +48,10 @@ namespace MetaphysicsIndustries.Build
 				}
 			}
 		}
-		public IStatementContainerBase ParentStatementContainerBase
-		{
-			get
-			{
-				return _parentStatementContainerBase;
-			}
-
-			set
-			{
-				if (_parentStatementContainerBase != value)
-				{
-					_parentStatementContainerBase = value;
-				}
-			}
-		}
 
 		public event EventHandler ParentStatementContainerChanging;
 		public event EventHandler ParentStatementContainerChanged;
 
-		protected abstract void InternalSerialize(SerializationContext ser);
-		protected abstract void InternalDeserialize(DeserializationContext des);
 		protected void OnParentStatementContainerChanging(EventArgs e)
 		{
 			if (ParentStatementContainerChanging != null)
@@ -95,7 +67,6 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 		private IStatementContainer _parentStatementContainer;
-		private IStatementContainerBase _parentStatementContainerBase;
 
 	}
 }

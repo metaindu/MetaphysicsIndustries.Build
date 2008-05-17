@@ -28,7 +28,7 @@ namespace Microsoft.VisualStudio.Package
     /// <summary>
     /// This type of node is used for references to COM components.
     /// </summary>
-    [CLSCompliant(false)]
+    //[CLSCompliant(false)]
     [ComVisible(true)]
     public class ComReferenceNode : ReferenceNode
 	{

@@ -18,6 +18,7 @@ namespace MetaphysicsIndustries.Build
 {
 	public class ProjectInterlinkingParentChildrenCollection : ICollection<Interlinking>, IDisposable
 	{
+        private ProjectInterlinkingParentChildrenCollection() { } 
 		public ProjectInterlinkingParentChildrenCollection(Project parent)
 		{
 			_parent = parent;
@@ -27,7 +28,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			Clear();
 			//_set.Dispose();
-			_set = null;
+            //_set = null;
 		}
 
 
@@ -36,9 +37,9 @@ namespace MetaphysicsIndustries.Build
 		{
 			if (!Contains(item))
 			{
-				item.ParentProject = null;
+				item.SetParentProject(null);
 				_set.Add(item);
-				item.ParentProject = _parent;
+                item.SetParentProject(_parent);
 			}
 		}
 
@@ -51,7 +52,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			if (Contains(item))
 			{
-				item.ParentProject = null;
+                item.SetParentProject(null);
 				return _set.Remove(item);
 			}
 

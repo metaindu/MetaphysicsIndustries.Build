@@ -20,16 +20,21 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public class Field : ProjectElement, ISerializable
+    public class Field : ProjectElement//, ISerializable
 	{
 		public Field()
 		{
-            _fieldType = null;// SystemType.GetSystemType2(typeof(object));
+            _fieldType = SystemType.GetSystemType(typeof(object));
+            Accessibility = MemberAccessibility.Private;
 		}
 
-        //public  void Dispose()
-        //{
-        //}
+        public override void Dispose()
+        {
+            ParentType = null;
+            //FieldType = null;
+
+            base.Dispose();
+        }
 
         
         public override ProjectElement Clone()
@@ -52,31 +57,31 @@ namespace MetaphysicsIndustries.Build
         }
 
 
-		public virtual void Serialize(SerializationContext tw)
-		{
-			tw.WriteLine(Name);
-			tw.WriteLine(Accessibility.ToString());
-			tw.WriteLine(tw.GetIdFromObject(FieldType).ToString());
-			tw.WriteLine(IsLiteral.ToString());
-			tw.WriteLine(IsInitOnly.ToString());
-			tw.WriteLine(IsStatic.ToString());
-		}
-
         //public virtual string CalcFieldDeclaration()
         //{
         //    return FieldType.Name + "\t" + Name + ";";
         //}
 
-		public virtual void Deserialize(DeserializationContext tr)
-		{
-			StringEnumerator	lines = tr.GetLines();
-			Name = lines.GetNext();
-			Accessibility = (MemberAccessibility)Enum.Parse(typeof(MemberAccessibility), lines.GetNext());
-			FieldType = (Build.Type)tr.GetObjectFromId(int.Parse(lines.GetNext()));
-			IsLiteral = bool.Parse(lines.GetNext());
-			IsInitOnly = bool.Parse(lines.GetNext());
-			IsStatic = bool.Parse(lines.GetNext());
-		}
+        //public virtual void Serialize(SerializationContext tw)
+        //{
+        //    tw.WriteLine(Name);
+        //    tw.WriteLine(Accessibility.ToString());
+        //    tw.WriteLine(tw.GetIdFromObject(FieldType).ToString());
+        //    tw.WriteLine(IsLiteral.ToString());
+        //    tw.WriteLine(IsInitOnly.ToString());
+        //    tw.WriteLine(IsStatic.ToString());
+        //}
+
+        //public virtual void Deserialize(DeserializationContext tr)
+        //{
+        //    StringEnumerator	lines = tr.GetLines();
+        //    Name = lines.GetNext();
+        //    Accessibility = (MemberAccessibility)Enum.Parse(typeof(MemberAccessibility), lines.GetNext());
+        //    FieldType = (Build.Type)tr.GetObjectFromId(int.Parse(lines.GetNext()));
+        //    IsLiteral = bool.Parse(lines.GetNext());
+        //    IsInitOnly = bool.Parse(lines.GetNext());
+        //    IsStatic = bool.Parse(lines.GetNext());
+        //}
 
 		public virtual bool IsStatic
 		{
@@ -101,7 +106,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return ParentType.ParentProject;
+                return ParentType != null ? ParentType.ParentProject : null;
 			}
 		}
 

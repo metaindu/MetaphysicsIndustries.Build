@@ -46,7 +46,7 @@ namespace Microsoft.VisualStudio.Package
 	/// <summary>
 	/// Manages the persistent state of the project (References, options, files, etc.) and deals with user interaction via a GUI in the form a hierarchy.
 	/// </summary>
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	[ComVisible(true)]
 	public abstract class ProjectNode : HierarchyNode,
 		IVsGetCfgProvider,

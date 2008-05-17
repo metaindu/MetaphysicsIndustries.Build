@@ -26,9 +26,12 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
-        //public  void Dispose()
-        //{
-        //}
+        public override void Dispose()
+        {
+            ParentEvent = null;
+
+            base.Dispose();
+        }
 
         //public override ProjectElement BeginClone()
         //{
@@ -44,7 +47,7 @@ namespace MetaphysicsIndustries.Build
         }
         protected static void CloneEventAccessor(EventAccessor dest, EventAccessor source)
         {
-            dest.AccessorType = source.AccessorType;
+            //dest.AccessorType = source.AccessorType;
         }
 
         public override Type ParentType
@@ -63,16 +66,37 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return _accessorType;
+                //return _accessorType;
+                if (ParentEvent == null)
+                {
+                    return EventAccessorType.Unknown;
+                }
+
+                if (ParentEvent.AddAccessor == this)
+                {
+                    return EventAccessorType.Add;
+                }
+                else if (ParentEvent.RemoveAccessor == this)
+                {
+                    return EventAccessorType.Remove;
+                }
+                else if (ParentEvent.RaiseAccessor == this)
+                {
+                    return EventAccessorType.Raise;
+                }
+                else
+                {
+                    return EventAccessorType.Unknown;
+                }
 			}
-			set
-			{
-                if (AccessorType != value)
-				{
-					if (ParentEvent != null) { throw new InvalidOperationException("Cannot change an accessor's type while it is attached to an event" /*+ __WCODESIG__*/); }
-                    _accessorType = value;
-				}
-			}
+            //set
+            //{
+            //    if (AccessorType != value)
+            //    {
+            //        if (ParentEvent != null) { throw new InvalidOperationException("Cannot change an accessor's type while it is attached to an event" /*+ __WCODESIG__*/); }
+            //        _accessorType = value;
+            //    }
+            //}
 		}
 
 		public virtual Event ParentEvent
@@ -159,6 +183,6 @@ namespace MetaphysicsIndustries.Build
 		}
 
         private Event _parentEvent;
-        private EventAccessorType _accessorType;
+        //private EventAccessorType _accessorType;
 	}
 }

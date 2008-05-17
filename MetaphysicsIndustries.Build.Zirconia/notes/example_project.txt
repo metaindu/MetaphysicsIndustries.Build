@@ -1,0 +1,1 @@
+the example project for the demo should be something very simple, like a tic-tac-toe game

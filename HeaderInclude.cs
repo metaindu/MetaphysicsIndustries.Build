@@ -20,7 +20,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class HeaderInclude : ISerializable
+	public class HeaderInclude// : ISerializable
 	{
 		public HeaderInclude()
 		{
@@ -30,18 +30,18 @@ namespace MetaphysicsIndustries.Build
         //{
         //}
 
-		public virtual void Serialize(SerializationContext tw)
-		{
-			tw.WriteLine(IncludedFilename);
-			tw.WriteLine(IsSystemInclude.ToString());
-		}
+        //public virtual void Serialize(SerializationContext tw)
+        //{
+        //    tw.WriteLine(IncludedFilename);
+        //    tw.WriteLine(IsSystemInclude.ToString());
+        //}
 
-		public virtual void Deserialize(DeserializationContext tr)
-		{
-			StringEnumerator	lines = tr.GetLines();
-			IncludedFilename = lines.GetNext();
-			IsSystemInclude = bool.Parse(lines.GetNext());
-		}
+        //public virtual void Deserialize(DeserializationContext tr)
+        //{
+        //    StringEnumerator	lines = tr.GetLines();
+        //    IncludedFilename = lines.GetNext();
+        //    IsSystemInclude = bool.Parse(lines.GetNext());
+        //}
 
 		public virtual bool IsSystemInclude
 		{

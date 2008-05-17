@@ -24,8 +24,9 @@ using EnvDTE;
 
 namespace Microsoft.VisualStudio.Package.Automation
 {
-	[ComVisible(true), CLSCompliant(false)]
-	public class OAProjectItem<T> : EnvDTE.ProjectItem
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class OAProjectItem<T> : EnvDTE.ProjectItem
 		 where T : HierarchyNode
 	{
 

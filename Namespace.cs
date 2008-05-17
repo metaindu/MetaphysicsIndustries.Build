@@ -21,7 +21,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public class Namespace : ProjectElement, ISerializable
+    public class Namespace : ProjectElement//, ISerializable
 	{
 		public Namespace()
 		{
@@ -31,13 +31,10 @@ namespace MetaphysicsIndustries.Build
 
 		public override void Dispose()
 		{
-            _namespaces.Clear();
 			_namespaces.Dispose();
-			_namespaces = null;
-
-            _types.Clear();
 			_types.Dispose();
-			_types = null;
+            ParentNamespace = null;
+            SetParentProject(null);
 
             base.Dispose();
 		}
@@ -61,26 +58,26 @@ namespace MetaphysicsIndustries.Build
 
         }
 
-		public virtual void Serialize(SerializationContext ser)
-		{
-			ser.WriteLine(Name);
+        //public virtual void Serialize(SerializationContext ser)
+        //{
+        //    ser.WriteLine(Name);
 
-            SerializeNamespaces(ser);
-            SerializeTypes(ser);
-		}
+        //    SerializeNamespaces(ser);
+        //    SerializeTypes(ser);
+        //}
 
-		public virtual void Deserialize(DeserializationContext des)
-		{
-			StringEnumerator	lines = des.GetLines();
+        //public virtual void Deserialize(DeserializationContext des)
+        //{
+        //    StringEnumerator	lines = des.GetLines();
 
-			Namespaces.Clear();
-			Types.Clear();
+        //    Namespaces.Clear();
+        //    Types.Clear();
 
-			Name = lines.GetNext();
+        //    Name = lines.GetNext();
 
-            DeserializeNamespaces(des, lines);
-            DeserializeTypes(des, lines);
-		}
+        //    DeserializeNamespaces(des, lines);
+        //    DeserializeTypes(des, lines);
+        //}
 
         public void GatherTypes(ICollection<Type> types)
         {
@@ -105,6 +102,10 @@ namespace MetaphysicsIndustries.Build
             n = this;
             while (n != null)
             {
+                if (n.ParentNamespace == n)
+                {
+                    break;
+                }
                 if (string.IsNullOrEmpty(n.Name)) { break; }
                 list.Add(n.Name);
                 n = n.ParentNamespace;
@@ -115,9 +116,9 @@ namespace MetaphysicsIndustries.Build
 
         public void SetParentProject(Project project)
         {
-            if (base.ParentProject != project)
+            if (_parentProject != project)
             {
-                base.ParentProject = project;
+                _parentProject = project;
             }
         }
 
@@ -180,6 +181,13 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
+        private Project _parentProject;
+        //public virtual Project ParentProject
+        //{
+        //    get { return _parentProject; }
+        //    set { _parentProject = value; }
+        //}
+
         public override Project ParentProject
 		{
 			get
@@ -190,47 +198,47 @@ namespace MetaphysicsIndustries.Build
 				}
 				else
 				{
-                    return base.ParentProject;
+                    return _parentProject;
 				}
 			}
-            set
-            {
-            }
+            //set
+            //{
+            //}
 		}
 
-        protected virtual void SerializeTypes(SerializationContext ser)
-        {
-            ser.WriteCollection(Types);
-        }
+        //protected virtual void SerializeTypes(SerializationContext ser)
+        //{
+        //    ser.WriteCollection(Types);
+        //}
 
-        protected virtual void SerializeNamespaces(SerializationContext ser)
-        {
-            ser.WriteCollection(Namespaces);
-        }
+        //protected virtual void SerializeNamespaces(SerializationContext ser)
+        //{
+        //    ser.WriteCollection(Namespaces);
+        //}
 
-        protected virtual void DeserializeNamespaces(DeserializationContext tr, StringEnumerator lines)
-        {
-            int i;
-            int j;
+        //protected virtual void DeserializeNamespaces(DeserializationContext tr, StringEnumerator lines)
+        //{
+        //    int i;
+        //    int j;
 
-            j = int.Parse(lines.GetNext());
-            for (i = 0; i < j; i++)
-            {
-                Namespaces.Add((Namespace)tr.GetObjectFromId(int.Parse(lines.GetNext())));
-            }
-        }
+        //    j = int.Parse(lines.GetNext());
+        //    for (i = 0; i < j; i++)
+        //    {
+        //        Namespaces.Add((Namespace)tr.GetObjectFromId(int.Parse(lines.GetNext())));
+        //    }
+        //}
 
-        protected virtual void DeserializeTypes(DeserializationContext tr, StringEnumerator lines)
-        {
-            int i;
-            int j;
+        //protected virtual void DeserializeTypes(DeserializationContext tr, StringEnumerator lines)
+        //{
+        //    int i;
+        //    int j;
 
-            j = int.Parse(lines.GetNext());
-            for (i = 0; i < j; i++)
-            {
-                Types.Add((Type)(tr.GetObjectFromId(int.Parse(lines.GetNext()))));
-            }
-        }
+        //    j = int.Parse(lines.GetNext());
+        //    for (i = 0; i < j; i++)
+        //    {
+        //        Types.Add((Type)(tr.GetObjectFromId(int.Parse(lines.GetNext()))));
+        //    }
+        //}
 
         private Namespace                               _parentNamespace;
         //private Project                                 _parentProject;

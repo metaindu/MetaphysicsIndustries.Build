@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public interface ISystemType
+    public interface ISystemType : ICustomSerialization
     {
         System.Type InternalType { get; }
 

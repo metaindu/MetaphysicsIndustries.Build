@@ -22,7 +22,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public class InterfaceInheritance : ProjectElement, ISerializable
+    public class InterfaceInheritance : ProjectElement//, ISerializable
 	{
 		public InterfaceInheritance()
 		{
@@ -31,16 +31,6 @@ namespace MetaphysicsIndustries.Build
         //public  void Dispose()
         //{
         //}
-
-		public virtual void Serialize(SerializationContext tw)
-		{
-			Debug.WriteLine("InterfaceInheritance.Serialize not implemented" /*+ __WCODESIG__*/);
-		}
-
-		public virtual void Deserialize(DeserializationContext tr)
-		{
-			Debug.WriteLine("InterfaceInheritance.Deserialize not implemented" /*+ __WCODESIG__*/);
-		}
 
 		public virtual Interface InheritedInterface
 		{
@@ -84,7 +74,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			get
 			{
-				return ParentInterface.ParentProject;
+                return ParentInterface != null ? ParentInterface.ParentProject : null;
 			}
 		}
 

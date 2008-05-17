@@ -5,7 +5,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    [SerializationCreatorMethodAttribute("CreateSystemPropertyAccessorForDeserialization")]
+    [CustomInstantiationAttribute("CreateSystemPropertyAccessorForDeserialization")]
     public class SystemPropertyAccessor : PropertyAccessor
     {
     }

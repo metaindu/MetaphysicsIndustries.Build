@@ -28,7 +28,7 @@ using MSBuild = Microsoft.Build.BuildEngine;
 
 namespace Microsoft.VisualStudio.Package
 {
-	[CLSCompliant(false)]
+    //[CLSCompliant(false)]
 	[ComVisible(true)]
 	public class FileNode : HierarchyNode
 	{

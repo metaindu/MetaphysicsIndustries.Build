@@ -25,8 +25,9 @@ using VSLangProj;
 
 namespace Microsoft.VisualStudio.Package.Automation
 {
-	[ComVisible(true), CLSCompliant(false)]
-	public class OAVSProject : VSProject
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class OAVSProject : VSProject
 	{
 		#region fields
 		private ProjectNode project;
@@ -175,8 +176,9 @@ namespace Microsoft.VisualStudio.Package.Automation
 		#endregion
 	}
 
-	[ComVisible(true), CLSCompliant(false)]
-	public class OAVSProjectEvents : VSProjectEvents
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class OAVSProjectEvents : VSProjectEvents
 	{
 		#region fields
 		private OAVSProject vsProject;

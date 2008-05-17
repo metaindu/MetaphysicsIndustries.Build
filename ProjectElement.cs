@@ -7,6 +7,18 @@ namespace MetaphysicsIndustries.Build
 {
     public abstract class ProjectElement : IProjectElement, IDisposable
     {
+        public static bool DecideAssemblyVersion(System.Type type)
+        {
+            if (type.Namespace.StartsWith("MetaphysicsIndustries."))
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+        
         public ProjectElement()
         {
             _controllees = new ProjectElementProjectElementChildrenCollection(this);
@@ -36,11 +48,11 @@ namespace MetaphysicsIndustries.Build
             return pe;
         }
 
-        private Project _parentProject;
-        public virtual Project ParentProject
+        //private Project _parentProject;
+        public abstract Project ParentProject
         {
-            get { return _parentProject; }
-            set { _parentProject = value; }
+            get;// { return _parentProject; }
+            //set { _parentProject = value; }
         }
 
         public virtual ProjectElement Controller

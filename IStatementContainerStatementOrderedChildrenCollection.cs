@@ -21,16 +21,18 @@ namespace MetaphysicsIndustries.Build
 {
 	public class IStatementContainerStatementOrderedChildrenCollection : IList<Statement>
 	{
+        private IStatementContainerStatementOrderedChildrenCollection() { } 
+
 		public IStatementContainerStatementOrderedChildrenCollection(IStatementContainer sc)
 		{
-			parent = sc;
+			_parent = sc;
 			list = new List<Statement>();
 		}
 
 		public  void Dispose()
 		{
 			Clear();
-			list = null;
+            //list = null;
 		}
 
 		public virtual void Add(Statement statement)
@@ -39,7 +41,7 @@ namespace MetaphysicsIndustries.Build
 			{
 				statement.ParentStatementContainer = null;
 				list.Add(statement);
-				statement.ParentStatementContainer = parent;
+				statement.ParentStatementContainer = _parent;
 			}
 		}
 
@@ -65,7 +67,7 @@ namespace MetaphysicsIndustries.Build
 			}
 			statement.ParentStatementContainer = null;
 			list.Insert(index, statement);
-			statement.ParentStatementContainer = parent;
+			statement.ParentStatementContainer = _parent;
 		}
 
 		public virtual void Clear()
@@ -92,7 +94,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			bool	b;
 			b = list.Remove(statement);
-			if (b && statement.ParentStatementContainer == parent)
+			if (b && statement.ParentStatementContainer == _parent)
 			{
 				statement.ParentStatementContainer = null;
 			}
@@ -153,7 +155,7 @@ namespace MetaphysicsIndustries.Build
             return GetEnumerator();
 		}
 
-		protected  IStatementContainer parent;
+		protected  IStatementContainer _parent;
 		protected  List<Statement>     list;
 	}
 }

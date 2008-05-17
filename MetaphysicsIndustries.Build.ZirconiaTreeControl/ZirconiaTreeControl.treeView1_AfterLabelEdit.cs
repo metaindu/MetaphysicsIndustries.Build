@@ -1,0 +1,642 @@
+//
+// ZirconiaTreeControl.treeView1_AfterLabelEdit.cs
+//
+
+using System;
+//using System.Collections;
+using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Runtime.InteropServices;
+using Microsoft.VisualStudio.Shell.Interop;
+//using MetaphysicsIndustries.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Resources;
+
+namespace MetaphysicsIndustries.Build.ZirconiaTreeControl
+{
+    /// <summary>
+    /// Extension of a RichTextBox
+    /// </summary>
+    public partial class ZirconiaTreeControl : UserControl//RichTextBox
+    {
+
+        void treeView1_AfterLabelEdit(object sender, NodeLabelEditEventArgs e)
+        {
+            TreeNode tn;
+            NodeType nt;
+
+            if (e.Label == null) { return ; }
+
+            tn = e.Node;
+            nt = this.CalcNodeType(tn);
+
+            switch (nt)
+            {
+				case NodeType.Automator:
+					//check for invalid automator name here
+					MessageBox.Show("Can't edit the name of an Automator.");
+					e.CancelEdit = true;
+					//(tn.Tag as AutomatorWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BaseClassInheritance:
+					//check for invalid baseclassinheritance name here
+					MessageBox.Show("Can't edit the name of a BaseClassInheritance.");
+					e.CancelEdit = true;
+					//(tn.Tag as BaseClassInheritanceWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Class:
+					//check for invalid class name here
+					(tn.Tag as ClassWrapper).Name = e.Label;
+
+					MetaphysicsIndustries.Build.Class c;
+
+					c = (tn.Tag as ClassWrapper).Class;
+					//NodeTags[c.Source].Text = c.Source.Filename;
+					//NodeTags[c.Header].Text = c.Header.Filename;
+					foreach (MetaphysicsIndustries.Build.Constructor cc in c.Constructors)
+					{
+						NodeTags[cc].Text = cc.Name;
+					}
+					if (c.StaticConstructor != null)
+					{
+						NodeTags[c.StaticConstructor].Text = c.StaticConstructor.Name;
+					}
+					break;
+
+				case NodeType.CodeFile:
+					//check for invalid codefile name here
+					MessageBox.Show("Can't edit the name of a CodeFile.");
+					e.CancelEdit = true;
+					//(tn.Tag as CodeFileWrapper).Name = e.Label;
+					break;
+
+				case NodeType.CodeRegion:
+					//check for invalid coderegion name here
+					MessageBox.Show("Can't edit the name of a CodeRegion.");
+					e.CancelEdit = true;
+					//(tn.Tag as CodeRegionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Constructor:
+					//check for invalid constructor name here
+					MessageBox.Show("Can't edit the name of a Constructor.");
+					e.CancelEdit = true;
+					//(tn.Tag as ConstructorWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Event:
+					//check for invalid event name here
+					(tn.Tag as EventWrapper).Name = e.Label;
+					break;
+
+				case NodeType.EventAccessor:
+					//check for invalid eventaccessor name here
+					MessageBox.Show("Can't edit the name of an EventAccessor.");
+					e.CancelEdit = true;
+					//(tn.Tag as EventAccessorWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Field:
+					//check for invalid field name here
+					(tn.Tag as FieldWrapper).Name = e.Label;
+					break;
+
+				case NodeType.HeaderFile:
+					//check for invalid headerfile name here
+					MessageBox.Show("Can't edit the name of a HeaderFile.");
+					e.CancelEdit = true;
+					//(tn.Tag as HeaderFileWrapper).Name = e.Label;
+					break;
+
+				case NodeType.HeaderInclude:
+					//check for invalid headerinclude name here
+					MessageBox.Show("Can't edit the name of a HeaderInclude.");
+					e.CancelEdit = true;
+					//(tn.Tag as HeaderIncludeWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Type:
+					//check for invalid type name here
+					(tn.Tag as TypeWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Interface:
+					//check for invalid interface name here
+					(tn.Tag as InterfaceWrapper).Name = e.Label;
+
+					MetaphysicsIndustries.Build.Interface   i;
+					i = (tn.Tag as InterfaceWrapper).Interface;
+
+					//NodeTags[i.Header].Text = i.Header.Filename;
+					break;
+
+				case NodeType.InterfaceInheritance:
+					//check for invalid interfaceinheritance name here
+					MessageBox.Show("Can't edit the name of an InterfaceInheritance.");
+					e.CancelEdit = true;
+					//(tn.Tag as InterfaceInheritanceWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Interlinking:
+					//check for invalid interlinking name here
+					MessageBox.Show("Can't edit the name of an Interlinking.");
+					e.CancelEdit = true;
+					//(tn.Tag as InterlinkingWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Interrelation:
+					//check for invalid interrelation name here
+					MessageBox.Show("Can't edit the name of an Interrelation.");
+					e.CancelEdit = true;
+					//(tn.Tag as InterrelationWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Method:
+					//check for invalid method name here
+					(tn.Tag as MethodWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Namespace:
+
+					if ((tn.Tag as NamespaceWrapper).Namespace.ParentNamespace == null)
+					{
+						MessageBox.Show("Can't edit the name of the global namespace.");
+						e.CancelEdit = true;
+						break;
+					}
+
+					//check for invalid namespace name here
+					(tn.Tag as NamespaceWrapper).Name = e.Label;
+					break;
+
+				case NodeType.LocalVar:
+					//check for invalid localvar name here
+					(tn.Tag as LocalVarWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Parameter:
+					//check for invalid parameter name here
+					(tn.Tag as ParameterWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Project:
+					//check for invalid project name here
+					MessageBox.Show("Can't edit the name of a Project.");
+					e.CancelEdit = true;
+					//(tn.Tag as ProjectWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Property:
+					//check for invalid property name here
+					(tn.Tag as PropertyWrapper).Name = e.Label;
+					break;
+
+				case NodeType.PropertyAccessor:
+					//check for invalid propertyaccessor name here
+					MessageBox.Show("Can't edit the name of a PropertyAccessor.");
+					e.CancelEdit = true;
+					//(tn.Tag as PropertyAccessorWrapper).Name = e.Label;
+					break;
+
+				case NodeType.SourceFile:
+					//check for invalid sourcefile name here
+					MessageBox.Show("Can't edit the name of a SourceFile.");
+					e.CancelEdit = true;
+					//(tn.Tag as SourceFileWrapper).Name = e.Label;
+					break;
+
+				case NodeType.Statement:
+					//check for invalid statement name here
+					MessageBox.Show("Can't edit the name of a Statement.");
+					e.CancelEdit = true;
+					//(tn.Tag as StatementWrapper).Name = e.Label;
+					break;
+
+				case NodeType.StaticConstructor:
+					//check for invalid staticconstructor name here
+					MessageBox.Show("Can't edit the name of a StaticConstructor.");
+					e.CancelEdit = true;
+					//(tn.Tag as StaticConstructorWrapper).Name = e.Label;
+					break;
+
+				case NodeType.ExpressionStatement:
+					//check for invalid expressionstatement name here
+					MessageBox.Show("Can't edit the name of an ExpressionStatement.");
+					e.CancelEdit = true;
+					//(tn.Tag as ExpressionStatementWrapper).Name = e.Label;
+					break;
+
+				case NodeType.NopStatement:
+					//check for invalid nopstatement name here
+					MessageBox.Show("Can't edit the name of a NopStatement.");
+					e.CancelEdit = true;
+					//(tn.Tag as NopStatementWrapper).Name = e.Label;
+					break;
+
+				case NodeType.StatementList:
+					//check for invalid statementlist name here
+					MessageBox.Show("Can't edit the name of a StatementList.");
+					e.CancelEdit = true;
+					//(tn.Tag as StatementListWrapper).Name = e.Label;
+					break;
+
+				case NodeType.ReturnStatement:
+					//check for invalid returnstatement name here
+					MessageBox.Show("Can't edit the name of a ReturnStatement.");
+					e.CancelEdit = true;
+					//(tn.Tag as ReturnStatementWrapper).Name = e.Label;
+					break;
+
+				case NodeType.ArrayElementAccessExpression:
+					//check for invalid arrayelementaccessexpression name here
+					MessageBox.Show("Can't edit the name of an ArrayElementAccessExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as ArrayElementAccessExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BooleanLiteralExpression:
+					//check for invalid booleanliteralexpression name here
+					MessageBox.Show("Can't edit the name of a BooleanLiteralExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BooleanLiteralExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.CharLiteralExpression:
+					//check for invalid charliteralexpression name here
+					MessageBox.Show("Can't edit the name of a CharLiteralExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as CharLiteralExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.DoubleLiteralExpression:
+					//check for invalid doubleliteralexpression name here
+					MessageBox.Show("Can't edit the name of a DoubleLiteralExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as DoubleLiteralExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.EventAccessExpression:
+					//check for invalid eventaccessexpression name here
+					MessageBox.Show("Can't edit the name of an EventAccessExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as EventAccessExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.FieldAccessExpression:
+					//check for invalid fieldaccessexpression name here
+					MessageBox.Show("Can't edit the name of a FieldAccessExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as FieldAccessExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.IntegerLiteralExpression:
+					//check for invalid integerliteralexpression name here
+					MessageBox.Show("Can't edit the name of an IntegerLiteralExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as IntegerLiteralExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.MethodCallExpression:
+					//check for invalid methodcallexpression name here
+					MessageBox.Show("Can't edit the name of a MethodCallExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as MethodCallExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.LocalVarAccessExpression:
+					//check for invalid localvaraccessexpression name here
+					MessageBox.Show("Can't edit the name of a LocalVarAccessExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as LocalVarAccessExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.ParameterAccessExpression:
+					//check for invalid parameteraccessexpression name here
+					MessageBox.Show("Can't edit the name of a ParameterAccessExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as ParameterAccessExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.PropertyAccessExpression:
+					//check for invalid propertyaccessexpression name here
+					MessageBox.Show("Can't edit the name of a PropertyAccessExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as PropertyAccessExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.SingleLiteralExpression:
+					//check for invalid singleliteralexpression name here
+					MessageBox.Show("Can't edit the name of a SingleLiteralExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as SingleLiteralExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.StringLiteralExpression:
+					//check for invalid stringliteralexpression name here
+					MessageBox.Show("Can't edit the name of a StringLiteralExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as StringLiteralExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.TernaryConditionalExpression:
+					//check for invalid ternaryconditionalexpression name here
+					MessageBox.Show("Can't edit the name of a TernaryConditionalExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as TernaryConditionalExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.ThisExpression:
+					//check for invalid thisexpression name here
+					MessageBox.Show("Can't edit the name of a ThisExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as ThisExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.ValueExpression:
+					//check for invalid valueexpression name here
+					MessageBox.Show("Can't edit the name of a ValueExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as ValueExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BinaryOperationExpression:
+					//check for invalid binaryoperationexpression name here
+					MessageBox.Show("Can't edit the name of a BinaryOperationExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BinaryOperationExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.UnaryOperationExpression:
+					//check for invalid unaryoperationexpression name here
+					MessageBox.Show("Can't edit the name of an UnaryOperationExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as UnaryOperationExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.NullExpression:
+					//check for invalid nullexpression name here
+					MessageBox.Show("Can't edit the name of a NullExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as NullExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.AdditionAssignmentExpression:
+					//check for invalid additionassignmentexpression name here
+					MessageBox.Show("Can't edit the name of an AdditionAssignmentExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as AdditionAssignmentExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.AdditionExpression:
+					//check for invalid additionexpression name here
+					MessageBox.Show("Can't edit the name of an AdditionExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as AdditionExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.AssignmentExpression:
+					//check for invalid assignmentexpression name here
+					MessageBox.Show("Can't edit the name of an AssignmentExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as AssignmentExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BitshiftLeftAssignmentExpression:
+					//check for invalid bitshiftleftassignmentexpression name here
+					MessageBox.Show("Can't edit the name of a BitshiftLeftAssignmentExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BitshiftLeftAssignmentExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BitshiftLeftExpression:
+					//check for invalid bitshiftleftexpression name here
+					MessageBox.Show("Can't edit the name of a BitshiftLeftExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BitshiftLeftExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BitshiftRightAssignmentExpression:
+					//check for invalid bitshiftrightassignmentexpression name here
+					MessageBox.Show("Can't edit the name of a BitshiftRightAssignmentExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BitshiftRightAssignmentExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BitshiftRightExpression:
+					//check for invalid bitshiftrightexpression name here
+					MessageBox.Show("Can't edit the name of a BitshiftRightExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BitshiftRightExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BitwiseAndAssignmentExpression:
+					//check for invalid bitwiseandassignmentexpression name here
+					MessageBox.Show("Can't edit the name of a BitwiseAndAssignmentExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BitwiseAndAssignmentExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BitwiseAndExpression:
+					//check for invalid bitwiseandexpression name here
+					MessageBox.Show("Can't edit the name of a BitwiseAndExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BitwiseAndExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BitwiseOrAssignmentExpression:
+					//check for invalid bitwiseorassignmentexpression name here
+					MessageBox.Show("Can't edit the name of a BitwiseOrAssignmentExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BitwiseOrAssignmentExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BitwiseOrExpression:
+					//check for invalid bitwiseorexpression name here
+					MessageBox.Show("Can't edit the name of a BitwiseOrExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BitwiseOrExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BitwiseXorAssignmentExpression:
+					//check for invalid bitwisexorassignmentexpression name here
+					MessageBox.Show("Can't edit the name of a BitwiseXorAssignmentExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BitwiseXorAssignmentExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BitwiseXorExpression:
+					//check for invalid bitwisexorexpression name here
+					MessageBox.Show("Can't edit the name of a BitwiseXorExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BitwiseXorExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.DivisionAssignmentExpression:
+					//check for invalid divisionassignmentexpression name here
+					MessageBox.Show("Can't edit the name of a DivisionAssignmentExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as DivisionAssignmentExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.DivisionExpression:
+					//check for invalid divisionexpression name here
+					MessageBox.Show("Can't edit the name of a DivisionExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as DivisionExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.EqualExpression:
+					//check for invalid equalexpression name here
+					MessageBox.Show("Can't edit the name of an EqualExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as EqualExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.GreaterOrEqualExpression:
+					//check for invalid greaterorequalexpression name here
+					MessageBox.Show("Can't edit the name of a GreaterOrEqualExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as GreaterOrEqualExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.GreaterThanExpression:
+					//check for invalid greaterthanexpression name here
+					MessageBox.Show("Can't edit the name of a GreaterThanExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as GreaterThanExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.LessOrEqualExpression:
+					//check for invalid lessorequalexpression name here
+					MessageBox.Show("Can't edit the name of a LessOrEqualExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as LessOrEqualExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.LessThanExpression:
+					//check for invalid lessthanexpression name here
+					MessageBox.Show("Can't edit the name of a LessThanExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as LessThanExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.LogicalAndExpression:
+					//check for invalid logicalandexpression name here
+					MessageBox.Show("Can't edit the name of a LogicalAndExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as LogicalAndExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.LogicalOrExpression:
+					//check for invalid logicalorexpression name here
+					MessageBox.Show("Can't edit the name of a LogicalOrExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as LogicalOrExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.ModAssignmentExpression:
+					//check for invalid modassignmentexpression name here
+					MessageBox.Show("Can't edit the name of a ModAssignmentExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as ModAssignmentExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.ModExpression:
+					//check for invalid modexpression name here
+					MessageBox.Show("Can't edit the name of a ModExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as ModExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.MultiplicationAssignmentExpression:
+					//check for invalid multiplicationassignmentexpression name here
+					MessageBox.Show("Can't edit the name of a MultiplicationAssignmentExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as MultiplicationAssignmentExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.MultiplicationExpression:
+					//check for invalid multiplicationexpression name here
+					MessageBox.Show("Can't edit the name of a MultiplicationExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as MultiplicationExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.NotEqualExpression:
+					//check for invalid notequalexpression name here
+					MessageBox.Show("Can't edit the name of a NotEqualExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as NotEqualExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.SubtractionAssignmentExpression:
+					//check for invalid subtractionassignmentexpression name here
+					MessageBox.Show("Can't edit the name of a SubtractionAssignmentExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as SubtractionAssignmentExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.SubtractionExpression:
+					//check for invalid subtractionexpression name here
+					MessageBox.Show("Can't edit the name of a SubtractionExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as SubtractionExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.BitwiseNotExpression:
+					//check for invalid bitwisenotexpression name here
+					MessageBox.Show("Can't edit the name of a BitwiseNotExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as BitwiseNotExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.LogicalNotExpression:
+					//check for invalid logicalnotexpression name here
+					MessageBox.Show("Can't edit the name of a LogicalNotExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as LogicalNotExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.TypeOfExpression:
+					//check for invalid typeofexpression name here
+					MessageBox.Show("Can't edit the name of a TypeOfExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as TypeOfExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.IncrementExpression:
+					//check for invalid incrementexpression name here
+					MessageBox.Show("Can't edit the name of an IncrementExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as IncrementExpressionWrapper).Name = e.Label;
+					break;
+
+				case NodeType.DecrementExpression:
+					//check for invalid decrementexpression name here
+					MessageBox.Show("Can't edit the name of a DecrementExpression.");
+					e.CancelEdit = true;
+					//(tn.Tag as DecrementExpressionWrapper).Name = e.Label;
+					break;
+
+				default:
+					Debug.Fail("Unknown node type.");
+					break;
+
+            }
+
+            if (!e.CancelEdit && ParentPane.ProvidesExtendedServices)
+            {
+                IVsUIShell sh;
+                sh = this.ParentPane.GetVsService(typeof(SVsUIShell)) as IVsUIShell;
+                sh.RefreshPropertyBrowser(0);
+                MarkAsDirty();
+            }
+        }
+    }
+}
+
+

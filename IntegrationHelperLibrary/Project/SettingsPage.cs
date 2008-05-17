@@ -29,8 +29,9 @@ namespace Microsoft.VisualStudio.Package
 	/// <summary>
 	/// The base class for property pages.
 	/// </summary>
-	[CLSCompliant(false), ComVisible(true)]
-	public abstract class SettingsPage :
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public abstract class SettingsPage :
 		Microsoft.VisualStudio.Shell.LocalizableProperties,
 		IPropertyPage
 	{

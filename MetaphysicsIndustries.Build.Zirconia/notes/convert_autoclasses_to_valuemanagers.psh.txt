@@ -1,0 +1,100 @@
+AdditionAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "+="}}
+AdditionExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "+"}}
+ArrayElementAccessExpression:Expression:IExpressionContainer``vQGSCD?Expression:Value@vQGSCD?Expression:Index
+AssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "="}}
+BitshiftLeftAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "<<="}}
+BitshiftLeftExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "<<"}}
+BitshiftRightAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return ">>="}}
+BitshiftRightExpression:BinaryOperationExpression``voGh?string:Symbol{get{return ">>"}}
+BitwiseAndAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "&="}}
+BitwiseAndExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "&"}}
+BitwiseNotExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "~"}}@voGh?bool:IsPrefix{get{return true}}
+BitwiseOrAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "|="}}
+BitwiseOrExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "|"}}
+BitwiseXorAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "^="}}
+BitwiseXorExpression:BinaryOperationExpression``voG?string:Symbol{get{return "^"}}
+BooleanLiteralExpression:Expression``vQGSCD?bool:Value
+CharLiteralExpression:Expression``vQGSCD?char:Value
+DivisionAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "/="}}
+DivisionExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "/"}}
+DoubleLiteralExpression:Expression``vQGSCD?double:Value
+EqualExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "=="}}
+EventAccessExpression:Expression:IExpressionContainer``vQGSCD?Expression:Value@vQGSCDu?Event:MemberEvent
+FieldAccessExpression:Expression:IExpressionContainer``vQGSCD?Expression:Value@vQGSCDu?Field:MemberField
+GreaterOrEqualExpression:BinaryOperationExpression``voGh?string:Symbol{get{return ">="}}
+GreaterThanExpression:BinaryOperationExpression``voGh?string:Symbol{get{return ">"}}
+IntegerLiteralExpression:Expression``vQGSCD?long:Value
+LessOrEqualExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "<="}}
+LessThanExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "<"}}
+LocalVarAccessExpression:Expression``vQGSCDu?LocalVar:Variable
+LogicalAndExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "&&"}}
+LogicalNotExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "!"}}@voGh?bool:IsPrefix{get{return true}}
+LogicalOrExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "||"}}
+MethodCallExpression:Expression:IExpressionContainer``vQGSCD?Expression:Value@vQGSCDu?Method:MemberMethod@vQGiL?List<Expression>:Arguments@vGSQV?Expression:Arg0@vGSQV?Expression:Arg1
+ModAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "%="}}
+ModExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "%"}}
+MultiplicationAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "*="}}
+MultiplicationExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "*"}}
+NotEqualExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "!="}}`
+ParameterAccessExpression:Expression``vQGSCDu?Parameter:Param
+PropertyAccessExpression:Expression:IExpressionContainer``vQGSCD?Expression:Value@vQGSCDu?Property:MemberProperty
+SingleLiteralExpression:Expression``vQGSCD?float:Value
+StringLiteralExpression:Expression``vQGSCD?string:Value
+SubtractionAssignmentExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "-="}}
+SubtractionExpression:BinaryOperationExpression``voGh?string:Symbol{get{return "-"}}
+TernaryConditionalExpression:Expression:IExpressionContainer``vQGSCD?Expression:Conditional@vQGSCD?Expression:TrueExpression@vQGSCD?Expression:FalseExpression
+ThisExpression:Expression`po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
+TypeOfExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "typeof"}}@voGh?bool:IsPrefix{get{return true}}
+a?BinaryOperationExpression:Expression:IExpressionContainer``vGSQCD?Expression:LeftOperand@vGSQCD?Expression:RightOperand@vaG?string:Symbol
+a?UnaryOperationExpression:Expression:IExpressionContainer``vGSQCD?Expression:Operand@vaG?bool:IsPrefix@vaG?string:Symbol
+ValueExpression:Expression`po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
+NullExpression:Expression`po?void:InternalSerialize(SerializationContext:ser){}@po?void:InternalDeserialize(DeserializationContext:des){}
+IncrementExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "++"}}@voGh?bool:IsPrefix{get{return false}}
+DecrementExpression:UnaryOperationExpression``voGh?string:Symbol{get{return "--"}}@voGh?bool:IsPrefix{get{return false}}
+NewExpression:Expression:IExpressionContainer``vGSQ?Type:Type@vGSQV?Expression:ConstructorArgument
+NewArrayExpression:Expression:IExpressionContainer``vGSQ?Type:ElementType@vGSQV?Expression:Length
+
+
+
+
+
+
+# ticks ` classname.InfoManager ` 0 ` ExpressionInfoManager<classname> ` classname ` `
+# 1 | ZSE? | 0 | type | prop name? | prop name
+
+my @lines = split /\s*[\r\n]+\s*/,$d;
+print "<table border=\"1\">\n";
+my $out = '';
+for my $line (@lines)
+{
+  my @a = split /\`/, $line;
+  my $classname = shift @a;
+  $classname =~ s/\:([^\:]*)(?::.*)?//g;
+  my $baseclass = $1;
+  $classname =~ s/^.*?\?//;
+
+  $classstring = "633394129110781250`${classname}InfoManager`0`ExpressionInfoManager<$classname>`$classname``";
+
+  shift @a;
+  my @props = split/\@/,(shift @a||'');
+  @props = map { /^(.*?)\?(.*)$/; my $a = $1; my $b = $2; ($a =~ /G/ and $a =~ /S/) ? $b : () } @props;
+  @props = map { /(.*):(.*)/; my $a = $1; my $b = $2; "1|".($a=~/[A-Z]/?1:0)."|0|$a|$b|$b" } @props;
+  push @a,@props;
+  next unless @props;
+
+  $classstring .= join'@',@props;
+  $out .= "$classstring\n";
+
+  print "<tr><td>";
+  print $classname;
+  print "</td><td>";
+#  print $classstring;
+#  print "</td><td>";
+#  print $baseclass;
+#  print "</td><td>";
+  print join "</td><td>", map { clean $_ } @a;
+  print "</td></tr>\n";
+}
+print "</table>\n";
+
+print "$out\n\npk\n";

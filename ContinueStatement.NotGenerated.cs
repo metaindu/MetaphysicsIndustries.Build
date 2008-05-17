@@ -25,13 +25,13 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class ContinueStatement : Statement, IExpressionContainer
     {
-        protected override void InternalSerialize(SerializationContext ser)
-        {
-        }
+        //protected override void InternalSerialize(SerializationContext ser)
+        //{
+        //}
 
-        protected override void InternalDeserialize(DeserializationContext des)
-        {
-        }
+        //protected override void InternalDeserialize(DeserializationContext des)
+        //{
+        //}
     }
 }
 

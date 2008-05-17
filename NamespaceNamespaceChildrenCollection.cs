@@ -21,6 +21,7 @@ namespace MetaphysicsIndustries.Build
 {
 	public class NamespaceNamespaceChildrenCollection : ICollection<Namespace>
 	{
+        private NamespaceNamespaceChildrenCollection() { } 
 		public NamespaceNamespaceChildrenCollection(Namespace _namespace)
 		{
 			parent = _namespace;
@@ -30,7 +31,7 @@ namespace MetaphysicsIndustries.Build
 		public  void Dispose()
 		{
 			Clear();
-			set = null;
+            //set = null;
 		}
 
 		public virtual void Add(Namespace _namespace)

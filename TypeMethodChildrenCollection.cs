@@ -21,6 +21,7 @@ namespace MetaphysicsIndustries.Build
 {
 	public class TypeMethodChildrenCollection : ICollection<Method>
 	{
+        private TypeMethodChildrenCollection() { } 
 		public TypeMethodChildrenCollection(Type parentType)
 		{
 			_parentType = parentType;
@@ -30,7 +31,7 @@ namespace MetaphysicsIndustries.Build
 		public  void Dispose()
 		{
 			Clear();
-			_set = null;
+            //_set = null;
 		}
 
 		public virtual void Add(Method method)

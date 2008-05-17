@@ -23,8 +23,9 @@ using Microsoft.VisualStudio.OLE.Interop;
 
 namespace Microsoft.VisualStudio.Package.Automation
 {
-	[ComVisible(true), CLSCompliant(false)]
-	public class OANestedProjectItem : OAProjectItem<NestedProjectNode>
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class OANestedProjectItem : OAProjectItem<NestedProjectNode>
 	{
 		#region fields
 		EnvDTE.Project nestedProject = null;

@@ -26,7 +26,7 @@ namespace Microsoft.VisualStudio.Package
 		Guid referencedProjectGuid = Guid.Empty;
 		ProjectNode projectMgr = null;
 
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public BuildDependency(ProjectNode projectMgr, Guid projectReference)
 		{
 			this.referencedProjectGuid = projectReference;
@@ -58,7 +58,7 @@ namespace Microsoft.VisualStudio.Package
 			return VSConstants.S_OK;
 		}
 
-		[CLSCompliant(false)]
+        //[CLSCompliant(false)]
 		public int get_HelpContext(out uint helpContext)
 		{
 			helpContext = 0;

@@ -23,8 +23,9 @@ using EnvDTE;
 
 namespace Microsoft.VisualStudio.Package.Automation
 {
-	[ComVisible(true), CLSCompliant(false)]
-	public class OAFolderItem : OAProjectItem<FolderNode>
+    [ComVisible(true)]
+    //[CLSCompliant(false)]
+    public class OAFolderItem : OAProjectItem<FolderNode>
 	{
 		#region ctors
 		public OAFolderItem(OAProject proj, FolderNode node)

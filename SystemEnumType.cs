@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using MetaphysicsIndustries.Collections;
+using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
+    [CustomInstantiationAttribute("CustomInstantiate")]
     public class SystemEnumType : EnumType, ISystemType
     {
         public static SystemEnumType GetSystemEnumType(System.Type type)
@@ -19,7 +21,7 @@ namespace MetaphysicsIndustries.Build
 
             if (type.IsGenericType && !type.IsGenericTypeDefinition)
             {
-                return (SystemEnumType)SystemType.GetSystemType2(type);
+                return (SystemEnumType)SystemType.GetSystemType(type);
             }
 
             return new SystemEnumType(type);
@@ -236,5 +238,22 @@ namespace MetaphysicsIndustries.Build
         #endregion
 
 
+        #region ICustomSerialization Members
+
+        public void Deserialize(IEnumerable<string> lines)
+        {
+        }
+
+        public IEnumerable<string> Serialize()
+        {
+            return new string[] { Serializer.FormatTypeName(InternalType, ProjectElement.DecideAssemblyVersion) };
+        }
+
+        #endregion
+
+        object CustomInstantiate(string[] lines)
+        {
+            return SystemType.GetSystemType(Serializer.ParseTypeNameS(lines[0]));
+        }
     }
 }

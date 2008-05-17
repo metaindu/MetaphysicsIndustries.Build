@@ -8,7 +8,7 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-    [SerializationCreatorMethodAttribute("CreateSystemMethodForDeserialization")]
+    [CustomInstantiationAttribute("CreateSystemMethodForDeserialization")]
     public class SystemMethod : Method, ISystemMethod
     {
         public static SystemMethod GetSystemMethod(System.Type parentType, MethodInfo method)
@@ -20,11 +20,11 @@ namespace MetaphysicsIndustries.Build
 
             SystemMethod newMethod = new SystemMethod(method);
             //SystemMethods[method] = newMethod;
-            newMethod.ParentType = SystemType.GetSystemType2(parentType);
+            newMethod.ParentType = SystemType.GetSystemType(parentType);
             return newMethod;
         }
 
-        public static ISerializable CreateSystemMethodForDeserialization(IEnumerable<string> lines)
+        public static SystemMethod CreateSystemMethodForDeserialization(IEnumerable<string> lines)
         {
             StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
             KeyValuePair<System.Type, MethodInfo> pair = ParseMethodName(enu.GetNext());
@@ -39,9 +39,9 @@ namespace MetaphysicsIndustries.Build
                 Array.Resize(ref strings, strings.Length - 1);
             }
 
-            string parentTypeName = Serializer.UnMakeHex(strings[0]);
-            string methodName = Serializer.UnMakeHex(strings[1]);
-            System.Type parentType = Serializer.ParseTypeName(parentTypeName);
+            string parentTypeName = Serializer.UnMakeHexS(strings[0]);
+            string methodName = Serializer.UnMakeHexS(strings[1]);
+            System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
 
             if (strings.Length < 2)
             {
@@ -57,37 +57,37 @@ namespace MetaphysicsIndustries.Build
             int i;
             for (i = 2; i < strings.Length; i++)
             {
-                string parameterTypeName = Serializer.UnMakeHex(strings[i]);
-                parameterTypes[i - 2] = Serializer.ParseTypeName(parameterTypeName);
+                string parameterTypeName = Serializer.UnMakeHexS(strings[i]);
+                parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
             }
 
             return new KeyValuePair<System.Type, MethodInfo>(parentType, parentType.GetMethod(methodName, parameterTypes));
         }
 
-        public override void Serialize(SerializationContext ser)
-        {
-            ser.WriteLine(FormatMethodName((ParentType as ISystemType).InternalType, InternalMethod));
-        }
+        //public override void Serialize(SerializationContext ser)
+        //{
+        //    ser.WriteLine(FormatMethodName((ParentType as ISystemType).InternalType, InternalMethod));
+        //}
 
         public string FormatMethodName(System.Type parentType, MethodInfo methodInfo)
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, true)));
+            sb.Append(Serializer.MakeHexS(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
             sb.Append(",");
-            sb.Append(Serializer.MakeHex(methodInfo.Name));
+            sb.Append(Serializer.MakeHexS(methodInfo.Name));
             sb.Append(",");
             foreach (ParameterInfo pi in methodInfo.GetParameters())
             {
-                sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(pi.ParameterType, true)));
+                sb.Append(Serializer.MakeHexS(Serializer.FormatTypeName(pi.ParameterType, ProjectElement.DecideAssemblyVersion)));
                 sb.Append(",");
             }
             return sb.ToString();
 
         }
 
-        public override void Deserialize(DeserializationContext des)
-        {
-        }
+        //public override void Deserialize(DeserializationContext des)
+        //{
+        //}
 
         private static Dictionary<MethodInfo, SystemMethod> _systemMethods = new Dictionary<MethodInfo, SystemMethod>();
         protected static Dictionary<MethodInfo, SystemMethod> SystemMethods
@@ -159,7 +159,7 @@ namespace MetaphysicsIndustries.Build
             systemMethod.SetAccessibility(access);
 
             //ParentType
-            systemMethod.SetParentType(SystemType.GetSystemType2(internalMethod.ReflectedType));
+            systemMethod.SetParentType(SystemType.GetSystemType(internalMethod.ReflectedType));
 
             //IsStatic
             systemMethod.SetIsStatic(internalMethod.IsStatic);
@@ -193,7 +193,7 @@ namespace MetaphysicsIndustries.Build
 
             foreach (ParameterInfo pi in parameterInfos)
             {
-                Parameter prop = new Parameter(SystemType.GetSystemType2(pi.ParameterType), pi.Name);
+                Parameter prop = new Parameter(SystemType.GetSystemType(pi.ParameterType), pi.Name);
                 parameters.Add(prop);
             }
 
@@ -202,7 +202,7 @@ namespace MetaphysicsIndustries.Build
         private static void ExtractReturnType(ISystemMethod systemMethod)
         {
             systemMethod.SetReturnType(SystemTypes.Void);
-            systemMethod.SetReturnType(SystemType.GetSystemType2(systemMethod.InternalMethod.ReturnType));
+            systemMethod.SetReturnType(SystemType.GetSystemType(systemMethod.InternalMethod.ReturnType));
         }
 
         public static void ExtractMethodBody(ISystemMethod systemMethod)
@@ -429,5 +429,18 @@ namespace MetaphysicsIndustries.Build
 
         #endregion
 
+
+        #region ICustomSerialization Members
+
+        public void Deserialize(IEnumerable<string> lines)
+        {
+        }
+
+        public IEnumerable<string> Serialize()
+        {
+            return new string[] { FormatMethodName((ParentType as ISystemType).InternalType, InternalMethod) };
+        }
+
+        #endregion
     }
 }

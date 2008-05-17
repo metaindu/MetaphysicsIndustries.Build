@@ -18,7 +18,7 @@ using Microsoft.VisualStudio;
 using Microsoft.VisualStudio.Shell;
 using MetaphysicsIndustries.Build;
 using MetaphysicsIndustries.Collections;
-using MetaphysicsIndustries.Build.Zirconia;
+using MetaphysicsIndustries.Build.ZirconiaTreeControl;
 
 using IServiceProvider = System.IServiceProvider;
 using IOleServiceProvider = Microsoft.VisualStudio.OLE.Interop.IServiceProvider;

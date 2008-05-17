@@ -32,7 +32,7 @@ namespace MetaphysicsIndustries.Build.TestApp
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.loadFromAssemblyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripContainer1 = new System.Windows.Forms.ToolStripContainer();
-            this.zirconiaControl1 = new MetaphysicsIndustries.Build.Zirconia.ZirconiaControl();
+            //this.zirconiaControl1 = new MetaphysicsIndustries.Build.ZirconiaTreeControl.ZirconiaTreeControl();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.menuStrip1.SuspendLayout();
             this.toolStripContainer1.ContentPanel.SuspendLayout();
@@ -71,7 +71,7 @@ namespace MetaphysicsIndustries.Build.TestApp
             // 
             // toolStripContainer1.ContentPanel
             // 
-            this.toolStripContainer1.ContentPanel.Controls.Add(this.zirconiaControl1);
+            //this.toolStripContainer1.ContentPanel.Controls.Add(this.zirconiaControl1);
             this.toolStripContainer1.ContentPanel.Size = new System.Drawing.Size(292, 249);
             this.toolStripContainer1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.toolStripContainer1.Location = new System.Drawing.Point(0, 0);
@@ -86,11 +86,11 @@ namespace MetaphysicsIndustries.Build.TestApp
             // 
             // zirconiaControl1
             // 
-            this.zirconiaControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.zirconiaControl1.Location = new System.Drawing.Point(0, 0);
-            this.zirconiaControl1.Name = "zirconiaControl1";
-            this.zirconiaControl1.Size = new System.Drawing.Size(292, 249);
-            this.zirconiaControl1.TabIndex = 0;
+            //this.zirconiaControl1.Dock = System.Windows.Forms.DockStyle.Fill;
+            //this.zirconiaControl1.Location = new System.Drawing.Point(0, 0);
+            //this.zirconiaControl1.Name = "zirconiaControl1";
+            //this.zirconiaControl1.Size = new System.Drawing.Size(292, 249);
+            //this.zirconiaControl1.TabIndex = 0;
             // 
             // openFileDialog1
             // 
@@ -119,7 +119,7 @@ namespace MetaphysicsIndustries.Build.TestApp
 
         #endregion
 
-        private MetaphysicsIndustries.Build.Zirconia.ZirconiaControl zirconiaControl1;
+        //private MetaphysicsIndustries.Build.ZirconiaTreeControl.ZirconiaTreeControl zirconiaControl1;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripContainer toolStripContainer1;
         private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;

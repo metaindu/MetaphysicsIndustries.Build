@@ -8,8 +8,8 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-    [SerializationCreatorMethodAttribute("CreateSystemPropertyForDeserialization")]
-    public class SystemProperty : Property
+    [CustomInstantiationAttribute("CreateSystemPropertyForDeserialization")]
+    public class SystemProperty : Property, ICustomSerialization
     {
         public static SystemProperty GetSystemProperty(System.Type parentType, PropertyInfo property)
         {
@@ -20,11 +20,11 @@ namespace MetaphysicsIndustries.Build
 
             SystemProperty newProperty = new SystemProperty(property);
             SystemProperties[property] = newProperty;
-            newProperty.ParentType = SystemType.GetSystemType2(parentType);
+            newProperty.ParentType = SystemType.GetSystemType(parentType);
             return newProperty;
         }
 
-        public static ISerializable CreateSystemPropertyForDeserialization(IEnumerable<string> lines)
+        public static SystemProperty CreateSystemPropertyForDeserialization(IEnumerable<string> lines)
         {
             StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
             KeyValuePair<System.Type, PropertyInfo> pair = ParsePropertyName(enu.GetNext());
@@ -39,9 +39,9 @@ namespace MetaphysicsIndustries.Build
                 Array.Resize(ref strings, strings.Length - 1);
             }
 
-            string parentTypeName = Serializer.UnMakeHex(strings[0]);
-            string propertyName = Serializer.UnMakeHex(strings[1]);
-            System.Type parentType = Serializer.ParseTypeName(parentTypeName);
+            string parentTypeName = Serializer.UnMakeHexS(strings[0]);
+            string propertyName = Serializer.UnMakeHexS(strings[1]);
+            System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
 
             if (strings.Length < 2)
             {
@@ -57,37 +57,37 @@ namespace MetaphysicsIndustries.Build
             int i;
             for (i = 2; i < strings.Length; i++)
             {
-                string parameterTypeName = Serializer.UnMakeHex(strings[i]);
-                parameterTypes[i - 2] = Serializer.ParseTypeName(parameterTypeName);
+                string parameterTypeName = Serializer.UnMakeHexS(strings[i]);
+                parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
             }
 
             return new KeyValuePair<System.Type, PropertyInfo>(parentType, parentType.GetProperty(propertyName, parameterTypes));
         }
 
-        public override void Serialize(SerializationContext ser)
-        {
-            ser.WriteLine(FormatPropertyName((ParentType as ISystemType).InternalType, InternalProperty));
-        }
+        //public override void Serialize(SerializationContext ser)
+        //{
+        //    ser.WriteLine(FormatPropertyName((ParentType as ISystemType).InternalType, InternalProperty));
+        //}
 
         public string FormatPropertyName(System.Type parentType, PropertyInfo propertyInfo)
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, true)));
+            sb.Append(Serializer.MakeHexS(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
             sb.Append(",");
-            sb.Append(Serializer.MakeHex(propertyInfo.Name));
+            sb.Append(Serializer.MakeHexS(propertyInfo.Name));
             sb.Append(",");
             foreach (ParameterInfo pi in propertyInfo.GetIndexParameters())
             {
-                sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(pi.ParameterType, true)));
+                sb.Append(Serializer.MakeHexS(Serializer.FormatTypeName(pi.ParameterType, ProjectElement.DecideAssemblyVersion)));
                 sb.Append(",");
             }
             return sb.ToString();
 
         }
 
-        public override void Deserialize(DeserializationContext des)
-        {
-        }
+        //public override void Deserialize(DeserializationContext des)
+        //{
+        //}
 
         private static Dictionary<PropertyInfo, SystemProperty> _systemProperties = new Dictionary<PropertyInfo, SystemProperty>();
         protected static Dictionary<PropertyInfo, SystemProperty> SystemProperties
@@ -100,7 +100,7 @@ namespace MetaphysicsIndustries.Build
             if (internalProperty == null) { throw new ArgumentNullException("internalProperty"); }
 
             //base.ParentType = SystemType.GetSystemType2(parentType);
-            base.PropertyType = SystemType.GetSystemType2(internalProperty.PropertyType);
+            base.PropertyType = SystemType.GetSystemType(internalProperty.PropertyType);
 
             _internalProperty = internalProperty;
 
@@ -163,5 +163,18 @@ namespace MetaphysicsIndustries.Build
         }
 
         private PropertyInfo _internalProperty;
+
+        #region ICustomSerialization Members
+
+        public void Deserialize(IEnumerable<string> lines)
+        {
+        }
+
+        public IEnumerable<string> Serialize()
+        {
+            return new string[] { FormatPropertyName((ParentType as ISystemType).InternalType, InternalProperty) };
+        }
+
+        #endregion
     }
 }

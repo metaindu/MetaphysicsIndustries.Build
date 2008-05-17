@@ -3,7 +3,7 @@
  *                                                                           *
  *  EventAccessExpression.cs                                                 *
  *  12 April 2007                                                            *
- *  Date Generated: 8 January 2008                                           *
+ *  Date Generated: 29 February 2008                                         *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -17,7 +17,6 @@
 using System;
 using System.Collections.Generic;
 using MetaphysicsIndustries.Collections;
-using MetaphysicsIndustries.Serialization;
 
 
 
@@ -31,12 +30,15 @@ namespace MetaphysicsIndustries.Build
 
 		public EventAccessExpression(Expression initialValue, Event initialMemberEvent)
 		{
-			_value = initialValue;
-			_memberEvent = initialMemberEvent;
+
+			Value = initialValue;
+			MemberEvent = initialMemberEvent;
 		}
 
 		public override void Dispose()
 		{
+
+            base.Dispose();
 		}
 
 		public override ProjectElement Clone()
@@ -92,19 +94,6 @@ namespace MetaphysicsIndustries.Build
 		public virtual event EventHandler ValueChanged;
 		public virtual event EventHandler MemberEventChanging;
 		public virtual event EventHandler MemberEventChanged;
-
-		protected override void InternalSerialize(SerializationContext ser)
-		{
-			ser.WriteLine(ser.GetIdFromObject(Value).ToString());
-			ser.WriteLine(ser.GetIdFromObject(MemberEvent).ToString());
-		}
-
-		protected override void InternalDeserialize(DeserializationContext des)
-		{
-			StringEnumerator lines = des.GetLines();
-			Value = (Expression)des.GetObjectFromId(int.Parse(lines.GetNext()));
-			MemberEvent = (Event)des.GetObjectFromId(int.Parse(lines.GetNext()));
-		}
 
 		protected static void CloneEventAccessExpression(EventAccessExpression dest, EventAccessExpression source)
 		{

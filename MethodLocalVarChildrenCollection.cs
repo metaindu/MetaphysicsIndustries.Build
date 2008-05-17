@@ -21,6 +21,7 @@ namespace MetaphysicsIndustries.Build
 {
 	public class MethodLocalVarChildrenCollection : ICollection<LocalVar>
 	{
+        private MethodLocalVarChildrenCollection() { } 
 		public MethodLocalVarChildrenCollection(Method method)
 		{
 			parent = method;
@@ -31,7 +32,7 @@ namespace MetaphysicsIndustries.Build
 		{
 			Clear();
             //set.Dispose();
-			set = null;
+            //set = null;
 		}
 
 		public virtual void Add(LocalVar lv)

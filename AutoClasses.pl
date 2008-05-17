@@ -8,11 +8,11 @@
 #
 #additional flags:
 #
-# Y - suppress serialization
+#### Y - suppress serialization
 # V - suppress verification
 # W - conditional verification
 # K - property is controlled
-# c - serialize as collection
+#### c - serialize as collection
 #
 
 BEGIN
@@ -62,15 +62,22 @@ my %virtualprops = %{$inputs{'virtualprops'}};
 my @classnames = @{$inputs{'classnames'}};
 print "ok4\n";
 
-%serializableclasses = map { ($_, 1) } (@classnames, qw(  Automator BaseClassInheritance Class 
-                                                          CodeFile CodeRegion Constructor Destructor 
-                                                          Event EventAccessor Field HeaderFile 
-                                                          HeaderInclude Interface InterfaceInheritance
-                                                          Interlinking Interrelation Method Namespace 
-                                                          Parameter Project Property PropertyAccessor 
-                                                          SourceFile Statement StaticConstructor Type 
-                                                          Expression LocalVar ) );
-$serializableclasses{'Statement'} = 1;
+$generateSerializationCode = 0;
+
+if ($generateSerializationCode)
+{
+
+	%serializableclasses = map { ($_, 1) } (@classnames, qw(  Automator BaseClassInheritance Class 
+															  CodeFile CodeRegion Constructor Destructor 
+															  Event EventAccessor Field HeaderFile 
+															  HeaderInclude Interface InterfaceInheritance
+															  Interlinking Interrelation Method Namespace 
+															  Parameter Project Property PropertyAccessor 
+															  SourceFile Statement StaticConstructor Type 
+															  Expression LocalVar ) );
+	$serializableclasses{'Statement'} = 1;
+}
+
 print "ok5\n";
 
 $verifierMethods = [ ];
@@ -139,7 +146,9 @@ for $classname (@classnames)
   {
     $usings .= '`';
   }
-  $usings .= 'MetaphysicsIndustries.Collections`MetaphysicsIndustries.Serialization';
+  $usings .= 'MetaphysicsIndustries.Collections';
+  if ($generateSerializationCode) { $usings .= '`MetaphysicsIndustries.Serialization' }
+  
   $data->{'usings'} = $usings;
   
   %h = build::buildheader_initclass;
@@ -184,105 +193,109 @@ for $classname (@classnames)
   #print "\n";
   
   @virtualprops = @{$virtualprops{$classname}};
-  @serializableprops = ();
-
-  for $prop (@virtualprops)
-  {
-    $flags = $prop->{'flags'};
-    if ($flags =~ /v/ and $flags !~ /o/ and $flags =~ /G/ and $flags =~ /S/ and $flags !~ /Y/)
-    {
-      push @serializableprops, $prop;
-    }
-  }
   
-  @sstatements = ( );
-  @dstatements = ( "StringEnumerator lines = des.GetLines()" );
-  
-  if (@serializableprops > 0)
+  if ($generateSerializationCode)
   {
-    ##@sstatements = ( "$baseclass\:\:Serialize(ser)" );
-    ##@dstatements = ( "$baseclass\:\:Deserialize(des)" );
-    
-    for $prop (@serializableprops)
-    {
-      my $flags = $prop->{'flags'};
-      my $name  = $prop->{'name'};
-      my $type  = $prop->{'type'};
-      
-      $isref = $type =~ /\^\s*$/;
-      $arrow = '.';#$isref ? '->' : '.';
-      $type =~ s/\^//g;
-      
-      $serializable = 0;
-      study $type;
-      for $classtest (keys %serializableclasses)
-      {
-        if ($type =~ /\b$classtest\b/i)
-        {
-          $serializable = 1;
-          last;
-        }
-      }
-      $needsindex = 0;
-      if ($serializable)
-      {
-        if ($type =~ /^I?List/i or
-            $type =~ /^ICollection|Set/i or
-            $flags =~ /c/)
-        {
-          $type =~ /\<(.*)\>/;
-          $innertype = $1;
-          study $innertype;
-          $innerserializable = 0;
-          for $classtest (keys %serializableclasses)
-          {
-            if ($innertype =~ /\b$classtest\b/i)
-            {
-              $innerserializable = 1;
-              last;
-            }
-          }
-          $innerisref = $innertype =~ /\^\s*$/;
-          $innerarrow = '.';#$innerisref ? '->' : '.';
-          $needsindex = 1;
-          
-          push @sstatements, "ser.WriteCollection<$type>($name)";
-          #push @sstatements, "ser.WriteLine($name.Count.ToString())";
-          #push @sstatements, "foreach ($innertype temp in $name)\r\n\t{"; 
-          #push @sstatements, "\tser.WriteLine(".($innerserializable?"ser.GetIdFromObject(temp).":"temp$innerarrow")."ToString())";
-          #push @sstatements, "}";
-          
-          push @dstatements, "$name.Clear()";
-          push @dstatements, "$name.AddRange(des.GetCollection<$type>(lines))";
-          #push @dstatements, "count = int.Parse(lines.GetNext())";
-          #push @dstatements, "$name${arrow}Clear()";
-          #push @dstatements, "for (index = 0; index < count; index++)\r\n\t{";
-          #push @dstatements, "\t$name${arrow}Add(($innertype)des.GetObjectFromId(int.Parse(lines.GetNext())))";
-          #push @dstatements, "}";
-        }
-        elsif ($type =~ /^I?Dictionary/i)
-        {
-          push @sstatements, "#pragma error $type $name ". __FILE__ . " at line " . __LINE__ ."\n";
-          push @dstatements, "#pragma error $type $name ". __FILE__ . " at line " . __LINE__ ."\n";
-        }
-        else
-        {
-          push @sstatements, "ser.WriteLine(ser.GetIdFromObject($name).ToString())";
-          push @dstatements, "$name = ($type)des.GetObjectFromId(int.Parse(lines.GetNext()))";
-        }
-      }
-      else
-      {
-        push @sstatements, "ser.WriteLine($name${arrow}ToString())";
-        push @dstatements, "$name = ".($type =~ /^\s*string\b/i?'':"$type.Parse(")."lines.GetNext()".($type =~ /^\s*string\b/i?'':")");
-      }
-      unshift @dstatements,('int index', 'int count') if $needsindex;
-    }
-    
-    $smethod = { flags => 'vop', type => 'void', name => 'InternalSerialize', params => [ { flags => '', type => 'SerializationContext', name => 'ser' } ], statements => join";",@sstatements };
-    $dmethod = { flags => 'vop', type => 'void', name => 'InternalDeserialize', params => [ { flags => '', type => 'DeserializationContext', name => 'des' } ], statements => join";",@dstatements };
-    push @{$data->{'methods'}}, $smethod, $dmethod;
+	  @serializableprops = ();
 
+	  for $prop (@virtualprops)
+	  {
+		$flags = $prop->{'flags'};
+		if ($flags =~ /v/ and $flags !~ /o/ and $flags =~ /G/ and $flags =~ /S/ and $flags !~ /Y/)
+		{
+		  push @serializableprops, $prop;
+		}
+	  }
+	  
+	  @sstatements = ( );
+	  @dstatements = ( "StringEnumerator lines = des.GetLines()" );
+	  
+	  if (@serializableprops > 0)
+	  {
+		##@sstatements = ( "$baseclass\:\:Serialize(ser)" );
+		##@dstatements = ( "$baseclass\:\:Deserialize(des)" );
+	    
+		for $prop (@serializableprops)
+		{
+		  my $flags = $prop->{'flags'};
+		  my $name  = $prop->{'name'};
+		  my $type  = $prop->{'type'};
+	      
+		  $isref = $type =~ /\^\s*$/;
+		  $arrow = '.';#$isref ? '->' : '.';
+		  $type =~ s/\^//g;
+	      
+		  $serializable = 0;
+		  study $type;
+		  for $classtest (keys %serializableclasses)
+		  {
+			if ($type =~ /\b$classtest\b/i)
+			{
+			  $serializable = 1;
+			  last;
+			}
+		  }
+		  $needsindex = 0;
+		  if ($serializable)
+		  {
+			if ($type =~ /^I?List/i or
+				$type =~ /^ICollection|Set/i or
+				$flags =~ /c/)
+			{
+			  $type =~ /\<(.*)\>/;
+			  $innertype = $1;
+			  study $innertype;
+			  $innerserializable = 0;
+			  for $classtest (keys %serializableclasses)
+			  {
+				if ($innertype =~ /\b$classtest\b/i)
+				{
+				  $innerserializable = 1;
+				  last;
+				}
+			  }
+			  $innerisref = $innertype =~ /\^\s*$/;
+			  $innerarrow = '.';#$innerisref ? '->' : '.';
+			  $needsindex = 1;
+	          
+			  push @sstatements, "ser.WriteCollection<$type>($name)";
+			  #push @sstatements, "ser.WriteLine($name.Count.ToString())";
+			  #push @sstatements, "foreach ($innertype temp in $name)\r\n\t{"; 
+			  #push @sstatements, "\tser.WriteLine(".($innerserializable?"ser.GetIdFromObject(temp).":"temp$innerarrow")."ToString())";
+			  #push @sstatements, "}";
+	          
+			  push @dstatements, "$name.Clear()";
+			  push @dstatements, "$name.AddRange(des.GetCollection<$type>(lines))";
+			  #push @dstatements, "count = int.Parse(lines.GetNext())";
+			  #push @dstatements, "$name${arrow}Clear()";
+			  #push @dstatements, "for (index = 0; index < count; index++)\r\n\t{";
+			  #push @dstatements, "\t$name${arrow}Add(($innertype)des.GetObjectFromId(int.Parse(lines.GetNext())))";
+			  #push @dstatements, "}";
+			}
+			elsif ($type =~ /^I?Dictionary/i)
+			{
+			  push @sstatements, "#pragma error $type $name ". __FILE__ . " at line " . __LINE__ ."\n";
+			  push @dstatements, "#pragma error $type $name ". __FILE__ . " at line " . __LINE__ ."\n";
+			}
+			else
+			{
+			  push @sstatements, "ser.WriteLine(ser.GetIdFromObject($name).ToString())";
+			  push @dstatements, "$name = ($type)des.GetObjectFromId(int.Parse(lines.GetNext()))";
+			}
+		  }
+		  else
+		  {
+			push @sstatements, "ser.WriteLine($name${arrow}ToString())";
+			push @dstatements, "$name = ".($type =~ /^\s*string\b/i?'':"$type.Parse(")."lines.GetNext()".($type =~ /^\s*string\b/i?'':")");
+		  }
+		  unshift @dstatements,('int index', 'int count') if $needsindex;
+		}
+	    
+		$smethod = { flags => 'vop', type => 'void', name => 'InternalSerialize', params => [ { flags => '', type => 'SerializationContext', name => 'ser' } ], statements => join";",@sstatements };
+		$dmethod = { flags => 'vop', type => 'void', name => 'InternalDeserialize', params => [ { flags => '', type => 'DeserializationContext', name => 'des' } ], statements => join";",@dstatements };
+		push @{$data->{'methods'}}, $smethod, $dmethod;
+
+	  }
   }
   
   MakeVerifierMethod($classname);
