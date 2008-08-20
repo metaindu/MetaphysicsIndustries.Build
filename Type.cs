@@ -81,6 +81,7 @@ namespace MetaphysicsIndustries.Build
 
             Type t = null;
 
+            //throw new NotImplementedException();
             if (genericTypeDefinition is Class)
             {
                 t = (Class)genericTypeDefinition.Clone();

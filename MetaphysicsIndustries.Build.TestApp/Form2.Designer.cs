@@ -34,17 +34,21 @@ namespace MetaphysicsIndustries.Build.TestApp
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.loadFromAssemblyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.openToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.saveAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.testToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.flowChartToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.rubyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.emeraldToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.sapphireToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.verifyProjectToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.generateCodeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.openToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.saveAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.renderAssemblyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.parseCodeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
+            this.saveFileDialogForAssemblies = new System.Windows.Forms.SaveFileDialog();
             this.toolStripContainer1.ContentPanel.SuspendLayout();
             this.toolStripContainer1.TopToolStripPanel.SuspendLayout();
             this.toolStripContainer1.SuspendLayout();
@@ -120,60 +124,6 @@ namespace MetaphysicsIndustries.Build.TestApp
             this.loadFromAssemblyToolStripMenuItem.Size = new System.Drawing.Size(183, 22);
             this.loadFromAssemblyToolStripMenuItem.Text = "Load From Assembly";
             // 
-            // testToolStripMenuItem
-            // 
-            this.testToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.flowChartToolStripMenuItem,
-            this.rubyToolStripMenuItem,
-            this.emeraldToolStripMenuItem});
-            this.testToolStripMenuItem.Name = "testToolStripMenuItem";
-            this.testToolStripMenuItem.Size = new System.Drawing.Size(40, 20);
-            this.testToolStripMenuItem.Text = "Test";
-            // 
-            // flowChartToolStripMenuItem
-            // 
-            this.flowChartToolStripMenuItem.Name = "flowChartToolStripMenuItem";
-            this.flowChartToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
-            this.flowChartToolStripMenuItem.Text = "FlowChart";
-            this.flowChartToolStripMenuItem.Click += new System.EventHandler(this.flowChartToolStripMenuItem_Click);
-            // 
-            // rubyToolStripMenuItem
-            // 
-            this.rubyToolStripMenuItem.Name = "rubyToolStripMenuItem";
-            this.rubyToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
-            this.rubyToolStripMenuItem.Text = "Ruby";
-            this.rubyToolStripMenuItem.Click += new System.EventHandler(this.rubyToolStripMenuItem_Click);
-            // 
-            // emeraldToolStripMenuItem
-            // 
-            this.emeraldToolStripMenuItem.Name = "emeraldToolStripMenuItem";
-            this.emeraldToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
-            this.emeraldToolStripMenuItem.Text = "Emerald";
-            this.emeraldToolStripMenuItem.Click += new System.EventHandler(this.emeraldToolStripMenuItem_Click);
-            // 
-            // toolsToolStripMenuItem
-            // 
-            this.toolsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.verifyProjectToolStripMenuItem,
-            this.generateCodeToolStripMenuItem});
-            this.toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
-            this.toolsToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
-            this.toolsToolStripMenuItem.Text = "Tools";
-            // 
-            // verifyProjectToolStripMenuItem
-            // 
-            this.verifyProjectToolStripMenuItem.Name = "verifyProjectToolStripMenuItem";
-            this.verifyProjectToolStripMenuItem.Size = new System.Drawing.Size(158, 22);
-            this.verifyProjectToolStripMenuItem.Text = "Verify Project";
-            this.verifyProjectToolStripMenuItem.Click += new System.EventHandler(this.verifyProjectToolStripMenuItem_Click);
-            // 
-            // generateCodeToolStripMenuItem
-            // 
-            this.generateCodeToolStripMenuItem.Name = "generateCodeToolStripMenuItem";
-            this.generateCodeToolStripMenuItem.Size = new System.Drawing.Size(158, 22);
-            this.generateCodeToolStripMenuItem.Text = "Generate Code";
-            this.generateCodeToolStripMenuItem.Click += new System.EventHandler(this.generateCodeToolStripMenuItem_Click_1);
-            // 
             // openToolStripMenuItem
             // 
             this.openToolStripMenuItem.Name = "openToolStripMenuItem";
@@ -188,6 +138,84 @@ namespace MetaphysicsIndustries.Build.TestApp
             this.saveAsToolStripMenuItem.Text = "Save As...";
             this.saveAsToolStripMenuItem.Click += new System.EventHandler(this.saveToolStripMenuItem_Click);
             // 
+            // testToolStripMenuItem
+            // 
+            this.testToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.flowChartToolStripMenuItem,
+            this.rubyToolStripMenuItem,
+            this.emeraldToolStripMenuItem,
+            this.sapphireToolStripMenuItem});
+            this.testToolStripMenuItem.Name = "testToolStripMenuItem";
+            this.testToolStripMenuItem.Size = new System.Drawing.Size(40, 20);
+            this.testToolStripMenuItem.Text = "Test";
+            // 
+            // flowChartToolStripMenuItem
+            // 
+            this.flowChartToolStripMenuItem.Enabled = false;
+            this.flowChartToolStripMenuItem.Name = "flowChartToolStripMenuItem";
+            this.flowChartToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.flowChartToolStripMenuItem.Text = "&FlowChart";
+            // 
+            // rubyToolStripMenuItem
+            // 
+            this.rubyToolStripMenuItem.Name = "rubyToolStripMenuItem";
+            this.rubyToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.rubyToolStripMenuItem.Text = "&Ruby";
+            this.rubyToolStripMenuItem.Click += new System.EventHandler(this.rubyToolStripMenuItem_Click);
+            // 
+            // emeraldToolStripMenuItem
+            // 
+            this.emeraldToolStripMenuItem.Name = "emeraldToolStripMenuItem";
+            this.emeraldToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.emeraldToolStripMenuItem.Text = "&Emerald";
+            this.emeraldToolStripMenuItem.Click += new System.EventHandler(this.emeraldToolStripMenuItem_Click);
+            // 
+            // sapphireToolStripMenuItem
+            // 
+            this.sapphireToolStripMenuItem.Name = "sapphireToolStripMenuItem";
+            this.sapphireToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.sapphireToolStripMenuItem.Text = "&Sapphire";
+            this.sapphireToolStripMenuItem.Click += new System.EventHandler(this.sapphireToolStripMenuItem_Click);
+            // 
+            // toolsToolStripMenuItem
+            // 
+            this.toolsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.verifyProjectToolStripMenuItem,
+            this.generateCodeToolStripMenuItem,
+            this.renderAssemblyToolStripMenuItem,
+            this.parseCodeToolStripMenuItem});
+            this.toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
+            this.toolsToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
+            this.toolsToolStripMenuItem.Text = "Tools";
+            // 
+            // verifyProjectToolStripMenuItem
+            // 
+            this.verifyProjectToolStripMenuItem.Name = "verifyProjectToolStripMenuItem";
+            this.verifyProjectToolStripMenuItem.Size = new System.Drawing.Size(168, 22);
+            this.verifyProjectToolStripMenuItem.Text = "Verify Project";
+            this.verifyProjectToolStripMenuItem.Click += new System.EventHandler(this.verifyProjectToolStripMenuItem_Click);
+            // 
+            // generateCodeToolStripMenuItem
+            // 
+            this.generateCodeToolStripMenuItem.Name = "generateCodeToolStripMenuItem";
+            this.generateCodeToolStripMenuItem.Size = new System.Drawing.Size(168, 22);
+            this.generateCodeToolStripMenuItem.Text = "Generate Code";
+            this.generateCodeToolStripMenuItem.Click += new System.EventHandler(this.generateCodeToolStripMenuItem_Click_1);
+            // 
+            // renderAssemblyToolStripMenuItem
+            // 
+            this.renderAssemblyToolStripMenuItem.Name = "renderAssemblyToolStripMenuItem";
+            this.renderAssemblyToolStripMenuItem.Size = new System.Drawing.Size(168, 22);
+            this.renderAssemblyToolStripMenuItem.Text = "Render Assembly";
+            this.renderAssemblyToolStripMenuItem.Click += new System.EventHandler(this.renderAssemblyToolStripMenuItem_Click);
+            // 
+            // parseCodeToolStripMenuItem
+            // 
+            this.parseCodeToolStripMenuItem.Name = "parseCodeToolStripMenuItem";
+            this.parseCodeToolStripMenuItem.Size = new System.Drawing.Size(168, 22);
+            this.parseCodeToolStripMenuItem.Text = "Parse Code";
+            this.parseCodeToolStripMenuItem.Click += new System.EventHandler(this.parseCodeToolStripMenuItem_Click);
+            // 
             // openFileDialog1
             // 
             this.openFileDialog1.Filter = "Project Files (*.zir)|*.zir|All Files (*.*)|*.*";
@@ -195,6 +223,11 @@ namespace MetaphysicsIndustries.Build.TestApp
             // saveFileDialog1
             // 
             this.saveFileDialog1.Filter = "Project Files (*.zir)|*.zir|All Files (*.*)|*.*";
+            // 
+            // saveFileDialogForAssemblies
+            // 
+            this.saveFileDialogForAssemblies.DefaultExt = "dll";
+            this.saveFileDialogForAssemblies.Filter = "Assembly files (*.dll, *.exe)|*.dll, *.exe|All files (*.*)|*.*";
             // 
             // Form2
             // 
@@ -233,5 +266,9 @@ namespace MetaphysicsIndustries.Build.TestApp
         private System.Windows.Forms.ToolStripMenuItem saveAsToolStripMenuItem;
         private System.Windows.Forms.OpenFileDialog openFileDialog1;
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;
+        private System.Windows.Forms.ToolStripMenuItem renderAssemblyToolStripMenuItem;
+        private System.Windows.Forms.SaveFileDialog saveFileDialogForAssemblies;
+        private System.Windows.Forms.ToolStripMenuItem parseCodeToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem sapphireToolStripMenuItem;
     }
 }

@@ -15,6 +15,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using MetaphysicsIndustries.Collections;
+using Microsoft.CSharp;
+using System.CodeDom.Compiler;
+using System.Reflection;
 
 namespace MetaphysicsIndustries.Build
 {
@@ -40,19 +43,49 @@ namespace MetaphysicsIndustries.Build
 
         public object RenderProject(Project project)
         {
-            CilRenderingManager man = new CilRenderingManager(project);
+            CSharpRenderer renderer = new CSharpRenderer();
+            CSharpCodeProvider cscp = new CSharpCodeProvider();
+            CompilerParameters options = new CompilerParameters(null, project.Name, true);
 
-            Set<Type> types = GatherTypes(project.GlobalNamespace);
-            Set<String> strings = GatherStrings(project);
-
-            ConstructTokens(types, strings, man);
-
-            foreach (Type type in types)
+            options.GenerateExecutable = false;
+            options.GenerateInMemory = true;
+            Assembly[] a;
+            a = AppDomain.CurrentDomain.GetAssemblies();
+            foreach (Assembly an in a)
             {
+                string s;
+                s = an.CodeBase;
 
+                s = (new System.Uri(s)).LocalPath;
+                options.ReferencedAssemblies.Add(s);
+            }
+            object obj = renderer.RenderProject(project);
+            List<string> sourcesList = new List<string>(((Dictionary<Type, string>)obj).Values);
+            string[] sources = sourcesList.ToArray();
+
+            CompilerResults results = cscp.CompileAssemblyFromSource(options, sources);
+
+            if ((results.Errors != null && results.Errors.Count > 0) || results.CompiledAssembly == null)
+            {
+                throw new InvalidOperationException("There were errors while compiling: \r\n" +
+                    results.Errors.ToString());
             }
 
-            return null;
+            return results.CompiledAssembly;
+
+            //CilRenderingManager man = new CilRenderingManager(project);
+            //
+            //Set<Type> types = GatherTypes(project.GlobalNamespace);
+            //Set<String> strings = GatherStrings(project);
+            //
+            //ConstructTokens(types, strings, man);
+            //
+            //foreach (Type type in types)
+            //{
+            //
+            //}
+            //
+            //return null;
         }
 
         private Set<string> GatherStrings(Project project)

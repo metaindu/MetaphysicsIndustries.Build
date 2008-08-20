@@ -36,7 +36,7 @@ namespace MetaphysicsIndustries.Build
             base.Dispose();
         }
 
-        
+
         public override ProjectElement Clone()
         {
             Field dest = (Field)base.Clone();

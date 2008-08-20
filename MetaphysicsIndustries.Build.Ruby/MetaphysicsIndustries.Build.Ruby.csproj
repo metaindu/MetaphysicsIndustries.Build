@@ -30,18 +30,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Crystalline, Version=1.0.2935.23310, Culture=neutral, PublicKeyToken=218c142be34d0c18, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Publish\Assembly\Debug\Crystalline.dll</HintPath>
-    </Reference>
-    <Reference Include="MetaphysicsIndustries.Collections, Version=1.0.2929.41362, Culture=neutral, PublicKeyToken=31ed9843e1f1bd54, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll</HintPath>
-    </Reference>
-    <Reference Include="MetaphysicsIndustries.Serialization, Version=1.0.2930.1947, Culture=neutral, PublicKeyToken=45a32f4a522fe87c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.Serialization.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
@@ -197,6 +185,18 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Crystalline\Crystalline\Crystalline.csproj">
+      <Project>{A2EA7ECC-F70D-40F4-BAEB-8E21608DCDDA}</Project>
+      <Name>Crystalline</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\MetaphysicsIndustries.Collections\MetaphysicsIndustries.Collections.csproj">
+      <Project>{FF2B8A90-E8D2-4CF6-81E6-4A7BCE1FF900}</Project>
+      <Name>MetaphysicsIndustries.Collections</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\MetaphysicsIndustries.Serialization\MetaphysicsIndustries.Serialization.csproj">
+      <Project>{486F1C93-4C96-436A-860D-D77DC7F48FB9}</Project>
+      <Name>MetaphysicsIndustries.Serialization</Name>
+    </ProjectReference>
     <ProjectReference Include="..\MetaphysicsIndustries.Build.csproj">
       <Project>{81E21BB7-DD6A-49AC-93DD-D53F55CF7C60}</Project>
       <Name>MetaphysicsIndustries.Build</Name>

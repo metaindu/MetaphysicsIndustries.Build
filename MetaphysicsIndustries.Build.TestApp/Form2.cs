@@ -11,6 +11,7 @@ using MetaphysicsIndustries.Build.Ruby;
 using MetaphysicsIndustries.Build.Zirconia;
 using MetaphysicsIndustries.Collections;
 using MetaphysicsIndustries.Serialization;
+using MetaphysicsIndustries.Build.Sapphire;
 
 namespace MetaphysicsIndustries.Build.TestApp
 {
@@ -21,10 +22,10 @@ namespace MetaphysicsIndustries.Build.TestApp
             InitializeComponent();
         }
 
-        private void flowChartToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            OpenTestWindow<FlowCharterControl>("FlowCharter");
-        }
+        //private void flowChartToolStripMenuItem_Click(object sender, EventArgs e)
+        //{
+        //    OpenTestWindow<FlowCharterControl>("FlowCharter");
+        //}
 
         private void rubyToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -202,6 +203,35 @@ namespace MetaphysicsIndustries.Build.TestApp
                 ser.SerializeObjects(ProjectElement.DecideAssemblyVersion, zirconiaControl1.RootElement, zirconiaControl1.Root);
                 ser.WriteContents(saveFileDialog1.FileName);
             }
+        }
+
+        private void renderAssemblyToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (VerifyProject())
+            {
+                CilRenderer renderer = new CilRenderer();
+                byte[] result;
+
+                result = (byte[])renderer.RenderProject(zirconiaControl1.Project);
+
+                string pwd1 = System.IO.Directory.GetCurrentDirectory();
+
+                if (saveFileDialogForAssemblies.ShowDialog(this) == DialogResult.OK)
+                {
+                    System.IO.File.WriteAllBytes(saveFileDialogForAssemblies.FileName, result);
+                }
+            }
+        }
+
+        private void parseCodeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CodeParserForm form = new CodeParserForm();
+            form.ShowDialog(this);
+        }
+
+        private void sapphireToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenTestWindow<SapphireControl>("Sapphire");
         }
     }
 }

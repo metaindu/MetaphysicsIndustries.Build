@@ -37,7 +37,7 @@ namespace MetaphysicsIndustries.Build
         //    return new PropertyAccessor();
         //}
 
-        
+
         public override ProjectElement Clone()
         {
             PropertyAccessor dest = (PropertyAccessor)base.Clone();

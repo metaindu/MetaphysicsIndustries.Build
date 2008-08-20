@@ -34,6 +34,14 @@ namespace MetaphysicsIndustries.Build
             //set = null;
 		}
 
+        public void AddRange(IEnumerable<Namespace> items)
+        {
+            foreach (Namespace item in items)
+            {
+                Add(item);
+            }
+        }
+
 		public virtual void Add(Namespace _namespace)
 		{
 			if (!Contains(_namespace))

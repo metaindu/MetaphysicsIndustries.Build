@@ -28,18 +28,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Crystalline, Version=1.0.3001.27399, Culture=neutral, PublicKeyToken=218c142be34d0c18, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Publish\Assembly\Debug\Crystalline.dll</HintPath>
-    </Reference>
-    <Reference Include="MetaphysicsIndustries, Version=1.0.2972.328, Culture=neutral, PublicKeyToken=983bff303d860bda, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.dll</HintPath>
-    </Reference>
-    <Reference Include="MetaphysicsIndustries.Collections, Version=1.0.3001.27393, Culture=neutral, PublicKeyToken=31ed9843e1f1bd54, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
@@ -73,6 +61,20 @@
   <ItemGroup>
     <None Include="app.config" />
     <None Include="Emerald.cd" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Crystalline\Crystalline\Crystalline.csproj">
+      <Project>{A2EA7ECC-F70D-40F4-BAEB-8E21608DCDDA}</Project>
+      <Name>Crystalline</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\MetaphysicsIndustries.Collections\MetaphysicsIndustries.Collections.csproj">
+      <Project>{FF2B8A90-E8D2-4CF6-81E6-4A7BCE1FF900}</Project>
+      <Name>MetaphysicsIndustries.Collections</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\MetaphysicsIndustries\MetaphysicsIndustries.csproj">
+      <Project>{E9727C2E-C9B0-4487-8EDE-2569970A764A}</Project>
+      <Name>MetaphysicsIndustries</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

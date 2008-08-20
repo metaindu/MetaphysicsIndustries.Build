@@ -3,7 +3,7 @@
  *                                                                           *
  *  Verifier.Generated.cs                                                    *
  *  1 September 2007                                                         *
- *  Date Generated: 29 February 2008                                         *
+ *  Date Generated: 7 June 2008                                              *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *

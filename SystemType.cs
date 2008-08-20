@@ -137,85 +137,85 @@ namespace MetaphysicsIndustries.Build
             return (Build.Type)ret;
         }
 
-        //public override ProjectElement BeginClone()
-        //{
-        //    //if (IsClass)
-        //    //{
-        //    //    return new Class();
-        //    //}
-        //    //else if (IsInterface)
-        //    //{
-        //    //    return new Interface();
-        //    //}
-        //    //else if (IsEnum)
-        //    //{
-        //    //    return new EnumType();
-        //    //}
-        //    ////else if (IsValueType)
-        //    ////{
-        //    ////    return new ValueType();
-        //    ////}
-        //    //else if (IsGenericTypeParamter)
-        //    //{
-        //    //    return new GenericTypeParameter();
-        //    //}
-        //    ////else if (IsArray)
-        //    ////{
-        //    ////    return new ArrayOfType();
-        //    ////}
-        //    ////else if (IsConstructedType)
-        //    ////{
-        //    ////    return new ConstructedType();
-        //    ////}
-        //    //else
-        //    //{
-        //    //    throw new InvalidOperationException();
-        //    //}
+        public override ProjectElement BeginClone()
+        {
+            //if (IsClass)
+            //{
+            //    return new Class();
+            //}
+            //else if (IsInterface)
+            //{
+            //    return new Interface();
+            //}
+            //else if (IsEnum)
+            //{
+            //    return new EnumType();
+            //}
+            ////else if (IsValueType)
+            ////{
+            ////    return new ValueType();
+            ////}
+            //else if (IsGenericTypeParamter)
+            //{
+            //    return new GenericTypeParameter();
+            //}
+            ////else if (IsArray)
+            ////{
+            ////    return new ArrayOfType();
+            ////}
+            ////else if (IsConstructedType)
+            ////{
+            ////    return new ConstructedType();
+            ////}
+            //else
+            //{
+            //    throw new InvalidOperationException();
+            //}
 
-        //    throw new NotImplementedException();
-        //}
-        //public override ProjectElement Clone()
-        //{
-        //    Type dest = (Type)BeginClone();
+            throw new NotImplementedException();
+        }
+        public override ProjectElement Clone()
+        {
+            Type dest = (Type)BeginClone();
 
-        //    CloneType(dest, this);
+            CloneType(dest, this);
 
-        //    //if (IsClass)
-        //    //{
-        //    //    //automators
-        //    //    //base
-        //    //    //foreach (Constructor con in Constructors)
-        //    //    //{
-        //    //    //    dest.Constructors.Add((Constructor)con.Clone());
-        //    //    //}
-        //    //    //if (dest.StaticConstructor != null)
-        //    //    //{
-        //    //    //    dest.StaticConstructor = (StaticConstructor)StaticConstructor.Clone();
-        //    //    //}
-        //    //}
-        //    //else if (IsInterface)
-        //    //{
-        //    //    //Interface.CloneInterface((Interface)t, 
-        //    //}
-        //    //else if (IsEnum)
-        //    //{
-        //    //    //EnumType.CloneEnumType
-        //    //}
-        //    //else if (IsValueType)
-        //    //{
-        //    //    //ValueType.CloneValueType
-        //    //}
-        //    //else if (IsGenericTypeParamter)
-        //    //{
-        //    //    //GenericTypeParameter.CloneGenericTypeParameter
-        //    //}
-        //    //else if (IsArray)
-        //    //{
-        //    //    //ArrayOfType.CloneArrayType
-        //    //}
+            //if (IsClass)
+            //{
+            //    //automators
+            //    //base
+            //    //foreach (Constructor con in Constructors)
+            //    //{
+            //    //    dest.Constructors.Add((Constructor)con.Clone());
+            //    //}
+            //    //if (dest.StaticConstructor != null)
+            //    //{
+            //    //    dest.StaticConstructor = (StaticConstructor)StaticConstructor.Clone();
+            //    //}
+            //}
+            //else if (IsInterface)
+            //{
+            //    //Interface.CloneInterface((Interface)t, 
+            //}
+            //else if (IsEnum)
+            //{
+            //    //EnumType.CloneEnumType
+            //}
+            //else if (IsValueType)
+            //{
+            //    //ValueType.CloneValueType
+            //}
+            //else if (IsGenericTypeParamter)
+            //{
+            //    //GenericTypeParameter.CloneGenericTypeParameter
+            //}
+            //else if (IsArray)
+            //{
+            //    //ArrayOfType.CloneArrayType
+            //}
 
-        //    return dest;
-        //}
+            return dest;
+        }
 
         //public static ISerializable CreateSystemTypeForDeserialization(IEnumerable<string> lines)
         //{

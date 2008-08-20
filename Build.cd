@@ -171,7 +171,7 @@
     <Position X="4.25" Y="5.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>NamespaceTypeChildrenCollection.cs</FileName>
-      <HashCode>ACIAAAAAACAQABAQAAAABAQQAAAAAAAAAAAAAABQIAA=</HashCode>
+      <HashCode>ACIAAAAAACAQABAQAAAABAQQAAAAAAAAAAAAAABUIAA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
@@ -541,7 +541,7 @@
     <Position X="2.25" Y="5.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>NamespaceNamespaceChildrenCollection.cs</FileName>
-      <HashCode>ACIAAAAAACAAABBQAAQABAQAAAAAAAAAAAAAAABQIAA=</HashCode>
+      <HashCode>ACIAAAAAACAAABBQAAQABAQAAAAAAAAAAAAAAABUIAA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
@@ -656,7 +656,7 @@
     <Position X="2.25" Y="27" Width="1.5" />
     <TypeIdentifier>
       <FileName>SystemType.cs</FileName>
-      <HashCode>AAAAAQAABAACCAIgARAAgBAAAECgAAAAACQAAAAAAAg=</HashCode>
+      <HashCode>AAAAAQAABAACCAIgARAQgBAAAECgAAAAACQAAAAAABg=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.TernaryConditionalExpression" Collapsed="true">
@@ -758,7 +758,7 @@
     <Position X="7.5" Y="13.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>ProjectElement.cs</FileName>
-      <HashCode>IAAAAgAAAyAAAgBAAEAQQAAAAAAAAAAAAAAQAEAAABA=</HashCode>
+      <HashCode>IAAAAgAAAyAAAgBAAEAQQAAAAAAEAAAAAAAQAEAAABA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
@@ -1957,7 +1957,7 @@
     <Position X="4.25" Y="19.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>SystemEvent.cs</FileName>
-      <HashCode>AAAAEAAAAAAAAAAAQgEQAAwEAgAAAAAAAAABAAAAAAA=</HashCode>
+      <HashCode>AAAAEAAAAAAAAAAAQgEQAAwEAiBAAAAAAAABAAAAAAA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
@@ -1965,7 +1965,7 @@
     <Position X="2.25" Y="19.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>SystemField.cs</FileName>
-      <HashCode>AAAABABgAABBAIAACAASABwIAAAAAAAAABgAABAAAAA=</HashCode>
+      <HashCode>AAAABABgAABBAIAACAASABwIACBAAAAAABgAABAAAAA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
@@ -1973,7 +1973,7 @@
     <Position X="0.5" Y="19.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>SystemProperty.cs</FileName>
-      <HashCode>AAgAAAAgAAAAQQAAAAAUAAQIAAABAAAgAAACAAABAAA=</HashCode>
+      <HashCode>AAgAAAAgAAAAQQAAAAAUAAQIACBBAAAgAAACAAABAAA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
@@ -1981,7 +1981,7 @@
     <Position X="4.25" Y="34.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>SystemMethod.cs</FileName>
-      <HashCode>WAAgCIAgAFBDAAABIAEhEY2IGAAABCQgAIYAAECEAAA=</HashCode>
+      <HashCode>WAAgCIAgAFBDAAABIAEhEY2IGCBABCQgAIYAAECEAAA=</HashCode>
     </TypeIdentifier>
     <InheritanceLine Type="MetaphysicsIndustries.Build.Method" ManuallyRouted="true">
       <Path>
@@ -2169,6 +2169,27 @@
     <TypeIdentifier>
       <FileName>LoopStatement.cs</FileName>
       <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.Extractor" Collapsed="true">
+    <Position X="4" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>Extractor.cs</FileName>
+      <HashCode>CAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CodeDomConverter" Collapsed="true">
+    <Position X="4" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CodeDomConverter.cs</FileName>
+      <HashCode>AgAAAAAAAAAAgACAKAAgACAAEAEAEARAAAAACAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CSharpParser">
+    <Position X="5.75" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CSharpParser.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Interface Name="MetaphysicsIndustries.Build.IRenderer" Collapsed="true">

@@ -1,3 +1,4 @@
+using System.Windows.Forms;
 namespace MetaphysicsIndustries.Build.Sapphire
 {
     partial class SapphireControl
@@ -29,7 +30,20 @@ namespace MetaphysicsIndustries.Build.Sapphire
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
+            this.SuspendLayout();
+            // 
+            // saveFileDialog1
+            // 
+            this.saveFileDialog1.Filter = "Sapphire Files (*.sap)|*.sap|All Files (*.*)|*.*";
+            // 
+            // SapphireControl
+            // 
+            this.Name = "SapphireControl";
+            this.ResumeLayout(false);
         }
+
+        private SaveFileDialog saveFileDialog1;
 
         #endregion
     }
