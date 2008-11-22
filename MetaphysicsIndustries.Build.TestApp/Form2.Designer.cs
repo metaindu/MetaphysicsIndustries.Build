@@ -49,6 +49,9 @@ namespace MetaphysicsIndustries.Build.TestApp
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             this.saveFileDialogForAssemblies = new System.Windows.Forms.SaveFileDialog();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.serializationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.deserializationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripContainer1.ContentPanel.SuspendLayout();
             this.toolStripContainer1.TopToolStripPanel.SuspendLayout();
             this.toolStripContainer1.SuspendLayout();
@@ -144,7 +147,10 @@ namespace MetaphysicsIndustries.Build.TestApp
             this.flowChartToolStripMenuItem,
             this.rubyToolStripMenuItem,
             this.emeraldToolStripMenuItem,
-            this.sapphireToolStripMenuItem});
+            this.sapphireToolStripMenuItem,
+            this.toolStripSeparator1,
+            this.serializationToolStripMenuItem,
+            this.deserializationToolStripMenuItem});
             this.testToolStripMenuItem.Name = "testToolStripMenuItem";
             this.testToolStripMenuItem.Size = new System.Drawing.Size(40, 20);
             this.testToolStripMenuItem.Text = "Test";
@@ -153,27 +159,27 @@ namespace MetaphysicsIndustries.Build.TestApp
             // 
             this.flowChartToolStripMenuItem.Enabled = false;
             this.flowChartToolStripMenuItem.Name = "flowChartToolStripMenuItem";
-            this.flowChartToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.flowChartToolStripMenuItem.Size = new System.Drawing.Size(154, 22);
             this.flowChartToolStripMenuItem.Text = "&FlowChart";
             // 
             // rubyToolStripMenuItem
             // 
             this.rubyToolStripMenuItem.Name = "rubyToolStripMenuItem";
-            this.rubyToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.rubyToolStripMenuItem.Size = new System.Drawing.Size(154, 22);
             this.rubyToolStripMenuItem.Text = "&Ruby";
             this.rubyToolStripMenuItem.Click += new System.EventHandler(this.rubyToolStripMenuItem_Click);
             // 
             // emeraldToolStripMenuItem
             // 
             this.emeraldToolStripMenuItem.Name = "emeraldToolStripMenuItem";
-            this.emeraldToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.emeraldToolStripMenuItem.Size = new System.Drawing.Size(154, 22);
             this.emeraldToolStripMenuItem.Text = "&Emerald";
             this.emeraldToolStripMenuItem.Click += new System.EventHandler(this.emeraldToolStripMenuItem_Click);
             // 
             // sapphireToolStripMenuItem
             // 
             this.sapphireToolStripMenuItem.Name = "sapphireToolStripMenuItem";
-            this.sapphireToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.sapphireToolStripMenuItem.Size = new System.Drawing.Size(154, 22);
             this.sapphireToolStripMenuItem.Text = "&Sapphire";
             this.sapphireToolStripMenuItem.Click += new System.EventHandler(this.sapphireToolStripMenuItem_Click);
             // 
@@ -229,6 +235,25 @@ namespace MetaphysicsIndustries.Build.TestApp
             this.saveFileDialogForAssemblies.DefaultExt = "dll";
             this.saveFileDialogForAssemblies.Filter = "Assembly files (*.dll, *.exe)|*.dll, *.exe|All files (*.*)|*.*";
             // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(151, 6);
+            // 
+            // serializationToolStripMenuItem
+            // 
+            this.serializationToolStripMenuItem.Name = "serializationToolStripMenuItem";
+            this.serializationToolStripMenuItem.Size = new System.Drawing.Size(154, 22);
+            this.serializationToolStripMenuItem.Text = "Serialization";
+            this.serializationToolStripMenuItem.Click += new System.EventHandler(this.serializationToolStripMenuItem_Click);
+            // 
+            // deserializationToolStripMenuItem
+            // 
+            this.deserializationToolStripMenuItem.Name = "deserializationToolStripMenuItem";
+            this.deserializationToolStripMenuItem.Size = new System.Drawing.Size(154, 22);
+            this.deserializationToolStripMenuItem.Text = "Deserialization";
+            this.deserializationToolStripMenuItem.Click += new System.EventHandler(this.deserializationToolStripMenuItem_Click);
+            // 
             // Form2
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -270,5 +295,8 @@ namespace MetaphysicsIndustries.Build.TestApp
         private System.Windows.Forms.SaveFileDialog saveFileDialogForAssemblies;
         private System.Windows.Forms.ToolStripMenuItem parseCodeToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem sapphireToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.ToolStripMenuItem serializationToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem deserializationToolStripMenuItem;
     }
 }

@@ -1,3 +1,4 @@
+
 /*****************************************************************************
  *                                                                           *
  *  ProjectInterlinkingParentChildrenCollection.cs                           *
@@ -52,8 +53,9 @@ namespace MetaphysicsIndustries.Build
 		{
 			if (Contains(item))
 			{
+                bool ret = _set.Remove(item);
                 item.SetParentProject(null);
-				return _set.Remove(item);
+                return ret;
 			}
 
 			return false;

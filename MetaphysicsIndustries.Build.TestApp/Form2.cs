@@ -233,5 +233,54 @@ namespace MetaphysicsIndustries.Build.TestApp
         {
             OpenTestWindow<SapphireControl>("Sapphire");
         }
+
+        public class SerializationTestClass
+        {
+            public SerializationTestClass()
+            {
+                Objects[0] = "asdf";
+                Objects[1] = 45;
+                Objects[2] = 1.2345f;
+                Objects[3] = new TestClass();
+                Objects[4] = new int[] { 1, 2, 3 };
+
+                dictionary["qwerty"] = 1234;
+            }
+
+            public Dictionary<string, int> dictionary = new Dictionary<string, int>();
+            public object[] Objects = new object[5];
+            public string str = "zxcv";
+            public int number = 5678;
+        }
+
+        SerializationTestClass _serializationTestObject = new SerializationTestClass();
+
+        private void serializationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (saveFileDialog1.ShowDialog(this) == DialogResult.OK)
+            {
+                Serializer ser = new Serializer();
+                ser.SerializeObjects(ProjectElement.DecideAssemblyVersion, _serializationTestObject);
+                ser.WriteContents(saveFileDialog1.FileName);
+            }
+        }
+
+        private void deserializationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (openFileDialog1.ShowDialog(this) == DialogResult.OK)
+            {
+                try
+                {
+                    Deserializer des = new Deserializer(openFileDialog1.FileName);
+                    object[] objects = des.GenerateObjects();
+                    
+                    _serializationTestObject = (SerializationTestClass)objects[0];
+                }
+                catch (Exception ee)
+                {
+                    MessageBox.Show(this, "There was an error: " + ee.ToString());
+                }
+            }
+        }
     }
 }

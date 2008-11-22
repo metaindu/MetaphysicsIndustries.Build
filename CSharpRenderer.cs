@@ -87,9 +87,9 @@ namespace MetaphysicsIndustries.Build
 
             foreach (Type type in types)
             {
-                object o;
-                o = RenderType(type);
-                files[type] = (string)(o);
+                string codeFile;
+                codeFile = RenderType(type);
+                files[type] = (string)(codeFile);
             }
 
             return files;
@@ -119,28 +119,31 @@ namespace MetaphysicsIndustries.Build
 
             sb.AppendLine();
 
+            string indent = string.Empty;
+
             if (type.ParentNamespace != null && !string.IsNullOrEmpty(type.NamespaceName))
             {
                 sb.Append("namespace ");
                 sb.Append(type.NamespaceName);
                 sb.AppendLine();
                 sb.AppendLine("{");
+                indent = "\t";
             }
 
             if (type is Class)
             {
-                sb.AppendLine(RenderClass(type as Class).ToString());
+                sb.Append(RenderTypeCommon(type, "class", indent));
             }
             //else if (type is Build.Enum)
             //{
             //}
             else if (type is ValueType)
             {
-                sb.AppendLine(RenderValueType(type as ValueType).ToString());
+                sb.Append(RenderTypeCommon(type, "struct", indent));
             }
             else if (type is Interface)
             {
-                sb.AppendLine(RenderInterface(type as Interface).ToString());
+                sb.Append(RenderTypeCommon(type, "interface", indent));
             }
             //else if (type is Build.Delegate)
             //{
@@ -155,15 +158,20 @@ namespace MetaphysicsIndustries.Build
                 sb.AppendLine("}");
             }
 
+            sb.AppendLine();
+            sb.AppendLine();
+
             return sb.ToString();
         }
 
-        protected virtual string RenderTypeCommon(Type type, string kind, bool renderFields)
+        protected virtual string RenderTypeCommon(Type type, string kind, string indent)
         {
             StringBuilder sb = new StringBuilder();
             bool renderBaseClass = !(type is ValueType || type is EnumType);
 
-            sb.Append("\t");
+
+
+            sb.Append(indent);
             sb.Append(RenderVisibility(type.Visibility));
             sb.Append(kind);
             sb.Append(" ");
@@ -205,7 +213,8 @@ namespace MetaphysicsIndustries.Build
             }
 
             sb.AppendLine();
-            sb.AppendLine("    {");
+            sb.Append(indent);
+            sb.AppendLine("{");
 
 
             MemberAccessibility[] accesses =
@@ -229,7 +238,7 @@ namespace MetaphysicsIndustries.Build
                     if (constructor.Accessibility == access)
                     {
                         if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderMethod(constructor, sb);
+                        RenderMethod(constructor, sb, indent + "\t");
                         //processed = true;
                     }
                 }
@@ -240,7 +249,7 @@ namespace MetaphysicsIndustries.Build
                     if (method.Accessibility == access)
                     {
                         if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderMethod(method, sb);
+                        RenderMethod(method, sb, indent + "\t");
                         //processed = true;
                     }
                 }
@@ -251,7 +260,7 @@ namespace MetaphysicsIndustries.Build
                     if (prop.Accessibility == access)
                     {
                         if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderProperty(prop, sb);
+                        RenderProperty(prop, sb, indent+"\t");
                         //processed = true;
                     }
                 }
@@ -296,15 +305,15 @@ namespace MetaphysicsIndustries.Build
             }
 
 
-            sb.AppendLine("    }");
+            sb.AppendLine(indent + "}");
 
             return sb.ToString();
         }
 
-        public virtual string RenderInterface(Interface ii)
-        {
-            return RenderTypeCommon(ii, "interface", false);
-        }
+        //public virtual string RenderInterface(Interface ii, string indent)
+        //{
+        //    return RenderTypeCommon(ii, "interface", indent);
+        //}
 
         public virtual string RenderVisibility(TypeVisibility typeVisibility)
         {
@@ -318,15 +327,15 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        public virtual string RenderValueType(ValueType valueType)
-        {
-            return RenderTypeCommon(valueType, "struct", true);
-        }
+        //public virtual string RenderValueType(ValueType valueType, string indent)
+        //{
+        //    return RenderTypeCommon(valueType, "struct", indent);
+        //}
 
-        public virtual string RenderClass(Class cc)
-        {
-            return RenderTypeCommon(cc, "class", true);
-        }
+        //public virtual string RenderClass(Class cc, string indent)
+        //{
+        //    return RenderTypeCommon(cc, "class", indent);
+        //}
 
         public virtual void RenderField(Field field, StringBuilder sb)
         {
@@ -432,9 +441,10 @@ namespace MetaphysicsIndustries.Build
             sb.AppendLine("}");
         }
 
-        public virtual void RenderProperty(Property prop, StringBuilder sb)
+        public virtual void RenderProperty(Property prop, StringBuilder sb, string indent)
         {
-            sb.Append("\t\t");
+
+            sb.Append(indent);
 
             if (!(prop.ParentType is Interface))
             {
@@ -459,7 +469,7 @@ namespace MetaphysicsIndustries.Build
             if (prop.GetAccessor != null || prop.SetAccessor != null)
             {
                 sb.AppendLine();
-                sb.AppendLine("\t\t{");
+                sb.AppendLine(indent+"{");
                 if (prop.GetAccessor != null)
                 {
                     RenderPropertyAccessor(prop.GetAccessor, sb);
@@ -468,7 +478,7 @@ namespace MetaphysicsIndustries.Build
                 {
                     RenderPropertyAccessor(prop.SetAccessor, sb);
                 }
-                sb.AppendLine("\t\t}");
+                sb.AppendLine(indent + "}");
             }
             else
             {
@@ -509,10 +519,10 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        public void RenderMethod(Method method, StringBuilder sb)
-        {
-            RenderMethod(method, sb, "\t\t");
-        }
+        //public void RenderMethod(Method method, StringBuilder sb, string indent)
+        //{
+        //    RenderMethod(method, sb, indent + "\t");
+        //}
 
         public virtual void RenderMethod(Method method, StringBuilder sb, string indent)
         {

@@ -39,8 +39,8 @@ namespace MetaphysicsIndustries.Build
                 Array.Resize(ref strings, strings.Length - 1);
             }
 
-            string parentTypeName = Serializer.UnMakeHexS(strings[0]);
-            string propertyName = Serializer.UnMakeHexS(strings[1]);
+            string parentTypeName = Serializer.UnMakeHex(strings[0]);
+            string propertyName = Serializer.UnMakeHex(strings[1]);
             System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
 
             if (strings.Length < 2)
@@ -57,7 +57,7 @@ namespace MetaphysicsIndustries.Build
             int i;
             for (i = 2; i < strings.Length; i++)
             {
-                string parameterTypeName = Serializer.UnMakeHexS(strings[i]);
+                string parameterTypeName = Serializer.UnMakeHex(strings[i]);
                 parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
             }
 
@@ -72,9 +72,9 @@ namespace MetaphysicsIndustries.Build
         public string FormatFieldName(System.Type parentType, FieldInfo propertyInfo)
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append(Serializer.MakeHexS(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
+            sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
             sb.Append(",");
-            sb.Append(Serializer.MakeHexS(propertyInfo.Name));
+            sb.Append(Serializer.MakeHex(propertyInfo.Name));
             //sb.Append(",");
             //foreach (ParameterInfo pi in propertyInfo.GetIndexParameters())
             //{

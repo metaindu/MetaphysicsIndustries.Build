@@ -31,6 +31,7 @@ namespace MetaphysicsIndustries.Build.Zirconia
         ToolStripMenuItem _removeItem = new ToolStripMenuItem("Remove");
         ToolStripMenuItem _createItem = new ToolStripMenuItem("Create");
         ToolStripMenuItem _deleteItem = new ToolStripMenuItem("Delete");
+        ToolStripMenuItem _generateCodeItem = new ToolStripMenuItem("Generate Code");
         ToolStripMenuItem _collisionsItem = new ToolStripMenuItem("Collisions");
 
         protected override void SetupContextMenuItems()
@@ -43,6 +44,7 @@ namespace MetaphysicsIndustries.Build.Zirconia
             _removeItem.Click += new EventHandler(RemoveItem_Click);
             _deleteItem.Click += new EventHandler(DeleteItem_Click2);
             _collisionsItem.Click += new EventHandler(CollisionsItem_Click);
+            _generateCodeItem.Click += new EventHandler(GenerateCodeItem_Click);
 
             menu.Items.Add(_renameItem);
             menu.Items.Add(new ToolStripSeparator());
@@ -53,6 +55,8 @@ namespace MetaphysicsIndustries.Build.Zirconia
             menu.Items.Add(_createItem);
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(_deleteItem);
+            menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add(_generateCodeItem);
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(_collisionsItem);
 
@@ -155,30 +159,9 @@ namespace MetaphysicsIndustries.Build.Zirconia
             }
         }
 
-        ToolStripMenuItem _createClassItem = new ToolStripMenuItem("Class");
-        ToolStripMenuItem _createNamespaceItem = new ToolStripMenuItem("Namespace");
-        ToolStripMenuItem _createMethodItem = new ToolStripMenuItem("Method");
-
-        private void SetupMenuItemsForCreate()
-        {
-            ContextMenuStrip menu = ContextMenuStrip;
-            ToolStripMenuItem item;
-            ToolStripMenuItem item2;
-
-            item2 = _createItem;
-
-            item = _createNamespaceItem;
-            item.Click += new EventHandler(CreateItem_Click<Namespace, NamespaceInfoManager>);
-            item2.DropDownItems.Add(item);
-
-            item = _createClassItem;
-            item.Click += new EventHandler(CreateItem_Click<Class, ClassInfoManager>);
-            item2.DropDownItems.Add(item);
-
-            item = _createMethodItem;
-            item.Click += new EventHandler(CreateItem_Click<Method, MethodInfoManager>);
-            item2.DropDownItems.Add(item);
-        }
+        //ToolStripMenuItem _createClassItem = new ToolStripMenuItem("Class");
+        //ToolStripMenuItem _createNamespaceItem = new ToolStripMenuItem("Namespace");
+        //ToolStripMenuItem _createMethodItem = new ToolStripMenuItem("Method");
 
         void CreateItem_Click<T, U>(object sender, EventArgs e)
             where T : ProjectElement
@@ -216,6 +199,70 @@ namespace MetaphysicsIndustries.Build.Zirconia
         //    elem.Location = LastRightClickInDocument;
         //    AddElement(elem);
         //}
+
+        private void GenerateCodeItem_Click(object sender, EventArgs e)
+        {
+            if (VerifyProject())
+            {
+                CSharpRenderer renderer = new CSharpRenderer();
+                Dictionary<Type, string> result;
+
+                result = (Dictionary<Type, string>)renderer.RenderProject(Project);
+
+                string pwd1 = System.IO.Directory.GetCurrentDirectory();
+
+                FolderBrowserDialog folders = new FolderBrowserDialog();
+                folders.Description = "Select the destination folder for the files.";
+                if (folders.ShowDialog(this) == DialogResult.OK)
+                {
+                    string path = folders.SelectedPath;
+                    System.IO.Directory.SetCurrentDirectory(folders.SelectedPath);
+
+                    foreach (Type type in result.Keys)
+                    {
+                        string fileContents = result[type];
+
+                        using (System.IO.StreamWriter writer = new System.IO.StreamWriter(path + "\\" + type.Name + ".cs"))
+                        {
+                            writer.Write(fileContents);
+                        }
+                    }
+
+                    System.IO.Directory.SetCurrentDirectory(pwd1);
+                }
+            }
+        }
+
+        private bool VerifyProject()
+        {
+            ClearVerificationNotifiers();
+
+            CSharpVerifier verifier = new CSharpVerifier();
+
+            VerificationReport report;
+
+            report = verifier.VerifyProject(Project);
+
+            if (report.Count > 0)
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("There were errors:");
+                foreach (VerificationReportEntry entry in report)
+                {
+                    sb.AppendLine(entry.Description);
+                }
+                MessageBox.Show(this, sb.ToString());
+                return false;
+            }
+
+            return true;
+        }
+
+        private void ClearVerificationNotifiers()
+        {
+        }
+
+
     }
 }
 

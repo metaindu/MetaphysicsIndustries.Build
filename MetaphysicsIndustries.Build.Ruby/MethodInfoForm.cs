@@ -40,7 +40,7 @@ namespace MetaphysicsIndustries.Build.Ruby
             if (report.Count > 0)
             {
                 //errors
-                throw new NotImplementedException();
+                //throw new NotImplementedException();
             }
             else
             {

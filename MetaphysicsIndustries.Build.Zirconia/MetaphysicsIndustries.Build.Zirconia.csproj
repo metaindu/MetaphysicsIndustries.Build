@@ -95,6 +95,7 @@
     <Compile Include="ContinueStatementInfoManager.cs" />
     <Compile Include="ContinueStatementInfoManager.ValueManagers.Generated.cs" />
     <Compile Include="Csx Files\GenerateValueManagers.cs" />
+    <Compile Include="Csx Files\SetupMenuItemsForCreate.cs" />
     <Compile Include="DecrementExpressionInfoManager.cs" />
     <Compile Include="DecrementExpressionInfoManager.ValueManagers.Generated.cs" />
     <Compile Include="DivisionAssignmentExpressionInfoManager.cs" />
@@ -314,6 +315,9 @@
     <Compile Include="ZirconiaControl.SetupContextMenuItems.cs">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="ZirconiaControl.SetupMenuItemsForCreate.Generated.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="ZirconiaControl.UpdateContextMenuItems.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -343,6 +347,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Csx Files\GenerateValueManagers.txt" />
+    <Content Include="Csx Files\SetupMenuItemsForCreate.txt" />
     <Content Include="notes\convert_autoclasses_to_valuemanagers.psh.txt" />
     <Content Include="notes\example_project.txt" />
     <Content Include="notes\interlinkings.txt" />

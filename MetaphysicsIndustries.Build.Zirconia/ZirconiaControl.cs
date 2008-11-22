@@ -341,6 +341,23 @@ namespace MetaphysicsIndustries.Build.Zirconia
         {
             _rootElement = elem;
         }
+
+        internal ZirconiaElementBase GetElement(Type type)
+        {
+            foreach (Element elem in Elements)
+            {
+                if (elem is ZirconiaElementBase)
+                {
+                    ZirconiaElementBase elem2 = (ZirconiaElementBase)elem;
+                    if (elem2.ProjectElementBase == type)
+                    {
+                        return elem2;
+                    }
+                }
+            }
+
+            return null;
+        }
     }
 }
 

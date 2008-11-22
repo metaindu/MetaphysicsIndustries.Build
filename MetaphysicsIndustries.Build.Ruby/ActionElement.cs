@@ -32,9 +32,9 @@ namespace MetaphysicsIndustries.Build.Ruby
 
         public override void Render(Graphics g, Pen pen, Brush brush, Font font)
         {
-            g.DrawString(Description, font, brush, Rect);
-
             base.Render(g, pen, brush, font);
+
+            g.DrawString(Description, font, brush, Rect);
         }
 
         //protected override void InternalDeserialize(DeserializationContext des, StringEnumerator lines)

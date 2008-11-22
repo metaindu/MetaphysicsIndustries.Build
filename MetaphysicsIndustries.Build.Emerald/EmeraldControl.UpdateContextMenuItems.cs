@@ -28,6 +28,9 @@ namespace MetaphysicsIndustries.Build.Emerald
     {
         protected override void UpdateContextMenuItems()
         {
+
+            _addStateTransition.Enabled = (SelectionElement.Count == 1);
+
             //PointF docSpace = LastRightClickInDocument;
 
             //ZirconiaElementBase elem = GetSelectedElementAtLocationInDocumentSpace(docSpace);

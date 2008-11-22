@@ -16,7 +16,7 @@ namespace MetaphysicsIndustries.Build.Zirconia
         }
 
         IValueManager<T> _valueManager;
-        protected IValueManager<T> ValueManager
+        public IValueManager<T> ValueManager
         {
             get { return _valueManager; }
         }

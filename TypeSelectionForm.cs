@@ -7,6 +7,7 @@ using System.Text;
 using System.Windows.Forms;
 using System.Reflection;
 using System.Diagnostics;
+using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
@@ -99,19 +100,10 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        public IEnumerable<Build.Type> ProjectTypes
+        private Set<Build.Type> _projectTypes = new Set<Type>();
+        public Set<Build.Type> ProjectTypes
         {
-            get
-            {
-                return _projectTypes;
-            }
-            set
-            {
-                if (_projectTypes != value)
-                {
-                    _projectTypes = value;
-                }
-            }
+            get { return _projectTypes; }
         }
 
         private void addButton_Click(object sender, EventArgs e)
@@ -193,8 +185,8 @@ namespace MetaphysicsIndustries.Build
         {
             _sortedProjectTypes.Clear();
             this.projectTypeListBox.Items.Clear();
-            if (ProjectTypes != null)
-            {
+            //if (ProjectTypes != null)
+            //{
                 foreach (Build.Type t in ProjectTypes)
                 {
                     if (_inclusionCheck(t))
@@ -202,7 +194,7 @@ namespace MetaphysicsIndustries.Build
                         _sortedProjectTypes.Add(t);
                     }
                 }
-            }
+            //}
             _sortedProjectTypes.Sort(new TypeByNameSorter());
             foreach (Build.Type t in _sortedProjectTypes)
             {
@@ -603,7 +595,7 @@ namespace MetaphysicsIndustries.Build
         private Build.Type _arraySelection;
         private List<Assembly> _loadedAssemblies = new List<Assembly>();
         private Dictionary<Assembly, List<System.Type>> _loadedAssembliesTypes = new Dictionary<Assembly,List<System.Type>>();
-        private IEnumerable<Build.Type> _projectTypes;
+        //private IEnumerable<Build.Type> _projectTypes;
         private List<string> _browseAssembliesFilenames = new List<string>();
         private List<Build.Type> _constructedParameters = new List<Build.Type>();
         private List<Build.Type> _sortedProjectTypes = new List<Build.Type>();

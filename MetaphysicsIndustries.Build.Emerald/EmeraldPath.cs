@@ -19,7 +19,7 @@ namespace MetaphysicsIndustries.Build.Emerald
             get { return _stateTransitionBox; }
         }
 
-        public override void Render(Graphics g, Pen pen, bool renderPathJoints, bool renderArrow)
+        public override void Render(Graphics g, Pen pen, Brush brush, Font font, bool renderPathJoints, bool renderArrow)
         {
             if (From != null && To != null)
             {
@@ -104,7 +104,23 @@ namespace MetaphysicsIndustries.Build.Emerald
 
                 if (circle.Size == new SizeF(0, 0))
                 {
-                    g.DrawLine(pen, ptFrom, ptTo);
+                    //what if the box is outside of the elements?
+                    //that could also result in collinear points.
+
+                    if (MIMath.Dist(ptFrom, ptBox) + MIMath.Dist(ptTo, ptBox) < MIMath.Dist(ptFrom, ptTo))
+                    {
+                        //degenerate case, inside
+                        //draw straight line from From to To
+
+                        g.DrawLine(pen, ptFrom, ptTo);
+                    }
+                    else
+                    {
+                        //degenerate case, outside
+                        //draw straight lines away from From and away from To
+
+                        g.DrawLine(pen, ptFrom, ptTo);
+                    }
                 }
                 else
                 {
@@ -164,13 +180,13 @@ namespace MetaphysicsIndustries.Build.Emerald
                             g.DrawLine(Pens.Red, tip, pt);
                         }
 
-                        RenderArrow(g, pen, pt, tip);
+                        RenderArrow(g, pen, brush, font, pt, tip);
                     }
                 }
             }
             else
             {
-                base.Render(g, pen, renderPathJoints, renderArrow);
+                base.Render(g, pen, Brushes.Black, font, renderPathJoints, renderArrow);
             }
         }
 

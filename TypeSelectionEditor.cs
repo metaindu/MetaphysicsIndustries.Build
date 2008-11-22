@@ -67,7 +67,7 @@ namespace MetaphysicsIndustries.Build
                     types = GatherTypes(proj);
                 }
 
-                f.ProjectTypes = types;
+                f.ProjectTypes.AddRange(types);
 
                 f.Result = value as Build.Type;
                 dr = editorservice.ShowDialog(f);

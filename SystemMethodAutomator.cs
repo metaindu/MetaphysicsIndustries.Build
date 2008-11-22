@@ -38,8 +38,8 @@ namespace MetaphysicsIndustries.Build
                 Array.Resize(ref strings, strings.Length - 1);
             }
 
-            string parentTypeName = Serializer.UnMakeHexS(strings[0]);
-            string methodName = Serializer.UnMakeHexS(strings[1]);
+            string parentTypeName = Serializer.UnMakeHex(strings[0]);
+            string methodName = Serializer.UnMakeHex(strings[1]);
             System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
 
             if (strings.Length < 2)
@@ -56,7 +56,7 @@ namespace MetaphysicsIndustries.Build
             int i;
             for (i = 2; i < strings.Length; i++)
             {
-                string parameterTypeName = Serializer.UnMakeHexS(strings[i]);
+                string parameterTypeName = Serializer.UnMakeHex(strings[i]);
                 parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
             }
 
@@ -71,13 +71,13 @@ namespace MetaphysicsIndustries.Build
         public string FormatMethodName(System.Type parentType, MethodInfo methodInfo)
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append(Serializer.MakeHexS(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
+            sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
             sb.Append(",");
-            sb.Append(Serializer.MakeHexS(methodInfo.Name));
+            sb.Append(Serializer.MakeHex(methodInfo.Name));
             sb.Append(",");
             foreach (ParameterInfo pi in methodInfo.GetParameters())
             {
-                sb.Append(Serializer.MakeHexS(Serializer.FormatTypeName(pi.ParameterType, ProjectElement.DecideAssemblyVersion)));
+                sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(pi.ParameterType, ProjectElement.DecideAssemblyVersion)));
                 sb.Append(",");
             }
             return sb.ToString();

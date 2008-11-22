@@ -10,7 +10,7 @@ namespace MetaphysicsIndustries.Build.Zirconia
         {
             List<MenuItem> items = new List<MenuItem>();
 
-            items.Add(new SelectTypeMenuItem());
+            items.Add(new SelectTypeMenuItem(connectionManager));
             items.Add(new SeparatorMenuItem());
 
             items.AddRange(base.GetMenuItems(connectionManager));
