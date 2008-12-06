@@ -30,6 +30,10 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="MetaphysicsIndustries.Build.Ruby, Version=1.0.3258.25224, Culture=neutral, PublicKeyToken=3f33cd4354dc3772, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Publish\Assembly\Debug\MetaphysicsIndustries.Build.Ruby.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
@@ -404,6 +408,10 @@
     <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\MetaphysicsIndustries.Build.Emerald\MetaphysicsIndustries.Build.Emerald.csproj">
+      <Project>{3ECA031A-F407-42C4-8CB6-18E359449B78}</Project>
+      <Name>MetaphysicsIndustries.Build.Emerald</Name>
+    </ProjectReference>
     <ProjectReference Include="..\MetaphysicsIndustries.Collections\MetaphysicsIndustries.Collections.csproj">
       <Project>{FF2B8A90-E8D2-4CF6-81E6-4A7BCE1FF900}</Project>
       <Name>MetaphysicsIndustries.Collections</Name>

@@ -30,6 +30,10 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="MetaphysicsIndustries.Build.Ruby, Version=1.0.3258.25224, Culture=neutral, PublicKeyToken=3f33cd4354dc3772, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.Build.Ruby.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.VisualStudio.Shell, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
     <Reference Include="Microsoft.VisualStudio.Shell.Interop, Version=7.1.40304.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
     <Reference Include="Microsoft.VisualStudio.Shell.Interop.8.0, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
@@ -397,10 +401,6 @@
     <ProjectReference Include="..\MetaphysicsIndustries.Build.csproj">
       <Project>{81E21BB7-DD6A-49AC-93DD-D53F55CF7C60}</Project>
       <Name>MetaphysicsIndustries.Build</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\MetaphysicsIndustries.Build.Ruby\MetaphysicsIndustries.Build.Ruby.csproj">
-      <Project>{1E88E6D7-E168-4513-A585-52C3C486B93C}</Project>
-      <Name>MetaphysicsIndustries.Build.Ruby</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
