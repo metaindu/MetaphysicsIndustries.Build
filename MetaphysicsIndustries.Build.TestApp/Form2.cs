@@ -6,12 +6,12 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using MetaphysicsIndustries.Crystalline;
-using MetaphysicsIndustries.Build.Emerald;
-using MetaphysicsIndustries.Build.Ruby;
+using MetaphysicsIndustries.Emerald;
+using MetaphysicsIndustries.Ruby;
 using MetaphysicsIndustries.Build.Zirconia;
 using MetaphysicsIndustries.Collections;
 using MetaphysicsIndustries.Serialization;
-using MetaphysicsIndustries.Build.Sapphire;
+using MetaphysicsIndustries.Sapphire;
 
 namespace MetaphysicsIndustries.Build.TestApp
 {

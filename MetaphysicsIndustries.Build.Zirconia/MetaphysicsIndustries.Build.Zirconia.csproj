@@ -30,10 +30,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="MetaphysicsIndustries.Build.Ruby, Version=1.0.3258.25224, Culture=neutral, PublicKeyToken=3f33cd4354dc3772, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Publish\Assembly\Debug\MetaphysicsIndustries.Build.Ruby.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.VisualStudio.Shell, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
     <Reference Include="Microsoft.VisualStudio.Shell.Interop, Version=7.1.40304.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
     <Reference Include="Microsoft.VisualStudio.Shell.Interop.8.0, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
@@ -393,6 +389,10 @@
     <ProjectReference Include="..\..\MetaphysicsIndustries.Collections\MetaphysicsIndustries.Collections.csproj">
       <Project>{FF2B8A90-E8D2-4CF6-81E6-4A7BCE1FF900}</Project>
       <Name>MetaphysicsIndustries.Collections</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\MetaphysicsIndustries.Ruby\MetaphysicsIndustries.Ruby.csproj">
+      <Project>{1E88E6D7-E168-4513-A585-52C3C486B93C}</Project>
+      <Name>MetaphysicsIndustries.Ruby</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\MetaphysicsIndustries.Serialization\MetaphysicsIndustries.Serialization.csproj">
       <Project>{486F1C93-4C96-436A-860D-D77DC7F48FB9}</Project>

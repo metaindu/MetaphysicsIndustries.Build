@@ -23,7 +23,7 @@ using System.Text;
 using System.Windows.Forms;
 using MetaphysicsIndustries.Crystalline;
 using MetaphysicsIndustries.Collections;
-using MetaphysicsIndustries.Build.Ruby;
+using MetaphysicsIndustries.Ruby;
 
 namespace MetaphysicsIndustries.Build.Zirconia
 {
