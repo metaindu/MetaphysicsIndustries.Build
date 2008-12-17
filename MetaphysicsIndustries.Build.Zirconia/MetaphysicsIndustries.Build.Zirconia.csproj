@@ -304,22 +304,17 @@
     <Compile Include="WhileStatementInfoManagerBase.cs" />
     <Compile Include="WhileStatementInfoManagerBase.ValueManagers.Generated.cs" />
     <Compile Include="ZirconiaControl.cs">
-      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="ZirconiaControl.Designer.cs">
       <DependentUpon>ZirconiaControl.cs</DependentUpon>
     </Compile>
     <Compile Include="ZirconiaControl.Input.cs">
-      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="ZirconiaControl.SetupContextMenuItems.cs">
-      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="ZirconiaControl.SetupMenuItemsForCreate.Generated.cs">
-      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="ZirconiaControl.UpdateContextMenuItems.cs">
-      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="ZirconiaElement.cs" />
     <Compile Include="ZirconiaElementBase.cs" />
@@ -382,10 +377,6 @@
     <None Include="Resources\AutomatorImage.bmp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Crystalline\Crystalline\Crystalline.csproj">
-      <Project>{A2EA7ECC-F70D-40F4-BAEB-8E21608DCDDA}</Project>
-      <Name>Crystalline</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\MetaphysicsIndustries.Collections\MetaphysicsIndustries.Collections.csproj">
       <Project>{FF2B8A90-E8D2-4CF6-81E6-4A7BCE1FF900}</Project>
       <Name>MetaphysicsIndustries.Collections</Name>

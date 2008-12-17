@@ -26,26 +26,9 @@ namespace MetaphysicsIndustries.Build
 			
 		}
 
-        //public  void Dispose()
-        //{
-			
-        //}
-
         //public override ProjectElement BeginClone()
         //{
         //    return new Constructor();
-        //}
-
-        //public override Type ParentType
-        //{
-        //    get
-        //    {
-        //        return ParentClass;
-        //    }
-        //    set
-        //    {
-        //        ParentClass = (value as Class);
-        //    }
         //}
 
 		public override Type ReturnType
@@ -104,5 +87,18 @@ namespace MetaphysicsIndustries.Build
 		}
 
         //private Type _parentType;
+
+        public override bool IsStatic
+        {
+            get
+            {
+                return false;
+            }
+            set
+            {
+            }
+        }
+
+
 	}
 }

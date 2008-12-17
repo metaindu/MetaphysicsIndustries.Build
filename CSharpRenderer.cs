@@ -20,12 +20,12 @@ using System.Text;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class CSharpRenderer : IRenderer
-	{
-		public CSharpRenderer()
-		{
-			
-		}
+    public class CSharpRenderer : IRenderer
+    {
+        public CSharpRenderer()
+        {
+
+        }
 
         public static string Pluralize(string noun)
         {
@@ -81,7 +81,7 @@ namespace MetaphysicsIndustries.Build
 
         public virtual object RenderProject(Project project)
         {
-            Dictionary<Type, string> files = new Dictionary<Type,string>();
+            Dictionary<Type, string> files = new Dictionary<Type, string>();
 
             Set<Type> types = GatherTypes(project.GlobalNamespace);
 
@@ -198,7 +198,7 @@ namespace MetaphysicsIndustries.Build
                 {
                     foreach (Interface ii in type.InheritedInterfaces)
                     {
-                        if (first) 
+                        if (first)
                         {
                             first = false;
                         }
@@ -260,7 +260,7 @@ namespace MetaphysicsIndustries.Build
                     if (prop.Accessibility == access)
                     {
                         if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderProperty(prop, sb, indent+"\t");
+                        RenderProperty(prop, sb, indent + "\t");
                         //processed = true;
                     }
                 }
@@ -469,7 +469,7 @@ namespace MetaphysicsIndustries.Build
             if (prop.GetAccessor != null || prop.SetAccessor != null)
             {
                 sb.AppendLine();
-                sb.AppendLine(indent+"{");
+                sb.AppendLine(indent + "{");
                 if (prop.GetAccessor != null)
                 {
                     RenderPropertyAccessor(prop.GetAccessor, sb);
@@ -610,6 +610,29 @@ namespace MetaphysicsIndustries.Build
             {
                 RenderStatement(method, statement, sb, indent);
             }
+        }
+
+        public virtual string RenderTypeReference(Type type)
+        {
+            StringBuilder sb = new StringBuilder();
+
+            RenderTypeReference(type, null, sb);
+
+            return sb.ToString();
+        }
+
+        public virtual void RenderTypeReference(Type type, StringBuilder sb)
+        {
+            RenderTypeReference(type, null, sb);
+        }
+
+        public virtual string RenderTypeReference(Type type, Namespace currentNamespace)
+        {
+            StringBuilder sb = new StringBuilder();
+
+            RenderTypeReference(type, currentNamespace, sb);
+
+            return sb.ToString();
         }
 
         public virtual void RenderTypeReference(Type type, Namespace currentNamespace, StringBuilder sb)
@@ -994,7 +1017,7 @@ namespace MetaphysicsIndustries.Build
 
             //if (dws.Block != null)
             //{
-                RenderStatementsInStatementContainer(method, doWhileStatement, sb, indent + "\t");
+            RenderStatementsInStatementContainer(method, doWhileStatement, sb, indent + "\t");
             //}
 
             sb.Append(indent);
@@ -1004,7 +1027,7 @@ namespace MetaphysicsIndustries.Build
             sb.Append("while (");
             //if (dws.Condition != null)
             //{
-                RenderExpression(doWhileStatement.Condition, sb);
+            RenderExpression(doWhileStatement.Condition, sb);
             //}
             //else
             //{
@@ -1408,7 +1431,7 @@ namespace MetaphysicsIndustries.Build
                 expression is NullExpression ||
                 expression is ParameterAccessExpression ||
                 expression is LocalVarAccessExpression ||
-                expression is ValueExpression || 
+                expression is ValueExpression ||
                 false)
             {
                 return 1600;
@@ -1520,5 +1543,5 @@ namespace MetaphysicsIndustries.Build
 
             throw new InvalidOperationException("Unknown kind of expression: " + expression.ToString());
         }
-	}
+    }
 }

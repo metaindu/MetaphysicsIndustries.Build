@@ -96,6 +96,7 @@
     <Compile Include="ContinueStatement.NotGenerated.cs" />
     <Compile Include="CSharpParser.cs" />
     <Compile Include="CSharpVerifier.cs" />
+    <Compile Include="Csx Files\GenerateIlStatementClasses.cs" />
     <Compile Include="DecrementExpression.cs" />
     <Compile Include="EnumType.cs" />
     <Compile Include="Extractor.cs" />
@@ -387,11 +388,14 @@
     <None Include="AutoClasses.pl" />
     <None Include="autogen.pl" />
     <None Include="Build.cd" />
+    <None Include="Csx Files\csx.bat" />
     <None Include="Key.snk" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="AutoClasses.pl.txt" />
     <Content Include="autogen.txt" />
+    <Content Include="Csx Files\IlStatement_OpcodeDescriptions.txt" />
+    <Content Include="Csx Files\IlStatement_OpcodeTable.txt" />
     <Content Include="ProposedChangesToPerlModule.txt" />
   </ItemGroup>
   <ItemGroup>
@@ -423,7 +427,8 @@
   -->
   <PropertyGroup>
     <PreBuildEvent>cd ../..
-perl -W "autogen.pl"</PreBuildEvent>
+perl -W "autogen.pl"
+"Csx Files/csx.bat"</PreBuildEvent>
     <PostBuildEvent>perl -W "C:\Metaphysics Industries\Projects\Publish\publish.pl" $(ConfigurationName) "$(TargetPath)"</PostBuildEvent>
   </PropertyGroup>
 </Project>

@@ -47,7 +47,7 @@ namespace MetaphysicsIndustries.Build
             return true;
         }
 
-        class AssemblyByNameSorter : IComparer<System.Reflection.Assembly>
+        public class AssemblyByNameSorter : IComparer<System.Reflection.Assembly>
         {
             public AssemblyByNameSorter()
             {
@@ -64,7 +64,7 @@ namespace MetaphysicsIndustries.Build
             private IComparer<string> _comp;
         };
 
-        class TypeByNameSorter : IComparer<Build.Type>
+        public class TypeByNameSorter : IComparer<Build.Type>, IComparer<System.Type>
         {
             public TypeByNameSorter()
             {
@@ -80,6 +80,15 @@ namespace MetaphysicsIndustries.Build
                                      y.NamespaceName + "." + y.Name);
             }
             private IComparer<string> _comp;
+
+            #region IComparer<Type> Members
+
+            public int Compare(System.Type x, System.Type y)
+            {
+                return _comp.Compare(x.FullName, y.FullName);
+            }
+
+            #endregion
         };
 
 
