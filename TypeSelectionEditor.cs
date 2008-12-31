@@ -56,7 +56,7 @@ namespace MetaphysicsIndustries.Build
                 //f.TheProject = this.GetProject(context.Instance);
 
                 Project proj = null;
-                Set<Build.Type> types = null; 
+                Set<Build.Type> types = new Set<Type>(); 
 
                 if (context != null && 
                     context.Instance != null && 
@@ -64,7 +64,7 @@ namespace MetaphysicsIndustries.Build
                 {
                     IProjectElement eop = (context.Instance as IProjectElement);
                     proj = eop.ParentProject;
-                    types = GatherTypes(proj);
+                    proj.GatherTypes(types);
                 }
 
                 f.ProjectTypes.AddRange(types);
@@ -80,26 +80,26 @@ namespace MetaphysicsIndustries.Build
             return value;
         }
 
-        private Set<Build.Type> GatherTypes(Project proj)
-        {
-            Set<Build.Type> types = new Set<MetaphysicsIndustries.Build.Type>();
+        //private Set<Build.Type> GatherTypes(Project proj)
+        //{
+        //    Set<Build.Type> types = new Set<MetaphysicsIndustries.Build.Type>();
 
-            GatherTypes(proj.GlobalNamespace, types);
+        //    GatherTypes(proj.GlobalNamespace, types);
 
-            return types;
-        }
+        //    return types;
+        //}
 
-        private void GatherTypes(Namespace ns, Set<MetaphysicsIndustries.Build.Type> types)
-        {
-            foreach (Build.Type type in ns.Types)
-            {
-                types.Add(type);
-            }
-            foreach (Namespace ns2 in ns.Namespaces)
-            {
-                GatherTypes(ns2, types);
-            }
-        }
+        //private void GatherTypes(Namespace ns, Set<MetaphysicsIndustries.Build.Type> types)
+        //{
+        //    foreach (Build.Type type in ns.Types)
+        //    {
+        //        types.Add(type);
+        //    }
+        //    foreach (Namespace ns2 in ns.Namespaces)
+        //    {
+        //        GatherTypes(ns2, types);
+        //    }
+        //}
     }
 }
 

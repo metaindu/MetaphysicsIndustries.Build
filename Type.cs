@@ -90,9 +90,9 @@ namespace MetaphysicsIndustries.Build
             {
                 t = (Interface)genericTypeDefinition.Clone();
             }
-            else if (genericTypeDefinition is ValueType)
+            else if (genericTypeDefinition is Struct)
             {
-                t = (ValueType)genericTypeDefinition.Clone();
+                t = (Struct)genericTypeDefinition.Clone();
             }
             else if (genericTypeDefinition is EnumType)
             {

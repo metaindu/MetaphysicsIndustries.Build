@@ -7,7 +7,7 @@ using MetaphysicsIndustries.Serialization;
 namespace MetaphysicsIndustries.Build
 {
     [CustomInstantiationAttribute("CustomInstantiate")]
-    public class SystemValueType : ValueType, ISystemType
+    public class SystemValueType : Struct, ISystemType
     {
         public static SystemValueType GetSystemValueType(System.Type type)
         {
@@ -62,7 +62,7 @@ namespace MetaphysicsIndustries.Build
 
         public override ProjectElement BeginClone()
         {
-            return new Build.ValueType();
+            return new Build.Struct();
         }
 
 

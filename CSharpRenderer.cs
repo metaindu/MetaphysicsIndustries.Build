@@ -83,7 +83,7 @@ namespace MetaphysicsIndustries.Build
         {
             Dictionary<Type, string> files = new Dictionary<Type, string>();
 
-            Set<Type> types = GatherTypes(project.GlobalNamespace);
+            Set<Type> types = GatherTypes(project);
 
             foreach (Type type in types)
             {
@@ -137,7 +137,7 @@ namespace MetaphysicsIndustries.Build
             //else if (type is Build.Enum)
             //{
             //}
-            else if (type is ValueType)
+            else if (type is Struct)
             {
                 sb.Append(RenderTypeCommon(type, "struct", indent));
             }
@@ -167,7 +167,7 @@ namespace MetaphysicsIndustries.Build
         protected virtual string RenderTypeCommon(Type type, string kind, string indent)
         {
             StringBuilder sb = new StringBuilder();
-            bool renderBaseClass = !(type is ValueType || type is EnumType);
+            bool renderBaseClass = !(type is Struct || type is EnumType);
 
 
 

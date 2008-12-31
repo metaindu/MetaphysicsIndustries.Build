@@ -13,7 +13,7 @@ namespace MetaphysicsIndustries.Build
 
             foreach (CodeNamespace ns in compileUnit.Namespaces)
             {
-                proj.GlobalNamespace.Namespaces.Add(ConvertNamespace(ns));
+                proj.Namespaces.Add(ConvertNamespace(ns));
             }
 
             return proj;
@@ -47,7 +47,7 @@ namespace MetaphysicsIndustries.Build
             }
             else if (codeType.IsStruct)
             {
-                type = new ValueType();
+                type = new Struct();
             }
             else if (codeType.IsEnum)
             {

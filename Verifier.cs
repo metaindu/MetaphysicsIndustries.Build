@@ -15,6 +15,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 
 
@@ -225,7 +226,11 @@ namespace MetaphysicsIndustries.Build
         {
             VerificationReport report = new VerificationReport();
 
-            VerifyNamespace(project.GlobalNamespace, report);
+            VerifyNamespace(project, report);
+            Debug.WriteLine("!@#$ : Verifier.VerifyProject");
+            //author?
+            //project name? --> namespace name?
+            //description?
 
             return report;
         }

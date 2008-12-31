@@ -32,8 +32,8 @@ namespace MetaphysicsIndustries.Build
                 root = root.ParentNamespace;
             }
 
-            proj.GlobalNamespace.Namespaces.AddRange(root.Namespaces);
-            proj.GlobalNamespace.Types.AddRange(root.Types);
+            proj.Namespaces.AddRange(root.Namespaces);
+            proj.Types.AddRange(root.Types);
 
             return proj;
         }
