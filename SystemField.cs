@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build
             return newField;
         }
 
-        public static SystemField CreateSystemFieldForDeserialization(IEnumerable<string> lines)
+        public static SystemField CreateSystemFieldForDeserialization(Deserializer des, IEnumerable<string> lines)
         {
             StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
             KeyValuePair<System.Type, FieldInfo> pair = ParseFieldName(enu.GetNext());

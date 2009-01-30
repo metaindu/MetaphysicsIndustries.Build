@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build
             return newMethod;
         }
 
-        public static SystemMethod CreateSystemMethodForDeserialization(IEnumerable<string> lines)
+        public static SystemMethod CreateSystemMethodForDeserialization(Deserializer des, IEnumerable<string> lines)
         {
             StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
             KeyValuePair<System.Type, MethodInfo> pair = ParseMethodName(enu.GetNext());

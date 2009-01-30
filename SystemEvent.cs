@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build
             return newEvent;
         }
 
-        public static SystemEvent CreateSystemEventForDeserialization(IEnumerable<string> lines)
+        public static SystemEvent CreateSystemEventForDeserialization(Deserializer des, IEnumerable<string> lines)
         {
             StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
             KeyValuePair<System.Type, EventInfo> pair = ParseEventName(enu.GetNext());

@@ -257,9 +257,9 @@ namespace MetaphysicsIndustries.Build
 
         #endregion
 
-        object CustomInstantiate(string[] lines)
+        object CustomInstantiate(Deserializer des, string[] lines)
         {
-            return SystemType.GetSystemType(Serializer.ParseTypeNameS(lines[0]));
+            return SystemType.GetSystemType(des.ParseTypeName(lines[0]));
         }
     }
 }

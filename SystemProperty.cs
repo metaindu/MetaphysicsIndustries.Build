@@ -24,7 +24,7 @@ namespace MetaphysicsIndustries.Build
             return newProperty;
         }
 
-        public static SystemProperty CreateSystemPropertyForDeserialization(IEnumerable<string> lines)
+        public static SystemProperty CreateSystemPropertyForDeserialization(Deserializer des, IEnumerable<string> lines)
         {
             StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
             KeyValuePair<System.Type, PropertyInfo> pair = ParsePropertyName(enu.GetNext());
