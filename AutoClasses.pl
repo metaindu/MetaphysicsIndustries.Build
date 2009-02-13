@@ -393,7 +393,7 @@ sub MakeVerifierMethod
       $vstatement .= $i++>0?'else ':'';
       $vstatement .= "if (".(lcfirst($classname))." is $derivedClass)";
       $vstatement .= "{";
-      $vstatement .= "Verify$derivedClass(".(lcfirst($classname))." as $derivedClass, report);";
+      $vstatement .= "    Verify$derivedClass(".(lcfirst($classname))." as $derivedClass, report);";
       $vstatement .= "}";
     }
     if (exists $inputs->{'classdata'}->{$classname} and 
@@ -404,6 +404,13 @@ sub MakeVerifierMethod
       $vstatement .= "{";
       $vstatement .= "throw new InvalidOperationException(\"Unknown kind of $classname: \" + $paramname.ToString());";
       $vstatement .= "}";
+    }
+    else
+    {
+		$vstatement .= "else\n";
+		$vstatement .= "{\n";
+		$vstatement .= "    Verify${classname}Extra(".(lcfirst($classname)).", report);\n";
+		$vstatement .= "}\n";
     }
   }
   my $vmethod = { flags => 'v', type => 'void', name => "Verify$classname", params => [ { flags => '', type => $classname, name => $paramname }, { flags => '', type => 'VerificationReport', name => 'report' } ], statements => $vstatement };

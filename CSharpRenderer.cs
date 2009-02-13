@@ -788,6 +788,10 @@ namespace MetaphysicsIndustries.Build
             {
                 RenderContinueStatement(method, statement as ContinueStatement, sb, indent);
             }
+            else if (statement is NopStatement)
+            {
+                RenderNopStatement(method, statement as NopStatement, sb, indent);
+            }
             else
             {
                 throw new InvalidOperationException("Unknown kind of statement: " + statement.ToString());
@@ -822,6 +826,7 @@ namespace MetaphysicsIndustries.Build
 
         public virtual void RenderNopStatement(Method method, NopStatement nopStatement, StringBuilder sb, string indent)
         {
+            sb.AppendLine();
         }
 
         public virtual void RenderStatementList(Method method, StatementList statementList, StringBuilder sb, string indent)
@@ -997,7 +1002,14 @@ namespace MetaphysicsIndustries.Build
         }
         public virtual string RenderLocalVar(LocalVar localVar)
         {
-            return RenderVariable(localVar);
+            string var = RenderVariable(localVar);
+            if (localVar.Initialization != null)
+            {
+                StringBuilder sb = new StringBuilder(var + " = ");
+                RenderExpression(localVar.Initialization, sb);
+                var = sb.ToString();
+            }
+            return var;
         }
 
         public virtual void RenderExpressionStatement(ExpressionStatement expressionStatement, StringBuilder sb, string indent)
@@ -1230,14 +1242,14 @@ namespace MetaphysicsIndustries.Build
 
             List<Expression> args = new List<Expression>();
 
-            if (mce.Arg0 != null)
-            {
-                args.Add(mce.Arg0);
-            }
-            if (mce.Arg1 != null)
-            {
-                args.Add(mce.Arg1);
-            }
+            //if (mce.Arg0 != null)
+            //{
+            //    args.Add(mce.Arg0);
+            //}
+            //if (mce.Arg1 != null)
+            //{
+            //    args.Add(mce.Arg1);
+            //}
             args.AddRange(mce.Arguments);
 
             int i;
@@ -1345,11 +1357,28 @@ namespace MetaphysicsIndustries.Build
         public virtual void RenderNewExpression(NewExpression newExpression, StringBuilder sb)
         {
             sb.Append("new ");
-            RenderTypeReference(newExpression.Type, newExpression.ParentStatement.ParentMethod.ParentType.ParentNamespace, sb);
+
+            Namespace ns = newExpression == null ? null :
+                            newExpression.ParentStatement == null ? null :
+                            newExpression.ParentStatement.ParentMethod == null ? null :
+                            newExpression.ParentStatement.ParentMethod.ParentType == null ? null :
+                            newExpression.ParentStatement.ParentMethod.ParentType.ParentNamespace;
+
+            RenderTypeReference(newExpression.Type, ns, sb);
             sb.Append("(");
-            if (newExpression.ConstructorArgument != null)
+            bool first = true;
+            foreach (Expression arg in newExpression.ConstructorArguments)
             {
-                RenderExpression(newExpression.ConstructorArgument, sb);
+                if (first)
+                {
+                    first = false;
+                }
+                else
+                {
+                    sb.Append(", ");
+                }
+
+                RenderExpression(arg, sb);
             }
             sb.Append(")");
         }

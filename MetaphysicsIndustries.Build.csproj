@@ -231,6 +231,7 @@
     <Content Include="Csx Files\IlStatement_OpcodeDescriptions.txt" />
     <Content Include="Csx Files\IlStatement_OpcodeTable.txt" />
     <Content Include="ProposedChangesToPerlModule.txt" />
+    <Content Include="todo.txt" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="TypeSelectionForm.resx">

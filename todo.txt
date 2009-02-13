@@ -1,0 +1,6 @@
+MethodCall needs a list of arguments --> interlink
+NewExpression needs to set ParentExpressionContainer on its arguments -->interlink
+alternately, we could interlink MethodCall, and then make NewExpression inherit from MethodCall
+
+Expression.set_ParentExpressionContainer should check that (value != this). 
+we don't want expressions containing themselves.

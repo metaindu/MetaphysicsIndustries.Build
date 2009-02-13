@@ -56,6 +56,11 @@ namespace MetaphysicsIndustries.Build
             //{
             //    VerifyAutomator(automator, report);
             //}
+
+            foreach (Method method in cc.Methods)
+            {
+                VerifyMethod(method, report);
+            }
         }
 
 
@@ -159,6 +164,10 @@ namespace MetaphysicsIndustries.Build
 
         public virtual void VerifyLocalVar(LocalVar localVar, VerificationReport report)
         {
+            if (localVar.Initialization != null)
+            {
+                VerifyExpression(localVar.Initialization, report);
+            }
         }
 
 
@@ -196,6 +205,55 @@ namespace MetaphysicsIndustries.Build
             //}
         }
 
+        public virtual void VerifyMethodCallExpression(MethodCallExpression mce, VerificationReport report)
+        {
+            if (mce.Value == null)
+            {
+                report.Add(new VerificationReportEntry("MethodCallExpression lacks a Value", mce));
+            }
+            else
+            {
+                VerifyExpression(mce.Value,report);
+            }
+            if (mce.MemberMethod == null)
+            {
+                report.Add(new VerificationReportEntry("MethodCallExpression lacks a MemberMethod", mce));
+            }
+            VerifyExpressionContainer(mce.Arguments, report);
+        }
+
+        public virtual void VerifyNewExpression(NewExpression ne, VerificationReport report)
+        {
+            if (ne == null)
+            {
+                report.Add(new VerificationReportEntry("NewExpression is null", null));
+                return;
+            }
+
+            VerifyExpressionContainer(ne.ConstructorArguments, report);
+
+            if (ne.Type == null)
+            {
+                report.Add(new VerificationReportEntry("NewExpression requires a Type", ne));
+            }
+        }
+
+        private void VerifyExpressionContainer(IList<Expression> exprs, VerificationReport report)
+        {
+            int x = 0;
+            foreach (Expression expr in exprs)
+            {
+                if (expr == null)
+                {
+                    report.Add(new VerificationReportEntry("Expression " + x.ToString() + " is null", exprs));
+                }
+                else
+                {
+                    VerifyExpression(expr, report);
+                }
+                x++;
+            }
+        }
 
         public virtual void VerifyName(string name, object parentObject, VerificationReport report)
         {
@@ -324,7 +382,25 @@ namespace MetaphysicsIndustries.Build
         }
 
 
+        private void VerifyExpressionExtra(Expression expression, VerificationReport report)
+        {
+            if (expression is NewExpression)
+            {
+                VerifyNewExpression(expression as NewExpression, report);
+            }
+            else if (expression is MethodCallExpression)
+            {
+                VerifyMethodCallExpression(expression as MethodCallExpression, report);
+            }
+            else
+            {
+                throw new InvalidOperationException("Unknown kind of Expression: " + expression.ToString());
+            }
+        }
 
+        private void VerifyWhileStatementExtra(WhileStatement whileStatement, VerificationReport report)
+        {
+        }
 
     }
 }

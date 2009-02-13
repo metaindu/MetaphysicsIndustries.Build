@@ -17,6 +17,7 @@ using System;
 using System.Collections.Generic;
 using MetaphysicsIndustries.Collections;
 using MetaphysicsIndustries.Serialization;
+using System.Diagnostics;
 
 namespace MetaphysicsIndustries.Build
 {

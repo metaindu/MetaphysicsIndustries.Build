@@ -28,11 +28,11 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
-		public NewExpression(Type initialType, Expression initialConstructorArgument)
+		public NewExpression(Type initialType, params Expression[] initialConstructorArguments)
 		{
-
 			Type = initialType;
-			ConstructorArgument = initialConstructorArgument;
+            ConstructorArguments.Clear();
+            ConstructorArguments.AddRange(initialConstructorArguments);
 		}
 
 		public override void Dispose()
@@ -63,37 +63,70 @@ namespace MetaphysicsIndustries.Build
 				}
 			}
 		}
-		public virtual Expression ConstructorArgument
+        private List<Expression> _constructorArguments = new List<Expression>();
+		public virtual List<Expression> ConstructorArguments
 		{
 			get
 			{
-				return _constructorArgument;
+                return _constructorArguments;
 			}
 
-			set
-			{
-				if (_constructorArgument != value)
-				{
-					if (ConstructorArgument != null) { ConstructorArgument.ParentExpressionContainer = null;
-					} if (value != null) { value.ParentExpressionContainer = this;
-					};
-					_constructorArgument = value;
-				}
-			}
+            //set
+            //{
+            //    if (_constructorArgument != value)
+            //    {
+            //        if (ConstructorArgument != null) { ConstructorArgument.ParentExpressionContainer = null;
+            //        } if (value != null) { value.ParentExpressionContainer = this;
+            //        };
+            //        _constructorArgument = value;
+            //    }
+            //}
 		}
 
-		protected static void CloneNewExpression(NewExpression dest, NewExpression source)
-		{
-			dest.Type = source.Type;
-			if (source.ConstructorArgument != null){;
-			dest.ConstructorArgument = (Expression)source.ConstructorArgument.Clone();
-			};
-		}
+        //so we don't have to re-write NewExpressionInfoManager
+        public Expression ConstructorArgument
+        {
+            get { return ConstructorArguments.Count > 0 ? ConstructorArguments[0] : null; }
+            set
+            {
+                if (ConstructorArguments.Count > 0)
+                {
+                    ConstructorArguments[0] = value;
+                }
+                else
+                {
+                    ConstructorArguments.Add(value);
+                }
+            }
+        }
+
+
+        protected static void CloneNewExpression(NewExpression dest, NewExpression source)
+        {
+            dest.Type = source.Type;
+            if (source.ConstructorArguments != null)
+            {
+                dest.ConstructorArguments.Clear();
+                foreach (Expression arg in source.ConstructorArguments)
+                {
+                    dest.ConstructorArguments.Add((Expression)arg.Clone());
+                }
+            }
+        }
 
 		private Type _type;
-		private Expression _constructorArgument;
+        //private Expression _constructorArgument;
 
-	}
+
+        #region IExpressionContainer Members
+
+        //IList<Expression> IExpressionContainer.Expressions
+        //{
+        //    get { return ConstructorArguments; }
+        //}
+
+        #endregion
+    }
 }
 
 

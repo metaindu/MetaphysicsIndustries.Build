@@ -3,7 +3,7 @@
  *                                                                           *
  *  Verifier.Generated.cs                                                    *
  *  1 September 2007                                                         *
- *  Date Generated: 10 January 2009                                          *
+ *  Date Generated: 9 February 2009                                          *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -28,12 +28,12 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void VerifyStatement(Statement statement, VerificationReport report)
 		{
-			if (statement is BreakStatement){VerifyBreakStatement(statement as BreakStatement, report);
-			}else if (statement is ContinueStatement){VerifyContinueStatement(statement as ContinueStatement, report);
-			}else if (statement is ExpressionStatement){VerifyExpressionStatement(statement as ExpressionStatement, report);
-			}else if (statement is NopStatement){VerifyNopStatement(statement as NopStatement, report);
-			}else if (statement is ReturnStatement){VerifyReturnStatement(statement as ReturnStatement, report);
-			}else if (statement is StatementContainerStatement){VerifyStatementContainerStatement(statement as StatementContainerStatement, report);
+			if (statement is BreakStatement){    VerifyBreakStatement(statement as BreakStatement, report);
+			}else if (statement is ContinueStatement){    VerifyContinueStatement(statement as ContinueStatement, report);
+			}else if (statement is ExpressionStatement){    VerifyExpressionStatement(statement as ExpressionStatement, report);
+			}else if (statement is NopStatement){    VerifyNopStatement(statement as NopStatement, report);
+			}else if (statement is ReturnStatement){    VerifyReturnStatement(statement as ReturnStatement, report);
+			}else if (statement is StatementContainerStatement){    VerifyStatementContainerStatement(statement as StatementContainerStatement, report);
 			}else{throw new InvalidOperationException("Unknown kind of Statement: " + statement.ToString());
 			};
 		}
@@ -86,8 +86,13 @@ namespace MetaphysicsIndustries.Build
 			VerifyExpression(whileStatement.Condition, report);
 			}else{;
 			report.Add(new VerificationReportEntry("WhileStatement lacks a Condition", whileStatement));
-			}if (whileStatement is DoWhileStatement){VerifyDoWhileStatement(whileStatement as DoWhileStatement, report);
-			};
+			}if (whileStatement is DoWhileStatement){    VerifyDoWhileStatement(whileStatement as DoWhileStatement, report);
+			}else
+{
+    VerifyWhileStatementExtra(whileStatement, report);
+			
+}
+;
 		}
 
 		public virtual void VerifyReturnStatement(ReturnStatement returnStatement, VerificationReport report)
@@ -104,18 +109,18 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void VerifyStatementContainerStatement(StatementContainerStatement statementContainerStatement, VerificationReport report)
 		{
-			if (statementContainerStatement is IfStatement){VerifyIfStatement(statementContainerStatement as IfStatement, report);
-			}else if (statementContainerStatement is LoopStatement){VerifyLoopStatement(statementContainerStatement as LoopStatement, report);
-			}else if (statementContainerStatement is StatementList){VerifyStatementList(statementContainerStatement as StatementList, report);
+			if (statementContainerStatement is IfStatement){    VerifyIfStatement(statementContainerStatement as IfStatement, report);
+			}else if (statementContainerStatement is LoopStatement){    VerifyLoopStatement(statementContainerStatement as LoopStatement, report);
+			}else if (statementContainerStatement is StatementList){    VerifyStatementList(statementContainerStatement as StatementList, report);
 			}else{throw new InvalidOperationException("Unknown kind of StatementContainerStatement: " + statementContainerStatement.ToString());
 			};
 		}
 
 		public virtual void VerifyLoopStatement(LoopStatement loopStatement, VerificationReport report)
 		{
-			if (loopStatement is ForStatement){VerifyForStatement(loopStatement as ForStatement, report);
-			}else if (loopStatement is ForeachStatement){VerifyForeachStatement(loopStatement as ForeachStatement, report);
-			}else if (loopStatement is WhileStatement){VerifyWhileStatement(loopStatement as WhileStatement, report);
+			if (loopStatement is ForStatement){    VerifyForStatement(loopStatement as ForStatement, report);
+			}else if (loopStatement is ForeachStatement){    VerifyForeachStatement(loopStatement as ForeachStatement, report);
+			}else if (loopStatement is WhileStatement){    VerifyWhileStatement(loopStatement as WhileStatement, report);
 			}else{throw new InvalidOperationException("Unknown kind of LoopStatement: " + loopStatement.ToString());
 			};
 		}
@@ -277,18 +282,6 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
-		public virtual void VerifyMethodCallExpression(MethodCallExpression methodCallExpression, VerificationReport report)
-		{
-			if (methodCallExpression.Value != null){;
-			VerifyExpression(methodCallExpression.Value, report);
-			}else{;
-			report.Add(new VerificationReportEntry("MethodCallExpression lacks a Value", methodCallExpression));
-			}if (methodCallExpression.MemberMethod != null){;
-			}else{;
-			report.Add(new VerificationReportEntry("MethodCallExpression lacks a MemberMethod", methodCallExpression));
-			};
-		}
-
 		public virtual void VerifyModAssignmentExpression(ModAssignmentExpression modAssignmentExpression, VerificationReport report)
 		{
 		}
@@ -380,35 +373,35 @@ namespace MetaphysicsIndustries.Build
 			VerifyExpression(binaryOperationExpression.RightOperand, report);
 			}else{;
 			report.Add(new VerificationReportEntry("BinaryOperationExpression lacks a RightOperand", binaryOperationExpression));
-			}if (binaryOperationExpression is AdditionAssignmentExpression){VerifyAdditionAssignmentExpression(binaryOperationExpression as AdditionAssignmentExpression, report);
-			}else if (binaryOperationExpression is AdditionExpression){VerifyAdditionExpression(binaryOperationExpression as AdditionExpression, report);
-			}else if (binaryOperationExpression is AssignmentExpression){VerifyAssignmentExpression(binaryOperationExpression as AssignmentExpression, report);
-			}else if (binaryOperationExpression is BitshiftLeftAssignmentExpression){VerifyBitshiftLeftAssignmentExpression(binaryOperationExpression as BitshiftLeftAssignmentExpression, report);
-			}else if (binaryOperationExpression is BitshiftLeftExpression){VerifyBitshiftLeftExpression(binaryOperationExpression as BitshiftLeftExpression, report);
-			}else if (binaryOperationExpression is BitshiftRightAssignmentExpression){VerifyBitshiftRightAssignmentExpression(binaryOperationExpression as BitshiftRightAssignmentExpression, report);
-			}else if (binaryOperationExpression is BitshiftRightExpression){VerifyBitshiftRightExpression(binaryOperationExpression as BitshiftRightExpression, report);
-			}else if (binaryOperationExpression is BitwiseAndAssignmentExpression){VerifyBitwiseAndAssignmentExpression(binaryOperationExpression as BitwiseAndAssignmentExpression, report);
-			}else if (binaryOperationExpression is BitwiseAndExpression){VerifyBitwiseAndExpression(binaryOperationExpression as BitwiseAndExpression, report);
-			}else if (binaryOperationExpression is BitwiseOrAssignmentExpression){VerifyBitwiseOrAssignmentExpression(binaryOperationExpression as BitwiseOrAssignmentExpression, report);
-			}else if (binaryOperationExpression is BitwiseOrExpression){VerifyBitwiseOrExpression(binaryOperationExpression as BitwiseOrExpression, report);
-			}else if (binaryOperationExpression is BitwiseXorAssignmentExpression){VerifyBitwiseXorAssignmentExpression(binaryOperationExpression as BitwiseXorAssignmentExpression, report);
-			}else if (binaryOperationExpression is BitwiseXorExpression){VerifyBitwiseXorExpression(binaryOperationExpression as BitwiseXorExpression, report);
-			}else if (binaryOperationExpression is DivisionAssignmentExpression){VerifyDivisionAssignmentExpression(binaryOperationExpression as DivisionAssignmentExpression, report);
-			}else if (binaryOperationExpression is DivisionExpression){VerifyDivisionExpression(binaryOperationExpression as DivisionExpression, report);
-			}else if (binaryOperationExpression is EqualExpression){VerifyEqualExpression(binaryOperationExpression as EqualExpression, report);
-			}else if (binaryOperationExpression is GreaterOrEqualExpression){VerifyGreaterOrEqualExpression(binaryOperationExpression as GreaterOrEqualExpression, report);
-			}else if (binaryOperationExpression is GreaterThanExpression){VerifyGreaterThanExpression(binaryOperationExpression as GreaterThanExpression, report);
-			}else if (binaryOperationExpression is LessOrEqualExpression){VerifyLessOrEqualExpression(binaryOperationExpression as LessOrEqualExpression, report);
-			}else if (binaryOperationExpression is LessThanExpression){VerifyLessThanExpression(binaryOperationExpression as LessThanExpression, report);
-			}else if (binaryOperationExpression is LogicalAndExpression){VerifyLogicalAndExpression(binaryOperationExpression as LogicalAndExpression, report);
-			}else if (binaryOperationExpression is LogicalOrExpression){VerifyLogicalOrExpression(binaryOperationExpression as LogicalOrExpression, report);
-			}else if (binaryOperationExpression is ModAssignmentExpression){VerifyModAssignmentExpression(binaryOperationExpression as ModAssignmentExpression, report);
-			}else if (binaryOperationExpression is ModExpression){VerifyModExpression(binaryOperationExpression as ModExpression, report);
-			}else if (binaryOperationExpression is MultiplicationAssignmentExpression){VerifyMultiplicationAssignmentExpression(binaryOperationExpression as MultiplicationAssignmentExpression, report);
-			}else if (binaryOperationExpression is MultiplicationExpression){VerifyMultiplicationExpression(binaryOperationExpression as MultiplicationExpression, report);
-			}else if (binaryOperationExpression is NotEqualExpression){VerifyNotEqualExpression(binaryOperationExpression as NotEqualExpression, report);
-			}else if (binaryOperationExpression is SubtractionAssignmentExpression){VerifySubtractionAssignmentExpression(binaryOperationExpression as SubtractionAssignmentExpression, report);
-			}else if (binaryOperationExpression is SubtractionExpression){VerifySubtractionExpression(binaryOperationExpression as SubtractionExpression, report);
+			}if (binaryOperationExpression is AdditionAssignmentExpression){    VerifyAdditionAssignmentExpression(binaryOperationExpression as AdditionAssignmentExpression, report);
+			}else if (binaryOperationExpression is AdditionExpression){    VerifyAdditionExpression(binaryOperationExpression as AdditionExpression, report);
+			}else if (binaryOperationExpression is AssignmentExpression){    VerifyAssignmentExpression(binaryOperationExpression as AssignmentExpression, report);
+			}else if (binaryOperationExpression is BitshiftLeftAssignmentExpression){    VerifyBitshiftLeftAssignmentExpression(binaryOperationExpression as BitshiftLeftAssignmentExpression, report);
+			}else if (binaryOperationExpression is BitshiftLeftExpression){    VerifyBitshiftLeftExpression(binaryOperationExpression as BitshiftLeftExpression, report);
+			}else if (binaryOperationExpression is BitshiftRightAssignmentExpression){    VerifyBitshiftRightAssignmentExpression(binaryOperationExpression as BitshiftRightAssignmentExpression, report);
+			}else if (binaryOperationExpression is BitshiftRightExpression){    VerifyBitshiftRightExpression(binaryOperationExpression as BitshiftRightExpression, report);
+			}else if (binaryOperationExpression is BitwiseAndAssignmentExpression){    VerifyBitwiseAndAssignmentExpression(binaryOperationExpression as BitwiseAndAssignmentExpression, report);
+			}else if (binaryOperationExpression is BitwiseAndExpression){    VerifyBitwiseAndExpression(binaryOperationExpression as BitwiseAndExpression, report);
+			}else if (binaryOperationExpression is BitwiseOrAssignmentExpression){    VerifyBitwiseOrAssignmentExpression(binaryOperationExpression as BitwiseOrAssignmentExpression, report);
+			}else if (binaryOperationExpression is BitwiseOrExpression){    VerifyBitwiseOrExpression(binaryOperationExpression as BitwiseOrExpression, report);
+			}else if (binaryOperationExpression is BitwiseXorAssignmentExpression){    VerifyBitwiseXorAssignmentExpression(binaryOperationExpression as BitwiseXorAssignmentExpression, report);
+			}else if (binaryOperationExpression is BitwiseXorExpression){    VerifyBitwiseXorExpression(binaryOperationExpression as BitwiseXorExpression, report);
+			}else if (binaryOperationExpression is DivisionAssignmentExpression){    VerifyDivisionAssignmentExpression(binaryOperationExpression as DivisionAssignmentExpression, report);
+			}else if (binaryOperationExpression is DivisionExpression){    VerifyDivisionExpression(binaryOperationExpression as DivisionExpression, report);
+			}else if (binaryOperationExpression is EqualExpression){    VerifyEqualExpression(binaryOperationExpression as EqualExpression, report);
+			}else if (binaryOperationExpression is GreaterOrEqualExpression){    VerifyGreaterOrEqualExpression(binaryOperationExpression as GreaterOrEqualExpression, report);
+			}else if (binaryOperationExpression is GreaterThanExpression){    VerifyGreaterThanExpression(binaryOperationExpression as GreaterThanExpression, report);
+			}else if (binaryOperationExpression is LessOrEqualExpression){    VerifyLessOrEqualExpression(binaryOperationExpression as LessOrEqualExpression, report);
+			}else if (binaryOperationExpression is LessThanExpression){    VerifyLessThanExpression(binaryOperationExpression as LessThanExpression, report);
+			}else if (binaryOperationExpression is LogicalAndExpression){    VerifyLogicalAndExpression(binaryOperationExpression as LogicalAndExpression, report);
+			}else if (binaryOperationExpression is LogicalOrExpression){    VerifyLogicalOrExpression(binaryOperationExpression as LogicalOrExpression, report);
+			}else if (binaryOperationExpression is ModAssignmentExpression){    VerifyModAssignmentExpression(binaryOperationExpression as ModAssignmentExpression, report);
+			}else if (binaryOperationExpression is ModExpression){    VerifyModExpression(binaryOperationExpression as ModExpression, report);
+			}else if (binaryOperationExpression is MultiplicationAssignmentExpression){    VerifyMultiplicationAssignmentExpression(binaryOperationExpression as MultiplicationAssignmentExpression, report);
+			}else if (binaryOperationExpression is MultiplicationExpression){    VerifyMultiplicationExpression(binaryOperationExpression as MultiplicationExpression, report);
+			}else if (binaryOperationExpression is NotEqualExpression){    VerifyNotEqualExpression(binaryOperationExpression as NotEqualExpression, report);
+			}else if (binaryOperationExpression is SubtractionAssignmentExpression){    VerifySubtractionAssignmentExpression(binaryOperationExpression as SubtractionAssignmentExpression, report);
+			}else if (binaryOperationExpression is SubtractionExpression){    VerifySubtractionExpression(binaryOperationExpression as SubtractionExpression, report);
 			}else{throw new InvalidOperationException("Unknown kind of BinaryOperationExpression: " + binaryOperationExpression.ToString());
 			};
 		}
@@ -419,11 +412,11 @@ namespace MetaphysicsIndustries.Build
 			VerifyExpression(unaryOperationExpression.Operand, report);
 			}else{;
 			report.Add(new VerificationReportEntry("UnaryOperationExpression lacks an Operand", unaryOperationExpression));
-			}if (unaryOperationExpression is BitwiseNotExpression){VerifyBitwiseNotExpression(unaryOperationExpression as BitwiseNotExpression, report);
-			}else if (unaryOperationExpression is DecrementExpression){VerifyDecrementExpression(unaryOperationExpression as DecrementExpression, report);
-			}else if (unaryOperationExpression is IncrementExpression){VerifyIncrementExpression(unaryOperationExpression as IncrementExpression, report);
-			}else if (unaryOperationExpression is LogicalNotExpression){VerifyLogicalNotExpression(unaryOperationExpression as LogicalNotExpression, report);
-			}else if (unaryOperationExpression is TypeOfExpression){VerifyTypeOfExpression(unaryOperationExpression as TypeOfExpression, report);
+			}if (unaryOperationExpression is BitwiseNotExpression){    VerifyBitwiseNotExpression(unaryOperationExpression as BitwiseNotExpression, report);
+			}else if (unaryOperationExpression is DecrementExpression){    VerifyDecrementExpression(unaryOperationExpression as DecrementExpression, report);
+			}else if (unaryOperationExpression is IncrementExpression){    VerifyIncrementExpression(unaryOperationExpression as IncrementExpression, report);
+			}else if (unaryOperationExpression is LogicalNotExpression){    VerifyLogicalNotExpression(unaryOperationExpression as LogicalNotExpression, report);
+			}else if (unaryOperationExpression is TypeOfExpression){    VerifyTypeOfExpression(unaryOperationExpression as TypeOfExpression, report);
 			}else{throw new InvalidOperationException("Unknown kind of UnaryOperationExpression: " + unaryOperationExpression.ToString());
 			};
 		}
@@ -444,14 +437,6 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
-		public virtual void VerifyNewExpression(NewExpression newExpression, VerificationReport report)
-		{
-			if (newExpression.Type != null){;
-			}else{;
-			report.Add(new VerificationReportEntry("NewExpression lacks a Type", newExpression));
-			};
-		}
-
 		public virtual void VerifyNewArrayExpression(NewArrayExpression newArrayExpression, VerificationReport report)
 		{
 			if (newArrayExpression.ElementType != null){;
@@ -462,28 +447,31 @@ namespace MetaphysicsIndustries.Build
 
 		public virtual void VerifyExpression(Expression expression, VerificationReport report)
 		{
-			if (expression is ArrayElementAccessExpression){VerifyArrayElementAccessExpression(expression as ArrayElementAccessExpression, report);
-			}else if (expression is BinaryOperationExpression){VerifyBinaryOperationExpression(expression as BinaryOperationExpression, report);
-			}else if (expression is BooleanLiteralExpression){VerifyBooleanLiteralExpression(expression as BooleanLiteralExpression, report);
-			}else if (expression is CharLiteralExpression){VerifyCharLiteralExpression(expression as CharLiteralExpression, report);
-			}else if (expression is DoubleLiteralExpression){VerifyDoubleLiteralExpression(expression as DoubleLiteralExpression, report);
-			}else if (expression is EventAccessExpression){VerifyEventAccessExpression(expression as EventAccessExpression, report);
-			}else if (expression is FieldAccessExpression){VerifyFieldAccessExpression(expression as FieldAccessExpression, report);
-			}else if (expression is IntegerLiteralExpression){VerifyIntegerLiteralExpression(expression as IntegerLiteralExpression, report);
-			}else if (expression is LocalVarAccessExpression){VerifyLocalVarAccessExpression(expression as LocalVarAccessExpression, report);
-			}else if (expression is MethodCallExpression){VerifyMethodCallExpression(expression as MethodCallExpression, report);
-			}else if (expression is NewArrayExpression){VerifyNewArrayExpression(expression as NewArrayExpression, report);
-			}else if (expression is NewExpression){VerifyNewExpression(expression as NewExpression, report);
-			}else if (expression is NullExpression){VerifyNullExpression(expression as NullExpression, report);
-			}else if (expression is ParameterAccessExpression){VerifyParameterAccessExpression(expression as ParameterAccessExpression, report);
-			}else if (expression is PropertyAccessExpression){VerifyPropertyAccessExpression(expression as PropertyAccessExpression, report);
-			}else if (expression is SingleLiteralExpression){VerifySingleLiteralExpression(expression as SingleLiteralExpression, report);
-			}else if (expression is StringLiteralExpression){VerifyStringLiteralExpression(expression as StringLiteralExpression, report);
-			}else if (expression is TernaryConditionalExpression){VerifyTernaryConditionalExpression(expression as TernaryConditionalExpression, report);
-			}else if (expression is ThisExpression){VerifyThisExpression(expression as ThisExpression, report);
-			}else if (expression is UnaryOperationExpression){VerifyUnaryOperationExpression(expression as UnaryOperationExpression, report);
-			}else if (expression is ValueExpression){VerifyValueExpression(expression as ValueExpression, report);
-			};
+			if (expression is ArrayElementAccessExpression){    VerifyArrayElementAccessExpression(expression as ArrayElementAccessExpression, report);
+			}else if (expression is BinaryOperationExpression){    VerifyBinaryOperationExpression(expression as BinaryOperationExpression, report);
+			}else if (expression is BooleanLiteralExpression){    VerifyBooleanLiteralExpression(expression as BooleanLiteralExpression, report);
+			}else if (expression is CharLiteralExpression){    VerifyCharLiteralExpression(expression as CharLiteralExpression, report);
+			}else if (expression is DoubleLiteralExpression){    VerifyDoubleLiteralExpression(expression as DoubleLiteralExpression, report);
+			}else if (expression is EventAccessExpression){    VerifyEventAccessExpression(expression as EventAccessExpression, report);
+			}else if (expression is FieldAccessExpression){    VerifyFieldAccessExpression(expression as FieldAccessExpression, report);
+			}else if (expression is IntegerLiteralExpression){    VerifyIntegerLiteralExpression(expression as IntegerLiteralExpression, report);
+			}else if (expression is LocalVarAccessExpression){    VerifyLocalVarAccessExpression(expression as LocalVarAccessExpression, report);
+			}else if (expression is NewArrayExpression){    VerifyNewArrayExpression(expression as NewArrayExpression, report);
+			}else if (expression is NullExpression){    VerifyNullExpression(expression as NullExpression, report);
+			}else if (expression is ParameterAccessExpression){    VerifyParameterAccessExpression(expression as ParameterAccessExpression, report);
+			}else if (expression is PropertyAccessExpression){    VerifyPropertyAccessExpression(expression as PropertyAccessExpression, report);
+			}else if (expression is SingleLiteralExpression){    VerifySingleLiteralExpression(expression as SingleLiteralExpression, report);
+			}else if (expression is StringLiteralExpression){    VerifyStringLiteralExpression(expression as StringLiteralExpression, report);
+			}else if (expression is TernaryConditionalExpression){    VerifyTernaryConditionalExpression(expression as TernaryConditionalExpression, report);
+			}else if (expression is ThisExpression){    VerifyThisExpression(expression as ThisExpression, report);
+			}else if (expression is UnaryOperationExpression){    VerifyUnaryOperationExpression(expression as UnaryOperationExpression, report);
+			}else if (expression is ValueExpression){    VerifyValueExpression(expression as ValueExpression, report);
+			}else
+{
+    VerifyExpressionExtra(expression, report);
+			
+}
+;
 		}
 
 	}

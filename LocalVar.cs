@@ -8,11 +8,19 @@ namespace MetaphysicsIndustries.Build
     public class LocalVar : Variable
     {
         public LocalVar()
+            : this(null, string.Empty, null)
         {
         }
 
-        public LocalVar(Type type, string name) : base(type, name)
+        public LocalVar(Type type, string name)
+            : this(type, name, null)
         {
+        }
+
+        public LocalVar(Type type, string name, Expression initialization)
+            : base(type, name)
+        {
+            _initialization = initialization;
         }
 
         //public override ProjectElement BeginClone()
@@ -53,12 +61,19 @@ namespace MetaphysicsIndustries.Build
         }
 
         private bool _generateDeclaration = true;
-
         public bool GenerateDeclaration
         {
             get { return _generateDeclaration; }
             set { _generateDeclaration = value; }
         }
+
+        private Expression _initialization;
+        public Expression Initialization
+        {
+            get { return _initialization; }
+            set { _initialization = value; }
+        }
+
 
     }
 }

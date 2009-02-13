@@ -147,19 +147,20 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        //public override GenericTypeArgumentCollection GenericTypeArguments
-        //{
-        //    get
-        //    {
-        //        if (base.GenericTypeArguments == null)
-        //        {
-        //            GenericTypeArguments = new GenericTypeArgumentCollection();
-        //            SystemType.ExtractGenericTypeArguments(this);
-        //        }
-        //        return base.GenericTypeArguments;
-        //    }
-        //    protected set { }
-        //}
+        public override GenericTypeArgumentCollection GenericTypeArguments
+        {
+            get
+            {
+                if (base.GenericTypeArguments == null)
+                {
+                    GenericTypeArguments = new GenericTypeArgumentCollection();
+                    //GenericTypeArguments.re
+                    SystemType.ExtractGenericTypeArguments(this);
+                }
+                return base.GenericTypeArguments;
+            }
+            protected set { }
+        }
 
         private bool _baseClassInitialized = false;
         public override Class BaseClass

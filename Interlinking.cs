@@ -682,7 +682,7 @@ namespace MetaphysicsIndustries.Build
             ifs.Statements.Add(
                 new ExpressionStatement(
                     _collectionAddCall));
-            _collectionAddCall.Arg0 = new ParameterAccessExpression(param);
+            _collectionAddCall.Arguments.Add(new ParameterAccessExpression(param));
             //statementList.Statements.Add(
             ifs.Statements.Add(
                 new ExpressionStatement(
@@ -921,7 +921,7 @@ namespace MetaphysicsIndustries.Build
             ExpressionStatement constructorStatement = new ExpressionStatement();
             NewExpression constructorNewExpression = new NewExpression();
             constructorNewExpression.Type = CollectionClass;
-            constructorNewExpression.ConstructorArgument = new ThisExpression();
+            constructorNewExpression.ConstructorArguments.Add(new ThisExpression());
             AssignmentExpression assignmentExpression = new AssignmentExpression();
             assignmentExpression.LeftOperand =
                 new FieldAccessExpression(

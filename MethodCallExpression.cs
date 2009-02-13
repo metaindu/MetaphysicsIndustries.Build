@@ -3,7 +3,7 @@
  *                                                                           *
  *  MethodCallExpression.cs                                                  *
  *  12 April 2007                                                            *
- *  Date Generated: 10 January 2009                                          *
+ *  Date Generated: 7 February 2009                                          *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
@@ -25,18 +25,15 @@ namespace MetaphysicsIndustries.Build
 	public class MethodCallExpression : Expression, IExpressionContainer
 	{
 		public MethodCallExpression()
+            :this(null,null)
 		{
-			_arguments = new List<Expression>();
 		}
 
-		public MethodCallExpression(Expression initialValue, Method initialMemberMethod, Expression initialArg0, Expression initialArg1)
+		public MethodCallExpression(Expression initialValue, Method initialMemberMethod, params Expression[] initialArguments)
 		{
-			_arguments = new List<Expression>();
-
 			Value = initialValue;
 			MemberMethod = initialMemberMethod;
-			Arg0 = initialArg0;
-			Arg1 = initialArg1;
+            Arguments.AddRange(initialArguments);
 		}
 
 		public override void Dispose()
@@ -101,41 +98,75 @@ namespace MetaphysicsIndustries.Build
 				return _arguments;
 			}
 		}
+
+        //keep Arg0 and Arg1 around until we can fix the code thath relies on them
 		public virtual Expression Arg0
 		{
 			get
 			{
-				return _arg0;
+                return Arguments.Count > 1 ? Arguments[0] : null;
 			}
 
 			set
 			{
-				if (_arg0 != value)
-				{
-					if (Arg0 != null) { Arg0.ParentExpressionContainer = null;
-					} if (value != null) { value.ParentExpressionContainer = this;
-					};
-					_arg0 = value;
-				}
+                if (Arg0 != value)
+                {
+                    if (Arg0 != null)
+                    {
+                        Arg0.ParentExpressionContainer = null;
+                    } 
+                    
+                    if (value != null)
+                    {
+                        value.ParentExpressionContainer = this;
+                    }
+
+                    if (Arguments.Count < 1)
+                    {
+                        Arguments.Add(value);
+                    }
+                    else
+                    {
+                        Arguments[0] = value;
+                    }
+                }
 			}
 		}
 		public virtual Expression Arg1
 		{
 			get
 			{
-				return _arg1;
+                return Arguments.Count > 1 ? Arguments[1] : null;
 			}
 
-			set
-			{
-				if (_arg1 != value)
-				{
-					if (Arg1 != null) { Arg1.ParentExpressionContainer = null;
-					} if (value != null) { value.ParentExpressionContainer = this;
-					};
-					_arg1 = value;
-				}
-			}
+            set
+            {
+                if (Arg1 != value)
+                {
+                    if (Arg1 != null)
+                    {
+                        Arg1.ParentExpressionContainer = null;
+                    }
+
+                    if (value != null)
+                    {
+                        value.ParentExpressionContainer = this;
+                    }
+
+                    if (Arguments.Count < 1)
+                    {
+                        Arguments.Add(null);
+                    }
+                    if (Arguments.Count < 2)
+                    {
+                        Arguments.Add(value);
+                    }
+                    else
+                    {
+                        Arguments[1] = value;
+                    }
+                }
+            }
 		}
 
 		public virtual event EventHandler ValueChanging;
@@ -143,19 +174,22 @@ namespace MetaphysicsIndustries.Build
 		public virtual event EventHandler MemberMethodChanging;
 		public virtual event EventHandler MemberMethodChanged;
 
-		protected static void CloneMethodCallExpression(MethodCallExpression dest, MethodCallExpression source)
-		{
-			if (source.Value != null){;
-			dest.Value = (Expression)source.Value.Clone();
-			};
-			dest.MemberMethod = source.MemberMethod;
-			if (source.Arg0 != null){;
-			dest.Arg0 = (Expression)source.Arg0.Clone();
-			};
-			if (source.Arg1 != null){;
-			dest.Arg1 = (Expression)source.Arg1.Clone();
-			};
-		}
+        protected static void CloneMethodCallExpression(MethodCallExpression dest, MethodCallExpression source)
+        {
+            if (source.Value != null)
+            {
+                dest.Value = (Expression)source.Value.Clone();
+            }
+            dest.MemberMethod = source.MemberMethod;
+            if (source.Arg0 != null)
+            {
+                dest.Arg0 = (Expression)source.Arg0.Clone();
+            }
+            if (source.Arg1 != null)
+            {
+                dest.Arg1 = (Expression)source.Arg1.Clone();
+            }
+        }
 
 		protected virtual void OnValueChanging(EventArgs e)
 		{
@@ -188,10 +222,19 @@ namespace MetaphysicsIndustries.Build
 		private Expression _value;
 		private Method _memberMethod;
 		private List<Expression> _arguments = new List<Expression>();
-		private Expression _arg0;
-		private Expression _arg1;
+        //private Expression _arg0;
+        //private Expression _arg1;
 
-	}
+
+        #region IExpressionContainer Members
+
+        //IList<Expression> IExpressionContainer.Expressions
+        //{
+        //    get { return Arguments; }
+        //}
+
+        #endregion
+    }
 }
 
 

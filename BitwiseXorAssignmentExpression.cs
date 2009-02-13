@@ -3,7 +3,7 @@
  *                                                                           *
  *  BitwiseXorAssignmentExpression.cs                                        *
  *  12 April 2007                                                            *
- *  Date Generated: 10 January 2009                                          *
+ *  Date Generated: 9 February 2009                                          *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *

@@ -21,6 +21,7 @@ using System.Collections.Generic;
 using MetaphysicsIndustries.Collections;
 using MetaphysicsIndustries.Serialization;
 using System.ComponentModel;
+using System.Diagnostics;
 
 namespace MetaphysicsIndustries.Build
 {
@@ -437,6 +438,18 @@ namespace MetaphysicsIndustries.Build
             }
 
         }
+        public Field GetFieldByName(string fieldName)
+        {
+            foreach (Field field in Fields)
+            {
+                if (field.Name == fieldName)
+                {
+                    return field;
+                }
+            }
+
+            return null;
+        }
 
         public virtual TypeMethodChildrenCollection Methods
         {
@@ -448,6 +461,19 @@ namespace MetaphysicsIndustries.Build
             {
                 _methods = value;
             }
+        }
+        public Method GetMethodByName(string methodName, params Build.Type[] parameterTypes)
+        {
+            foreach (Method method in Methods)
+            {
+                if (method.Name == methodName)
+                {
+                    Debug.WriteLine("Type.GetMethod needs to check parameterTypes");
+                    return method;
+                }
+            }
+
+            return null;
         }
 
         public virtual TypeEventChildrenCollection Events
@@ -472,6 +498,19 @@ namespace MetaphysicsIndustries.Build
             {
                 _properties = value;
             }
+        }
+
+        public Property GetPropertyByName(string propertyName)
+        {
+            foreach (Property prop in Properties)
+            {
+                if (prop.Name == propertyName)
+                {
+                    return prop;
+                }
+            }
+
+            return null;
         }
 
         public override Project ParentProject

@@ -6,5 +6,9 @@ namespace MetaphysicsIndustries.Build
 {
     public interface IExpressionContainer
     {
+        //IList<Expression> Expressions
+        //{
+        //    get;
+        //}
     }
 }

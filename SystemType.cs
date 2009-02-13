@@ -24,28 +24,11 @@ namespace MetaphysicsIndustries.Build
     //[SerializationCreatorMethodAttribute("CreateSystemTypeForDeserialization")]
 	public abstract class SystemType : Type
 	{
-        //static SystemType()
-        //{
-        //    _systemTypes2 = new Dictionary<System.Type, Type>();
-        //}
-
-        //public static SystemType GetSystemType(System.Type type)
-        //{
-        //    if (SystemTypes.ContainsKey(type))
-        //    {
-        //        return SystemTypes[type];
-        //    }
-
-        //    SystemType newType = new SystemType(type);
-
-        //    return newType;
-        //}
-
         public static Type GetSystemType(System.Type type)
         {
-            if (SystemTypes2.ContainsKey(type))
+            if (SystemTypeCache.ContainsKey(type))
             {
-                return SystemTypes2[type];
+                return SystemTypeCache[type];
             }
 
             Build.Type ret = null;
@@ -93,7 +76,7 @@ namespace MetaphysicsIndustries.Build
                 }
             }
 
-            SystemTypes2[type] = ret;
+            SystemTypeCache[type] = ret;
 
             return ret;
         }
@@ -137,237 +120,16 @@ namespace MetaphysicsIndustries.Build
             return (Build.Type)ret;
         }
 
-        public override ProjectElement BeginClone()
+        private static Dictionary<System.Type, Type> _systemTypeCache = new Dictionary<System.Type, Type>();
+        protected static Dictionary<System.Type, Type> SystemTypeCache
         {
-            //if (IsClass)
-            //{
-            //    return new Class();
-            //}
-            //else if (IsInterface)
-            //{
-            //    return new Interface();
-            //}
-            //else if (IsEnum)
-            //{
-            //    return new EnumType();
-            //}
-            ////else if (IsValueType)
-            ////{
-            ////    return new ValueType();
-            ////}
-            //else if (IsGenericTypeParamter)
-            //{
-            //    return new GenericTypeParameter();
-            //}
-            ////else if (IsArray)
-            ////{
-            ////    return new ArrayOfType();
-            ////}
-            ////else if (IsConstructedType)
-            ////{
-            ////    return new ConstructedType();
-            ////}
-            //else
-            //{
-            //    throw new InvalidOperationException();
-            //}
-
-            throw new NotImplementedException();
+            get { return _systemTypeCache; }
         }
-        public override ProjectElement Clone()
-        {
-            Type dest = (Type)BeginClone();
-
-            CloneType(dest, this);
-
-            //if (IsClass)
-            //{
-            //    //automators
-            //    //base
-            //    //foreach (Constructor con in Constructors)
-            //    //{
-            //    //    dest.Constructors.Add((Constructor)con.Clone());
-            //    //}
-            //    //if (dest.StaticConstructor != null)
-            //    //{
-            //    //    dest.StaticConstructor = (StaticConstructor)StaticConstructor.Clone();
-            //    //}
-            //}
-            //else if (IsInterface)
-            //{
-            //    //Interface.CloneInterface((Interface)t, 
-            //}
-            //else if (IsEnum)
-            //{
-            //    //EnumType.CloneEnumType
-            //}
-            //else if (IsValueType)
-            //{
-            //    //ValueType.CloneValueType
-            //}
-            //else if (IsGenericTypeParamter)
-            //{
-            //    //GenericTypeParameter.CloneGenericTypeParameter
-            //}
-            //else if (IsArray)
-            //{
-            //    //ArrayOfType.CloneArrayType
-            //}
-
-            return dest;
-        }
-
-        //public static ISerializable CreateSystemTypeForDeserialization(IEnumerable<string> lines)
-        //{
-        //    StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
-        //    return GetSystemType2(Serializer.ParseTypeName(enu.GetNext()));
-        //}
-
-        //public override void Serialize(SerializationContext ser)
-        //{
-        //    ser.WriteLine(Serializer.FormatTypeName(InternalType, true));
-        //}
-
-        //public override void Deserialize(DeserializationContext des)
-        //{
-        //}
-
-        //private static Dictionary<System.Type, SystemType> _systemTypes = new Dictionary<System.Type, SystemType>();
-        //protected static Dictionary<System.Type, SystemType> SystemTypes
-        //{
-        //    get { return _systemTypes; }
-        //}
-
-        private static Dictionary<System.Type, Type> _systemTypes2 = new Dictionary<System.Type, Type>();
-        protected static Dictionary<System.Type, Type> SystemTypes2
-        {
-            get { return _systemTypes2; }
-        }
-
-        //protected SystemType(System.Type internalType)
-        //{
-        //    if (internalType == null) { throw new ArgumentNullException("type"); }
-
-        //    SystemTypes[internalType] = this;
-        //    _internalType = internalType;
-
-        //    //ExtractMethods();
-        //    //ExtractProperties();
-        //    //ExtractEvents();
-        //    //ExtractFields();
-        //    //ExtractGenericTypeParameters();
-        //}
-
-        //public System.Type InternalType
-        //{
-        //    get
-        //    {
-        //        return _internalType;
-        //    }
-        //}
-
-        //public bool IsClass
-        //{
-        //    get
-        //    {
-        //        return InternalType.IsClass;
-        //    }
-        //}
-
-        //public bool IsInterface
-        //{
-        //    get
-        //    {
-        //        return InternalType.IsInterface;
-        //    }
-        //}
-
-        //public bool IsValueType
-        //{
-        //    get
-        //    {
-        //        return InternalType.IsValueType;
-        //    }
-        //}
-
-        //public bool IsEnum
-        //{
-        //    get
-        //    {
-        //        return InternalType.IsEnum;
-        //    }
-        //}
-
-        //public bool IsGenericTypeParamter
-        //{
-        //    get
-        //    {
-        //        return InternalType.IsGenericParameter;
-        //    }
-        //}
-
-        //public bool IsArray
-        //{
-        //    get
-        //    {
-        //        return InternalType.IsArray;
-        //    }
-        //}
-
-        //public bool IsConstructedType
-        //{
-        //    get
-        //    {
-        //        return false;
-        //    }
-        //}
-
-
-
-
-
-        //public override string Name
-        //{
-        //    get
-        //    {
-        //        //if (InternalType == null) { return "void"; }
-        //        //if (InternalType == typeof(void)) { return "void"; }
-        //        //if (InternalType == typeof(bool)) { return "bool"; }
-        //        //if (InternalType == typeof(char)) { return "char"; }
-        //        //if (InternalType == typeof(sbyte)) { return "unsigned char"; }
-        //        //if (InternalType == typeof(short)) { return "short"; }
-        //        //if (InternalType == typeof(UInt16)) { return "unsigned short"; }
-        //        //if (InternalType == typeof(int)) { return "int"; }
-        //        //if (InternalType == typeof(UInt32)) { return "unsigned int"; }
-        //        //if (InternalType == typeof(Int64)) { return "__int64"; }
-        //        //if (InternalType == typeof(UInt64)) { return "unsigned __int64"; }
-        //        //if (InternalType == typeof(float)) { return "float"; }
-        //        //if (InternalType == typeof(double)) { return "double"; }
-				
-				
-        //        return InternalType.Name;
-        //    }
-        //}
-
-        //public override string NamespaceName
-        //{
-        //    get
-        //    {
-        //        if (InternalType != null)
-        //        {
-        //            return string.Join(".", InternalType.Namespace.Split(System.Type.Delimiter));
-        //        }
-        //        else
-        //        {
-        //            return string.Empty;
-        //        }
-        //    }
-        //}
 
         public static void ExtractMethods(ISystemType type)
         {
             type.Methods.Clear();
-            MethodInfo[] methodInfos = type.InternalType.GetMethods();
+            MethodInfo[] methodInfos = type.InternalType.GetMethods(BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
             foreach (MethodInfo mi in methodInfos)
             {
                 SystemMethod systemMethod = SystemMethod.GetSystemMethod(type.InternalType, mi);
@@ -410,13 +172,14 @@ namespace MetaphysicsIndustries.Build
 
         public static void ExtractGenericTypeArguments(ISystemType type)
         {
-            throw new NotImplementedException();
+            //throw new NotImplementedException();
 
-            //System.Type[] args = InternalType.GetGenericArguments();
+            System.Type[] args = type.InternalType.GetGenericArguments();
 
-            //foreach (System.Type t in args)
-            //{
-            //}
+            foreach (System.Type t in args)
+            {
+                type.GenericTypeArguments.Add(SystemType.GetSystemType(t));
+            }
         }
 
         public static void ExtractTypeInfo(ISystemType type)
@@ -471,85 +234,5 @@ namespace MetaphysicsIndustries.Build
         {
             throw new NotImplementedException();
         }
-
-
-
-
-
-
-        //private void ExtractMethods()
-        //{
-        //    MethodInfo[] systemMethods = InternalType.GetMethods();
-        //    foreach (MethodInfo mi in systemMethods)
-        //    {
-        //        SystemMethod m = SystemMethod.GetSystemMethod(InternalType, mi);
-        //        Methods.Add(m);
-        //    }
-        //}
-
-        //private void ExtractProperties()
-        //{
-        //    PropertyInfo[] systemProperties = InternalType.GetProperties();
-        //    foreach (PropertyInfo pi in systemProperties)
-        //    {
-        //        SystemProperty p = SystemProperty.GetSystemProperty(InternalType, pi);
-        //        Properties.Add(p);
-        //    }
-        //}
-
-        //private void ExtractEvents()
-        //{
-        //    EventInfo[] eventInfos = InternalType.GetEvents();
-        //    foreach (EventInfo ei in eventInfos)
-        //    {
-        //        SystemEvent ev = SystemEvent.GetSystemEvent(InternalType, ei);
-        //        Events.Add(ev);
-        //    }
-        //}
-
-        //private void ExtractFields()
-        //{
-        //    FieldInfo[] fieldInfos = InternalType.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-        //    foreach (FieldInfo fi in fieldInfos)
-        //    {
-        //        SystemField field = SystemField.GetSystemField(InternalType, fi);
-        //        Fields.Add(field);
-        //    }
-        //}
-
-        //private void ExtractGenericTypeParameters()
-        //{
-        //    System.Type[] args = InternalType.GetGenericArguments();
-
-        //    foreach (System.Type t in args)
-        //    {
-        //    }
-        //}
-
-        //private  System.Type _internalType;
-
-        //private static Type _voidType = SystemType.GetSystemType2(typeof(void));
-        //public static Type VoidType
-        //{
-        //    get { return _voidType; }
-        //}
-
-        //private static Type _objectType = SystemType.GetSystemType2(typeof(System.Object));
-        //public static Type ObjectType
-        //{
-        //    get { return _objectType; }
-        //}
-
-        //private static Class _valueType;// = (Class)SystemType.GetSystemType2(typeof(System.ValueType));
-        //public static Class ValueType
-        //{
-        //    get { return _valueType; }
-        //}
-
-        //private static Class _enumType;// = (Class)SystemType.GetSystemType2(typeof(System.Enum));
-        //public static Class EnumType
-        //{
-        //    get { return _enumType; }
-        //}
 	}
 }
