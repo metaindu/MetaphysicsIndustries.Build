@@ -27,6 +27,8 @@ namespace MetaphysicsIndustries.Build
 
         }
 
+        public static readonly string DefaultIndent = "    ";
+
         public static string Pluralize(string noun)
         {
             string end = string.Empty;
@@ -127,7 +129,7 @@ namespace MetaphysicsIndustries.Build
                 sb.Append(type.NamespaceName);
                 sb.AppendLine();
                 sb.AppendLine("{");
-                indent = "\t";
+                indent = DefaultIndent;
             }
 
             if (type is Class)
@@ -238,7 +240,7 @@ namespace MetaphysicsIndustries.Build
                     if (constructor.Accessibility == access)
                     {
                         if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderMethod(constructor, sb, indent + "\t");
+                        RenderMethod(constructor, sb, indent + DefaultIndent);
                         //processed = true;
                     }
                 }
@@ -249,7 +251,7 @@ namespace MetaphysicsIndustries.Build
                     if (method.Accessibility == access)
                     {
                         if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderMethod(method, sb, indent + "\t");
+                        RenderMethod(method, sb, indent + DefaultIndent);
                         //processed = true;
                     }
                 }
@@ -260,7 +262,7 @@ namespace MetaphysicsIndustries.Build
                     if (prop.Accessibility == access)
                     {
                         if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderProperty(prop, sb, indent + "\t");
+                        RenderProperty(prop, sb, indent + DefaultIndent);
                         //processed = true;
                     }
                 }
@@ -339,7 +341,7 @@ namespace MetaphysicsIndustries.Build
 
         public virtual void RenderField(Field field, StringBuilder sb)
         {
-            sb.Append("\t\t");
+            sb.Append(DefaultIndent + DefaultIndent);
             sb.Append(RenderAccessibility(field.Accessibility));
             sb.Append(" ");
             if (field.IsStatic)
@@ -350,6 +352,11 @@ namespace MetaphysicsIndustries.Build
             RenderTypeReference(field.FieldType, field.ParentType.ParentNamespace, sb);
             sb.Append(" ");
             sb.Append(field.Name);
+            if (field.Initialization != null)
+            {
+                sb.Append(" = ");
+                RenderExpression(field.Initialization, sb);
+            }
             sb.AppendLine(";");
         }
 
@@ -369,7 +376,7 @@ namespace MetaphysicsIndustries.Build
 
         public virtual void RenderEvent(Event ev, StringBuilder sb)
         {
-            sb.Append("\t\t");
+            sb.Append(DefaultIndent + DefaultIndent);
             sb.Append(RenderAccessibility(ev.Accessibility));
             sb.Append(" ");
 
@@ -391,7 +398,9 @@ namespace MetaphysicsIndustries.Build
             if (ev.AddAccessor != null || ev.RemoveAccessor != null || ev.RaiseAccessor != null)
             {
                 sb.AppendLine();
-                sb.AppendLine("\t\t{");
+                sb.Append(DefaultIndent);
+                sb.Append(DefaultIndent);
+                sb.AppendLine("{");
                 if (ev.AddAccessor != null)
                 {
                     RenderEventAccessor(ev.AddAccessor, sb);
@@ -404,7 +413,9 @@ namespace MetaphysicsIndustries.Build
                 {
                     RenderEventAccessor(ev.RaiseAccessor, sb);
                 }
-                sb.AppendLine("\t\t}");
+                sb.Append(DefaultIndent);
+                sb.Append(DefaultIndent);
+                sb.AppendLine("}");
             }
             else
             {
@@ -415,7 +426,8 @@ namespace MetaphysicsIndustries.Build
 
         public virtual void RenderEventAccessor(EventAccessor eventAccessor, StringBuilder sb)
         {
-            sb.Append("\t\t\t");
+            string indent = DefaultIndent + DefaultIndent + DefaultIndent;
+            sb.Append(indent);
             if (eventAccessor.AccessorType == EventAccessorType.Add)
             {
                 sb.AppendLine("add");
@@ -429,15 +441,15 @@ namespace MetaphysicsIndustries.Build
                 sb.AppendLine("raise");
             }
 
-            sb.Append("\t\t\t");
+            sb.Append(indent);
             sb.AppendLine("{");
 
             foreach (Statement statement in eventAccessor.Statements)
             {
-                RenderStatement(eventAccessor, statement, sb, "\t\t\t\t");
+                RenderStatement(eventAccessor, statement, sb, indent + DefaultIndent);
             }
 
-            sb.Append("\t\t\t");
+            sb.Append(indent);
             sb.AppendLine("}");
         }
 
@@ -489,7 +501,8 @@ namespace MetaphysicsIndustries.Build
 
         public virtual void RenderPropertyAccessor(PropertyAccessor propertyAccessor, StringBuilder sb)
         {
-            sb.Append("\t\t\t");
+            string indent = DefaultIndent + DefaultIndent + DefaultIndent;
+            sb.Append(indent);
             if (propertyAccessor.AccessorType == PropertyAccessorType.Get)
             {
                 sb.Append("get");
@@ -506,28 +519,28 @@ namespace MetaphysicsIndustries.Build
             else
             {
                 sb.AppendLine();
-                sb.Append("\t\t\t");
+                sb.Append(indent);
                 sb.AppendLine("{");
 
                 foreach (Statement statement in propertyAccessor.Statements)
                 {
-                    RenderStatement(propertyAccessor, statement, sb, "\t\t\t\t");
+                    RenderStatement(propertyAccessor, statement, sb, indent+DefaultIndent);
                 }
 
-                sb.Append("\t\t\t");
+                sb.Append(indent);
                 sb.AppendLine("}");
             }
         }
 
         //public void RenderMethod(Method method, StringBuilder sb, string indent)
         //{
-        //    RenderMethod(method, sb, indent + "\t");
+        //    RenderMethod(method, sb, indent + DefaultIndent);
         //}
 
         public virtual void RenderMethod(Method method, StringBuilder sb, string indent)
         {
             if (indent == null) { indent = string.Empty; }
-            string indent2 = indent + "\t";
+            string indent2 = indent + DefaultIndent;
 
             sb.Append(indent);
 
@@ -837,7 +850,7 @@ namespace MetaphysicsIndustries.Build
             //    sb.AppendLine("{");
             //}
 
-            string indent2 = indent;// +"\t";
+            string indent2 = indent;// +DefaultIndent;
             //foreach (Statement st in statementList.Statements)
             //{
             //    RenderStatement(method, st, sb, indent2);
@@ -867,10 +880,10 @@ namespace MetaphysicsIndustries.Build
                 sb.Append(indent);
                 sb.AppendLine("{");
 
-                string indent2 = indent + "\t";
+                string indent2 = indent + DefaultIndent;
                 //if (!(whileStatement.Block is StatementList))
                 //{
-                //    indent2 += "\t";
+                //    indent2 += DefaultIndent;
                 //}
 
                 RenderStatementsInStatementContainer(method, whileStatement, sb, indent2);
@@ -899,7 +912,7 @@ namespace MetaphysicsIndustries.Build
             sb.Append(indent);
             sb.AppendLine("{");
 
-            RenderStatementsInStatementContainer(method, ifStatement, sb, indent + "\t");
+            RenderStatementsInStatementContainer(method, ifStatement, sb, indent + DefaultIndent);
 
             sb.Append(indent);
             sb.AppendLine("}");
@@ -923,7 +936,7 @@ namespace MetaphysicsIndustries.Build
                     sb.Append(indent);
                     sb.AppendLine("{");
 
-                    RenderStatementsInStatementContainer(method, ifStatement.Else, sb, indent + "\t");
+                    RenderStatementsInStatementContainer(method, ifStatement.Else, sb, indent + DefaultIndent);
 
                     sb.Append(indent);
                     sb.AppendLine("}");
@@ -954,7 +967,7 @@ namespace MetaphysicsIndustries.Build
             sb.Append(indent);
             sb.AppendLine("{");
 
-            RenderStatementsInStatementContainer(method, forStatement, sb, indent + "\t");
+            RenderStatementsInStatementContainer(method, forStatement, sb, indent + DefaultIndent);
 
             sb.Append(indent);
             sb.AppendLine("}");
@@ -974,7 +987,7 @@ namespace MetaphysicsIndustries.Build
             sb.Append(indent);
             sb.AppendLine("{");
 
-            RenderStatementsInStatementContainer(method, foreachStatement, sb, indent + "\t");
+            RenderStatementsInStatementContainer(method, foreachStatement, sb, indent + DefaultIndent);
 
             sb.Append(indent);
             sb.AppendLine("}");
@@ -1029,7 +1042,7 @@ namespace MetaphysicsIndustries.Build
 
             //if (dws.Block != null)
             //{
-            RenderStatementsInStatementContainer(method, doWhileStatement, sb, indent + "\t");
+            RenderStatementsInStatementContainer(method, doWhileStatement, sb, indent + DefaultIndent);
             //}
 
             sb.Append(indent);
@@ -1075,7 +1088,7 @@ namespace MetaphysicsIndustries.Build
                 CharLiteralExpression cle = expression as CharLiteralExpression;
 
                 sb.Append("'");
-                sb.Append(cle.Value);
+                sb.Append(EscapeCharLiteral(cle.Value));
                 sb.Append("'");
             }
             else if (expression is DoubleLiteralExpression)
@@ -1129,7 +1142,7 @@ namespace MetaphysicsIndustries.Build
                 StringLiteralExpression sle = expression as StringLiteralExpression;
 
                 sb.Append("\"");
-                sb.Append(RenderStringLiteral(sle));
+                sb.Append(EscapeStringLiteral(sle.Value));
                 sb.Append("\"");
             }
             else if (expression is TernaryConditionalExpression)
@@ -1176,6 +1189,30 @@ namespace MetaphysicsIndustries.Build
             {
                 throw new InvalidOperationException("Unknown kind of expression: \r\n" + expression.ToString());
             }
+        }
+
+        public string EscapeCharLiteral(char ch)
+        {
+            string ret = ch.ToString();
+            ret = ret.Replace("\\", "\\\\");
+            ret = ret.Replace("\'", "\\\'");
+            ret = ret.Replace("\t", "\\t");
+            ret = ret.Replace("\n", "\\n");
+            ret = ret.Replace("\r", "\\r");
+            return ret;
+        }
+
+        public string EscapeStringLiteral(string str)
+        {
+            if (string.IsNullOrEmpty(str)) { return str; }
+
+            string ret = str;
+            ret = ret.Replace("\\", "\\\\");
+            ret = ret.Replace("\"", "\\\"");
+            ret = ret.Replace("\t", "\\t");
+            ret = ret.Replace("\n", "\\n");
+            ret = ret.Replace("\r", "\\r");
+            return ret;
         }
 
         public virtual void RenderEventAccessExpression(EventAccessExpression eae, StringBuilder sb, int prec)
@@ -1419,6 +1456,7 @@ namespace MetaphysicsIndustries.Build
             ret = ret.Replace("\t", "\\t");
             ret = ret.Replace("\n", "\\n");
             ret = ret.Replace("\r", "\\r");
+            throw new NotImplementedException();
             return ret;
         }
 

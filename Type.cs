@@ -462,8 +462,16 @@ namespace MetaphysicsIndustries.Build
                 _methods = value;
             }
         }
+
+        private string StringFromMethodName(Method method)
+        {
+            return method.Name;
+        }
         public Method GetMethodByName(string methodName, params Build.Type[] parameterTypes)
         {
+            List<Method> _methods = new List<Method>(Methods);
+            List<string> _methodNames = _methods.ConvertAll<string>(StringFromMethodName);
+
             foreach (Method method in Methods)
             {
                 if (method.Name == methodName)

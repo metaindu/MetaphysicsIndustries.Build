@@ -57,31 +57,6 @@ namespace MetaphysicsIndustries.Build
         }
 
 
-        //public virtual string CalcFieldDeclaration()
-        //{
-        //    return FieldType.Name + "\t" + Name + ";";
-        //}
-
-        //public virtual void Serialize(SerializationContext tw)
-        //{
-        //    tw.WriteLine(Name);
-        //    tw.WriteLine(Accessibility.ToString());
-        //    tw.WriteLine(tw.GetIdFromObject(FieldType).ToString());
-        //    tw.WriteLine(IsLiteral.ToString());
-        //    tw.WriteLine(IsInitOnly.ToString());
-        //    tw.WriteLine(IsStatic.ToString());
-        //}
-
-        //public virtual void Deserialize(DeserializationContext tr)
-        //{
-        //    StringEnumerator	lines = tr.GetLines();
-        //    Name = lines.GetNext();
-        //    Accessibility = (MemberAccessibility)Enum.Parse(typeof(MemberAccessibility), lines.GetNext());
-        //    FieldType = (Build.Type)tr.GetObjectFromId(int.Parse(lines.GetNext()));
-        //    IsLiteral = bool.Parse(lines.GetNext());
-        //    IsInitOnly = bool.Parse(lines.GetNext());
-        //    IsStatic = bool.Parse(lines.GetNext());
-        //}
 
 		public virtual bool IsStatic
 		{
@@ -210,6 +185,14 @@ namespace MetaphysicsIndustries.Build
 				}
 			}
 		}
+
+        private Expression _initialization;
+        public Expression Initialization
+        {
+            get { return _initialization; }
+            set { _initialization = value; }
+        }
+
 
 		private  bool                _isStatic;
         private MemberAccessibility _accessibility;
