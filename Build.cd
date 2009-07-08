@@ -183,7 +183,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.CppCliRenderer" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="2.25" Y="11.5" Width="1.5" />
+    <Position X="4" Y="11.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>CppCliRenderer.cs</FileName>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAA=</HashCode>
@@ -194,7 +194,7 @@
     <Position X="2.25" Y="10.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>CSharpRenderer.cs</FileName>
-      <HashCode>iAAEAAAwCAASAATAIXABIwtCgAMJAIQAEQBQCQAAAAg=</HashCode>
+      <HashCode>iAAEAAAwCIASAATAIXABIwtCgAMJAIQQEQBQCQAAAAg=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
@@ -282,7 +282,7 @@
     <Position X="2.25" Y="18.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>Field.cs</FileName>
-      <HashCode>AAAAIABgAiBBAIIAAAAAAAQJABAAAAAAAAAAAADABBA=</HashCode>
+      <HashCode>AAAAIABgAiBBAIIAAAAAAAQJABAAAAAAAAAAAAjABBA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.FieldAccessExpression" Collapsed="true">
@@ -489,7 +489,7 @@
     <Position X="4.25" Y="53" Width="1.5" />
     <TypeIdentifier>
       <FileName>MethodCallExpression.cs</FileName>
-      <HashCode>IBAAIMEBACAAgAAAAAAAAEAAAlBAAAEAYAAggAAAABA=</HashCode>
+      <HashCode>IBAAIMEBACAAgAAAAAAAAAAAAlBAAAEAYAAgAAAAABA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
@@ -656,7 +656,7 @@
     <Position X="2.25" Y="27" Width="1.5" />
     <TypeIdentifier>
       <FileName>SystemType.cs</FileName>
-      <HashCode>AAAAAQAABAACCAIgARAQgBAAAECgAAAAACQAAAAAABg=</HashCode>
+      <HashCode>AAAAAQEAAAACCAIgARAAgBAAAECgAAAAACQAAgAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.TernaryConditionalExpression" Collapsed="true">
@@ -678,7 +678,7 @@
     <Position X="3.25" Y="25.75" Width="1.5" />
     <TypeIdentifier>
       <FileName>Type.cs</FileName>
-      <HashCode>gEAiKkACBjAwEICFIICQAAQMBiCCQBCCAAAgAAI6lFE=</HashCode>
+      <HashCode>gEAiKkACBjAwEICFIICQAAQMBiGCQBCCAAAgAAI6lFE=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
@@ -730,7 +730,7 @@
     <Position X="0.5" Y="10.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>Verifier.cs</FileName>
-      <HashCode>t5+Gnp8P0uozD70//nf+9aHh6r0qPZa141VmOfr+ltc=</HashCode>
+      <HashCode>twECGogNUJgQDp0zYFW+MACgorAgJRCQ6QAmGRqQhAc=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.CSharpVerifier" Collapsed="true">
@@ -751,7 +751,7 @@
     <Position X="6" Y="23" Width="1.5" />
     <TypeIdentifier>
       <FileName>LocalVar.cs</FileName>
-      <HashCode>AAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAQAAAFABA=</HashCode>
+      <HashCode>AAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAQAAiFABA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.ProjectElement" Collapsed="true">
@@ -915,7 +915,7 @@
     <Position X="4.25" Y="56" Width="1.5" />
     <TypeIdentifier>
       <FileName>NewExpression.cs</FileName>
-      <HashCode>AAAAAAAAACgAAAQQAAAAAAAAAAAAAAAAAQAAAAAQABA=</HashCode>
+      <HashCode>AAAAAAAAACgAAAQQAAAABAAAAAAAAAAAAQAAAAAQABA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
@@ -923,7 +923,7 @@
     <Position X="0.5" Y="30.25" Width="1.5" />
     <TypeIdentifier>
       <FileName>SystemClass.cs</FileName>
-      <HashCode>AEAAAkAgBAAgAgAAIgARCAQQAiBAAAAAUAAAAAAmhEA=</HashCode>
+      <HashCode>AEAAAkAgBAAgAgAAIgARCAQQAiBAAAACUAAAAAAmhEA=</HashCode>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
@@ -1024,17 +1024,24 @@
     </TypeIdentifier>
   </Class>
   <Class Name="MetaphysicsIndustries.Build.CodeDomConverter" Collapsed="true">
-    <Position X="4" Y="11.5" Width="1.5" />
+    <Position X="5.75" Y="11.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>CodeDomConverter.cs</FileName>
       <HashCode>AgAAAAAAAAAAgACAKAAgACAAEAEAEARAAAAACAAAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
-  <Class Name="MetaphysicsIndustries.Build.CSharpParser">
+  <Class Name="MetaphysicsIndustries.Build.CSharpParser" Collapsed="true">
     <Position X="5.75" Y="10.5" Width="1.5" />
     <TypeIdentifier>
       <FileName>CSharpParser.cs</FileName>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MetaphysicsIndustries.Build.CSharpRenderContext" Collapsed="true">
+    <Position X="2.25" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>CSharpRenderContext.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAASAAAiAAAAAAAAQEgAAIAAEAEAAAA=</HashCode>
     </TypeIdentifier>
   </Class>
   <Interface Name="MetaphysicsIndustries.Build.IRenderer" Collapsed="true">

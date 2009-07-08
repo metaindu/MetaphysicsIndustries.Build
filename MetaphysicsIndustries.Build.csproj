@@ -71,6 +71,7 @@
     <Compile Include="ContinueStatement.cs" />
     <Compile Include="ContinueStatement.NotGenerated.cs" />
     <Compile Include="CSharpParser.cs" />
+    <Compile Include="CSharpRenderContext.cs" />
     <Compile Include="CSharpVerifier.cs" />
     <Compile Include="Csx Files\GenerateIlStatementClasses.cs" />
     <Compile Include="DecrementExpression.cs" />

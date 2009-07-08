@@ -81,7 +81,7 @@ namespace MetaphysicsIndustries.Build
             return noun + end;
         }
 
-        public virtual object RenderProject(Project project)
+        public object RenderProject(Project project)
         {
             Dictionary<Type, string> files = new Dictionary<Type, string>();
 
@@ -99,6 +99,14 @@ namespace MetaphysicsIndustries.Build
 
         public virtual string RenderType(Type type)
         {
+            CSharpRenderContext context = new CSharpRenderContext();
+
+            context.CurrentType = type;
+
+            context.Usings.Add(SystemNamespace.GetSystemNamespace("System"));
+            context.Usings.Add(SystemNamespace.GetSystemNamespace("System.Collections.Generic"));
+            context.Usings.Add(SystemNamespace.GetSystemNamespace("MetaphysicsIndustries.Collections"));
+
             StringBuilder sb = new StringBuilder();
 
             Project proj = type.ParentProject;
@@ -115,9 +123,12 @@ namespace MetaphysicsIndustries.Build
                 sb.AppendLine();
             }
 
-            sb.AppendLine("using System;");
-            sb.AppendLine("using System.Collections.Generic;");
-            sb.AppendLine("using MetaphysicsIndustries.Collections;");
+            foreach (Namespace ns in context.Usings)
+            {
+                sb.Append("using ");
+                sb.Append(ns.Name);
+                sb.AppendLine(";");
+            }
 
             sb.AppendLine();
 
@@ -134,18 +145,18 @@ namespace MetaphysicsIndustries.Build
 
             if (type is Class)
             {
-                sb.Append(RenderTypeCommon(type, "class", indent));
+                sb.Append(RenderTypeCommon(type, "class", indent, context));
             }
             //else if (type is Build.Enum)
             //{
             //}
             else if (type is Struct)
             {
-                sb.Append(RenderTypeCommon(type, "struct", indent));
+                sb.Append(RenderTypeCommon(type, "struct", indent, context));
             }
             else if (type is Interface)
             {
-                sb.Append(RenderTypeCommon(type, "interface", indent));
+                sb.Append(RenderTypeCommon(type, "interface", indent, context));
             }
             //else if (type is Build.Delegate)
             //{
@@ -166,7 +177,7 @@ namespace MetaphysicsIndustries.Build
             return sb.ToString();
         }
 
-        protected virtual string RenderTypeCommon(Type type, string kind, string indent)
+        protected virtual string RenderTypeCommon(Type type, string kind, string indent, CSharpRenderContext context)
         {
             StringBuilder sb = new StringBuilder();
             bool renderBaseClass = !(type is Struct || type is EnumType);
@@ -187,7 +198,7 @@ namespace MetaphysicsIndustries.Build
 
                 if (type.BaseClass != null && renderBaseClass)
                 {
-                    RenderTypeReference(type.BaseClass, type.ParentNamespace, sb);
+                    RenderTypeReference(type.BaseClass, type.ParentNamespace, sb, context);
 
                     if (type.InheritedInterfaces.Count > 0)
                     {
@@ -209,7 +220,7 @@ namespace MetaphysicsIndustries.Build
                             sb.Append(", ");
                         }
 
-                        RenderTypeReference(ii, type.ParentNamespace, sb);
+                        RenderTypeReference(ii, type.ParentNamespace, sb, context);
                     }
                 }
             }
@@ -240,7 +251,7 @@ namespace MetaphysicsIndustries.Build
                     if (constructor.Accessibility == access)
                     {
                         if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderMethod(constructor, sb, indent + DefaultIndent);
+                        RenderMethod(constructor, sb, indent + DefaultIndent, context);
                         //processed = true;
                     }
                 }
@@ -251,7 +262,7 @@ namespace MetaphysicsIndustries.Build
                     if (method.Accessibility == access)
                     {
                         if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderMethod(method, sb, indent + DefaultIndent);
+                        RenderMethod(method, sb, indent + DefaultIndent, context);
                         //processed = true;
                     }
                 }
@@ -262,7 +273,7 @@ namespace MetaphysicsIndustries.Build
                     if (prop.Accessibility == access)
                     {
                         if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderProperty(prop, sb, indent + DefaultIndent);
+                        RenderProperty(prop, sb, indent + DefaultIndent, context);
                         //processed = true;
                     }
                 }
@@ -273,7 +284,7 @@ namespace MetaphysicsIndustries.Build
                     if (ev.Accessibility == access)
                     {
                         if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderEvent(ev, sb);
+                        RenderEvent(ev, sb, context);
                         //processed = true;
                     }
                 }
@@ -298,7 +309,7 @@ namespace MetaphysicsIndustries.Build
                     {
                         if (field.Accessibility == access)
                         {
-                            RenderField(field, sb);
+                            RenderField(field, sb, context);
                             //processed = true;
                         }
                     }
@@ -339,8 +350,9 @@ namespace MetaphysicsIndustries.Build
         //    return RenderTypeCommon(cc, "class", indent);
         //}
 
-        public virtual void RenderField(Field field, StringBuilder sb)
+        public virtual void RenderField(Field field, StringBuilder sb, CSharpRenderContext context)
         {
+
             sb.Append(DefaultIndent + DefaultIndent);
             sb.Append(RenderAccessibility(field.Accessibility));
             sb.Append(" ");
@@ -349,13 +361,13 @@ namespace MetaphysicsIndustries.Build
                 sb.Append("static ");
             }
 
-            RenderTypeReference(field.FieldType, field.ParentType.ParentNamespace, sb);
+            RenderTypeReference(field.FieldType, field.ParentType.ParentNamespace, sb, context);
             sb.Append(" ");
             sb.Append(field.Name);
             if (field.Initialization != null)
             {
                 sb.Append(" = ");
-                RenderExpression(field.Initialization, sb);
+                RenderExpression(field.Initialization, sb, context);
             }
             sb.AppendLine(";");
         }
@@ -374,8 +386,9 @@ namespace MetaphysicsIndustries.Build
             return "private";
         }
 
-        public virtual void RenderEvent(Event ev, StringBuilder sb)
+        public virtual void RenderEvent(Event ev, StringBuilder sb, CSharpRenderContext context)
         {
+
             sb.Append(DefaultIndent + DefaultIndent);
             sb.Append(RenderAccessibility(ev.Accessibility));
             sb.Append(" ");
@@ -391,7 +404,7 @@ namespace MetaphysicsIndustries.Build
 
             sb.Append("event ");
 
-            RenderTypeReference(ev.EventType, ev.ParentType.ParentNamespace, sb);
+            RenderTypeReference(ev.EventType, ev.ParentType.ParentNamespace, sb, context);
             sb.Append(" ");
             sb.Append(ev.Name);
 
@@ -403,15 +416,15 @@ namespace MetaphysicsIndustries.Build
                 sb.AppendLine("{");
                 if (ev.AddAccessor != null)
                 {
-                    RenderEventAccessor(ev.AddAccessor, sb);
+                    RenderEventAccessor(ev.AddAccessor, sb, context);
                 }
                 if (ev.RemoveAccessor != null)
                 {
-                    RenderEventAccessor(ev.RemoveAccessor, sb);
+                    RenderEventAccessor(ev.RemoveAccessor, sb, context);
                 }
                 if (ev.RaiseAccessor != null)
                 {
-                    RenderEventAccessor(ev.RaiseAccessor, sb);
+                    RenderEventAccessor(ev.RaiseAccessor, sb, context);
                 }
                 sb.Append(DefaultIndent);
                 sb.Append(DefaultIndent);
@@ -424,8 +437,9 @@ namespace MetaphysicsIndustries.Build
 
         }
 
-        public virtual void RenderEventAccessor(EventAccessor eventAccessor, StringBuilder sb)
+        public virtual void RenderEventAccessor(EventAccessor eventAccessor, StringBuilder sb, CSharpRenderContext context)
         {
+
             string indent = DefaultIndent + DefaultIndent + DefaultIndent;
             sb.Append(indent);
             if (eventAccessor.AccessorType == EventAccessorType.Add)
@@ -446,15 +460,16 @@ namespace MetaphysicsIndustries.Build
 
             foreach (Statement statement in eventAccessor.Statements)
             {
-                RenderStatement(eventAccessor, statement, sb, indent + DefaultIndent);
+                RenderStatement(eventAccessor, statement, sb, indent + DefaultIndent, context);
             }
 
             sb.Append(indent);
             sb.AppendLine("}");
         }
 
-        public virtual void RenderProperty(Property prop, StringBuilder sb, string indent)
+        public virtual void RenderProperty(Property prop, StringBuilder sb, string indent, CSharpRenderContext context)
         {
+
 
             sb.Append(indent);
 
@@ -473,7 +488,7 @@ namespace MetaphysicsIndustries.Build
                 sb.Append("virtual ");
             }
 
-            RenderTypeReference(prop.PropertyType, prop.ParentType.ParentNamespace, sb);
+            RenderTypeReference(prop.PropertyType, prop.ParentType.ParentNamespace, sb, context);
 
             sb.Append(" ");
             sb.Append(prop.Name);
@@ -484,11 +499,11 @@ namespace MetaphysicsIndustries.Build
                 sb.AppendLine(indent + "{");
                 if (prop.GetAccessor != null)
                 {
-                    RenderPropertyAccessor(prop.GetAccessor, sb);
+                    RenderPropertyAccessor(prop.GetAccessor, sb, context);
                 }
                 if (prop.SetAccessor != null)
                 {
-                    RenderPropertyAccessor(prop.SetAccessor, sb);
+                    RenderPropertyAccessor(prop.SetAccessor, sb, context);
                 }
                 sb.AppendLine(indent + "}");
             }
@@ -499,8 +514,9 @@ namespace MetaphysicsIndustries.Build
 
         }
 
-        public virtual void RenderPropertyAccessor(PropertyAccessor propertyAccessor, StringBuilder sb)
+        public virtual void RenderPropertyAccessor(PropertyAccessor propertyAccessor, StringBuilder sb, CSharpRenderContext context)
         {
+
             string indent = DefaultIndent + DefaultIndent + DefaultIndent;
             sb.Append(indent);
             if (propertyAccessor.AccessorType == PropertyAccessorType.Get)
@@ -524,7 +540,7 @@ namespace MetaphysicsIndustries.Build
 
                 foreach (Statement statement in propertyAccessor.Statements)
                 {
-                    RenderStatement(propertyAccessor, statement, sb, indent+DefaultIndent);
+                    RenderStatement(propertyAccessor, statement, sb, indent+DefaultIndent, context);
                 }
 
                 sb.Append(indent);
@@ -537,118 +553,132 @@ namespace MetaphysicsIndustries.Build
         //    RenderMethod(method, sb, indent + DefaultIndent);
         //}
 
-        public virtual void RenderMethod(Method method, StringBuilder sb, string indent)
+        public virtual void RenderMethod(Method method, StringBuilder sb, string indent, CSharpRenderContext context)
         {
-            if (indent == null) { indent = string.Empty; }
-            string indent2 = indent + DefaultIndent;
+            Method prevContextMethod = context.CurrentMethod;
+            context.CurrentMethod = method;
 
-            sb.Append(indent);
+            try
+            {
+                if (indent == null) { indent = string.Empty; }
+                string indent2 = indent + DefaultIndent;
 
-            if (!(method.ParentType is Interface) && !method.IsExplicitInterfaceImplementation)
-            {
-                sb.Append(RenderAccessibility(method.Accessibility));
-                sb.Append(" ");
-            }
-
-            if (method.IsStatic)
-            {
-                sb.Append("static ");
-            }
-            else if (method.IsOverridden)
-            {
-                sb.Append("override ");
-            }
-            else if (method.IsAbstract)
-            {
-                sb.Append("abstract ");
-            }
-            else if (method.IsVirtual)
-            {
-                sb.Append("virtual ");
-            }
-            if (method.IsSealed)
-            {
-                sb.Append("sealed ");
-            }
-
-            if (!(method is Constructor))
-            {
-                RenderTypeReference(method.ReturnType, method.ParentType.ParentNamespace, sb);
-                sb.Append(" ");
-            }
-            sb.Append(method.Name);
-            sb.Append("(");
-            List<string> paramlist = new List<string>();
-            foreach (Parameter param in method.Parameters)
-            {
-                paramlist.Add(RenderParameter(param));
-            }
-            sb.Append(string.Join(", ", paramlist.ToArray()));
-            sb.Append(")");
-            if (method.IsAbstract || method.ParentType is Interface)
-            {
-                sb.AppendLine(";");
-            }
-            else
-            {
-                sb.AppendLine();
                 sb.Append(indent);
-                sb.AppendLine("{");
 
-                foreach (LocalVar localVar in method.LocalVars)
+                if (!(method.ParentType is Interface) && !method.IsExplicitInterfaceImplementation)
                 {
-                    if (localVar.GenerateDeclaration)
-                    {
-                        sb.Append(indent2);
-                        sb.Append(RenderLocalVar(localVar));
-                        sb.AppendLine(";");
-                    }
+                    sb.Append(RenderAccessibility(method.Accessibility));
+                    sb.Append(" ");
                 }
 
-                if (method.LocalVars.Count > 0)
+                if (method.IsStatic)
+                {
+                    sb.Append("static ");
+                }
+                else if (method.IsOverridden)
+                {
+                    sb.Append("override ");
+                }
+                else if (method.IsAbstract)
+                {
+                    sb.Append("abstract ");
+                }
+                else if (method.IsVirtual)
+                {
+                    sb.Append("virtual ");
+                }
+                if (method.IsSealed)
+                {
+                    sb.Append("sealed ");
+                }
+
+                if (!(method is Constructor))
+                {
+                    RenderTypeReference(method.ReturnType, method.ParentType.ParentNamespace, sb, context);
+                    sb.Append(" ");
+                }
+                sb.Append(method.Name);
+                sb.Append("(");
+                List<string> paramlist = new List<string>();
+                foreach (Parameter param in method.Parameters)
+                {
+                    paramlist.Add(RenderParameter(param, context));
+                }
+                sb.Append(string.Join(", ", paramlist.ToArray()));
+                sb.Append(")");
+                if (method.IsAbstract || method.ParentType is Interface)
+                {
+                    sb.AppendLine(";");
+                }
+                else
                 {
                     sb.AppendLine();
+                    sb.Append(indent);
+                    sb.AppendLine("{");
+
+                    foreach (LocalVar localVar in method.LocalVars)
+                    {
+                        if (localVar.GenerateDeclaration)
+                        {
+                            sb.Append(indent2);
+                            sb.Append(RenderLocalVar(localVar, context));
+                            sb.AppendLine(";");
+                        }
+                    }
+
+                    if (method.LocalVars.Count > 0)
+                    {
+                        sb.AppendLine();
+                    }
+
+                    RenderStatementsInStatementContainer(method, method, sb, indent2, context);
+
+                    sb.Append(indent);
+                    sb.AppendLine("}");
                 }
-
-                RenderStatementsInStatementContainer(method, method, sb, indent2);
-
-                sb.Append(indent);
-                sb.AppendLine("}");
+            }
+            finally
+            {
+                context.CurrentMethod = prevContextMethod;
             }
         }
 
-        public virtual void RenderStatementsInStatementContainer(Method method, IStatementContainer statementContainer, StringBuilder sb, string indent)
+        public virtual void RenderStatementsInStatementContainer(Method method, IStatementContainer statementContainer, StringBuilder sb, string indent, CSharpRenderContext context)
         {
+
             foreach (Statement statement in statementContainer.Statements)
             {
-                RenderStatement(method, statement, sb, indent);
+                RenderStatement(method, statement, sb, indent, context);
             }
         }
 
-        public virtual string RenderTypeReference(Type type)
+        public virtual string RenderTypeReference(Type type, CSharpRenderContext context)
         {
+
             StringBuilder sb = new StringBuilder();
 
-            RenderTypeReference(type, null, sb);
+            RenderTypeReference(type, null, sb, context);
 
             return sb.ToString();
         }
 
-        public virtual void RenderTypeReference(Type type, StringBuilder sb)
+        public virtual void RenderTypeReference(Type type, StringBuilder sb, CSharpRenderContext context)
         {
-            RenderTypeReference(type, null, sb);
+
+            RenderTypeReference(type, null, sb, context);
         }
 
-        public virtual string RenderTypeReference(Type type, Namespace currentNamespace)
+        public virtual string RenderTypeReference(Type type, Namespace currentNamespace, CSharpRenderContext context)
         {
+
             StringBuilder sb = new StringBuilder();
 
-            RenderTypeReference(type, currentNamespace, sb);
+            RenderTypeReference(type, currentNamespace, sb, context);
 
             return sb.ToString();
         }
 
-        public virtual void RenderTypeReference(Type type, Namespace currentNamespace, StringBuilder sb)
+        public virtual void RenderTypeReference(Type type, Namespace currentNamespace, StringBuilder sb, CSharpRenderContext context)
         {
             bool keyword = false;
 
@@ -752,62 +782,72 @@ namespace MetaphysicsIndustries.Build
                         {
                             sb.Append(", ");
                         }
-                        RenderTypeReference(arg, currentNamespace, sb);
+                        RenderTypeReference(arg, currentNamespace, sb, context);
                     }
                     sb.Append(">");
                 }
             }
         }
 
-        public virtual void RenderStatement(Method method, Statement statement, StringBuilder sb, string indent)
+        public virtual void RenderStatement(Method method, Statement statement, StringBuilder sb, string indent, CSharpRenderContext context)
         {
-            if (statement is ExpressionStatement)
+            Statement prevContextStatement = context.CurrentStatement;
+            context.CurrentStatement = statement;
+
+            try
             {
-                RenderExpressionStatement(statement as ExpressionStatement, sb, indent);
+                if (statement is ExpressionStatement)
+                {
+                    RenderExpressionStatement(statement as ExpressionStatement, sb, indent, context);
+                }
+                else if (statement is ForeachStatement)
+                {
+                    RenderForeachStatement(method, statement as ForeachStatement, sb, indent, context);
+                }
+                else if (statement is ForStatement)
+                {
+                    RenderForStatement(method, statement as ForStatement, sb, indent, context);
+                }
+                else if (statement is IfStatement)
+                {
+                    RenderIfStatement(method, statement as IfStatement, sb, indent, context);
+                }
+                else if (statement is NopStatement)
+                {
+                    RenderNopStatement(method, statement as NopStatement, sb, indent);
+                }
+                else if (statement is WhileStatement)
+                {
+                    RenderWhileStatement(method, statement as WhileStatement, sb, indent, context);
+                }
+                else if (statement is StatementList)
+                {
+                    RenderStatementList(method, statement as StatementList, sb, indent, context);
+                }
+                else if (statement is ReturnStatement)
+                {
+                    RenderReturnStatement(method, statement as ReturnStatement, sb, indent, context);
+                }
+                else if (statement is BreakStatement)
+                {
+                    RenderBreakStatement(method, statement as BreakStatement, sb, indent);
+                }
+                else if (statement is ContinueStatement)
+                {
+                    RenderContinueStatement(method, statement as ContinueStatement, sb, indent);
+                }
+                else if (statement is NopStatement)
+                {
+                    RenderNopStatement(method, statement as NopStatement, sb, indent);
+                }
+                else
+                {
+                    throw new InvalidOperationException("Unknown kind of statement: " + statement.ToString());
+                }
             }
-            else if (statement is ForeachStatement)
+            finally
             {
-                RenderForeachStatement(method, statement as ForeachStatement, sb, indent);
-            }
-            else if (statement is ForStatement)
-            {
-                RenderForStatement(method, statement as ForStatement, sb, indent);
-            }
-            else if (statement is IfStatement)
-            {
-                RenderIfStatement(method, statement as IfStatement, sb, indent);
-            }
-            else if (statement is NopStatement)
-            {
-                RenderNopStatement(method, statement as NopStatement, sb, indent);
-            }
-            else if (statement is WhileStatement)
-            {
-                RenderWhileStatement(method, statement as WhileStatement, sb, indent);
-            }
-            else if (statement is StatementList)
-            {
-                RenderStatementList(method, statement as StatementList, sb, indent);
-            }
-            else if (statement is ReturnStatement)
-            {
-                RenderReturnStatement(method, statement as ReturnStatement, sb, indent);
-            }
-            else if (statement is BreakStatement)
-            {
-                RenderBreakStatement(method, statement as BreakStatement, sb, indent);
-            }
-            else if (statement is ContinueStatement)
-            {
-                RenderContinueStatement(method, statement as ContinueStatement, sb, indent);
-            }
-            else if (statement is NopStatement)
-            {
-                RenderNopStatement(method, statement as NopStatement, sb, indent);
-            }
-            else
-            {
-                throw new InvalidOperationException("Unknown kind of statement: " + statement.ToString());
+                context.CurrentStatement = prevContextStatement;
             }
         }
 
@@ -825,14 +865,15 @@ namespace MetaphysicsIndustries.Build
             sb.AppendLine();
         }
 
-        public virtual void RenderReturnStatement(Method method, ReturnStatement returnStatement, StringBuilder sb, string indent)
+        public virtual void RenderReturnStatement(Method method, ReturnStatement returnStatement, StringBuilder sb, string indent, CSharpRenderContext context)
         {
+
             sb.Append(indent);
             sb.Append("return");
             if (returnStatement.Value != null)
             {
                 sb.Append(" ");
-                RenderExpression(returnStatement.Value, sb);
+                RenderExpression(returnStatement.Value, sb, context);
             }
             sb.AppendLine(";");
         }
@@ -842,8 +883,9 @@ namespace MetaphysicsIndustries.Build
             sb.AppendLine();
         }
 
-        public virtual void RenderStatementList(Method method, StatementList statementList, StringBuilder sb, string indent)
+        public virtual void RenderStatementList(Method method, StatementList statementList, StringBuilder sb, string indent, CSharpRenderContext context)
         {
+
             //if (statementList.Statements.Count > 1)
             //{
             //    sb.Append(indent);
@@ -855,7 +897,7 @@ namespace MetaphysicsIndustries.Build
             //{
             //    RenderStatement(method, st, sb, indent2);
             //}
-            RenderStatementsInStatementContainer(method, statementList, sb, indent2);
+            RenderStatementsInStatementContainer(method, statementList, sb, indent2, context);
 
             //if (statementList.Statements.Count > 1)
             //{
@@ -864,17 +906,18 @@ namespace MetaphysicsIndustries.Build
             //}
         }
 
-        public virtual void RenderWhileStatement(Method method, WhileStatement whileStatement, StringBuilder sb, string indent)
+        public virtual void RenderWhileStatement(Method method, WhileStatement whileStatement, StringBuilder sb, string indent, CSharpRenderContext context)
         {
+
             if (whileStatement is DoWhileStatement)
             {
-                RenderDoWhileStatement(method, whileStatement as DoWhileStatement, sb, indent);
+                RenderDoWhileStatement(method, whileStatement as DoWhileStatement, sb, indent, context);
             }
             else
             {
                 sb.Append(indent);
                 sb.Append("while (");
-                RenderExpression(whileStatement.Condition, sb);
+                RenderExpression(whileStatement.Condition, sb, context);
                 sb.AppendLine(")");
 
                 sb.Append(indent);
@@ -886,33 +929,35 @@ namespace MetaphysicsIndustries.Build
                 //    indent2 += DefaultIndent;
                 //}
 
-                RenderStatementsInStatementContainer(method, whileStatement, sb, indent2);
+                RenderStatementsInStatementContainer(method, whileStatement, sb, indent2, context);
 
                 sb.Append(indent);
                 sb.AppendLine("}");
             }
         }
 
-        public virtual void RenderIfStatement(Method method, IfStatement ifStatement, StringBuilder sb, string indent)
+        public virtual void RenderIfStatement(Method method, IfStatement ifStatement, StringBuilder sb, string indent, CSharpRenderContext context)
         {
-            RenderIfStatement(method, ifStatement, sb, indent, true);
+
+            RenderIfStatement(method, ifStatement, sb, indent, true, context);
         }
 
-        public virtual void RenderIfStatement(Method method, IfStatement ifStatement, StringBuilder sb, string indent, bool initialIndent)
+        public virtual void RenderIfStatement(Method method, IfStatement ifStatement, StringBuilder sb, string indent, bool initialIndent, CSharpRenderContext context)
         {
+
             if (initialIndent)
             {
                 sb.Append(indent);
             }
 
             sb.Append("if (");
-            RenderExpression(ifStatement.Condition, sb);
+            RenderExpression(ifStatement.Condition, sb, context);
             sb.AppendLine(")");
 
             sb.Append(indent);
             sb.AppendLine("{");
 
-            RenderStatementsInStatementContainer(method, ifStatement, sb, indent + DefaultIndent);
+            RenderStatementsInStatementContainer(method, ifStatement, sb, indent + DefaultIndent, context);
 
             sb.Append(indent);
             sb.AppendLine("}");
@@ -927,7 +972,7 @@ namespace MetaphysicsIndustries.Build
                 if (ifStatement.Else.Statements.Count == 1 && ifStatement.Else.Statements[0] is IfStatement)
                 {
                     sb.Append(" ");
-                    RenderIfStatement(method, (IfStatement)(ifStatement.Else.Statements[0]), sb, indent, false);
+                    RenderIfStatement(method, (IfStatement)(ifStatement.Else.Statements[0]), sb, indent, false, context);
                 }
                 else
                 {
@@ -936,7 +981,7 @@ namespace MetaphysicsIndustries.Build
                     sb.Append(indent);
                     sb.AppendLine("{");
 
-                    RenderStatementsInStatementContainer(method, ifStatement.Else, sb, indent + DefaultIndent);
+                    RenderStatementsInStatementContainer(method, ifStatement.Else, sb, indent + DefaultIndent, context);
 
                     sb.Append(indent);
                     sb.AppendLine("}");
@@ -944,57 +989,60 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        public virtual void RenderForStatement(Method method, ForStatement forStatement, StringBuilder sb, string indent)
+        public virtual void RenderForStatement(Method method, ForStatement forStatement, StringBuilder sb, string indent, CSharpRenderContext context)
         {
+
             sb.Append(indent);
             sb.Append("for (");
             if (forStatement.Initialization != null)
             {
-                RenderExpression(forStatement.Initialization, sb);
+                RenderExpression(forStatement.Initialization, sb, context);
             }
             sb.Append("; ");
             if (forStatement.Condition != null)
             {
-                RenderExpression(forStatement.Condition, sb);
+                RenderExpression(forStatement.Condition, sb, context);
             }
             sb.Append("; ");
             if (forStatement.Iteration != null)
             {
-                RenderExpression(forStatement.Iteration, sb);
+                RenderExpression(forStatement.Iteration, sb, context);
             }
             sb.AppendLine(")");
 
             sb.Append(indent);
             sb.AppendLine("{");
 
-            RenderStatementsInStatementContainer(method, forStatement, sb, indent + DefaultIndent);
+            RenderStatementsInStatementContainer(method, forStatement, sb, indent + DefaultIndent, context);
 
             sb.Append(indent);
             sb.AppendLine("}");
         }
 
-        public virtual void RenderForeachStatement(Method method, ForeachStatement foreachStatement, StringBuilder sb, string indent)
+        public virtual void RenderForeachStatement(Method method, ForeachStatement foreachStatement, StringBuilder sb, string indent, CSharpRenderContext context)
         {
+
             sb.Append(indent);
             sb.Append("foreach (");
-            sb.Append(RenderVariable(foreachStatement.Variable));
+            sb.Append(RenderVariable(foreachStatement.Variable, context));
             //sb.Append(" ");
             //sb.Append(foreachStatement.Variable.Name);
             sb.Append(" in ");
-            RenderExpression(foreachStatement.Collection, sb);
+            RenderExpression(foreachStatement.Collection, sb, context);
             sb.AppendLine(")");
 
             sb.Append(indent);
             sb.AppendLine("{");
 
-            RenderStatementsInStatementContainer(method, foreachStatement, sb, indent + DefaultIndent);
+            RenderStatementsInStatementContainer(method, foreachStatement, sb, indent + DefaultIndent, context);
 
             sb.Append(indent);
             sb.AppendLine("}");
         }
 
-        public virtual string RenderVariable(Variable variable)
+        public virtual string RenderVariable(Variable variable, CSharpRenderContext context)
         {
+
             StringBuilder sb = new StringBuilder();
 
             Namespace ns = null;
@@ -1006,34 +1054,37 @@ namespace MetaphysicsIndustries.Build
                 ns = variable.ParentMethod.ParentType.ParentNamespace;
             }
 
-            RenderTypeReference(variable.Type, ns, sb);
+            RenderTypeReference(variable.Type, ns, sb, context);
 
             sb.Append(" ");
             sb.Append(variable.Name);
 
             return sb.ToString();
         }
-        public virtual string RenderLocalVar(LocalVar localVar)
+        public virtual string RenderLocalVar(LocalVar localVar, CSharpRenderContext context)
         {
-            string var = RenderVariable(localVar);
+
+            string var = RenderVariable(localVar, context);
             if (localVar.Initialization != null)
             {
                 StringBuilder sb = new StringBuilder(var + " = ");
-                RenderExpression(localVar.Initialization, sb);
+                RenderExpression(localVar.Initialization, sb, context);
                 var = sb.ToString();
             }
             return var;
         }
 
-        public virtual void RenderExpressionStatement(ExpressionStatement expressionStatement, StringBuilder sb, string indent)
+        public virtual void RenderExpressionStatement(ExpressionStatement expressionStatement, StringBuilder sb, string indent, CSharpRenderContext context)
         {
+
             sb.Append(indent);
-            RenderExpression(expressionStatement.Expression, sb);
+            RenderExpression(expressionStatement.Expression, sb, context);
             sb.AppendLine(";");
         }
 
-        public virtual void RenderDoWhileStatement(Method method, DoWhileStatement doWhileStatement, StringBuilder sb, string indent)
+        public virtual void RenderDoWhileStatement(Method method, DoWhileStatement doWhileStatement, StringBuilder sb, string indent, CSharpRenderContext context)
         {
+
             sb.Append(indent);
             sb.AppendLine("do");
 
@@ -1042,7 +1093,7 @@ namespace MetaphysicsIndustries.Build
 
             //if (dws.Block != null)
             //{
-            RenderStatementsInStatementContainer(method, doWhileStatement, sb, indent + DefaultIndent);
+            RenderStatementsInStatementContainer(method, doWhileStatement, sb, indent + DefaultIndent, context);
             //}
 
             sb.Append(indent);
@@ -1052,7 +1103,7 @@ namespace MetaphysicsIndustries.Build
             sb.Append("while (");
             //if (dws.Condition != null)
             //{
-            RenderExpression(doWhileStatement.Condition, sb);
+            RenderExpression(doWhileStatement.Condition, sb, context);
             //}
             //else
             //{
@@ -1061,133 +1112,143 @@ namespace MetaphysicsIndustries.Build
             sb.AppendLine(");");
         }
 
-        public virtual void RenderExpression(Expression expression, StringBuilder sb)
+        public virtual void RenderExpression(Expression expression, StringBuilder sb, CSharpRenderContext context)
         {
-            int prec = GetExpressionPrecedence(expression);
-            //int prec2;
+            Expression prevContextExpr = context.CurrentExpression;
+            context.CurrentExpression = prevContextExpr;
 
-            if (expression is ArrayElementAccessExpression)
+            try
             {
-                RenderArrayElementAccessExpression(expression as ArrayElementAccessExpression, sb, prec);
-            }
-            else if (expression is BooleanLiteralExpression)
-            {
-                BooleanLiteralExpression ble = expression as BooleanLiteralExpression;
+                int prec = GetExpressionPrecedence(expression);
+                //int prec2;
 
-                if (ble.Value)
+                if (expression is ArrayElementAccessExpression)
                 {
-                    sb.Append("true");
+                    RenderArrayElementAccessExpression(expression as ArrayElementAccessExpression, sb, prec, context);
+                }
+                else if (expression is BooleanLiteralExpression)
+                {
+                    BooleanLiteralExpression ble = expression as BooleanLiteralExpression;
+
+                    if (ble.Value)
+                    {
+                        sb.Append("true");
+                    }
+                    else
+                    {
+                        sb.Append("false");
+                    }
+                }
+                else if (expression is CharLiteralExpression)
+                {
+                    CharLiteralExpression cle = expression as CharLiteralExpression;
+
+                    sb.Append("'");
+                    sb.Append(EscapeCharLiteral(cle.Value));
+                    sb.Append("'");
+                }
+                else if (expression is DoubleLiteralExpression)
+                {
+                    DoubleLiteralExpression dle = expression as DoubleLiteralExpression;
+
+                    sb.Append(dle.Value);
+                }
+                else if (expression is EventAccessExpression)
+                {
+                    RenderEventAccessExpression(expression as EventAccessExpression, sb, prec, context);
+                }
+                else if (expression is FieldAccessExpression)
+                {
+                    RenderFieldAccessExpression(expression as FieldAccessExpression, sb, prec, context);
+                }
+                else if (expression is IntegerLiteralExpression)
+                {
+                    IntegerLiteralExpression ile = expression as IntegerLiteralExpression;
+
+                    sb.Append(ile.Value);
+                }
+                else if (expression is LocalVarAccessExpression)
+                {
+                    LocalVarAccessExpression lvae = expression as LocalVarAccessExpression;
+
+                    sb.Append(lvae.Variable.Name);
+                }
+                else if (expression is MethodCallExpression)
+                {
+                    RenderMethodCallExpression(expression as MethodCallExpression, sb, prec, context);
+                }
+                else if (expression is ParameterAccessExpression)
+                {
+                    ParameterAccessExpression pae = expression as ParameterAccessExpression;
+
+                    sb.Append(pae.Param.Name);
+                }
+                else if (expression is PropertyAccessExpression)
+                {
+                    RenderPropertyAccessExpression(expression as PropertyAccessExpression, sb, prec, context);
+                }
+                else if (expression is SingleLiteralExpression)
+                {
+                    SingleLiteralExpression sle = expression as SingleLiteralExpression;
+
+                    sb.Append(sle.Value);
+                }
+                else if (expression is StringLiteralExpression)
+                {
+                    StringLiteralExpression sle = expression as StringLiteralExpression;
+
+                    sb.Append("\"");
+                    sb.Append(EscapeStringLiteral(sle.Value));
+                    sb.Append("\"");
+                }
+                else if (expression is TernaryConditionalExpression)
+                {
+                    RenderTernaryConditionalExpression(expression as TernaryConditionalExpression, sb, context);
+                }
+                else if (expression is ThisExpression)
+                {
+                    sb.Append("this");
+                }
+                else if (expression is TypeOfExpression)
+                {
+                    TypeOfExpression toe = expression as TypeOfExpression;
+
+                    sb.Append("typeof(");
+                    RenderExpression(toe.Operand, sb, context);
+                    sb.Append(")");
+                }
+                else if (expression is BinaryOperationExpression)
+                {
+                    RenderBinaryOperationExpression(expression as BinaryOperationExpression, sb, prec, context);
+                }
+                else if (expression is UnaryOperationExpression)
+                {
+                    RenderUnaryOperationExpression(expression as UnaryOperationExpression, sb, prec, context);
+                }
+                else if (expression is NullExpression)
+                {
+                    sb.Append("null");
+                }
+                else if (expression is ValueExpression)
+                {
+                    sb.Append("value");
+                }
+                else if (expression is NewExpression)
+                {
+                    RenderNewExpression(expression as NewExpression, sb, context);
+                }
+                else if (expression is NewArrayExpression)
+                {
+                    RenderNewArrayExpression(expression as NewArrayExpression, sb, context);
                 }
                 else
                 {
-                    sb.Append("false");
+                    throw new InvalidOperationException("Unknown kind of expression: \r\n" + expression.ToString());
                 }
             }
-            else if (expression is CharLiteralExpression)
+            finally
             {
-                CharLiteralExpression cle = expression as CharLiteralExpression;
-
-                sb.Append("'");
-                sb.Append(EscapeCharLiteral(cle.Value));
-                sb.Append("'");
-            }
-            else if (expression is DoubleLiteralExpression)
-            {
-                DoubleLiteralExpression dle = expression as DoubleLiteralExpression;
-
-                sb.Append(dle.Value);
-            }
-            else if (expression is EventAccessExpression)
-            {
-                RenderEventAccessExpression(expression as EventAccessExpression, sb, prec);
-            }
-            else if (expression is FieldAccessExpression)
-            {
-                RenderFieldAccessExpression(expression as FieldAccessExpression, sb, prec);
-            }
-            else if (expression is IntegerLiteralExpression)
-            {
-                IntegerLiteralExpression ile = expression as IntegerLiteralExpression;
-
-                sb.Append(ile.Value);
-            }
-            else if (expression is LocalVarAccessExpression)
-            {
-                LocalVarAccessExpression lvae = expression as LocalVarAccessExpression;
-
-                sb.Append(lvae.Variable.Name);
-            }
-            else if (expression is MethodCallExpression)
-            {
-                RenderMethodCallExpression(expression as MethodCallExpression, sb, prec);
-            }
-            else if (expression is ParameterAccessExpression)
-            {
-                ParameterAccessExpression pae = expression as ParameterAccessExpression;
-
-                sb.Append(pae.Param.Name);
-            }
-            else if (expression is PropertyAccessExpression)
-            {
-                RenderPropertyAccessExpression(expression as PropertyAccessExpression, sb, prec);
-            }
-            else if (expression is SingleLiteralExpression)
-            {
-                SingleLiteralExpression sle = expression as SingleLiteralExpression;
-
-                sb.Append(sle.Value);
-            }
-            else if (expression is StringLiteralExpression)
-            {
-                StringLiteralExpression sle = expression as StringLiteralExpression;
-
-                sb.Append("\"");
-                sb.Append(EscapeStringLiteral(sle.Value));
-                sb.Append("\"");
-            }
-            else if (expression is TernaryConditionalExpression)
-            {
-                RenderTernaryConditionalExpression(expression as TernaryConditionalExpression, sb);
-            }
-            else if (expression is ThisExpression)
-            {
-                sb.Append("this");
-            }
-            else if (expression is TypeOfExpression)
-            {
-                TypeOfExpression toe = expression as TypeOfExpression;
-
-                sb.Append("typeof(");
-                RenderExpression(toe.Operand, sb);
-                sb.Append(")");
-            }
-            else if (expression is BinaryOperationExpression)
-            {
-                RenderBinaryOperationExpression(expression as BinaryOperationExpression, sb, prec);
-            }
-            else if (expression is UnaryOperationExpression)
-            {
-                RenderUnaryOperationExpression(expression as UnaryOperationExpression, sb, prec);
-            }
-            else if (expression is NullExpression)
-            {
-                sb.Append("null");
-            }
-            else if (expression is ValueExpression)
-            {
-                sb.Append("value");
-            }
-            else if (expression is NewExpression)
-            {
-                RenderNewExpression(expression as NewExpression, sb);
-            }
-            else if (expression is NewArrayExpression)
-            {
-                RenderNewArrayExpression(expression as NewArrayExpression, sb);
-            }
-            else
-            {
-                throw new InvalidOperationException("Unknown kind of expression: \r\n" + expression.ToString());
+                context.CurrentExpression = prevContextExpr;
             }
         }
 
@@ -1215,8 +1276,9 @@ namespace MetaphysicsIndustries.Build
             return ret;
         }
 
-        public virtual void RenderEventAccessExpression(EventAccessExpression eae, StringBuilder sb, int prec)
+        public virtual void RenderEventAccessExpression(EventAccessExpression eae, StringBuilder sb, int prec, CSharpRenderContext context)
         {
+
             if (!(eae.Value is ThisExpression))
             {
                 int prec2;
@@ -1225,7 +1287,7 @@ namespace MetaphysicsIndustries.Build
                 {
                     sb.Append("(");
                 }
-                RenderExpression(eae.Value, sb);
+                RenderExpression(eae.Value, sb, context);
                 if (prec > prec2)
                 {
                     sb.Append(")");
@@ -1235,8 +1297,9 @@ namespace MetaphysicsIndustries.Build
             sb.Append(eae.MemberEvent.Name);
         }
 
-        public virtual void RenderFieldAccessExpression(FieldAccessExpression fae, StringBuilder sb, int prec)
+        public virtual void RenderFieldAccessExpression(FieldAccessExpression fae, StringBuilder sb, int prec, CSharpRenderContext context)
         {
+
             if (!(fae.Value is ThisExpression))
             {
                 int prec2;
@@ -1245,7 +1308,7 @@ namespace MetaphysicsIndustries.Build
                 {
                     sb.Append("(");
                 }
-                RenderExpression(fae.Value, sb);
+                RenderExpression(fae.Value, sb, context);
                 if (prec > prec2)
                 {
                     sb.Append(")");
@@ -1255,8 +1318,9 @@ namespace MetaphysicsIndustries.Build
             sb.Append(fae.MemberField.Name);
         }
 
-        public virtual void RenderMethodCallExpression(MethodCallExpression mce, StringBuilder sb, int prec)
+        public virtual void RenderMethodCallExpression(MethodCallExpression mce, StringBuilder sb, int prec, CSharpRenderContext context)
         {
+
             if (!(mce.Value is ThisExpression))
             {
                 int prec2;
@@ -1266,7 +1330,7 @@ namespace MetaphysicsIndustries.Build
                 {
                     sb.Append("(");
                 }
-                RenderExpression(mce.Value, sb);
+                RenderExpression(mce.Value, sb, context);
                 if (prec > prec2)
                 {
                     sb.Append(")");
@@ -1292,7 +1356,7 @@ namespace MetaphysicsIndustries.Build
             int i;
             for (i = 0; i < args.Count; i++)
             {
-                RenderExpression(args[i], sb);
+                RenderExpression(args[i], sb, context);
                 if (i < args.Count - 1)
                 {
                     sb.Append(", ");
@@ -1301,8 +1365,9 @@ namespace MetaphysicsIndustries.Build
             sb.Append(")");
         }
 
-        public virtual void RenderPropertyAccessExpression(PropertyAccessExpression pae, StringBuilder sb, int prec)
+        public virtual void RenderPropertyAccessExpression(PropertyAccessExpression pae, StringBuilder sb, int prec, CSharpRenderContext context)
         {
+
             if (!(pae.Value is ThisExpression))
             {
                 int prec2;
@@ -1312,7 +1377,7 @@ namespace MetaphysicsIndustries.Build
                 {
                     sb.Append("(");
                 }
-                RenderExpression(pae.Value, sb);
+                RenderExpression(pae.Value, sb, context);
                 if (prec > prec2)
                 {
                     sb.Append(")");
@@ -1323,27 +1388,29 @@ namespace MetaphysicsIndustries.Build
             sb.Append(pae.MemberProperty.Name);
         }
 
-        public virtual void RenderTernaryConditionalExpression(TernaryConditionalExpression tce, StringBuilder sb)
+        public virtual void RenderTernaryConditionalExpression(TernaryConditionalExpression tce, StringBuilder sb, CSharpRenderContext context)
         {
+
             sb.Append("(");
-            RenderExpression(tce.Conditional, sb);
+            RenderExpression(tce.Conditional, sb, context);
             sb.Append(")?(");
-            RenderExpression(tce.TrueExpression, sb);
+            RenderExpression(tce.TrueExpression, sb, context);
             sb.Append("):(");
-            RenderExpression(tce.FalseExpression, sb);
+            RenderExpression(tce.FalseExpression, sb, context);
             sb.Append(")");
         }
 
-        public virtual void RenderBinaryOperationExpression(BinaryOperationExpression boe, StringBuilder sb, int prec)
+        public virtual void RenderBinaryOperationExpression(BinaryOperationExpression boe, StringBuilder sb, int prec, CSharpRenderContext context)
         {
             int prec2;
+
 
             prec2 = GetExpressionPrecedence(boe.LeftOperand);
             if (prec > prec2)
             {
                 sb.Append("(");
             }
-            RenderExpression(boe.LeftOperand, sb);
+            RenderExpression(boe.LeftOperand, sb, context);
             if (prec > prec2)
             {
                 sb.Append(")");
@@ -1358,16 +1425,17 @@ namespace MetaphysicsIndustries.Build
             {
                 sb.Append("(");
             }
-            RenderExpression(boe.RightOperand, sb);
+            RenderExpression(boe.RightOperand, sb, context);
             if (prec > prec2)
             {
                 sb.Append(")");
             }
         }
 
-        public virtual void RenderUnaryOperationExpression(UnaryOperationExpression uoe, StringBuilder sb, int prec)
+        public virtual void RenderUnaryOperationExpression(UnaryOperationExpression uoe, StringBuilder sb, int prec, CSharpRenderContext context)
         {
             int prec2;
+
 
             if (uoe.IsPrefix)
             {
@@ -1379,7 +1447,7 @@ namespace MetaphysicsIndustries.Build
             {
                 sb.Append("(");
             }
-            RenderExpression(uoe.Operand, sb);
+            RenderExpression(uoe.Operand, sb, context);
             if (prec > prec2)
             {
                 sb.Append(")");
@@ -1391,8 +1459,9 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        public virtual void RenderNewExpression(NewExpression newExpression, StringBuilder sb)
+        public virtual void RenderNewExpression(NewExpression newExpression, StringBuilder sb, CSharpRenderContext context)
         {
+
             sb.Append("new ");
 
             Namespace ns = newExpression == null ? null :
@@ -1401,7 +1470,9 @@ namespace MetaphysicsIndustries.Build
                             newExpression.ParentStatement.ParentMethod.ParentType == null ? null :
                             newExpression.ParentStatement.ParentMethod.ParentType.ParentNamespace;
 
-            RenderTypeReference(newExpression.Type, ns, sb);
+            ns = context.CurrentType.ParentNamespace;
+
+            RenderTypeReference(newExpression.Type, ns, sb, context);
             sb.Append("(");
             bool first = true;
             foreach (Expression arg in newExpression.ConstructorArguments)
@@ -1415,36 +1486,38 @@ namespace MetaphysicsIndustries.Build
                     sb.Append(", ");
                 }
 
-                RenderExpression(arg, sb);
+                RenderExpression(arg, sb, context);
             }
             sb.Append(")");
         }
 
-        public virtual void RenderNewArrayExpression(NewArrayExpression newArrayExpression, StringBuilder sb)
+        public virtual void RenderNewArrayExpression(NewArrayExpression newArrayExpression, StringBuilder sb, CSharpRenderContext context)
         {
+
             sb.Append("new ");
-            RenderTypeReference(newArrayExpression.ElementType, newArrayExpression.ParentStatement.ParentMethod.ParentType.ParentNamespace, sb);
+            RenderTypeReference(newArrayExpression.ElementType, newArrayExpression.ParentStatement.ParentMethod.ParentType.ParentNamespace, sb, context);
             sb.Append("[");
-            RenderExpression(newArrayExpression.Length, sb);
+            RenderExpression(newArrayExpression.Length, sb, context);
             sb.Append("]");
         }
 
-        public virtual void RenderArrayElementAccessExpression(ArrayElementAccessExpression arrayElementAccessExpression, StringBuilder sb, int prec)
+        public virtual void RenderArrayElementAccessExpression(ArrayElementAccessExpression arrayElementAccessExpression, StringBuilder sb, int prec, CSharpRenderContext context)
         {
             int prec2;
+
 
             prec2 = GetExpressionPrecedence(arrayElementAccessExpression.Value);
             if (prec > prec2)
             {
                 sb.Append("(");
             }
-            RenderExpression(arrayElementAccessExpression.Value, sb);
+            RenderExpression(arrayElementAccessExpression.Value, sb, context);
             if (prec > prec2)
             {
                 sb.Append(")");
             }
             sb.Append("[");
-            RenderExpression(arrayElementAccessExpression.Index, sb);
+            RenderExpression(arrayElementAccessExpression.Index, sb, context);
             sb.Append("]");
         }
 
@@ -1460,9 +1533,10 @@ namespace MetaphysicsIndustries.Build
             return ret;
         }
 
-        public virtual string RenderParameter(Parameter param)
+        public virtual string RenderParameter(Parameter param, CSharpRenderContext context)
         {
-            return RenderVariable(param);
+
+            return RenderVariable(param, context);
         }
 
         protected virtual Set<Type> GatherTypes(Namespace ns)
