@@ -96,10 +96,7 @@ namespace MetaphysicsIndustries.Build
 
         public Type Result
         {
-            get
-            {
-                return _result;
-            }
+            get { return _result; }
             set
             {
                 if (_result != value)
@@ -108,7 +105,6 @@ namespace MetaphysicsIndustries.Build
                 }
             }
         }
-
         private Set<Build.Type> _projectTypes = new Set<Type>();
         public Set<Build.Type> ProjectTypes
         {
