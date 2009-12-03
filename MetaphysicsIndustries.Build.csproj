@@ -96,6 +96,7 @@
     <Compile Include="NewArrayExpression.cs" />
     <Compile Include="NewExpression.cs" />
     <Compile Include="NullExpression.cs" />
+    <Compile Include="ObjectiveCRenderer.cs" />
     <Compile Include="ProjectElement.cs" />
     <Compile Include="ProjectElementProjectElementChildrenCollection.cs" />
     <Compile Include="ProjectInterlinkingParentChildrenCollection.cs" />

@@ -553,9 +553,9 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        protected virtual void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
-        {
-        }
+        //protected virtual void InternalDeserialize(DeserializationContext des, StringEnumerator lines)
+        //{
+        //}
 
         //protected virtual void InternalSerialize(SerializationContext ser)
         //{

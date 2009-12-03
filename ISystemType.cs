@@ -5,7 +5,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public interface ISystemType : ICustomSerialization
+    public interface ISystemType //: ICustomSerialization
     {
         System.Type InternalType { get; }
 

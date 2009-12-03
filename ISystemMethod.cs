@@ -6,7 +6,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public interface ISystemMethod : ICustomSerialization
+    public interface ISystemMethod //: ICustomSerialization
     {
         MethodInfo InternalMethod { get; }
 

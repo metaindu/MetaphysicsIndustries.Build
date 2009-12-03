@@ -8,8 +8,8 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-    [CustomInstantiationAttribute("CreateSystemEventForDeserialization")]
-    public class SystemEvent : Event, ICustomSerialization
+    //[CustomInstantiationAttribute("CreateSystemEventForDeserialization")]
+    public class SystemEvent : Event//, ICustomSerialization
     {
         public static SystemEvent GetSystemEvent(System.Type parentType, EventInfo property)
         {
@@ -24,66 +24,66 @@ namespace MetaphysicsIndustries.Build
             return newEvent;
         }
 
-        public static SystemEvent CreateSystemEventForDeserialization(Deserializer des, IEnumerable<string> lines)
-        {
-            StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
-            KeyValuePair<System.Type, EventInfo> pair = ParseEventName(enu.GetNext());
-            return GetSystemEvent(pair.Key, pair.Value);
-        }
+        //public static SystemEvent CreateSystemEventForDeserialization(Deserializer des, IEnumerable<string> lines)
+        //{
+        //    StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
+        //    KeyValuePair<System.Type, EventInfo> pair = ParseEventName(enu.GetNext());
+        //    return GetSystemEvent(pair.Key, pair.Value);
+        //}
 
-        public static KeyValuePair<System.Type, EventInfo> ParseEventName(string propertyString)
-        {
-            string[] strings = propertyString.Split(',');
-            if (string.IsNullOrEmpty(strings[strings.Length - 1]))
-            {
-                Array.Resize(ref strings, strings.Length - 1);
-            }
+        //public static KeyValuePair<System.Type, EventInfo> ParseEventName(string propertyString)
+        //{
+        //    string[] strings = propertyString.Split(',');
+        //    if (string.IsNullOrEmpty(strings[strings.Length - 1]))
+        //    {
+        //        Array.Resize(ref strings, strings.Length - 1);
+        //    }
 
-            string parentTypeName = Serializer.UnMakeHex(strings[0]);
-            string propertyName = Serializer.UnMakeHex(strings[1]);
-            System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
+        //    string parentTypeName = Serializer.UnMakeHex(strings[0]);
+        //    string propertyName = Serializer.UnMakeHex(strings[1]);
+        //    System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
 
-            if (strings.Length < 2)
-            {
-                throw new InvalidOperationException("invalid number of parameters");
-            }
-            //else if (strings.Length == 2)
-            //{
-            //    return new KeyValuePair<System.Type, EventInfo>(parentType, parentType.GetEvent(propertyName));
-            //}
+        //    if (strings.Length < 2)
+        //    {
+        //        throw new InvalidOperationException("invalid number of parameters");
+        //    }
+        //    //else if (strings.Length == 2)
+        //    //{
+        //    //    return new KeyValuePair<System.Type, EventInfo>(parentType, parentType.GetEvent(propertyName));
+        //    //}
 
-            System.Type[] parameterTypes = new System.Type[strings.Length - 2];
+        //    System.Type[] parameterTypes = new System.Type[strings.Length - 2];
 
-            int i;
-            for (i = 2; i < strings.Length; i++)
-            {
-                string parameterTypeName = Serializer.UnMakeHex(strings[i]);
-                parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
-            }
+        //    int i;
+        //    for (i = 2; i < strings.Length; i++)
+        //    {
+        //        string parameterTypeName = Serializer.UnMakeHex(strings[i]);
+        //        parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
+        //    }
 
-            return new KeyValuePair<System.Type, EventInfo>(parentType, parentType.GetEvent(propertyName));
-        }
+        //    return new KeyValuePair<System.Type, EventInfo>(parentType, parentType.GetEvent(propertyName));
+        //}
 
         //public override void Serialize(SerializationContext ser)
         //{
         //    ser.WriteLine(FormatEventName((ParentType as ISystemType).InternalType, InternalEvent));
         //}
 
-        public string FormatEventName(System.Type parentType, EventInfo propertyInfo)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
-            sb.Append(",");
-            sb.Append(Serializer.MakeHex(propertyInfo.Name));
-            //sb.Append(",");
-            //foreach (ParameterInfo pi in propertyInfo.GetIndexParameters())
-            //{
-            //    sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(pi.ParameterType)));
-            //    sb.Append(",");
-            //}
-            return sb.ToString();
+        //public string FormatEventName(System.Type parentType, EventInfo propertyInfo)
+        //{
+        //    StringBuilder sb = new StringBuilder();
+        //    sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
+        //    sb.Append(",");
+        //    sb.Append(Serializer.MakeHex(propertyInfo.Name));
+        //    //sb.Append(",");
+        //    //foreach (ParameterInfo pi in propertyInfo.GetIndexParameters())
+        //    //{
+        //    //    sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(pi.ParameterType)));
+        //    //    sb.Append(",");
+        //    //}
+        //    return sb.ToString();
 
-        }
+        //}
 
         //public override void Deserialize(DeserializationContext des)
         //{
@@ -148,17 +148,17 @@ namespace MetaphysicsIndustries.Build
 
         private EventInfo _internalEvent;
 
-        #region ICustomSerialization Members
+        //#region ICustomSerialization Members
 
-        public void Deserialize(IEnumerable<string> lines)
-        {
-        }
+        //public void Deserialize(IEnumerable<string> lines)
+        //{
+        //}
 
-        public IEnumerable<string> Serialize()
-        {
-            return new string[] { FormatEventName((ParentType as ISystemType).InternalType, InternalEvent) };
-        }
+        //public IEnumerable<string> Serialize()
+        //{
+        //    return new string[] { FormatEventName((ParentType as ISystemType).InternalType, InternalEvent) };
+        //}
 
-        #endregion
+        //#endregion
     }
 }

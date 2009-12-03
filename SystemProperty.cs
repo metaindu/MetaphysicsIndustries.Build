@@ -8,8 +8,8 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-    [CustomInstantiationAttribute("CreateSystemPropertyForDeserialization")]
-    public class SystemProperty : Property, ICustomSerialization
+    //[CustomInstantiationAttribute("CreateSystemPropertyForDeserialization")]
+    public class SystemProperty : Property//, ICustomSerialization
     {
         public static SystemProperty GetSystemProperty(System.Type parentType, PropertyInfo property)
         {
@@ -24,66 +24,66 @@ namespace MetaphysicsIndustries.Build
             return newProperty;
         }
 
-        public static SystemProperty CreateSystemPropertyForDeserialization(Deserializer des, IEnumerable<string> lines)
-        {
-            StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
-            KeyValuePair<System.Type, PropertyInfo> pair = ParsePropertyName(enu.GetNext());
-            return GetSystemProperty(pair.Key, pair.Value);
-        }
+        //public static SystemProperty CreateSystemPropertyForDeserialization(Deserializer des, IEnumerable<string> lines)
+        //{
+        //    StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
+        //    KeyValuePair<System.Type, PropertyInfo> pair = ParsePropertyName(enu.GetNext());
+        //    return GetSystemProperty(pair.Key, pair.Value);
+        //}
 
-        public static KeyValuePair<System.Type, PropertyInfo> ParsePropertyName(string propertyString)
-        {
-            string[] strings = propertyString.Split(',');
-            if (string.IsNullOrEmpty(strings[strings.Length - 1]))
-            {
-                Array.Resize(ref strings, strings.Length - 1);
-            }
+        //public static KeyValuePair<System.Type, PropertyInfo> ParsePropertyName(string propertyString)
+        //{
+        //    string[] strings = propertyString.Split(',');
+        //    if (string.IsNullOrEmpty(strings[strings.Length - 1]))
+        //    {
+        //        Array.Resize(ref strings, strings.Length - 1);
+        //    }
 
-            string parentTypeName = Serializer.UnMakeHex(strings[0]);
-            string propertyName = Serializer.UnMakeHex(strings[1]);
-            System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
+        //    string parentTypeName = Serializer.UnMakeHex(strings[0]);
+        //    string propertyName = Serializer.UnMakeHex(strings[1]);
+        //    System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
 
-            if (strings.Length < 2)
-            {
-                throw new InvalidOperationException("invalid number of parameters");
-            }
-            //else if (strings.Length == 2)
-            //{
-            //    return new KeyValuePair<System.Type, PropertyInfo>(parentType, parentType.GetProperty(propertyName));
-            //}
+        //    if (strings.Length < 2)
+        //    {
+        //        throw new InvalidOperationException("invalid number of parameters");
+        //    }
+        //    //else if (strings.Length == 2)
+        //    //{
+        //    //    return new KeyValuePair<System.Type, PropertyInfo>(parentType, parentType.GetProperty(propertyName));
+        //    //}
 
-            System.Type[] parameterTypes = new System.Type[strings.Length - 2];
+        //    System.Type[] parameterTypes = new System.Type[strings.Length - 2];
 
-            int i;
-            for (i = 2; i < strings.Length; i++)
-            {
-                string parameterTypeName = Serializer.UnMakeHex(strings[i]);
-                parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
-            }
+        //    int i;
+        //    for (i = 2; i < strings.Length; i++)
+        //    {
+        //        string parameterTypeName = Serializer.UnMakeHex(strings[i]);
+        //        parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
+        //    }
 
-            return new KeyValuePair<System.Type, PropertyInfo>(parentType, parentType.GetProperty(propertyName, parameterTypes));
-        }
+        //    return new KeyValuePair<System.Type, PropertyInfo>(parentType, parentType.GetProperty(propertyName, parameterTypes));
+        //}
 
         //public override void Serialize(SerializationContext ser)
         //{
         //    ser.WriteLine(FormatPropertyName((ParentType as ISystemType).InternalType, InternalProperty));
         //}
 
-        public string FormatPropertyName(System.Type parentType, PropertyInfo propertyInfo)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
-            sb.Append(",");
-            sb.Append(Serializer.MakeHex(propertyInfo.Name));
-            sb.Append(",");
-            foreach (ParameterInfo pi in propertyInfo.GetIndexParameters())
-            {
-                sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(pi.ParameterType, ProjectElement.DecideAssemblyVersion)));
-                sb.Append(",");
-            }
-            return sb.ToString();
+        //public string FormatPropertyName(System.Type parentType, PropertyInfo propertyInfo)
+        //{
+        //    StringBuilder sb = new StringBuilder();
+        //    sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
+        //    sb.Append(",");
+        //    sb.Append(Serializer.MakeHex(propertyInfo.Name));
+        //    sb.Append(",");
+        //    foreach (ParameterInfo pi in propertyInfo.GetIndexParameters())
+        //    {
+        //        sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(pi.ParameterType, ProjectElement.DecideAssemblyVersion)));
+        //        sb.Append(",");
+        //    }
+        //    return sb.ToString();
 
-        }
+        //}
 
         //public override void Deserialize(DeserializationContext des)
         //{
@@ -164,17 +164,17 @@ namespace MetaphysicsIndustries.Build
 
         private PropertyInfo _internalProperty;
 
-        #region ICustomSerialization Members
+        //#region ICustomSerialization Members
 
-        public void Deserialize(IEnumerable<string> lines)
-        {
-        }
+        //public void Deserialize(IEnumerable<string> lines)
+        //{
+        //}
 
-        public IEnumerable<string> Serialize()
-        {
-            return new string[] { FormatPropertyName((ParentType as ISystemType).InternalType, InternalProperty) };
-        }
+        //public IEnumerable<string> Serialize()
+        //{
+        //    return new string[] { FormatPropertyName((ParentType as ISystemType).InternalType, InternalProperty) };
+        //}
 
-        #endregion
+        //#endregion
     }
 }

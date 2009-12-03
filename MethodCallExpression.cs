@@ -99,7 +99,7 @@ namespace MetaphysicsIndustries.Build
 			}
 		}
 
-        //keep Arg0 and Arg1 around until we can fix the code thath relies on them
+        //keep Arg0 and Arg1 around until we can fix the code that relies on them
 		public virtual Expression Arg0
 		{
 			get

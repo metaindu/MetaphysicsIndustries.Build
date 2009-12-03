@@ -101,13 +101,13 @@ namespace MetaphysicsIndustries.Build
         }
 
 
-        protected virtual void InternalSerialize(SerializationContext ser)
-        {
-        }
+        //protected virtual void InternalSerialize(SerializationContext ser)
+        //{
+        //}
 
-        protected virtual void InternalDeserialize(DeserializationContext des)
-        {
-        }
+        //protected virtual void InternalDeserialize(DeserializationContext des)
+        //{
+        //}
 
         private string _name;
         private Build.Type _type;

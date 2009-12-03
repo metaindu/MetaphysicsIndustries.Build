@@ -6,7 +6,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    [CustomInstantiationAttribute("CustomInstantiate")]
+    //[CustomInstantiationAttribute("CustomInstantiate")]
     public class SystemGenericTypeParameter : GenericTypeParameter, ISystemType
     {
         public static SystemGenericTypeParameter GetSystemGenericTypeParameter(System.Type type)
@@ -230,22 +230,22 @@ namespace MetaphysicsIndustries.Build
         #endregion
 
 
-        #region ICustomSerialization Members
+        //#region ICustomSerialization Members
 
-        public void Deserialize(IEnumerable<string> lines)
-        {
-        }
+        //public void Deserialize(IEnumerable<string> lines)
+        //{
+        //}
 
-        public IEnumerable<string> Serialize()
-        {
-            return new string[] { Serializer.FormatTypeName(InternalType, ProjectElement.DecideAssemblyVersion) };
-        }
+        //public IEnumerable<string> Serialize()
+        //{
+        //    return new string[] { Serializer.FormatTypeName(InternalType, ProjectElement.DecideAssemblyVersion) };
+        //}
 
-        #endregion
+        //#endregion
 
-        object CustomInstantiate(Deserializer des, string[] lines)
-        {
-            return SystemType.GetSystemType(Serializer.ParseTypeNameS(lines[0]));
-        }
+        //object CustomInstantiate(Deserializer des, string[] lines)
+        //{
+        //    return SystemType.GetSystemType(Serializer.ParseTypeNameS(lines[0]));
+        //}
     }
 }

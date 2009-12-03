@@ -8,7 +8,7 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-    public class SystemMethodAutomator : Method, ISerializable
+    public class SystemMethodAutomator : Method//, ISerializable
     {
         public static SystemMethodAutomator GetSystemMethodAutomator(System.Type parentType, MethodInfo method)
         {
@@ -23,66 +23,66 @@ namespace MetaphysicsIndustries.Build
             return newMethod;
         }
 
-        public static ISerializable CreateSystemMethodAutomatorForDeserialization(IEnumerable<string> lines)
-        {
-            StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
-            KeyValuePair<System.Type, MethodInfo> pair = ParseMethodName(enu.GetNext());
-            return GetSystemMethodAutomator(pair.Key, pair.Value);
-        }
+        //public static ISerializable CreateSystemMethodAutomatorForDeserialization(IEnumerable<string> lines)
+        //{
+        //    StringEnumerator enu = new StringEnumerator(lines.GetEnumerator());
+        //    KeyValuePair<System.Type, MethodInfo> pair = ParseMethodName(enu.GetNext());
+        //    return GetSystemMethodAutomator(pair.Key, pair.Value);
+        //}
 
-        public static KeyValuePair<System.Type, MethodInfo> ParseMethodName(string methodString)
-        {
-            string[] strings = methodString.Split(',');
-            if (string.IsNullOrEmpty(strings[strings.Length - 1]))
-            {
-                Array.Resize(ref strings, strings.Length - 1);
-            }
+        //public static KeyValuePair<System.Type, MethodInfo> ParseMethodName(string methodString)
+        //{
+        //    string[] strings = methodString.Split(',');
+        //    if (string.IsNullOrEmpty(strings[strings.Length - 1]))
+        //    {
+        //        Array.Resize(ref strings, strings.Length - 1);
+        //    }
 
-            string parentTypeName = Serializer.UnMakeHex(strings[0]);
-            string methodName = Serializer.UnMakeHex(strings[1]);
-            System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
+        //    string parentTypeName = Serializer.UnMakeHex(strings[0]);
+        //    string methodName = Serializer.UnMakeHex(strings[1]);
+        //    System.Type parentType = Serializer.ParseTypeNameS(parentTypeName);
 
-            if (strings.Length < 2)
-            {
-                throw new InvalidOperationException("invalid number of parameters");
-            }
-            //else if (strings.Length == 2)
-            //{
-            //    return new KeyValuePair<System.Type, MethodInfo>(parentType, parentType.GetMethod(methodName));
-            //}
+        //    if (strings.Length < 2)
+        //    {
+        //        throw new InvalidOperationException("invalid number of parameters");
+        //    }
+        //    //else if (strings.Length == 2)
+        //    //{
+        //    //    return new KeyValuePair<System.Type, MethodInfo>(parentType, parentType.GetMethod(methodName));
+        //    //}
 
-            System.Type[] parameterTypes = new System.Type[strings.Length - 2];
+        //    System.Type[] parameterTypes = new System.Type[strings.Length - 2];
 
-            int i;
-            for (i = 2; i < strings.Length; i++)
-            {
-                string parameterTypeName = Serializer.UnMakeHex(strings[i]);
-                parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
-            }
+        //    int i;
+        //    for (i = 2; i < strings.Length; i++)
+        //    {
+        //        string parameterTypeName = Serializer.UnMakeHex(strings[i]);
+        //        parameterTypes[i - 2] = Serializer.ParseTypeNameS(parameterTypeName);
+        //    }
 
-            return new KeyValuePair<System.Type, MethodInfo>(parentType, parentType.GetMethod(methodName, parameterTypes));
-        }
+        //    return new KeyValuePair<System.Type, MethodInfo>(parentType, parentType.GetMethod(methodName, parameterTypes));
+        //}
 
         //public override void Serialize(SerializationContext ser)
         //{
         //    ser.WriteLine(FormatMethodName((ParentType as ISystemType).InternalType, InternalMethod));
         //}
 
-        public string FormatMethodName(System.Type parentType, MethodInfo methodInfo)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
-            sb.Append(",");
-            sb.Append(Serializer.MakeHex(methodInfo.Name));
-            sb.Append(",");
-            foreach (ParameterInfo pi in methodInfo.GetParameters())
-            {
-                sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(pi.ParameterType, ProjectElement.DecideAssemblyVersion)));
-                sb.Append(",");
-            }
-            return sb.ToString();
+        //public string FormatMethodName(System.Type parentType, MethodInfo methodInfo)
+        //{
+        //    StringBuilder sb = new StringBuilder();
+        //    sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
+        //    sb.Append(",");
+        //    sb.Append(Serializer.MakeHex(methodInfo.Name));
+        //    sb.Append(",");
+        //    foreach (ParameterInfo pi in methodInfo.GetParameters())
+        //    {
+        //        sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(pi.ParameterType, ProjectElement.DecideAssemblyVersion)));
+        //        sb.Append(",");
+        //    }
+        //    return sb.ToString();
 
-        }
+        //}
 
         //public override void Deserialize(DeserializationContext des)
         //{
