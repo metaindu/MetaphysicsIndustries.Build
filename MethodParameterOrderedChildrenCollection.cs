@@ -19,132 +19,160 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class MethodParameterOrderedChildrenCollection : IList<Parameter>
-	{
-        private MethodParameterOrderedChildrenCollection() { } 
-		public MethodParameterOrderedChildrenCollection(Method method)
-		{
-			_parent = method;
-			_list = new List<Parameter>();
-		}
+    public class MethodParameterOrderedChildrenCollection : IList<Parameter>
+    {
+        //private MethodParameterOrderedChildrenCollection() { } 
+        public MethodParameterOrderedChildrenCollection(Method method)
+            : this(method, false)
+        {
+        }
+        public MethodParameterOrderedChildrenCollection(Method method, bool isReadOnly, params Parameter[] parameters)
+            : this(method, isReadOnly, (IEnumerable<Parameter>)parameters)
+        {
+        }
+        public MethodParameterOrderedChildrenCollection(Method method, bool isReadOnly, IEnumerable<Parameter> parameters)
+        {
+            _parent = method;
+            _list = new List<Parameter>();
+            Collection.AddRange(this, parameters);
+            _isReadOnly = isReadOnly;
+        }
 
-		public  void Dispose()
-		{
-			Clear();
+        public void Dispose()
+        {
+            //ewww...
+            bool b = IsReadOnly;
+            _isReadOnly = false;
+            Clear();
+            _isReadOnly = b;
+
             //_list = null;
-		}
+        }
 
-		public virtual void Add(Parameter parameter)
-		{
-			if (!Contains(parameter) && parameter.ParentMethod != _parent)
-			{
-				parameter.ParentMethod = null;
-				_list.Add(parameter);
-				parameter.ParentMethod = _parent;
-			}
-		}
+        public virtual void Add(Parameter parameter)
+        {
+            if (IsReadOnly) { throw new NotSupportedException("The collection is read-only"); }
 
-		public virtual void Insert(int index, Parameter parameter)
-		{
-			if (Contains(parameter))
-			{
-				if (IndexOf(parameter) < index)
-				{
-					index--;
-				}
-				Remove(parameter);
-			}
-			parameter.ParentMethod = null;
-			_list.Insert(index, parameter);
-			parameter.ParentMethod = _parent;
-		}
+            if (!Contains(parameter) && parameter.ParentMethod != _parent)
+            {
+                parameter.ParentMethod = null;
+                _list.Add(parameter);
+                parameter.ParentMethod = _parent;
+            }
+        }
 
-		public virtual void Clear()
-		{
-			List<Parameter>	r;
-			r = new List<Parameter>();
-			foreach (Parameter parameter in this)
-			{
-				r.Add(parameter);
-			}
-			foreach (Parameter parameter in r)
-			{
-				Remove(parameter);
-			}
-			_list.Clear();
-		}
+        public virtual void Insert(int index, Parameter parameter)
+        {
+            if (IsReadOnly) { throw new NotSupportedException("The collection is read-only"); }
 
-		public virtual bool Contains(Parameter parameter)
-		{
-			return _list.Contains(parameter);
-		}
+            if (Contains(parameter))
+            {
+                if (IndexOf(parameter) < index)
+                {
+                    index--;
+                }
+                Remove(parameter);
+            }
+            parameter.ParentMethod = null;
+            _list.Insert(index, parameter);
+            parameter.ParentMethod = _parent;
+        }
 
-		public virtual bool Remove(Parameter parameter)
-		{
-			bool	b;
-			b = _list.Remove(parameter);
-			if (b && parameter.ParentMethod == _parent)
-			{
-				parameter.ParentMethod = null;
-			}
-			return b;
-		}
+        public virtual void Clear()
+        {
+            if (IsReadOnly) { throw new NotSupportedException("The collection is read-only"); }
 
-		public virtual void CopyTo(Parameter[] r, int i)
-		{
-			_list.CopyTo(r, i);
-		}
+            List<Parameter> r;
+            r = new List<Parameter>();
+            foreach (Parameter parameter in this)
+            {
+                r.Add(parameter);
+            }
+            foreach (Parameter parameter in r)
+            {
+                Remove(parameter);
+            }
+            _list.Clear();
+        }
 
-		public virtual IEnumerator<Parameter> GetEnumerator()
-		{
-			return _list.GetEnumerator();
-		}
+        public virtual bool Contains(Parameter parameter)
+        {
+            return _list.Contains(parameter);
+        }
 
-		public virtual void RemoveAt(int index)
-		{
-			Remove(this[index]);
-		}
+        public virtual bool Remove(Parameter parameter)
+        {
+            if (IsReadOnly) { throw new NotSupportedException("The collection is read-only"); }
 
-		public virtual int IndexOf(Parameter parameter)
-		{
-			return _list.IndexOf(parameter);
-		}
+            bool b;
+            b = _list.Remove(parameter);
+            if (b && parameter.ParentMethod == _parent)
+            {
+                parameter.ParentMethod = null;
+            }
+            return b;
+        }
 
-		public virtual bool IsReadOnly
-		{
-			get
-			{
-				return ((ICollection<Parameter>)(_list)).IsReadOnly;
-			}
-		}
+        public virtual void CopyTo(Parameter[] r, int i)
+        {
+            _list.CopyTo(r, i);
+        }
 
-		public virtual int Count
-		{
-			get
-			{
-				return _list.Count;
-			}
-		}
+        public virtual IEnumerator<Parameter> GetEnumerator()
+        {
+            return _list.GetEnumerator();
+        }
 
-		public virtual Parameter this [ int index ]
-		{
-			get
-			{
-				return _list[index];
-			}
-			set
-			{
-				RemoveAt(index);
+        public virtual void RemoveAt(int index)
+        {
+            if (IsReadOnly) { throw new NotSupportedException("The collection is read-only"); }
+
+            Remove(this[index]);
+        }
+
+        public virtual int IndexOf(Parameter parameter)
+        {
+            return _list.IndexOf(parameter);
+        }
+
+        private bool _isReadOnly = false;
+        public virtual bool IsReadOnly
+        {
+            get
+            {
+                return _isReadOnly; //((ICollection<Parameter>)(_list)).IsReadOnly;
+            }
+        }
+
+        public virtual int Count
+        {
+            get
+            {
+                return _list.Count;
+            }
+        }
+
+        public virtual Parameter this[int index]
+        {
+            get
+            {
+                return _list[index];
+            }
+            set
+            {
+                if (IsReadOnly) { throw new NotSupportedException("The collection is read-only"); }
+
+                RemoveAt(index);
                 Insert(index, value);
-			}
-		}
+            }
+        }
 
-		  System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
-		{
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+        {
             return GetEnumerator();
-		}
+        }
 
         private Method _parent;
         private List<Parameter> _list;
-	}
+    }
 }

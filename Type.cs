@@ -390,6 +390,12 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
+        public virtual bool IsPrimitive
+        {
+            get { return false; }
+        }
+
+
         public virtual TypeVisibility Visibility
         {
             get

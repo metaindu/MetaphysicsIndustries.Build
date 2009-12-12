@@ -10,7 +10,7 @@ namespace MetaphysicsIndustries.Build
     {
         public override Class BaseClass
         {
-            get { return SystemTypes.EnumType; }
+            get { return SystemTypes.Enum; }
             set { }
         }
 

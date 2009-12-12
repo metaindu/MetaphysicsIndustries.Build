@@ -62,91 +62,55 @@ namespace MetaphysicsIndustries.Build
 
         public static string[] GenerateHeader(string filename, string project, string author, string company, string description, DateTime date, params string[] additionalItems)
         {
+            string dateString = GenerateDate(date);
+            return GenerateHeader(filename, project, author, company, description, dateString, date.Year.ToString(), additionalItems);
+        }
 
-            List<string> ret = new List<string>();
-            StringBuilder sb;
+        public static string[] GenerateHeader(string filename, string project, string author, string company, string description, string dateString, string dateYear, string[] additionalItems)
+        {
 
-            string[] w;
-            string s;
+            List<string> items = new List<string>();
 
-            string prefix = " *  ";
-            string suffix = "*";
-            sb = new StringBuilder();
-            ret.Add(string.Empty);
-
-            sb.Append("/");
-            sb.Append('*', 76);
-            sb.Append(suffix);
-            ret.Add(sb.ToString());
-            sb.Length = 0;
-
-            sb.Append(prefix);
-            sb.Append(' ', 73);
-            sb.Append(suffix);
-            ret.Add(sb.ToString());
-            sb.Length = 0;
-
-            sb.Append(prefix);
-            sb.Append(filename);
-            sb.Append(' ', 73 - filename.Length);
-            sb.Append(suffix);
-            ret.Add(sb.ToString());
-            sb.Length = 0;
-
-            sb.Append(prefix);
-            s = GenerateDate(date);
-            sb.Append(s);
-            sb.Append(' ', 73 - s.Length);
-            sb.Append(suffix);
-            ret.Add(sb.ToString());
-            sb.Length = 0;
-
-            sb.Append(prefix);
-            sb.Append("Project: ");
-            sb.Append(project);
-            sb.Append(' ', 64 - project.Length);
-            sb.Append(suffix);
-            ret.Add(sb.ToString());
-            sb.Length = 0;
-
-            sb.Append(prefix);
-            sb.Append("Written by: ");
-            sb.Append(author);
-            sb.Append(' ', 61 - author.Length);
-            sb.Append(suffix);
-            ret.Add(sb.ToString());
-            sb.Length = 0;
-
-            sb.Append(prefix);
-            s = "Copyright © " + date.Year.ToString() + " " + company;
-            sb.Append(s);
-            sb.Append(' ', 73 - s.Length);
-            sb.Append(suffix);
-            ret.Add(sb.ToString());
-            sb.Length = 0;
+            items.Add(string.Empty);
+            items.Add(filename);
+            items.Add(dateString);
+            items.Add(string.Format("Project: {0}", project));
+            items.Add(string.Format("Written by: {0}", author));
+            items.Add(string.Format("Copyright © {0} {1}", dateYear, company));
 
             if (additionalItems != null)
             {
-                foreach (string item in additionalItems)
-                {
-                    sb.Append(prefix);
-                    sb.Append(item);
-                    sb.Append(' ', 73 - item.Length);
-                    sb.Append(suffix);
-                    ret.Add(sb.ToString());
-                    sb.Length = 0;
-                }
+                items.AddRange(additionalItems);
+            }
+
+            return GenerateHeader(description, items);
+        }
+
+        private static string[] GenerateHeader(string description, List<string> items)
+        {
+            string prefix = " *  ";
+            string suffix = "*";
+
+
+            string[] w;
+            string s;
+            string pad = new string(' ', 73);
+            List<string> ret = new List<string>();
+
+
+            ret.Add(string.Format("/{0}{1}", new string('*', 76), suffix));
+
+            foreach (string item in items)
+            {
+
+                ret.Add(string.Format("{0}{1}{2}{3}", prefix, item, pad.Substring(item.Length), suffix));
             }
 
             if (!string.IsNullOrEmpty(description))
             {
                 Char[] chars = { ' ', '\t', '\n', '\r' };
                 Queue<string> words;
-                sb.Append(prefix);
-                sb.Append(' ', 73);
-                sb.Append(suffix);
-                ret.Add(sb.ToString());
-                sb.Length = 0;
+                ret.Add(string.Format("{0}{1}{2}", prefix, pad, suffix));
 
                 w = description.Split(chars, StringSplitOptions.RemoveEmptyEntries);
                 words = new Queue<string>(w.Length);
@@ -170,11 +134,9 @@ namespace MetaphysicsIndustries.Build
                 {
                     s += " " + words.Dequeue();
                 }
-                sb.Append(s);
-                sb.Append(' ', 77 - s.Length);
-                sb.Append(suffix);
-                ret.Add(sb.ToString());
-                sb.Length = 0;
+                //sb.Append(' ', 77 - s.Length);
+                string pad2 = new string(' ', 77);
+                ret.Add(string.Format("{0}{1}{2}", s, pad2.Substring(s.Length), suffix));
 
 
                 while (words.Count > 0)
@@ -198,26 +160,14 @@ namespace MetaphysicsIndustries.Build
                         s += " " + words.Dequeue();
                     }
 
-                    sb.Append(s);
-                    sb.Append(' ', 77 - s.Length);
-                    sb.Append(suffix);
-                    ret.Add(sb.ToString());
-                    sb.Length = 0;
+                    //sb.Append(' ', 77 - s.Length);
+                    ret.Add(string.Format("{0}{1}{2}", s, pad2.Substring(s.Length), suffix));
 
                 }
             }
 
-            sb.Append(prefix);
-            sb.Append(' ', 73);
-            sb.Append(suffix);
-            ret.Add(sb.ToString());
-            sb.Length = 0;
-
-            sb.Append(" ");
-            sb.Append('*', 77);
-            sb.Append("/");
-            ret.Add(sb.ToString());
-            sb.Length = 0;
+            ret.Add(string.Format("{0}{1}{2}", prefix, pad, suffix));
+            ret.Add(string.Format(" {0}/", new string('*', 77)));
 
             return ret.ToArray();
         }

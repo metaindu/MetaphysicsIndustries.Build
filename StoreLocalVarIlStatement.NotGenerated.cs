@@ -1,0 +1,34 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  StoreLocalVarIlStatement.NotGenerated.cs                                 *
+ *  8 December 2009                                                          *
+ *  Project: MetaphysicsIndustries.Build                                     *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2009 Metaphysics Industries, Inc.                            *
+ *                                                                           *
+ *   A class that represents a "store local var".                            *
+ *                                                                           *
+ *****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+
+namespace MetaphysicsIndustries.Build
+{
+    public partial class StoreLocalVarIlStatement : IlStatement, ILocalVarContainerIlStatement
+    {
+        private ushort _localVarNumber;
+        public ushort LocalVarNumber
+        {
+            get { return _localVarNumber; }
+            set { _localVarNumber = value; }
+        }
+
+        public override void ProcessExtraBytes(byte[] extraBytes, DisassemblyManager disassemblyManager)
+        {
+            LocalVarNumber = BitConverter.ToUInt16(extraBytes, 0);
+        }
+    }
+}
+

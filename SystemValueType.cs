@@ -257,5 +257,10 @@ namespace MetaphysicsIndustries.Build
         //{
         //    return SystemType.GetSystemType(Serializer.ParseTypeNameS(lines[0]));
         //}
+
+        public override bool IsPrimitive
+        {
+            get { return InternalType.IsPrimitive; }
+        }
     }
 }

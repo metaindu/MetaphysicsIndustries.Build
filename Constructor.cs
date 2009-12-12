@@ -19,86 +19,86 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-	public class Constructor : Method
-	{
-		public Constructor()
-		{
-			
-		}
+    public class Constructor : Method
+    {
+        public Constructor()
+        {
+
+        }
 
         //public override ProjectElement BeginClone()
         //{
         //    return new Constructor();
         //}
 
-		public override Type ReturnType
-		{
-			get
-			{
-				return null; //void?
-			}
-			set
-			{
-				//throw new InvalidOperationException("Cannot specify the return type of a constructor" /*+ __WCODESIG__*/);
-			}
-		}
+        public override Type ReturnType
+        {
+            get
+            {
+                return null; //void?
+            }
+            set
+            {
+                //throw new InvalidOperationException("Cannot specify the return type of a constructor" /*+ __WCODESIG__*/);
+            }
+        }
 
-		public override Type ParentType
-		{
+        public override Type ParentType
+        {
             //get
             //{
             //    return _parentType;
             //}
-			set
-			{
+            set
+            {
                 if (base.ParentType != value)
-				{
+                {
                     if (ParentType != null)
-					{
+                    {
                         ParentType.Constructors.Remove(this);
-					}
+                    }
 
                     //base.ParentType = value;
                     SetParentType(value);
 
                     if (ParentType != null)
-					{
+                    {
                         ParentType.Constructors.Add(this);
-					}
-				}
-			}
-		}
+                    }
+                }
+            }
+        }
 
-		public override string Name
-		{
-			get
-			{
+        public override string Name
+        {
+            get
+            {
                 if (ParentType == null)
                 {
                     return string.Empty;
                 }
 
-				return ParentType.Name;
-			}
-			set
-			{
-				//throw new InvalidOperationException("Cannot specify the name of a constructor" /*+ __WCODESIG__*/);
-			}
-		}
+                return ParentType.Name;
+            }
+            set
+            {
+                //throw new InvalidOperationException("Cannot specify the name of a constructor" /*+ __WCODESIG__*/);
+            }
+        }
 
         //private Type _parentType;
 
         public override bool IsStatic
         {
-            get
-            {
-                return false;
-            }
-            set
-            {
-            }
+            get { return false; }
+            set { }
         }
 
+        public override bool IsAbstract
+        {
+            get { return false; }
+            set { }
+        }
 
-	}
+    }
 }

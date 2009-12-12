@@ -110,12 +110,14 @@ namespace csx
                 }
 
                 //Console.ReadKey();
-
             }
             catch (Exception e)
             {
                 Console.WriteLine("Caught an exception: " + e.ToString());
             }
+
+            Console.WriteLine();
+            Console.WriteLine();
         }
     }
 }

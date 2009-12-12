@@ -87,13 +87,13 @@ namespace MetaphysicsIndustries.Build
 				return LongIlByte;
 			}
 		}
-		public override bool HasExtraBytes
-		{
-			get
-			{
-				return true;
-			}
-		}
+        //public override bool HasExtraBytes
+        //{
+        //    get
+        //    {
+        //        return true;
+        //    }
+        //}
 
 		public virtual event EventHandler TargetChanging;
 		public virtual event EventHandler TargetChanged;

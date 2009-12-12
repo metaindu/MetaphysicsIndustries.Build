@@ -1,0 +1,32 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  Branch8IlStatement.NotGenerated.cs                                       *
+ *  8 December 2009                                                          *
+ *  Project: MetaphysicsIndustries.Build                                     *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2009 Metaphysics Industries, Inc.                            *
+ *                                                                           *
+ *   A class that represents a "branch8".                                    *
+ *                                                                           *
+ *****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+
+namespace MetaphysicsIndustries.Build
+{
+    public partial class Branch8IlStatement : BranchIlStatement
+    {
+        public override void ProcessExtraBytes(byte[] extraBytes, DisassemblyManager disassemblyManager)
+        {
+            sbyte offset = (sbyte)extraBytes[0];
+            int currentLocation = disassemblyManager.ByteOffsetsByStatement[this];
+            int size = TotalInstructionSize;
+            int targetLocation = currentLocation + size + offset;
+
+            Target = disassemblyManager.StatementsByByteOffset[targetLocation];
+        }
+    }
+}
+

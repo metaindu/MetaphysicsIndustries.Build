@@ -1,234 +1,240 @@
 #Table 1: Opcode Encodings
 #Opcode Instruction
 
-#opcode bytes`is edxtended (0xFE)`number of extra bytes`assembler name`class name`base class [IlStatement]
-#`stack transition?`description?`exceptions?`example?`correctness?`verifiability?
+#opcode bytes`is edxtended (0xFE)`number of extra bytes`items removed from the stack`items pushed onto the stack`assembler name
+#`class name`base class [IlStatement]`creation date (if any desired)
 
-00`0`0`nop`NopIlStatement`
-01`0`0`break`BreakIlStatement`
-02`0`0`ldarg.0`LoadArgument0IlStatement`
-03`0`0`ldarg.1`LoadArgument1IlStatement`
-04`0`0`ldarg.2`LoadArgument2IlStatement`
-05`0`0`ldarg.3`LoadArgument3IlStatement`
-06`0`0`ldloc.0`LoadLocalVar0IlStatement`
-07`0`0`ldloc.1`LoadLocalVar1IlStatement`
-08`0`0`ldloc.2`LoadLocalVar2IlStatement`
-09`0`0`ldloc.3`LoadLocalVar3IlStatement`
-0A`0`0`stloc.0`StoreLocalVar0IlStatement`
-0B`0`0`stloc.1`StoreLocalVar1IlStatement`
-0C`0`0`stloc.2`StoreLocalVar2IlStatement`
-0D`0`0`stloc.3`StoreLocalVar3IlStatement`
-0E`0`1`ldarg.s`LoadArgumentSIlStatement`
-0F`0`1`ldarga.s`LoadArgumentAddressSIlStatement`
-10`0`1`starg.s`StoreArgumentSIlStatement`
-11`0`1`ldloc.s`LoadLocalVarSIlStatement`
-12`0`1`ldloca.s`LoadLocalVarAddressSIlStatement`
-13`0`1`stloc.s`StoreLocalVarSIlStatement`
-14`0`0`ldnull`LoadNullIlStatement`
-15`0`0`ldc.i4.m1`LoadIntNumericConstantM1IlStatement`
-16`0`0`ldc.i4.0`LoadIntNumericConstant0IlStatement`
-17`0`0`ldc.i4.1`LoadIntNumericConstant1IlStatement`
-18`0`0`ldc.i4.2`LoadIntNumericConstant2IlStatement`
-19`0`0`ldc.i4.3`LoadIntNumericConstant3IlStatement`
-1A`0`0`ldc.i4.4`LoadIntNumericConstant4IlStatement`
-1B`0`0`ldc.i4.5`LoadIntNumericConstant5IlStatement`
-1C`0`0`ldc.i4.6`LoadIntNumericConstant6IlStatement`
-1D`0`0`ldc.i4.7`LoadIntNumericConstant7IlStatement`
-1E`0`0`ldc.i4.8`LoadIntNumericConstant8IlStatement`
-1F`0`1`ldc.i4.s`LoadIntNumericConstantS8IlStatement`
-20`0`4`ldc.i4`LoadIntNumericConstantS32IlStatement`
-21`0`8`ldc.i8`LoadIntNumericConstantS64IlStatement`
-22`0`4`ldc.r4`LoadFloat32NumericConstantIlStatement`
-23`0`8`ldc.r8`LoadFloat64NumericConstantIlStatement`
-25`0`0`dup`DupIlStatement`
-26`0`0`pop`PopIlStatement`
-27`0`4`jmp`JumpIlStatement`
-28`0`4`call`CallMethodIlStatement`
-29`0`4`calli`CallMethodIndirectIlStatement`
-2A`0`0`ret`ReturnIlStatement`
-2B`0`1`br.s`Branch8IlStatement`
-2C`0`1`brfalse.s`BranchOnFalse8IlStatement`
-#2C`0`1`brnull.s`BranchOnFalse8IlStatement`
-#2C`0`1`brzero.s`BranchOnFalse8IlStatement`
-2D`0`1`brtrue.s`BranchOnTrue8IlStatement`
-#2D`0`1`brinst.s`BranchOnTrue8IlStatement`
-2E`0`1`beq.s`BranchOnEqual8IlStatement`
-2F`0`1`bge.s`BranchOnGreaterEqual8IlStatement`
-30`0`1`bgt.s`BranchOnGreater8IlStatement`
-31`0`1`ble.s`BranchOnLessEqual8IlStatement`
-32`0`1`blt.s`BranchOnLess8IlStatement`
-33`0`1`bne.un.s`BranchOnNotEqualOrUnordered8IlStatement`
-34`0`1`bge.un.s`BranchOnGreaterEqualUnsigned8IlStatement`
-35`0`1`bgt.un.s`BranchOnGreaterUnsigned8IlStatement`
-36`0`1`ble.un.s`BranchOnLessEqualUnsigned8IlStatement`
-37`0`1`blt.un.s`BranchOnLessUnsigned8IlStatement`
-38`0`4`br`Branch32IlStatement`
-39`0`4`brfalse`BranchOnFalse32IlStatement`
-#39`0`4`brnull`BranchOnFalse32IlStatement`
-#39`0`4`brzero`BranchOnFalse32IlStatement`
-3A`0`4`brtrue`BranchOnTrue32IlStatement`
-#3A`0`4`brinst`BranchOnTrue32IlStatement`
-3B`0`4`beq`BranchOnEqual32IlStatement`
-3C`0`4`bge`BranchOnGreaterEqual32IlStatement`
-3D`0`4`bgt`BranchOnGreater32IlStatement`
-3E`0`4`ble`BranchOnLessEqual32IlStatement`
-3F`0`4`blt`BranchOnLess32IlStatement`
-40`0`4`bne.un`BranchOnNotEqualOrUnordered32IlStatement`
-41`0`4`bge.un`BranchOnGreaterEqualUnsigned32IlStatement`
-42`0`4`bgt.un`BranchOnGreaterUnsigned32IlStatement`
-43`0`4`ble.un`BranchOnLessEqualUnsigned32IlStatement`
-44`0`4`blt.un`BranchOnLessUnsigned32IlStatement`
-45`0`0`switch`
-46`0`0`ldind.i1`LoadIndirectInt8IlStatement`
-47`0`0`ldind.u1`LoadIndirectUInt8IlStatement`
-48`0`0`ldind.i2`LoadIndirectInt16IlStatement`
-49`0`0`ldind.u2`LoadIndirectUInt16IlStatement`
-4A`0`0`ldind.i4`LoadIndirectInt32IlStatement`
-4B`0`0`ldind.u4`LoadIndirectUInt32IlStatement`
-4C`0`0`ldind.i8`LoadIndirectInt64IlStatement`
-4D`0`0`ldind.i`LoadIndirectNativeIntIlStatement`
-4E`0`0`ldind.r4`LoadIndirectFloat32IlStatement`
-4F`0`0`ldind.r8`LoadIndirectFloat64IlStatement`
-50`0`0`ldind.ref`LoadIndirectObjectRefIlStatement`
-51`0`0`stind.ref`StoreIndirectObjectRefIlStatement`
-52`0`0`stind.i1`StoreIndirectInt8IlStatement`
-53`0`0`stind.i2`StoreIndirectInt16IlStatement`
-54`0`0`stind.i4`StoreIndirectInt32IlStatement`
-55`0`0`stind.i8`StoreIndirectInt64IlStatement`
-56`0`0`stind.r4`StoreIndirectFloat32IlStatement`
-57`0`0`stind.r8`StoreIndirectFloat64IlStatement`
-58`0`0`add`AddIlStatement`
-59`0`0`sub`SubIlStatement`
-5A`0`0`mul`MulIlStatement`
-5B`0`0`div`DivIlStatement`
-5C`0`0`div.un`DivUnsignedIlStatement`
-5D`0`0`rem`RemIlStatement`
-5E`0`0`rem.un`RemUnsignedIlStatement`
-5F`0`0`and`AndIlStatement`
-60`0`0`or`OrIlStatement`
-61`0`0`xor`XorIlStatement`
-62`0`0`shl`ShiftLeftIlStatement`
-63`0`0`shr`ShiftRightIlStatement`
-64`0`0`shr.un`ShiftRightUnsignedIlStatement`
-65`0`0`neg`NegateIlStatement`
-66`0`0`not`NotIlStatement`
-67`0`0`conv.i1`ConvertInt8IlStatement`
-68`0`0`conv.i2`ConvertInt16IlStatement`
-69`0`0`conv.i4`ConvertInt32IlStatement`
-6A`0`0`conv.i8`ConvertInt64IlStatement`
-6B`0`0`conv.r4`ConvertFloat32IlStatement`
-6C`0`0`conv.r8`ConvertFloat64IlStatement`
-6D`0`0`conv.u4`ConvertUInt32IlStatement`
-6E`0`0`conv.u8`ConvertUInt64IlStatement`
-6F`0`4`callvirt`CallVirtualIlStatement`
-70`0`4`cpobj`CopyObjectIlStatement`
-71`0`4`ldobj`LoadObjectIlStatement`
-72`0`4`ldstr`LoadStringIlStatement`
-73`0`4`newobj`NewObjectIlStatement`
-74`0`4`castclass`CastClassIlStatement`
-75`0`4`isinst`IsInstanceIlStatement`
-76`0`0`conv.r.un`ConvertUIntToFloatIlStatement`
-79`0`4`unbox`UnboxIlStatement`
-7A`0`0`throw`ThrowIlStatement`
-7B`0`4`ldfld`LoadFieldIlStatement`
-7C`0`4`ldflda`LoadFieldAddressIlStatement`
-7D`0`4`stfld`StoreFieldIlStatement`
-7E`0`4`ldsfld`LoadStaticFieldIlStatement`
-7F`0`4`ldsflda`LoadStaticFieldAddressIlStatement`
-80`0`4`stsfld`StoreStaticFieldIlStatement`
-81`0`4`stobj`StoreObjectIlStatement`
-82`0`0`conv.ovf.i1.un`ConvertInt8OverflowUnisgnedIlStatement`
-83`0`0`conv.ovf.i2.un`ConvertInt16OverflowUnisgnedIlStatement`
-84`0`0`conv.ovf.i4.un`ConvertInt32OverflowUnisgnedIlStatement`
-85`0`0`conv.ovf.i8.un`ConvertInt64OverflowUnisgnedIlStatement`
-86`0`0`conv.ovf.u1.un`ConvertUInt8OverflowUnisgnedIlStatement`
-87`0`0`conv.ovf.u2.un`ConvertUInt16OverflowUnisgnedIlStatement`
-88`0`0`conv.ovf.u4.un`ConvertUInt32OverflowUnisgnedIlStatement`
-89`0`0`conv.ovf.u8.un`ConvertUInt64OverflowUnisgnedIlStatement`
-8A`0`0`conv.ovf.i.un`ConvertNativeIntOverflowUnisgnedIlStatement`
-8B`0`0`conv.ovf.u.un`ConvertNativeUIntOverflowUnisgnedIlStatement`
-8C`0`4`box`BoxIlStatement`
-8D`0`4`newarr`NewArrayIlStatement`
-8E`0`4`ldlen`LoadArrayLengthIlStatement`
-8F`0`4`ldelema`LoadElementAddressIlStatement`
-90`0`0`ldelem.i1`LoadElementInt8IlStatement`
-91`0`0`ldelem.u1`LoadElementUInt8IlStatement`
-92`0`0`ldelem.i2`LoadElementInt16IlStatement`
-93`0`0`ldelem.u2`LoadElementUInt16IlStatement`
-94`0`0`ldelem.i4`LoadElementInt32IlStatement`
-95`0`0`ldelem.u4`LoadElementUInt32IlStatement`
-96`0`0`ldelem.i8`LoadElementInt64IlStatement`
-97`0`0`ldelem.i`LoadElementNativeIntIlStatement`
-98`0`0`ldelem.r4`LoadElementFloat32IlStatement`
-99`0`0`ldelem.r8`LoadElementFloat64IlStatement`
-9A`0`0`ldelem.ref`LoadElementObjectRefIlStatement`
-9B`0`0`stelem.i`StoreElementNativeIntIlStatement`
-9C`0`0`stelem.i1`StoreElementInt8IlStatement`
-9D`0`0`stelem.i2`StoreElementInt16IlStatement`
-9E`0`0`stelem.i4`StoreElementInt32IlStatement`
-9F`0`0`stelem.i8`StoreElementInt64IlStatement`
-A0`0`0`stelem.r4`StoreElementFloat32IlStatement`
-A1`0`0`stelem.r8`StoreElementFloat64IlStatement`
-A2`0`0`stelem.ref`StoreElementObjectRefIlStatement`
-A3`0`4`ldelem`LoadElementIlStatement`
-A4`0`4`stelem`StoreElementIlStatement`
-A5`0`4`unbox.any`UnboxAnyIlStatement`
-B3`0`0`conv.ovf.i1`ConvertInt8OverflowIlStatement`
-B4`0`0`conv.ovf.u1`ConvertUInt8OverflowIlStatement`
-B5`0`0`conv.ovf.i2`ConvertInt16OverflowIlStatement`
-B6`0`0`conv.ovf.u2`ConvertUInt16OverflowIlStatement`
-B7`0`0`conv.ovf.i4`ConvertInt32OverflowIlStatement`
-B8`0`0`conv.ovf.u4`ConvertUInt32OverflowIlStatement`
-B9`0`0`conv.ovf.i8`ConvertInt64OverflowIlStatement`
-BA`0`0`conv.ovf.u8`ConvertUInt64OverflowIlStatement`
-C2`0`0`refanyval`
-C3`0`0`ckfinite`CheckFiniteIlStatement`
-C6`0`4`mkrefany`MakeRefAnyIlStatement`
-D0`0`0`ldtoken`
-D1`0`0`conv.u2`ConvertUInt16IlStatement`
-D2`0`0`conv.u1`ConvertUInt8IlStatement`
-D3`0`0`conv.i`ConvertNativeIntIlStatement`
-D4`0`0`conv.ovf.i`ConvertNativeIntOverflowIlStatement`
-D5`0`0`conv.ovf.u`ConvertNativeUIntOverflowIlStatement`
-D6`0`0`add.ovf`AddOverflowIlStatement`
-D7`0`0`add.ovf.un`AddOverflowUnsignedIlStatement`
-D8`0`0`mul.ovf`MulOverflowIlStatement`
-D9`0`0`mul.ovf.un`MulOverflowUnsignedIlStatement`
-DA`0`0`sub.ovf`SubOverflowIlStatement`
-DB`0`0`sub.ovf.un`SubOverflowUnsignedIlStatement`
-DC`0`0`endfinally`
-DD`0`0`leave`
-DE`0`0`leave.s`
-DF`0`0`stind.i`StoreIndirectNativeIntIlStatement`
-E0`0`0`conv.u`ConvertNativeUIntIlStatement`
-00`1`0`arglist`ArgListIlStatement`
-01`1`0`ceq`CompareEqualIlStatement`
-02`1`0`cgt`CompareGreaterIlStatement`
-03`1`0`cgt.un`CompareGreaterUnsignedIlStatement`
-04`1`0`clt`CompareLessIlStatement`
-05`1`0`clt.un`CompareLessUnsignedIlStatement`
-06`1`4`ldftn`LoadMethodPointerIlStatement`
-07`1`4`ldvirtftn`LoadVirtualMethodPointerIlStatement`
-09`1`2`ldarg`LoadArgumentIlStatement`
-0A`1`2`ldarga`LoadArgumentAddressIlStatement`
-0B`1`2`starg`StoreArgumentIlStatement`
-0C`1`2`ldloc`LoadLocalVarIlStatement`
-0D`1`2`ldloca`LoadLocalVarAddressIlStatement`
-0E`1`2`stloc`StoreLocalVarIlStatement`
-0F`1`0`localloc`
-11`1`0`endfilter`
-15`1`4`initobj`InitializeObjectIlStatement`
-17`1`0`cpblk`CopyBlockIlStatement`
-18`1`0`initblk`InitBlockIlStatement`
-1A`1`0`rethrow`RethrowIlStatement`
-1C`1`4`sizeof`SizeOfIlStatement`
-1D`1`0`refanytype`
+#`stack transition?`description?`exceptions?`example?`correctness?`verifiability? -- we'll work on those later
 
-12`1`1`unaligned.`UnalignedPrefixIlStatement`
-13`1`0`volatile.`VolatilePrefixIlStatement`
-14`1`0`tail.`TailPrefixIlStatement`
-16`1`4`constrained.`ConstrainedPrefixIlStatement`
-19`1`1`no.`NoPrefixIlStatement`
-1E`1`0`readonly.`ReadOnlyPrefixIlStatement`
+00`0`0`0`0`nop`NopIlStatement``12 April 2007
+01`0`0`0`0`break`BreakIlStatement``12 April 2007
+02`0`0`0`1`ldarg.0`LoadArgument0IlStatement``12 April 2007
+03`0`0`0`1`ldarg.1`LoadArgument1IlStatement``12 April 2007
+04`0`0`0`1`ldarg.2`LoadArgument2IlStatement``12 April 2007
+05`0`0`0`1`ldarg.3`LoadArgument3IlStatement``12 April 2007
+06`0`0`0`1`ldloc.0`LoadLocalVar0IlStatement``12 April 2007
+07`0`0`0`1`ldloc.1`LoadLocalVar1IlStatement``12 April 2007
+08`0`0`0`1`ldloc.2`LoadLocalVar2IlStatement``12 April 2007
+09`0`0`0`1`ldloc.3`LoadLocalVar3IlStatement``12 April 2007
+0A`0`0`1`0`stloc.0`StoreLocalVar0IlStatement``12 April 2007
+0B`0`0`1`0`stloc.1`StoreLocalVar1IlStatement``12 April 2007
+0C`0`0`1`0`stloc.2`StoreLocalVar2IlStatement``12 April 2007
+0D`0`0`1`0`stloc.3`StoreLocalVar3IlStatement``12 April 2007
+0E`0`1`0`1`ldarg.s`LoadArgumentSIlStatement``12 April 2007
+0F`0`1`0`1`ldarga.s`LoadArgumentAddressSIlStatement``12 April 2007
+10`0`1`1`0`starg.s`StoreArgumentSIlStatement``12 April 2007
+11`0`1`0`1`ldloc.s`LoadLocalVarSIlStatement``12 April 2007
+12`0`1`0`1`ldloca.s`LoadLocalVarAddressSIlStatement``12 April 2007
+13`0`1`1`0`stloc.s`StoreLocalVarSIlStatement``12 April 2007
+14`0`0`0`1`ldnull`LoadNullIlStatement``12 April 2007
+15`0`0`0`1`ldc.i4.m1`LoadIntNumericConstantM1IlStatement``12 April 2007
+16`0`0`0`1`ldc.i4.0`LoadIntNumericConstant0IlStatement``12 April 2007
+17`0`0`0`1`ldc.i4.1`LoadIntNumericConstant1IlStatement``12 April 2007
+18`0`0`0`1`ldc.i4.2`LoadIntNumericConstant2IlStatement``12 April 2007
+19`0`0`0`1`ldc.i4.3`LoadIntNumericConstant3IlStatement``12 April 2007
+1A`0`0`0`1`ldc.i4.4`LoadIntNumericConstant4IlStatement``12 April 2007
+1B`0`0`0`1`ldc.i4.5`LoadIntNumericConstant5IlStatement``12 April 2007
+1C`0`0`0`1`ldc.i4.6`LoadIntNumericConstant6IlStatement``12 April 2007
+1D`0`0`0`1`ldc.i4.7`LoadIntNumericConstant7IlStatement``12 April 2007
+1E`0`0`0`1`ldc.i4.8`LoadIntNumericConstant8IlStatement``12 April 2007
+1F`0`1`0`1`ldc.i4.s`LoadIntNumericConstantS8IlStatement``12 April 2007
+20`0`4`0`1`ldc.i4`LoadIntNumericConstantS32IlStatement``12 April 2007
+21`0`8`0`1`ldc.i8`LoadIntNumericConstantS64IlStatement``12 April 2007
+22`0`4`0`1`ldc.r4`LoadFloat32NumericConstantIlStatement``12 April 2007
+23`0`8`0`1`ldc.r8`LoadFloat64NumericConstantIlStatement``12 April 2007
+25`0`0`1`2`dup`DupIlStatement``12 April 2007
+26`0`0`1`0`pop`PopIlStatement``12 April 2007
+27`0`4`0`0`jmp`JumpIlStatement``12 April 2007
+28`0`4`0`0`call`CallMethodIlStatement``12 April 2007
+29`0`4`0`0`calli`CallMethodIndirectIlStatement``12 April 2007
+2A`0`0`-1`1`ret`ReturnIlStatement``12 April 2007
+2B`0`1`0`0`br.s`Branch8IlStatement`BranchIlStatement`12 April 2007
+2C`0`1`1`0`brfalse.s`BranchOnFalse8IlStatement`Branch8IlStatement`12 April 2007
+2D`0`1`1`0`brtrue.s`BranchOnTrue8IlStatement`Branch8IlStatement`12 April 2007
+2E`0`1`2`0`beq.s`BranchOnEqual8IlStatement`Branch8IlStatement`12 April 2007
+2F`0`1`2`0`bge.s`BranchOnGreaterEqual8IlStatement`Branch8IlStatement`12 April 2007
+30`0`1`2`0`bgt.s`BranchOnGreater8IlStatement`Branch8IlStatement`12 April 2007
+31`0`1`2`0`ble.s`BranchOnLessEqual8IlStatement`Branch8IlStatement`12 April 2007
+32`0`1`2`0`blt.s`BranchOnLess8IlStatement`Branch8IlStatement`12 April 2007
+33`0`1`2`0`bne.un.s`BranchOnNotEqualOrUnordered8IlStatement`Branch8IlStatement`12 April 2007
+34`0`1`2`0`bge.un.s`BranchOnGreaterEqualUnsigned8IlStatement`Branch8IlStatement`12 April 2007
+35`0`1`2`0`bgt.un.s`BranchOnGreaterUnsigned8IlStatement`Branch8IlStatement`12 April 2007
+36`0`1`2`0`ble.un.s`BranchOnLessEqualUnsigned8IlStatement`Branch8IlStatement`12 April 2007
+37`0`1`2`0`blt.un.s`BranchOnLessUnsigned8IlStatement`Branch8IlStatement`12 April 2007
+38`0`4`0`0`br`Branch32IlStatement`BranchIlStatement`12 April 2007
+39`0`4`1`0`brfalse`BranchOnFalse32IlStatement`Branch32IlStatement`12 April 2007
+3A`0`4`1`0`brtrue`BranchOnTrue32IlStatement`Branch32IlStatement`12 April 2007
+3B`0`4`2`0`beq`BranchOnEqual32IlStatement`Branch32IlStatement`12 April 2007
+3C`0`4`2`0`bge`BranchOnGreaterEqual32IlStatement`Branch32IlStatement`12 April 2007
+3D`0`4`2`0`bgt`BranchOnGreater32IlStatement`Branch32IlStatement`12 April 2007
+3E`0`4`2`0`ble`BranchOnLessEqual32IlStatement`Branch32IlStatement`12 April 2007
+3F`0`4`2`0`blt`BranchOnLess32IlStatement`Branch32IlStatement`12 April 2007
+40`0`4`2`0`bne.un`BranchOnNotEqualOrUnordered32IlStatement`Branch32IlStatement`12 April 2007
+41`0`4`2`0`bge.un`BranchOnGreaterEqualUnsigned32IlStatement`Branch32IlStatement`12 April 2007
+42`0`4`2`0`bgt.un`BranchOnGreaterUnsigned32IlStatement`Branch32IlStatement`12 April 2007
+43`0`4`2`0`ble.un`BranchOnLessEqualUnsigned32IlStatement`Branch32IlStatement`12 April 2007
+44`0`4`2`0`blt.un`BranchOnLessUnsigned32IlStatement`Branch32IlStatement`12 April 2007
+45`0`0`1`0`switch`SwitchIlStatement``8 December 2009
+46`0`0`1`1`ldind.i1`LoadIndirectInt8IlStatement``12 April 2007
+47`0`0`1`1`ldind.u1`LoadIndirectUInt8IlStatement``12 April 2007
+48`0`0`1`1`ldind.i2`LoadIndirectInt16IlStatement``12 April 2007
+49`0`0`1`1`ldind.u2`LoadIndirectUInt16IlStatement``12 April 2007
+4A`0`0`1`1`ldind.i4`LoadIndirectInt32IlStatement``12 April 2007
+4B`0`0`1`1`ldind.u4`LoadIndirectUInt32IlStatement``12 April 2007
+4C`0`0`1`1`ldind.i8`LoadIndirectInt64IlStatement``12 April 2007
+4D`0`0`1`1`ldind.i`LoadIndirectNativeIntIlStatement``12 April 2007
+4E`0`0`1`1`ldind.r4`LoadIndirectFloat32IlStatement``12 April 2007
+4F`0`0`1`1`ldind.r8`LoadIndirectFloat64IlStatement``12 April 2007
+50`0`0`1`1`ldind.ref`LoadIndirectObjectRefIlStatement``12 April 2007
+51`0`0`2`0`stind.ref`StoreIndirectObjectRefIlStatement``12 April 2007
+52`0`0`2`0`stind.i1`StoreIndirectInt8IlStatement``12 April 2007
+53`0`0`2`0`stind.i2`StoreIndirectInt16IlStatement``12 April 2007
+54`0`0`2`0`stind.i4`StoreIndirectInt32IlStatement``12 April 2007
+55`0`0`2`0`stind.i8`StoreIndirectInt64IlStatement``12 April 2007
+56`0`0`2`0`stind.r4`StoreIndirectFloat32IlStatement``12 April 2007
+57`0`0`2`0`stind.r8`StoreIndirectFloat64IlStatement``12 April 2007
+58`0`0`2`1`add`AddIlStatement``12 April 2007
+59`0`0`2`1`sub`SubIlStatement``12 April 2007
+5A`0`0`2`1`mul`MulIlStatement``12 April 2007
+5B`0`0`2`1`div`DivIlStatement``12 April 2007
+5C`0`0`2`1`div.un`DivUnsignedIlStatement``12 April 2007
+5D`0`0`2`1`rem`RemIlStatement``12 April 2007
+5E`0`0`2`1`rem.un`RemUnsignedIlStatement``12 April 2007
+5F`0`0`2`1`and`AndIlStatement``12 April 2007
+60`0`0`2`1`or`OrIlStatement``12 April 2007
+61`0`0`2`1`xor`XorIlStatement``12 April 2007
+62`0`0`2`1`shl`ShiftLeftIlStatement``12 April 2007
+63`0`0`2`1`shr`ShiftRightIlStatement``12 April 2007
+64`0`0`2`1`shr.un`ShiftRightUnsignedIlStatement``12 April 2007
+65`0`0`1`1`neg`NegateIlStatement``12 April 2007
+66`0`0`1`1`not`NotIlStatement``12 April 2007
+67`0`0`1`1`conv.i1`ConvertInt8IlStatement``12 April 2007
+68`0`0`1`1`conv.i2`ConvertInt16IlStatement``12 April 2007
+69`0`0`1`1`conv.i4`ConvertInt32IlStatement``12 April 2007
+6A`0`0`1`1`conv.i8`ConvertInt64IlStatement``12 April 2007
+6B`0`0`1`1`conv.r4`ConvertFloat32IlStatement``12 April 2007
+6C`0`0`1`1`conv.r8`ConvertFloat64IlStatement``12 April 2007
+6D`0`0`1`1`conv.u4`ConvertUInt32IlStatement``12 April 2007
+6E`0`0`1`1`conv.u8`ConvertUInt64IlStatement``12 April 2007
+6F`0`4`0`0`callvirt`CallVirtualIlStatement``12 April 2007
+70`0`4`2`0`cpobj`CopyObjectIlStatement``12 April 2007
+71`0`4`1`1`ldobj`LoadObjectIlStatement``12 April 2007
+72`0`4`0`1`ldstr`LoadStringIlStatement``12 April 2007
+73`0`4`0`1`newobj`NewObjectIlStatement``12 April 2007
+74`0`4`1`1`castclass`CastClassIlStatement``12 April 2007
+75`0`4`1`1`isinst`IsInstanceIlStatement``12 April 2007
+76`0`0`1`1`conv.r.un`ConvertUIntToFloatIlStatement``12 April 2007
+79`0`4`1`1`unbox`UnboxIlStatement``12 April 2007
+7A`0`0`1`0`throw`ThrowIlStatement``12 April 2007
+7B`0`4`1`1`ldfld`LoadFieldIlStatement``12 April 2007
+7C`0`4`1`1`ldflda`LoadFieldAddressIlStatement``12 April 2007
+7D`0`4`2`0`stfld`StoreFieldIlStatement``12 April 2007
+7E`0`4`0`1`ldsfld`LoadStaticFieldIlStatement``12 April 2007
+7F`0`4`0`1`ldsflda`LoadStaticFieldAddressIlStatement``12 April 2007
+80`0`4`1`0`stsfld`StoreStaticFieldIlStatement``12 April 2007
+81`0`4`2`0`stobj`StoreObjectIlStatement``12 April 2007
+82`0`0`1`1`conv.ovf.i1.un`ConvertInt8OverflowUnisgnedIlStatement``12 April 2007
+83`0`0`1`1`conv.ovf.i2.un`ConvertInt16OverflowUnisgnedIlStatement``12 April 2007
+84`0`0`1`1`conv.ovf.i4.un`ConvertInt32OverflowUnisgnedIlStatement``12 April 2007
+85`0`0`1`1`conv.ovf.i8.un`ConvertInt64OverflowUnisgnedIlStatement``12 April 2007
+86`0`0`1`1`conv.ovf.u1.un`ConvertUInt8OverflowUnisgnedIlStatement``12 April 2007
+87`0`0`1`1`conv.ovf.u2.un`ConvertUInt16OverflowUnisgnedIlStatement``12 April 2007
+88`0`0`1`1`conv.ovf.u4.un`ConvertUInt32OverflowUnisgnedIlStatement``12 April 2007
+89`0`0`1`1`conv.ovf.u8.un`ConvertUInt64OverflowUnisgnedIlStatement``12 April 2007
+8A`0`0`1`1`conv.ovf.i.un`ConvertNativeIntOverflowUnisgnedIlStatement``12 April 2007
+8B`0`0`1`1`conv.ovf.u.un`ConvertNativeUIntOverflowUnisgnedIlStatement``12 April 2007
+8C`0`4`1`1`box`BoxIlStatement``12 April 2007
+8D`0`4`1`1`newarr`NewArrayIlStatement``12 April 2007
+8E`0`0`1`1`ldlen`LoadArrayLengthIlStatement``12 April 2007
+8F`0`4`2`1`ldelema`LoadElementAddressIlStatement``12 April 2007
+90`0`0`2`1`ldelem.i1`LoadElementInt8IlStatement``12 April 2007
+91`0`0`2`1`ldelem.u1`LoadElementUInt8IlStatement``12 April 2007
+92`0`0`2`1`ldelem.i2`LoadElementInt16IlStatement``12 April 2007
+93`0`0`2`1`ldelem.u2`LoadElementUInt16IlStatement``12 April 2007
+94`0`0`2`1`ldelem.i4`LoadElementInt32IlStatement``12 April 2007
+95`0`0`2`1`ldelem.u4`LoadElementUInt32IlStatement``12 April 2007
+96`0`0`2`1`ldelem.i8`LoadElementInt64IlStatement``12 April 2007
+97`0`0`2`1`ldelem.i`LoadElementNativeIntIlStatement``12 April 2007
+98`0`0`2`1`ldelem.r4`LoadElementFloat32IlStatement``12 April 2007
+99`0`0`2`1`ldelem.r8`LoadElementFloat64IlStatement``12 April 2007
+9A`0`0`2`1`ldelem.ref`LoadElementObjectRefIlStatement``12 April 2007
+9B`0`0`3`0`stelem.i`StoreElementNativeIntIlStatement``12 April 2007
+9C`0`0`3`0`stelem.i1`StoreElementInt8IlStatement``12 April 2007
+9D`0`0`3`0`stelem.i2`StoreElementInt16IlStatement``12 April 2007
+9E`0`0`3`0`stelem.i4`StoreElementInt32IlStatement``12 April 2007
+9F`0`0`3`0`stelem.i8`StoreElementInt64IlStatement``12 April 2007
+A0`0`0`3`0`stelem.r4`StoreElementFloat32IlStatement``12 April 2007
+A1`0`0`3`0`stelem.r8`StoreElementFloat64IlStatement``12 April 2007
+A2`0`0`3`0`stelem.ref`StoreElementObjectRefIlStatement``12 April 2007
+A3`0`4`2`1`ldelem`LoadElementIlStatement``12 April 2007
+A4`0`4`3`0`stelem`StoreElementIlStatement``12 April 2007
+A5`0`4`1`1`unbox.any`UnboxAnyIlStatement``12 April 2007
+B3`0`0`1`1`conv.ovf.i1`ConvertInt8OverflowIlStatement``12 April 2007
+B4`0`0`1`1`conv.ovf.u1`ConvertUInt8OverflowIlStatement``12 April 2007
+B5`0`0`1`1`conv.ovf.i2`ConvertInt16OverflowIlStatement``12 April 2007
+B6`0`0`1`1`conv.ovf.u2`ConvertUInt16OverflowIlStatement``12 April 2007
+B7`0`0`1`1`conv.ovf.i4`ConvertInt32OverflowIlStatement``12 April 2007
+B8`0`0`1`1`conv.ovf.u4`ConvertUInt32OverflowIlStatement``12 April 2007
+B9`0`0`1`1`conv.ovf.i8`ConvertInt64OverflowIlStatement``12 April 2007
+BA`0`0`1`1`conv.ovf.u8`ConvertUInt64OverflowIlStatement``12 April 2007
+C2`0`0`1`1`refanyval`
+C3`0`0`1`1`ckfinite`CheckFiniteIlStatement``12 April 2007
+C6`0`4`1`1`mkrefany`MakeRefAnyIlStatement``12 April 2007
+D0`0`0`0`1`ldtoken`
+D1`0`0`1`1`conv.u2`ConvertUInt16IlStatement``12 April 2007
+D2`0`0`1`1`conv.u1`ConvertUInt8IlStatement``12 April 2007
+D3`0`0`1`1`conv.i`ConvertNativeIntIlStatement``12 April 2007
+D4`0`0`1`1`conv.ovf.i`ConvertNativeIntOverflowIlStatement``12 April 2007
+D5`0`0`1`1`conv.ovf.u`ConvertNativeUIntOverflowIlStatement``12 April 2007
+D6`0`0`2`1`add.ovf`AddOverflowIlStatement``12 April 2007
+D7`0`0`2`1`add.ovf.un`AddOverflowUnsignedIlStatement``12 April 2007
+D8`0`0`2`1`mul.ovf`MulOverflowIlStatement``12 April 2007
+D9`0`0`2`1`mul.ovf.un`MulOverflowUnsignedIlStatement``12 April 2007
+DA`0`0`2`1`sub.ovf`SubOverflowIlStatement``12 April 2007
+DB`0`0`2`1`sub.ovf.un`SubOverflowUnsignedIlStatement``12 April 2007
+DC`0`0`0`0`endfinally`
+DD`0`0`0`-1`leave`
+DE`0`0`0`-1`leave.s`
+DF`0`0`2`0`stind.i`StoreIndirectNativeIntIlStatement``12 April 2007
+E0`0`0`1`1`conv.u`ConvertNativeUIntIlStatement``12 April 2007
+00`1`0`0`1`arglist`ArgListIlStatement``12 April 2007
+01`1`0`2`1`ceq`CompareEqualIlStatement``12 April 2007
+02`1`0`2`1`cgt`CompareGreaterIlStatement``12 April 2007
+03`1`0`2`1`cgt.un`CompareGreaterUnsignedIlStatement``12 April 2007
+04`1`0`2`1`clt`CompareLessIlStatement``12 April 2007
+05`1`0`2`1`clt.un`CompareLessUnsignedIlStatement``12 April 2007
+06`1`4`0`1`ldftn`LoadMethodPointerIlStatement``12 April 2007
+07`1`4`1`1`ldvirtftn`LoadVirtualMethodPointerIlStatement``12 April 2007
+09`1`2`0`1`ldarg`LoadArgumentIlStatement``12 April 2007
+0A`1`2`0`1`ldarga`LoadArgumentAddressIlStatement``12 April 2007
+0B`1`2`1`0`starg`StoreArgumentIlStatement``12 April 2007
+0C`1`2`0`1`ldloc`LoadLocalVarIlStatement``12 April 2007
+0D`1`2`0`1`ldloca`LoadLocalVarAddressIlStatement``12 April 2007
+0E`1`2`1`0`stloc`StoreLocalVarIlStatement``12 April 2007
+0F`1`0`1`1`localloc`
+11`1`0`1`0`endfilter`
+15`1`4`1`0`initobj`InitializeObjectIlStatement``12 April 2007
+17`1`0`3`0`cpblk`CopyBlockIlStatement``12 April 2007
+18`1`0`3`0`initblk`InitBlockIlStatement``12 April 2007
+1A`1`0`0`0`rethrow`RethrowIlStatement``12 April 2007
+1C`1`4`0`1`sizeof`SizeOfIlStatement``12 April 2007
+1D`1`0`1`1`refanytype`
+	    
+12`1`1`0`0`unaligned.`UnalignedPrefixIlStatement`PrefixIlStatement`12 April 2007
+13`1`0`0`0`volatile.`VolatilePrefixIlStatement`PrefixIlStatement`12 April 2007
+14`1`0`0`0`tail.`TailPrefixIlStatement`PrefixIlStatement`12 April 2007
+16`1`4`0`0`constrained.`ConstrainedPrefixIlStatement`PrefixIlStatement`12 April 2007
+19`1`1`0`0`no.`NoPrefixIlStatement`PrefixIlStatement`12 April 2007
+1E`1`0`0`0`readonly.`ReadOnlyPrefixIlStatement`PrefixIlStatement`12 April 2007
 
-	
+
+
+
+
+#extra assembler names
+#2C`0`1``brnull.s`BranchOnFalse8IlStatement`Branch8IlStatement`12 April 2007
+#2C`0`1``brzero.s`BranchOnFalse8IlStatement`Branch8IlStatement`12 April 2007
+#2D`0`1``brinst.s`BranchOnTrue8IlStatement`Branch8IlStatement`12 April 2007
+#39`0`4``brnull`BranchOnFalse32IlStatement`Branch32IlStatement`12 April 2007
+#39`0`4``brzero`BranchOnFalse32IlStatement`Branch32IlStatement`12 April 2007
+#3A`0`4``brinst`BranchOnTrue32IlStatement`Branch32IlStatement`12 April 2007

@@ -43,6 +43,9 @@ namespace MetaphysicsIndustries.Build
         }
 
 
+
+
+        //replace these with BitConverter
         public Byte[] RenderInt8(Int32 value)
         {
             return RenderInt8((SByte)(value & 0xFF));

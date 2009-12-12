@@ -2,10 +2,14 @@
 /*****************************************************************************
  *                                                                           *
  *  BranchIlStatement.NotGenerated.cs                                        *
- *  18 September 2007                                                        *
+ *  8 December 2009                                                          *
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
- *  Copyright © 2007 Metaphysics Industries, Inc.                            *
+ *  Copyright © 2009 Metaphysics Industries, Inc.                            *
+ *                                                                           *
+ *  The abstract base class for all branch instructions. Provides the Target *
+ *    property. This class is further divided into the 32-bit and 8-bit      *
+ *    variations, which each process the extra bytes in the correct way.     *
  *                                                                           *
  *****************************************************************************/
 
@@ -19,32 +23,13 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public partial class BranchIlStatement : IlStatement
+    public abstract partial class BranchIlStatement : IlStatement
     {
-        public virtual bool GetIsShort(CilRenderingManager man)
+        private IlStatement _target;
+        public IlStatement Target
         {
-            if (Target == null)
-            {
-                return false;
-            }
-            
-            int dist;
-            dist = man.GetStatementLocation(Target) - man.GetStatementLocation(this);
-            return (dist <= 127 && dist >= -128);
-        }
-
-        public override byte[] GetExtraBytes(CilRenderingManager man)
-        {
-            int dist;
-            dist = man.GetStatementLocation(Target) - man.GetStatementLocation(this);
-            if (GetIsShort(man))
-            {
-                return man.RenderInt8(dist);
-            }
-            else
-            {
-                return man.RenderInt32(dist);
-            }
+            get { return _target; }
+            set { _target = value; }
         }
     }
 }

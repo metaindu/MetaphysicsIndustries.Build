@@ -99,7 +99,7 @@ namespace MetaphysicsIndustries.Build
             }
             else if (type.IsEnum)
             {
-                ret = SystemEnumType.GetSystemEnumType(type);
+                ret = SystemEnum.GetSystemEnumType(type);
             }
                 //curious special cases
             else if (type == typeof(System.Enum))

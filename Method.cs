@@ -27,10 +27,27 @@ namespace MetaphysicsIndustries.Build
 		{
             _returnType = SystemTypes.Void;
 
-			_parameters = new MethodParameterOrderedChildrenCollection(this);
-            _localVars = new MethodLocalVarChildrenCollection(this);
-			_statements = new IStatementContainerStatementOrderedChildrenCollection(this);
+            _parameters = InitParametersCollection();
+            _localVars = InitLocalVarsCollection();
+            _statements = InitStatementsCollection();
 		}
+
+        protected virtual IStatementContainerStatementOrderedChildrenCollection InitStatementsCollection()
+        {
+            return new IStatementContainerStatementOrderedChildrenCollection(this);
+        }
+
+        protected virtual MethodLocalVarChildrenCollection InitLocalVarsCollection()
+        {
+            return new MethodLocalVarChildrenCollection(this);
+        }
+
+        protected virtual MethodParameterOrderedChildrenCollection InitParametersCollection()
+        {
+            return new MethodParameterOrderedChildrenCollection(this);
+        }
+
+        
 
         public override void Dispose()
         {
