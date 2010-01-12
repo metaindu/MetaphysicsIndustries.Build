@@ -21,82 +21,70 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class LoadIntNumericConstantIlStatement : IlStatement
     {
-        public override byte[] GetExtraBytes(CilRenderingManager man)
+        private long _value;
+        public virtual long Value
         {
-            if (Value <= 8 && Value >= -1)
+            get { return _value; }
+            set { _value = value; }
+        }
+
+        public override void ProcessOpcode(Opcode opcode, DisassemblyManager disassemblyManager)
+        {
+            if (opcode is LoadIntNumericConstantM1Opcode)
             {
-                return new byte[] { };
+                Value = -1;
             }
-            else if (Value <= sbyte.MaxValue && Value >= sbyte.MinValue)
+            else if (opcode is LoadIntNumericConstant0Opcode)
             {
-                return man.RenderInt8((int)Value);
+                Value = 0;
             }
-            else if (Value <= int.MaxValue && Value >= int.MinValue)
+            else if (opcode is LoadIntNumericConstant1Opcode)
             {
-                return man.RenderInt32((int)Value);
+                Value = 1;
+            }
+            else if (opcode is LoadIntNumericConstant2Opcode)
+            {
+                Value = 2;
+            }
+            else if (opcode is LoadIntNumericConstant3Opcode)
+            {
+                Value = 3;
+            }
+            else if (opcode is LoadIntNumericConstant4Opcode)
+            {
+                Value = 4;
+            }
+            else if (opcode is LoadIntNumericConstant5Opcode)
+            {
+                Value = 5;
+            }
+            else if (opcode is LoadIntNumericConstant6Opcode)
+            {
+                Value = 6;
+            }
+            else if (opcode is LoadIntNumericConstant7Opcode)
+            {
+                Value = 7;
+            }
+            else if (opcode is LoadIntNumericConstant8Opcode)
+            {
+                Value = 8;
+            }
+            else if (opcode is LoadIntNumericConstantS8Opcode)
+            {
+                Value = (sbyte)opcode.GetExtraByte(0);
+            }
+            else if (opcode is LoadIntNumericConstantS32Opcode)
+            {
+                Value = BitConverter.ToInt32(opcode.GetExtraBytes(), 0);
+            }
+            else if (opcode is LoadIntNumericConstantS64Opcode)
+            {
+                Value = BitConverter.ToInt64(opcode.GetExtraBytes(), 0);
             }
             else
             {
-                return man.RenderInt64(Value);
-            };
-        }
-
-        public override byte IlByte
-        {
-            get
-            {
-                if (Value == -1)
-                {
-                    return 0x15;
-                }
-                else if (Value == 0)
-                {
-                    return 0x16;
-                }
-                else if (Value == 1)
-                {
-                    return 0x17;
-                }
-                else if (Value == 2)
-                {
-                    return 0x18;
-                }
-                else if (Value == 3)
-                {
-                    return 0x19;
-                }
-                else if (Value == 4)
-                {
-                    return 0x1A;
-                }
-                else if (Value == 5)
-                {
-                    return 0x1B;
-                }
-                else if (Value == 6)
-                {
-                    return 0x1C;
-                }
-                else if (Value == 7)
-                {
-                    return 0x1D;
-                }
-                else if (Value == 8)
-                {
-                    return 0x1E;
-                }
-                else if (Value <= sbyte.MaxValue && Value >= sbyte.MinValue)
-                {
-                    return 0x1F;
-                }
-                else if (Value <= int.MaxValue && Value >= int.MinValue)
-                {
-                    return 0x20;
-                }
-                else
-                {
-                    return 0x21;
-                };
+                throw new InvalidOperationException("Unknown opcode: " + opcode.GetType().FullName);
             }
         }
     }

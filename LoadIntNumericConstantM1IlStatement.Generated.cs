@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 21 December 2009                                         *
  *                                                                           *
  *   A class that represents a "load int numeric constant m1".               *
  *                                                                           *
@@ -19,10 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class LoadIntNumericConstantM1IlStatement : IlStatement
     {
-        public override byte IlByte
+        public LoadIntNumericConstantM1IlStatement()
         {
-            get { return 0x15; }
         }
+
         public override string AssemblerName
         {
             get { return "ldc.i4.m1"; }

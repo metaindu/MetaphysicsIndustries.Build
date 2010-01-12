@@ -78,6 +78,7 @@ namespace MetaphysicsIndustries.Build
         }
 
 
+
         public class FastList<T> : IList<T>
         {
             private List<T> _list = new List<T>();
@@ -228,7 +229,7 @@ namespace MetaphysicsIndustries.Build
 
         public Field ResolveField(byte[] token)
         {
-            return ResolveField(BitConverter.ToInt32(token, 0));
+            return ResolveField(ConvertToken(token));
         }
         public Field ResolveField(int token)
         {
@@ -239,7 +240,7 @@ namespace MetaphysicsIndustries.Build
 
         public Method ResolveMethod(byte[] token)
         {
-            return ResolveMethod(BitConverter.ToInt32(token, 0));
+            return ResolveMethod(ConvertToken(token));
         }
         public Method ResolveMethod(int token)
         {
@@ -255,7 +256,7 @@ namespace MetaphysicsIndustries.Build
 
         public string ResolveString(byte[] token)
         {
-            return ResolveString(BitConverter.ToInt32(token, 0));
+            return ResolveString(ConvertToken(token));
         }
         public string ResolveString(int token)
         {
@@ -264,7 +265,7 @@ namespace MetaphysicsIndustries.Build
 
         public Type ResolveType(byte[] token)
         {
-            return ResolveType(BitConverter.ToInt32(token, 0));
+            return ResolveType(ConvertToken(token));
         }
         public Type ResolveType(int token)
         {
@@ -275,7 +276,7 @@ namespace MetaphysicsIndustries.Build
 
         public object ResolveMember(byte[] token)
         {
-            return ResolveMember(BitConverter.ToInt32(token, 0));
+            return ResolveMember(ConvertToken(token));
         }
         public object ResolveMember(int token)
         {
@@ -284,11 +285,16 @@ namespace MetaphysicsIndustries.Build
 
         public object ResolveSignature(byte[] token)
         {
-            return ResolveSignature(BitConverter.ToInt32(token, 0));
+            return ResolveSignature(ConvertToken(token));
         }
         public object ResolveSignature(int token)
         {
             throw new NotImplementedException();
+        }
+
+        private int ConvertToken(byte[] token)
+        {
+            return BitConverter.ToInt32(token, 0);
         }
 
     }

@@ -23,6 +23,92 @@ namespace MetaphysicsIndustries.Build
 {
     public class Disassembler
     {
+        public Opcode[] Disassemble(byte[] ilBytes)
+        {
+            List<Opcode> opcodes = new List<Opcode>();
+
+            int i;
+            int j;
+
+            //List<IlStatement> statements = new List<IlStatement>();
+            //Dictionary<int, IlStatement> statementsByByteOffset = new Dictionary<int, IlStatement>();
+            //Dictionary<IlStatement, int> byteOffsetsByStatement = new Dictionary<IlStatement, int>();
+            Dictionary<IlStatement, byte[]> extraBytesByStatement = new Dictionary<IlStatement, byte[]>();
+
+            byte[] extraBytes;
+
+            for (i = 0; i < ilBytes.Length; i++)
+            {
+                byte byte1 = ilBytes[i];
+                byte byte2;
+                Opcode op;
+                int extraByteCount;
+
+                bool isExtended = (byte1 == 0xFE);
+
+                if (i == ilBytes.Length - 1)
+                {
+                    if (isExtended)
+                    {
+                        throw new InvalidOperationException("Not enough bytes to complete an extended CIL instruction.");
+                    }
+                    byte2 = 0;
+                }
+                else
+                {
+                    byte2 = ilBytes[i + 1];
+                }
+
+                op = Opcode.DecodeOpcode(byte1, byte2);
+                extraByteCount = op.ExtraByteCount;// Opcode.DecodeExtraByteCount(byte1, byte2);
+
+                opcodes.Add(op);
+
+                if (isExtended)
+                {
+                    i++;
+                }
+
+                if (op is SwitchOpcode)
+                {
+                    //switch statements have variable ExtraByteCount
+
+                    SwitchOpcode sw = (SwitchOpcode)op;
+
+                    extraBytes = new byte[4];
+                    extraBytes[0] = ilBytes[i + 1];
+                    extraBytes[1] = ilBytes[i + 2];
+                    extraBytes[2] = ilBytes[i + 3];
+                    extraBytes[3] = ilBytes[i + 4];
+
+                    uint targetCount = BitConverter.ToUInt32(extraBytes, 0);
+                    if ((4 * (int)targetCount + 4) < 0 || (4 * (long)targetCount + 4) > int.MaxValue)
+                    {
+                        //actually, this may be unnecessary
+                        //check the CIL docs to see if switch can have more than 65535 jump targets
+                        throw new InvalidOperationException("The switch statement has too many jump targets.");
+                    }
+
+                    extraByteCount = 4 * (int)targetCount + 4;
+                }
+
+                if (extraByteCount > ilBytes.Length - i - 1)
+                {
+                    throw new InvalidOperationException("Not enough bytes to complete a CIL instruction with extra bytes.");
+                }
+
+                extraBytes = new byte[extraByteCount];
+                for (j = 0; j < extraByteCount; j++, i++)
+                {
+                    extraBytes[j] = ilBytes[i + 1];
+                }
+
+                op.SetExtraBytes(extraBytes);
+            }
+
+            return opcodes.ToArray();
+        }
+
         public IlStatement[] Disassemble(MethodInfo methodInfo)
         {
             DisassemblyManager man = null;
@@ -30,6 +116,18 @@ namespace MetaphysicsIndustries.Build
             return Disassemble(methodInfo, out man);
         }
         public IlStatement[] Disassemble(MethodInfo methodInfo, out DisassemblyManager disassemblyManager)
+        {
+            Opcode[] opcodes = Disassemble(methodInfo.GetMethodBody().GetILAsByteArray());
+
+            return Disassemble(methodInfo, opcodes, out disassemblyManager);
+        }
+        public IlStatement[] Disassemble(MethodInfo methodInfo, Opcode[] opcodes)
+        {
+            DisassemblyManager man = null;
+
+            return Disassemble(methodInfo, opcodes, out man);
+        }
+        public IlStatement[] Disassemble(MethodInfo methodInfo, Opcode[] opcodes, out DisassemblyManager disassemblyManager)
         {
             MethodBody methodBody = methodInfo.GetMethodBody();
             DisassemblyManager man = new DisassemblyManager(methodInfo);
@@ -46,98 +144,105 @@ namespace MetaphysicsIndustries.Build
 
             byte[] extraBytes;
 
-            for (i = 0; i < ilBytes.Length; i++)
-            {
-                IlStatement st;
+            int k = 0;
 
-                if (i == ilBytes.Length - 1)
-                {
-                    if (ilBytes[i] == 0xFE)
-                    {
-                        throw new InvalidOperationException("Not enough bytes to complete an extended CIL instruction.");
-                    }
-                    st = IlStatement.DecodeCilBytes(ilBytes[i], 0);
-                }
-                else
-                {
-                    st = IlStatement.DecodeCilBytes(ilBytes[i], ilBytes[i + 1]);
-                }
+            Dictionary<Opcode, IlStatement> matchup1 = new Dictionary<Opcode, IlStatement>();
+            Dictionary<IlStatement, Opcode> matchup2 = new Dictionary<IlStatement, Opcode>();
+
+            //for (i = 0; i < ilBytes.Length; i++)
+            foreach (Opcode op in opcodes)
+            {
+                IlStatement st = IlStatement.Convert(op);
+                matchup1[op] = st;
+                matchup2[st] = op;
 
                 man.IlStatements.Add(st);
-                man.StatementsByByteOffset[i] = st;
-                man.ByteOffsetsByStatement[st] = i;
+                man.StatementsByByteOffset[k] = st;
+                man.ByteOffsetsByStatement[st] = k;
 
-                if (st.IsExtended)
-                {
-                    i++;
-                }
-
-                if (st is SwitchIlStatement)
-                {
-                    //switch statements have variable ExtraByteCount
-
-                    SwitchIlStatement sw = (SwitchIlStatement)st;
-
-                    extraBytes = new byte[4];
-                    extraBytes[0] = ilBytes[i + 1];
-                    extraBytes[1] = ilBytes[i + 2];
-                    extraBytes[2] = ilBytes[i + 3];
-                    extraBytes[3] = ilBytes[i + 4];
-
-                    uint tc = BitConverter.ToUInt32(extraBytes, 0);
-                    if ((4 * (int)tc + 4) < 0 || (4 * (long)tc + 4) > int.MaxValue)
-                    {
-                        throw new InvalidOperationException("The switch statement has too many jump targets.");
-                    }
-                    sw.TargetCount = tc;
-                }
-
-                if (st.ExtraByteCount > ilBytes.Length - i - 1)
-                {
-                    throw new InvalidOperationException("Not enough bytes to complete a CIL instruction with extra bytes.");
-                }
-
-                extraBytes = new byte[st.ExtraByteCount];
-                for (j = 0; j < st.ExtraByteCount; j++, i++)
-                {
-                    extraBytes[j] = ilBytes[i + 1];
-                }
-
-                extraBytesByStatement[st] = extraBytes;
+                k += op.TotalInstructionSize;
             }
 
-            //connect refixes here
+            //connect prefixes here
             for (i = 0; i < man.IlStatements.Count; i++)
             {
-                if (man.IlStatements[i] is PrefixIlStatement)
+                IlStatement ilst = man.IlStatements[i];
+                if (ilst is PrefixIlStatement)
                 {
+                    if (i == man.IlStatements.Count - 1)
+                    {
+                        throw new InvalidOperationException("A prefix was given as the last instruction");
+                    }
+
+                    if (ilst is ConstrainedPrefixIlStatement)
+                    {
+                        //next instruction has to be a call of some kind, i forget which exactly
+                    }
+
+                    (ilst as PrefixIlStatement).IlStatement = man.IlStatements[i + 1];
+                    //remove?
                 }
             }
 
-            int k = 0;
-            foreach (IlStatement st in man.IlStatements)
+            k = 0;
+            foreach (Opcode op in opcodes)
             {
-                if (st.ExtraByteCount>0)
-                {
-                    st.ProcessExtraBytes(extraBytesByStatement[st], man);
-                }
+                matchup1[op].ProcessOpcode(op, man);
                 k++;
             }
 
 
             disassemblyManager = man;
 
-            //throw new NotImplementedException();
             return man.IlStatements.ToArray();
+        }
+
+        public static string RenderOpcodes(Opcode[] opcodes)
+        {
+            int k = 0;
+
+            StringBuilder sb = new StringBuilder();
+
+            foreach (Opcode op in opcodes)
+            {
+
+                sb.AppendFormat(RenderOpcode(op, k));
+                sb.AppendLine();
+                k += op.TotalInstructionSize;
+            }
+
+            return sb.ToString();
+        }
+
+        public static string RenderOpcode(Opcode op, int offset)
+        {
+            return string.Format(
+                            " IL_{0,X4}: {1,-12} {2}", 
+                            offset, 
+                            op.AssemblerName, 
+                            BitConverter.ToString(op.GetExtraBytes()));
         }
 
         public static string RenderDisassembly(DisassemblyManager man)
         {
-            MethodBase methodBase = man.MethodBase;
-            byte[] ilBytes = methodBase.GetMethodBody().GetILAsByteArray();
-            int i;
-
             StringBuilder sb = new StringBuilder();
+
+            sb.Append(RenderDisassemblyHeader(man));
+            sb.Append(RenderDisassemblyBody(man));
+            sb.Append(RenderDisassemblyFooter(man));
+
+            string content = sb.ToString();
+
+            return content;
+        }
+
+        public static string RenderDisassemblyHeader(DisassemblyManager man)
+        {
+            int i;
+            MethodBase methodBase = man.MethodBase;
+            StringBuilder sb = new StringBuilder();
+
+            byte[] ilBytes = methodBase.GetMethodBody().GetILAsByteArray();
 
             sb.AppendLine(".method");
             sb.AppendFormat("        {0}(", methodBase.Name);
@@ -200,161 +305,194 @@ namespace MetaphysicsIndustries.Build
             }
             sb.AppendLine(")");
 
-            stackCount = 0;
-            for (i = 0; i < man.IlStatements.Count; i++)
-            {
-                IlStatement st = man.IlStatements[i];
-                sb.Append("  IL_");
-                sb.Append(man.ByteOffsetsByStatement[st].ToString("x4"));
-                sb.AppendFormat(":  {0,-11}", st.AssemblerName);
+            return sb.ToString();
+        }
 
-                //stackCount += st.StackItemsPushed-st.StackItemsPopped;
-                //sb.AppendFormat("Stack = {0,3} {1,3} {2,3} {3,3} ", st.StackItemsPopped, st.StackItemsPushed, st.StackItemsPushed - st.StackItemsPopped, stackCount);
-                
-
-                if (st is BranchIlStatement)
-                {
-                    sb.Append(new string(' ', 11 - st.AssemblerName.Length));
-                    int target = man.ByteOffsetsByStatement[((BranchIlStatement)st).Target];
-
-                    sb.Append("IL_");
-                    sb.Append(target.ToString("x4"));
-                    //sb.Append(" ");
-                }
-                else if (st is LoadStringIlStatement)
-                {
-                    sb.Append(new string(' ', 11 - st.AssemblerName.Length));
-                    string escape = Regex.Replace((st as LoadStringIlStatement).Value, "([\\\\\\\"?])", EscapeString);
-                    sb.AppendFormat("\"{0}\"", escape);
-                }
-                else if (st is IArgumentContainerIlStatement)
-                {
-                    sb.Append(new string(' ', 11 - st.AssemblerName.Length));
-                    int argnum = ((IArgumentContainerIlStatement)st).ArgumentNumber;
-                    string s;
-                    if (argnum == 0)
-                    {
-                        s = "this";
-                    }
-                    else
-                    {
-                        s = man.Parameters[argnum - 1].Name;
-                    }
-                    sb.AppendFormat("{0}", s);
-                }
-                else if (st is ILocalVarContainerIlStatement)
-                {
-                    sb.Append(new string(' ', 11 - st.AssemblerName.Length));
-                    int locnum = ((ILocalVarContainerIlStatement)st).LocalVarNumber;
-
-                    sb.AppendFormat("{0}", man.LocalVars[locnum].Name);
-                }
-                //else if (st is LoadArgumentAddressIlStatement)
-                //{
-                //    string s = ((LoadArgumentAddressIlStatement)st).ArgumentNumber.ToString();
-                //    sb.AppendFormat("{0,-8}", s);
-                //}
-                //else if (st is LoadArgumentAddressSIlStatement)
-                //{
-                //    string s = ((LoadArgumentAddressSIlStatement)st).ArgumentNumber.ToString();
-                //    sb.AppendFormat("{0,-8}", s);
-                //}
-                else if (st is IMethodTokenContainerIlStatement)
-                {
-                    sb.Append(new string(' ', 11 - st.AssemblerName.Length));
-                    Method method = ((IMethodTokenContainerIlStatement)st).Method;
-
-                    int linelen = 23;
-
-                    if (method.IsStatic)
-                    {
-                        sb.Append("static");
-                        linelen += 6;
-                    }
-                    else
-                    {
-                        sb.Append("instance");
-                        linelen += 8;
-                    }
-                    sb.Append(" ");
-                    string s = RenderTypeName(method.ReturnType);
-                    sb.Append(s);
-                    linelen += s.Length;
-                    sb.Append(" ");
-                    s = RenderTypeName2(method.ParentType);
-                    sb.Append(s);
-                    linelen += s.Length;
-                    sb.Append("::");
-                    linelen += 4;
-                    if (method is Constructor)
-                    {
-                        sb.Append(".ctor");
-                        linelen += 5;
-                    }
-                    else
-                    {
-                        sb.Append(method.Name);
-                        linelen += method.Name.Length;
-                    }
-                    sb.Append("(");
-                    linelen += 1;
-                    first = true;
-                    indent = new string(' ', linelen);
-                    foreach (Parameter p in method.Parameters)
-                    {
-                        if (first)
-                        {
-                            first = false;
-                        }
-                        else
-                        {
-                            sb.Append(",");
-                            sb.AppendLine();
-                            sb.Append(indent);
-                        }
-                        sb.Append(RenderTypeName(p.Type));
-                    }
-                    sb.Append(")");
-                }
-                else if (st is IFieldTokenContainerIlStatement)
-                {
-                    sb.Append(new string(' ', 11 - st.AssemblerName.Length));
-
-                    Field field = (st as IFieldTokenContainerIlStatement).Field;
-
-                    sb.AppendFormat("{0} {1}::{2}", RenderTypeName(field.FieldType), RenderTypeName2(field.ParentType), field.Name);
-                }
-                else if (st is ITypeTokenContainerIlStatement)
-                {
-                    sb.Append(new string(' ', 11 - st.AssemblerName.Length));
-
-                    sb.Append(RenderTypeName2((st as ITypeTokenContainerIlStatement).Type));
-                }
-                else
-                {
-                    //sb.Append("        ");
-                }
-
-                //if (st.IsExtended)
-                //{
-                //    sb.Append(st.ExtendedByte.ToString("X2"));
-                //    sb.Append("-");
-                //}
-                //sb.Append(st.IlByte.ToString("X2"));
-                //if (st.ExtraByteCount > 0)
-                //{
-                //    sb.Append("-");
-                //    sb.Append(BitConverter.ToString(extraBytesByStatement[st]));
-                //}
-                sb.AppendLine();
-            }
+        public static string RenderDisassemblyFooter(DisassemblyManager man)
+        {
+            StringBuilder sb = new StringBuilder();
 
             sb.Append("} // end of method DisassemblerTestMethodContainerClass::TestMethod");//, methodInfo.DeclaringType.Name, methodInfo.Name);
             sb.AppendLine();
             sb.AppendLine();
 
-            string content = sb.ToString();
-            return content;
+            return sb.ToString();
+        }
+
+
+        public static string RenderDisassemblyBody(DisassemblyManager man)
+        {
+            int i;
+            //int stackCount = 0;
+
+            StringBuilder sb = new StringBuilder();
+
+            for (i = 0; i < man.IlStatements.Count; i++)
+            {
+                IlStatement st = man.IlStatements[i];
+                sb.Append("  IL_");
+                sb.Append(man.ByteOffsetsByStatement[st].ToString("x4"));
+
+                sb.Append(":  ");
+
+                RenderDisassemblyStatement(man, sb, st, true, true);
+
+                sb.AppendLine();
+            }
+
+            return sb.ToString();
+        }
+
+        public static void RenderDisassemblyStatement(DisassemblyManager man, StringBuilder sb, IlStatement st, bool newLines, bool tabs)
+        {
+            if (tabs)
+            {
+                sb.AppendFormat("{0,-10} ", st.AssemblerName);
+            }
+            else
+            {
+                sb.AppendFormat("{0} ", st.AssemblerName);
+            }
+
+            //stackCount += st.StackItemsPushed-st.StackItemsPopped;
+            //sb.AppendFormat("Stack = {0,3} {1,3} {2,3} {3,3} ", st.StackItemsPopped, st.StackItemsPushed, st.StackItemsPushed - st.StackItemsPopped, stackCount);
+
+            if (st is BranchIlStatement)
+            {
+                //sb.Append(new string(' ', 11 - st.AssemblerName.Length));
+                int target = man.ByteOffsetsByStatement[((BranchIlStatement)st).Target];
+
+                sb.Append("IL_");
+                sb.Append(target.ToString("x4"));
+                //sb.Append(" ");
+            }
+            else if (st is LoadStringIlStatement)
+            {
+                //sb.Append(new string(' ', 11 - st.AssemblerName.Length));
+                string escape = Regex.Replace((st as LoadStringIlStatement).Value, "([\\\\\\\"?])", EscapeString);
+                sb.AppendFormat("\"{0}\"", escape);
+            }
+            else if (st is IParameterContainerIlStatement)
+            {
+                Parameter p = ((IParameterContainerIlStatement)st).Parameter;
+
+                sb.AppendFormat("{0}", p.Name);
+            }
+            else if (st is ILocalVarContainerIlStatement)
+            {
+                //sb.Append(new string(' ', 11 - st.AssemblerName.Length));
+
+                LocalVar localVar = ((ILocalVarContainerIlStatement)st).LocalVar;
+
+                sb.AppendFormat("{0}", localVar.Name);
+            }
+            else if (st is IMethodTokenContainerIlStatement)
+            {
+                //sb.Append(new string(' ', 11 - st.AssemblerName.Length));
+                Method method = ((IMethodTokenContainerIlStatement)st).Method;
+
+                int linelen = 23;
+
+                if (method.IsStatic)
+                {
+                    sb.Append("static");
+                    linelen += 6;
+                }
+                else
+                {
+                    sb.Append("instance");
+                    linelen += 8;
+                }
+                sb.Append(" ");
+                string s = RenderTypeName(method.ReturnType);
+                sb.Append(s);
+                linelen += s.Length;
+                sb.Append(" ");
+                s = RenderTypeName2(method.ParentType);
+                sb.Append(s);
+                linelen += s.Length;
+                sb.Append("::");
+                linelen += 4;
+                if (method is Constructor)
+                {
+                    sb.Append(".ctor");
+                    linelen += 5;
+                }
+                else
+                {
+                    sb.Append(method.Name);
+                    linelen += method.Name.Length;
+                }
+                sb.Append("(");
+                linelen += 1;
+                bool first = true;
+                string indent;
+                indent = new string(' ', linelen);
+                foreach (Parameter p in method.Parameters)
+                {
+                    if (first)
+                    {
+                        first = false;
+                    }
+                    else
+                    {
+                        sb.Append(",");
+                        if (newLines)
+                        {
+                            sb.AppendLine();
+                            sb.Append(indent);
+                        }
+                        else
+                        {
+                            sb.Append(" ");
+                        }
+                    }
+                    sb.Append(RenderTypeName(p.Type));
+                }
+                sb.Append(")");
+            }
+            else if (st is IFieldTokenContainerIlStatement)
+            {
+                //sb.Append(new string(' ', 11 - st.AssemblerName.Length));
+
+                Field field = (st as IFieldTokenContainerIlStatement).Field;
+
+                sb.AppendFormat("{0} {1}::{2}", RenderTypeName(field.FieldType), RenderTypeName2(field.ParentType), field.Name);
+            }
+            else if (st is ITypeTokenContainerIlStatement)
+            {
+                //sb.Append(new string(' ', 11 - st.AssemblerName.Length));
+
+                sb.Append(RenderTypeName2((st as ITypeTokenContainerIlStatement).Type));
+            }
+            else if (st is LoadIntNumericConstantIlStatement)
+            {
+                sb.Append((st as LoadIntNumericConstantIlStatement).Value);
+            }
+            else if (st is LoadFloat32NumericConstantIlStatement)
+            {
+                sb.Append((st as LoadFloat32NumericConstantIlStatement).Value);
+            }
+            else if (st is LoadFloat64NumericConstantIlStatement)
+            {
+                sb.Append((st as LoadFloat64NumericConstantIlStatement).Value);
+            }
+            else
+            {
+                //sb.Append("        ");
+            }
+
+            //if (st.IsExtended)
+            //{
+            //    sb.Append(st.ExtendedByte.ToString("X2"));
+            //    sb.Append("-");
+            //}
+            //sb.Append(st.IlByte.ToString("X2"));
+            //if (st.ExtraByteCount > 0)
+            //{
+            //    sb.Append("-");
+            //    sb.Append(BitConverter.ToString(extraBytesByStatement[st]));
+            //}
         }
 
         private static string EscapeString(Match match)

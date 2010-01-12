@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 21 December 2009                                         *
  *                                                                           *
  *   A class that represents a "branch32 branch".                            *
  *                                                                           *
@@ -19,14 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class Branch32IlStatement : BranchIlStatement
     {
-        public override byte IlByte
+        public Branch32IlStatement()
         {
-            get { return 0x38; }
         }
-        public override int ExtraByteCount
-        {
-            get { return 4; }
-        }
+
         public override string AssemblerName
         {
             get { return "br"; }

@@ -25,9 +25,9 @@ namespace MetaphysicsIndustries.Build
             set { _argumentNumber = value; }
         }
 
-        public override void ProcessExtraBytes(byte[] extraBytes, DisassemblyManager disassemblyManager)
+        public override void ProcessOpcode(Opcode opcode, DisassemblyManager disassemblyManager)
         {
-            ArgumentNumber = extraBytes[0];
+            ArgumentNumber = opcode.GetExtraBytes()[0];
         }
 
         #region IArgumentContainerIlStatement Members

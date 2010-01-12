@@ -25,20 +25,18 @@ namespace MetaphysicsIndustries.Build
             set { _localVarNumber = value; }
         }
 
-        public override void ProcessExtraBytes(byte[] extraBytes, DisassemblyManager disassemblyManager)
+        private LocalVar _localVar;
+        public LocalVar LocalVar
         {
+            get { return _localVar; }
+            set { _localVar = value; }
+        }
+
+        public override void ProcessExtraBytes(DisassemblyManager disassemblyManager, Opcode opcode)
+        {
+            throw new NotImplementedException();
             LocalVarNumber = extraBytes[0];
         }
-
-
-        #region ILocalVarContainerIlStatement Members
-
-        ushort ILocalVarContainerIlStatement.LocalVarNumber
-        {
-            get { return LocalVarNumber; }
-        }
-
-        #endregion
     }
 }
 

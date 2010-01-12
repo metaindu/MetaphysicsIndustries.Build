@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 21 December 2009                                         *
  *                                                                           *
  *   A class that represents a "load argument0".                             *
  *                                                                           *
@@ -19,10 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class LoadArgument0IlStatement : IlStatement
     {
-        public override byte IlByte
+        public LoadArgument0IlStatement()
         {
-            get { return 0x02; }
         }
+
         public override string AssemblerName
         {
             get { return "ldarg.0"; }

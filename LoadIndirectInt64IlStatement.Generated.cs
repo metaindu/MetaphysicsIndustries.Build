@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 22 December 2009                                         *
  *                                                                           *
  *   A class that represents a "load indirect int64".                        *
  *                                                                           *
@@ -19,10 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class LoadIndirectInt64IlStatement : IlStatement
     {
-        public override byte IlByte
+        public LoadIndirectInt64IlStatement()
         {
-            get { return 0x4C; }
         }
+
         public override string AssemblerName
         {
             get { return "ldind.i8"; }

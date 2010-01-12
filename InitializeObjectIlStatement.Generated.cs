@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 22 December 2009                                         *
  *                                                                           *
  *   A class that represents an "initialize object".                         *
  *                                                                           *
@@ -19,18 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class InitializeObjectIlStatement : IlStatement
     {
-        public override byte IlByte
+        public InitializeObjectIlStatement()
         {
-            get { return 0x15; }
         }
-        public override bool IsExtended
-        {
-            get { return true; }
-        }
-        public override int ExtraByteCount
-        {
-            get { return 4; }
-        }
+
         public override string AssemblerName
         {
             get { return "initobj"; }

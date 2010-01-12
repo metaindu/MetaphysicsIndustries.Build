@@ -29,7 +29,7 @@ namespace MetaphysicsIndustries.Build
     [Editor("MetaphysicsIndustries.Build.TypeSelectionEditor",
                      typeof(System.Drawing.Design.UITypeEditor))]
     [TypeConverterAttribute("MetaphysicsIndustries.Build.TypeConverter")]
-    public abstract class Type : ProjectElement, IDisposable//, ISerializable
+    public abstract class Type : ProjectElement, IComparable<Type>, IDisposable//, ISerializable
     {
         private static Dictionary<KeyValuePair<Type, Type>, Type> _singleArgumentConstructedTypes = new Dictionary<KeyValuePair<Type, Type>, Type>();
         private static Dictionary<KeyValuePair<Type, KeyValuePair<Type, Type>>, Type> _doubleArgumentConstructedTypes = new Dictionary<KeyValuePair<Type, KeyValuePair<Type, Type>>, Type>();
@@ -758,5 +758,16 @@ namespace MetaphysicsIndustries.Build
         private string _name;
         private string _description;
         private TypeVisibility _visibility;
+
+        #region IComparable<Type> Members
+
+        public int CompareTo(Type other)
+        {
+            return Name.CompareTo(other.Name);
+
+            //generic type parameters, etc.
+        }
+
+        #endregion
     }
 }

@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 22 December 2009                                         *
  *                                                                           *
  *   A class that represents a "load string".                                *
  *                                                                           *
@@ -19,14 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class LoadStringIlStatement : IlStatement
     {
-        public override byte IlByte
+        public LoadStringIlStatement()
         {
-            get { return 0x72; }
         }
-        public override int ExtraByteCount
-        {
-            get { return 4; }
-        }
+
         public override string AssemblerName
         {
             get { return "ldstr"; }

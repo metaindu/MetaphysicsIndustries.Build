@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 22 December 2009                                         *
  *                                                                           *
  *   A class that represents a "sub overflow".                               *
  *                                                                           *
@@ -19,10 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class SubOverflowIlStatement : IlStatement
     {
-        public override byte IlByte
+        public SubOverflowIlStatement()
         {
-            get { return 0xDA; }
         }
+
         public override string AssemblerName
         {
             get { return "sub.ovf"; }

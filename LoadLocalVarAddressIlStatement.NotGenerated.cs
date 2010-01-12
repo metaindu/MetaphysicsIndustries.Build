@@ -18,16 +18,38 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class LoadLocalVarAddressIlStatement : IlStatement, ILocalVarContainerIlStatement
     {
-        private ushort _localVarNumber;
-        public ushort LocalVarNumber
+        //private ushort _localVarNumber;
+        //public ushort LocalVarNumber
+        //{
+        //    get { return _localVarNumber; }
+        //    set { _localVarNumber = value; }
+        //}
+
+        private LocalVar _localVar;
+        public LocalVar LocalVar
         {
-            get { return _localVarNumber; }
-            set { _localVarNumber = value; }
+            get { return _localVar; }
+            set { _localVar = value; }
         }
 
-        public override void ProcessExtraBytes(byte[] extraBytes, DisassemblyManager disassemblyManager)
+        public override void ProcessOpcode(Opcode opcode, DisassemblyManager disassemblyManager)
         {
-            LocalVarNumber = BitConverter.ToUInt16(extraBytes, 0);
+            int localVarNumber;
+
+            if (opcode is LoadLocalVarAddressSOpcode)
+            {
+                localVarNumber = opcode.GetExtraBytes()[0];
+            }
+            else if (opcode is LoadLocalVarAddressOpcode)
+            {
+                localVarNumber = BitConverter.ToUInt16(opcode.GetExtraBytes(), 0);
+            }
+            else
+            {
+                throw new InvalidOperationException("Unknown opcode: " + opcode.GetType().FullName);
+            }
+
+            LocalVar = disassemblyManager.LocalVars[localVarNumber];
         }
     }
 }

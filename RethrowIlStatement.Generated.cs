@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 22 December 2009                                         *
  *                                                                           *
  *   A class that represents a "rethrow".                                    *
  *                                                                           *
@@ -19,14 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class RethrowIlStatement : IlStatement
     {
-        public override byte IlByte
+        public RethrowIlStatement()
         {
-            get { return 0x1A; }
         }
-        public override bool IsExtended
-        {
-            get { return true; }
-        }
+
         public override string AssemblerName
         {
             get { return "rethrow"; }

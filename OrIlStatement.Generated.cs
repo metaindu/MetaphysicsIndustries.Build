@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 22 December 2009                                         *
  *                                                                           *
  *   A class that represents an "or".                                        *
  *                                                                           *
@@ -19,10 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class OrIlStatement : IlStatement
     {
-        public override byte IlByte
+        public OrIlStatement()
         {
-            get { return 0x60; }
         }
+
         public override string AssemblerName
         {
             get { return "or"; }

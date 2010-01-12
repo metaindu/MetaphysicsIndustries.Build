@@ -20,12 +20,26 @@ using System.Reflection;
 
 namespace MetaphysicsIndustries.Build
 {
-    public abstract partial class IlStatement : ProjectElement, IDisposable//, ISerializable
+    public abstract partial class IlStatement : ProjectElement//, IDisposable//, ISerializable
     {
         static IlStatement()
         {
-            RegisterSubClasses();
+            RegisterOpcodeConversions();
         }
+
+        public IlStatement()
+        {
+        }
+
+        //public IlStatement(byte byte1, byte byte2)
+        //{
+        //    Init(byte1,byte2);
+        //}
+
+        //protected virtual void Init(byte byte1, byte byte2)
+        //{
+        //}
+
 
         //public virtual Byte[] GetBytes(CilRenderingManager man)
         //{
@@ -75,35 +89,35 @@ namespace MetaphysicsIndustries.Build
         //    return IsExtended;
         //}
 
-        public virtual int ExtraByteCount
-        {
-            get
-            {
-                return 0;
-            }
-        }
-        public virtual bool IsExtended
-        {
-            get
-            {
-                return false;
-            }
-        }
-        public virtual byte ExtendedByte
-        {
-            get
-            {
-                return 0xFE;
-            }
-        }
-        public abstract byte IlByte
-        {
-            get;
-        }
+        //public virtual int ExtraByteCount
+        //{
+        //    get
+        //    {
+        //        return 0;
+        //    }
+        //}
+        //public virtual bool IsExtended
+        //{
+        //    get
+        //    {
+        //        return false;
+        //    }
+        //}
+        //public virtual byte ExtendedByte
+        //{
+        //    get
+        //    {
+        //        return 0xFE;
+        //    }
+        //}
+        //public abstract byte IlByte
+        //{
+        //    get;
+        //}
 
         public virtual string AssemblerName
         {
-            get { return string.Empty; }
+            get { return this.GetType().Name.Replace("IlStatement", string.Empty); }
         }
 
         public virtual int StackItemsPopped
@@ -125,46 +139,89 @@ namespace MetaphysicsIndustries.Build
 
         //registration of sub-classes and decoding of CIL byte stream
 
+        //public delegate int DecodeExtraByteCount(byte byte1, byte byte2);
+        //public delegate IlStatement Decode(byte byte1, byte byte2, DisassemblyManager disassemblyManager, byte[] extraBytes);
+
+        public static readonly byte ExtendedByte = 0xFE;
+
         private static Dictionary<byte, System.Type> _ilStatementTypes = new Dictionary<byte, System.Type>();
         private static Dictionary<byte, System.Type> _extendedIlStatementTypes = new Dictionary<byte, System.Type>();
 
-        public static void RegisterIlStatementType<T>()
-            where T : IlStatement, new()
+        //private static Dictionary<byte, DecodeExtraByteCount> _extraByteCountDecoders = new Dictionary<byte, DecodeExtraByteCount>();
+        //private static Dictionary<byte, DecodeExtraByteCount> _extendedExtraByteCountDecoders = new Dictionary<byte, DecodeExtraByteCount>();
+        //private static Dictionary<byte, Decode> _decoders = new Dictionary<byte, Decode>();
+        //private static Dictionary<byte, Decode> _extendedDecoders = new Dictionary<byte, Decode>();
+
+        public static void RegisterExtendedIlStatementType<T>(byte ilByte)
+            where T : IlStatement
         {
-            T t = new T();
-            if (t.IsExtended)
-            {
-                _extendedIlStatementTypes.Add(t.IlByte, typeof(T));
-            }
-            else
-            {
-                _ilStatementTypes.Add(t.IlByte, typeof(T));
-            }
+            _extendedIlStatementTypes.Add(ilByte, typeof(T));
+        }
+        public static void RegisterIlStatementType<T>(byte ilByte)
+            where T : IlStatement
+        {
+            _ilStatementTypes.Add(ilByte, typeof(T));
         }
 
-        public static IlStatement DecodeCilBytes(byte byte1, byte byte2)
-        {
-            System.Type type;
-            if (byte1 == 0xFE)
-            {
-                //extended
-                type = _extendedIlStatementTypes[byte2];
-            }
-            else
-            {
-                type = _ilStatementTypes[byte1];
-            }
+        //public static int DecodeExtraByteCount(byte byte1, byte byte2)
+        //{
+        //    System.Type type = DecodeIlStatementType(byte1, byte2);
 
-            return (IlStatement)type.InvokeMember(null, BindingFlags.CreateInstance, null, null, new object[0]);
+        //    int extraByteCount = (int)type.InvokeMember("DecodeExtraByteCount", BindingFlags.InvokeMethod | BindingFlags.Static | BindingFlags.FlattenHierarchy, null, null, new object[2] { byte1, byte2 });
+        //    return extraByteCount;
+        //}
+
+        //public static IlStatement DecodeIlStatement(byte byte1, byte byte2)
+        //{
+        //    System.Type type = DecodeIlStatementType(byte1, byte2);
+
+        //    return (IlStatement)type.InvokeMember(null, BindingFlags.CreateInstance, null, null, new object[0]);
+        //}
+
+        //private static System.Type DecodeIlStatementType(byte byte1, byte byte2)
+        //{
+        //    System.Type type;
+        //    if (byte1 == 0xFE)
+        //    {
+        //        //extended
+        //        type = _extendedIlStatementTypes[byte2];
+        //    }
+        //    else
+        //    {
+        //        type = _ilStatementTypes[byte1];
+        //    }
+        //    return type;
+        //}
+
+        //public virtual void Decode(DisassemblyManager disassemblyManager, byte byte1, byte byte2, byte[] extraBytes)
+        //{
+        //}
+
+        public virtual void ProcessOpcode(Opcode opcode, DisassemblyManager disassemblyManager)
+        {
         }
 
-        public virtual void ProcessExtraBytes(byte[] extraBytes, DisassemblyManager disassemblyManager)
+        //public virtual int TotalInstructionSize
+        //{
+        //    get { return 1 + (IsExtended ? 1 : 0) + ExtraByteCount; }
+        //}
+
+        private static Dictionary<System.Type, System.Type> _conversions = new Dictionary<System.Type, System.Type>();
+
+        public static void RegisterOpcodeConversion<TOpcode, TIlStatement>()
+            where TOpcode : Opcode
+            where TIlStatement : IlStatement
         {
+            _conversions[typeof(TOpcode)] = typeof(TIlStatement);
         }
 
-        public virtual int TotalInstructionSize
+        public static IlStatement Convert(Opcode op)
         {
-            get { return 1 + (IsExtended ? 1 : 0) + ExtraByteCount; }
+            System.Type ilstType = _conversions[op.GetType()];
+
+            IlStatement ilst = (IlStatement)ilstType.InvokeMember(null, BindingFlags.CreateInstance, null, null, new object[0]);
+
+            return ilst;
         }
     }
 }

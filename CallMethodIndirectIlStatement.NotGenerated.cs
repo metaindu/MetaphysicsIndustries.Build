@@ -18,7 +18,7 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class CallMethodIndirectIlStatement : IlStatement
     {
-        public override void ProcessExtraBytes(byte[] extraBytes, DisassemblyManager disassemblyManager)
+        public override void ProcessOpcode(Opcode opcode, DisassemblyManager disassemblyManager)
         {
             throw new NotImplementedException();
         }

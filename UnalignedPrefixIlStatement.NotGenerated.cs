@@ -26,9 +26,9 @@ namespace MetaphysicsIndustries.Build
             set { _alignmentOffset = value; }
         }
 
-        public override void ProcessExtraBytes(byte[] extraBytes, DisassemblyManager disassemblyManager)
+        public override void ProcessOpcode(Opcode opcode, DisassemblyManager disassemblyManager)
         {
-            AlignmentOffset = extraBytes[0];
+            AlignmentOffset = opcode.GetExtraBytes()[0];
         }
     }
 }

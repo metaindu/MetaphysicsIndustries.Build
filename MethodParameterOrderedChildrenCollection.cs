@@ -174,5 +174,10 @@ namespace MetaphysicsIndustries.Build
 
         private Method _parent;
         private List<Parameter> _list;
+
+        public Parameter[] ToArray()
+        {
+            return _list.ToArray();
+        }
     }
 }

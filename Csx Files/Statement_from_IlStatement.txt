@@ -1,0 +1,137 @@
+
+#
+# IlStatement class name = <expr>
+# <expr> := Expression class name '(' <Assignments> ')'
+# <Assignment> := property name '=' ( <expr> | '$' ( number | property name ) );
+#
+# allow arbitrary code?
+# allow multiple IlStatement classes?
+#
+
+AddIlStatement = AdditionExpression( LeftOperand = $0, RightOperand = $1 )
+AddOverflowIlStatement = AdditionExpression( LeftOperand = $0, RightOperand = $1 )
+AddOverflowUnsignedIlStatement = AdditionExpression( LeftOperand = $0, RightOperand = $1 )
+AndIlStatement = BitwiseAndExpression( LeftOperand = $0, RightOperand = $1 )
+
+#arglist
+
+#skip branches
+
+CompareEqualIlStatement = EqualExpression( LeftOperand = $0, RightOperand = $1 )
+CompareGreaterIlStatement = GreaterThanExpression( LeftOperand = $0, RightOperand = $1 )
+CompareGreaterUnsignedIlStatement = GreaterThanExpression( LeftOperand = $0, RightOperand = $1 )
+
+
+#ckfinite
+
+CompareLessIlStatement = LessThanExpression( LeftOperand = $0, RightOperand = $1 )
+CompareLessUnsignedIlStatement = LessThanExpression( LeftOperand = $0, RightOperand = $1 )
+
+#conversions
+#cpblk
+
+DivIlStatement = DivisionExpression( LeftOperand = $0, RightOperand = $1 )
+DivUnsignedIlStatement = DivisionExpression( LeftOperand = $0, RightOperand = $1 )
+
+#skip dup entirely - operates directly on the stack
+#endfilter
+#endfinally
+#initblk
+#jump
+
+LoadIntNumericConstantIlStatement = IntegerLiteralExpression( Value = $Value )
+LoadFloat32NumericConstantIlStatement = SingleLiteralExpression( Value = $Value )
+LoadFloat64NumericConstantIlStatement = DoubleLiteralExpression( Value = $Value )
+
+#ldftn ?
+#ldind ?
+
+LoadLocalVarIlStatement = LocalVarAccessExpression( Variable = $LocalVar )
+
+LoadNullIlStatement = NullExpression()
+
+#leave
+#leave.s
+#localloc
+
+MulIlStatement = MultiplicationExpression( LeftOperand = $0, RightOperand = $1 )
+MulOverflowIlStatement = MultiplicationExpression( LeftOperand = $0, RightOperand = $1 )
+MulOverflowUnsignedIlStatement = MultiplicationExpression( LeftOperand = $0, RightOperand = $1 )
+
+#need a NegateExpression
+#NegateIlStatement = 
+
+
+NotIlStatement = BitwiseNotExpression( Operand = $0 )
+OrIlStatement = BitwiseOrExpression( LeftOperand = $0, RightOperand = $1 )
+
+
+RemIlStatement = ModExpression( LeftOperand = $0, RightOperand = $1 )
+RemUnsignedIlStatement = ModExpression( LeftOperand = $0, RightOperand = $1 )
+
+
+ShiftLeftIlStatement = BitshiftLeftExpression( LeftOperand = $0, RightOperand = $1 )
+ShiftRightIlStatement = BitshiftRightExpression( LeftOperand = $0, RightOperand = $1 )
+#ShiftRightUnsignedIlStatement
+
+StoreArgumentIlStatement = AssignmentExpression( LeftOperand = ParameterAccessExpression( Param = $Parameter ), RightOperand = $0 )
+
+#stind ?
+
+StoreLocalVarIlStatement = AssignmentExpression( LeftOperand = LocalVarAccessExpression( Variable = $LocalVar ), RightOperand = $0 )
+
+SubIlStatement = SubtractionExpression( LeftOperand = $0, RightOperand = $1 )
+#SubOverflowIlStatement = 
+#SubOverflowUnsignedIlStatement = 
+
+#switch - the specialest of them all
+
+XorIlStatement = BitwiseXorExpression( LeftOperand = $0, RightOperand = $1 )
+
+
+###################
+
+
+
+
+#castclass ?
+#cpobj
+#initobj
+#isinst ? (expr as T) ?
+
+LoadElementIlStatement = ArrayElementAccessExpression( Value = $0, Index = $1 )
+#ldelem.i1 etc.
+#LoadElementAddressIlStatement ?
+
+LoadFieldIlStatement = FieldAccessExpression( Value = $0, MemberField = $Field )
+#LoadFieldAddressIlStatement
+
+#ldlen ?
+#LoadArrayLengthIlStatement = PropertyAccessExpression( Value = $0, Property = ${Array.Length} )
+
+LoadStaticFieldIlStatement = FieldAccessExpression( MemberField = $Field )
+#LoadStaticFieldAddressIlStatement
+
+LoadStringIlStatement = StringLiteralExpression( Value = $Value )
+
+#ldtoken ?
+#ldvirtftn ?
+#mkrefany ?
+
+NewArrayIlStatement = NewArrayExpression( ElementType = $Type, Length = $0 )
+
+
+#refanytype ?
+#refanyval ?
+#rethrow ?
+#sizeof ?
+
+StoreElementIlStatement = AssignmentExpression( LeftOperand = ArrayElementAccessExpression( Value = $0, Index = $1 ), RightOperand = $2 )
+
+StoreFieldIlStatement = AssignmentExpression( LeftOperand = FieldAccessExpression( Value = $0, MemberField = $Field ), RightOperand = $1 )
+
+#stobj
+
+StoreStaticFieldIlStatement = AssignmentExpression( LeftOperand = FieldAccessExpression( MemberField = $Field ), RightOperand = $0 )
+
+#throw -- statement, not expression

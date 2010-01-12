@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 22 December 2009                                         *
  *                                                                           *
  *   A class that represents a "convert u int64 overflow unisgned".          *
  *                                                                           *
@@ -19,10 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class ConvertUInt64OverflowUnisgnedIlStatement : IlStatement
     {
-        public override byte IlByte
+        public ConvertUInt64OverflowUnisgnedIlStatement()
         {
-            get { return 0x89; }
         }
+
         public override string AssemblerName
         {
             get { return "conv.ovf.u8.un"; }

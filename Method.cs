@@ -21,7 +21,7 @@ using MetaphysicsIndustries.Serialization;
 
 namespace MetaphysicsIndustries.Build
 {
-    public class Method : ProjectElement, IStatementContainer//, ISerializable
+    public class Method : ProjectElement, IStatementContainer, IComparable<Method>//, ISerializable
 	{
 		public Method()
 		{
@@ -511,6 +511,21 @@ namespace MetaphysicsIndustries.Build
         }
 
 
+
+
+        public bool IsValueTypeConstructor
+        {
+            get
+            {
+                if (!(this is Constructor)) { return false; }
+                if (this.IsStatic) { return false; }
+
+                return (this.ParentType is Struct);
+            }
+        }
+
+
+
         private IStatementContainerStatementOrderedChildrenCollection _statements;
         private bool _isStatic;
         private MemberAccessibility _accessibility;
@@ -524,5 +539,32 @@ namespace MetaphysicsIndustries.Build
         private bool _isSealed;
         private MethodLocalVarChildrenCollection _localVars;
 
-	}
+
+        #region IComparable<Method> Members
+
+        public int CompareTo(Method other)
+        {
+            int x = Name.CompareTo(other.Name);
+            if (x != 0)
+            {
+                return x;
+            }
+
+            x = Parameters.Count.CompareTo(other.Parameters.Count);
+            if (x != 0)
+            {
+                return x;
+            }
+
+            int i;
+            for (i = 0; i < Parameters.Count; i++)
+            {
+                x = Parameters[i].Type.CompareTo(other.Parameters[i].Type);
+            }
+
+            return 0;
+        }
+
+        #endregion
+    }
 }

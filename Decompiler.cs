@@ -16,14 +16,15 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using MetaphysicsIndustries.Collections;
+using MetaphysicsIndustries.Algorithms;
 
 namespace MetaphysicsIndustries.Build
 {
-    public class Decompiler
+    public partial class Decompiler
     {
-        public delegate void DecompileDebugCallback(IlStatement[] statements, Set<IlStatement> nodesOfIntereset, Set<Set<IlStatement>> bags, Dictionary<IlStatement, Set<IlStatement>> bagFromIlStatement);
+        public delegate void DecompileDebugCallback(IlStatement[] statements, Set<IlStatement> nodesOfIntereset, Set<List<IlStatement>> bags, Dictionary<IlStatement, List<IlStatement>> bagFromIlStatement, object param);
 
-        public Statement[] Decompile(IlStatement[] ilStatements, DecompileDebugCallback callback)
+        public Statement[] Decompile(IlStatement[] ilStatements, DecompileDebugCallback callback, object param)
         {
             Set<IlStatement> nodesOfInterest = new Set<IlStatement>();
 
@@ -32,23 +33,23 @@ namespace MetaphysicsIndustries.Build
                 if (il is BranchIlStatement)
                 {
                     nodesOfInterest.Add(il);
-                    nodesOfInterest.Add((il as BranchIlStatement).Target);
+                    nodesOfInterest.Add(((BranchIlStatement)il).Target);
                 }
             }
 
-            Set<Set<IlStatement>> bags = new Set<Set<IlStatement>>();
-            Set<IlStatement> currentBag = new Set<IlStatement>();
+            Set<List<IlStatement>> bags = new Set<List<IlStatement>>();
+            List<IlStatement> currentBag = new List<IlStatement>();
 
             foreach (IlStatement il in ilStatements)
             {
                 if (nodesOfInterest.Contains(il))
                 {
-                    bags.Add(new Set<IlStatement>(il));
+                    bags.Add(new List<IlStatement>(new IlStatement[] { il }));
 
                     if (currentBag.Count > 0)
                     {
                         bags.Add(currentBag);
-                        currentBag = new Set<IlStatement>();
+                        currentBag = new List<IlStatement>();
                     }
                 }
                 else
@@ -62,9 +63,9 @@ namespace MetaphysicsIndustries.Build
                 bags.Add(currentBag);
             }
 
-            Dictionary<IlStatement, Set<IlStatement>> bagFromStatement = new Dictionary<IlStatement, Set<IlStatement>>();
+            Dictionary<IlStatement, List<IlStatement>> bagFromStatement = new Dictionary<IlStatement, List<IlStatement>>();
 
-            foreach (Set<IlStatement> bag in bags)
+            foreach (List<IlStatement> bag in bags)
             {
                 foreach (IlStatement il in bag)
                 {
@@ -72,13 +73,196 @@ namespace MetaphysicsIndustries.Build
                 }
             }
 
-            callback(ilStatements, nodesOfInterest, bags, bagFromStatement);
+            callback(ilStatements, nodesOfInterest, bags, bagFromStatement, param);
 
             //identify cycles --> loops
             //identify branching patterns --> if/else
             //start converting bags into Statements
 
+            //foreach (List<IlStatement> bag in bags)
+            //{
+            //    if (bag[0] is BranchIlStatement) { continue; }
+
+            //    Statement[] stmnts = DecompileStatements(bag.ToArray());
+            //}
+            
             throw new NotImplementedException();
         }
+
+        public Statement[] DecompileStatements(IlStatement[] ilStatements)//, DisassemblyManager man)
+        {
+            List<Statement> list = new List<Statement>();
+            Stack<Expression> stack = new Stack<Expression>();
+            int i;
+            int k = -1;
+
+            foreach (IlStatement ilst in ilStatements)
+            {
+                k++;
+                if (ilst is BranchIlStatement)
+                {
+                    throw new InvalidOperationException("Invalid IlStatement");
+                }
+                else if (ilst is NopIlStatement)
+                {
+                    list.Add(new NopStatement());
+                    //continue;
+                }
+                else if (ilst is ThrowIlStatement)
+                {
+                    throw new NotImplementedException();
+                    //list.Add(new ThrowStatement());
+                }
+                else if (ilst is ReturnIlStatement)
+                {
+                    ReturnStatement rs = new ReturnStatement();
+                    if (stack.Count > 1)
+                    {
+                        throw new InvalidOperationException("Too many items on the stack when returning");
+                    }
+                    if (stack.Count == 1)
+                    {
+                        rs.Value = stack.Pop();
+                    }
+                    list.Add(rs);
+                }
+                else if (ilst is DupIlStatement)
+                {
+                    stack.Push(stack.Peek());
+                }
+                else if (ilst is PopIlStatement)
+                {
+                    stack.Pop();
+                }
+                else if (ilst is BoxIlStatement ||
+                         ilst is UnboxIlStatement ||
+                         ilst is UnboxAnyIlStatement)
+                {
+                    //do nothing, I guess
+                    //boxing concerns in-memory representations of value 
+                    //types, and doesn't have any direct impact on 
+                    //decompiled code (at this stage? I think?)
+                }
+                else
+                {
+                    Expression[] stackItems = new Expression[ilst.StackItemsPopped];
+                    int j = ilst.StackItemsPopped;
+                    for (i = 0; i < j; i++)
+                    {
+                        stackItems[j-i-1] = stack.Pop();
+                    }
+                    Expression expr = ExpressionFromIlStatement(ilst, stackItems);
+
+                    for (i = 0; i < ilst.StackItemsPushed; i++)
+                    {
+                        stack.Push(expr);
+                    }
+
+                    if (ilst.StackItemsPushed < 1)
+                    {
+                        list.Add(new ExpressionStatement(expr));
+                    }
+                }
+            }
+
+            CSharpRenderer renderer = new CSharpRenderer();
+            CSharpRenderContext context = new CSharpRenderContext();
+            StringBuilder sb = new StringBuilder();
+            Method m = new Method();
+            m.Name = "TestMethod";
+            Class c = new Class();
+            c.Name = "TestClass";
+            c.Methods.Add(m);
+            context.CurrentMethod = m;
+            context.CurrentType = c;
+            //context.Usings.Add(SystemTypes.String.ParentNamespace);
+            foreach (Statement st in list)
+            {
+                renderer.RenderStatement(m, st, sb, string.Empty, context);
+            }
+
+            return list.ToArray();
+        }
+
+        private void ApplyArgs(Expression expr, Expression[] args)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        private Expression ExpressionFromIlStatement(IlStatement ilst, Expression[] stackItems)
+        {
+            int i;
+            if (ilst is LoadArgumentIlStatement)
+            {
+                Parameter p = ((IParameterContainerIlStatement)ilst).Parameter;
+                if (p == LoadArgumentIlStatement.ThisParameter)
+                {
+                    return new ThisExpression();
+                }
+                else
+                {
+                    return new ParameterAccessExpression(p);//LoadArgumentIlStatement
+                }
+            }
+            else if (ilst is CallMethodIlStatement || ilst is CallVirtualIlStatement)
+            {
+                MethodCallExpression mce = new MethodCallExpression();
+                mce.MemberMethod = ((IMethodTokenContainerIlStatement)ilst).Method;
+                mce.Arguments.Clear();
+                mce.Arguments.AddRange(stackItems);
+                if (mce.MemberMethod.IsValueTypeConstructor)
+                {
+                    mce.Value = stackItems[0];
+                    mce.Arguments.RemoveAt(0);
+                }
+                //for (i = 0; i < mce.MemberMethod.Parameters.Count; i++)
+                //{
+                //    mce.Arguments.Add(stackItems[i]);
+                //}
+
+                return mce;
+            }
+            else if (ilst is NewObjectIlStatement)
+            {
+                NewExpression ne = new NewExpression();
+                ne.Type = ((IMethodTokenContainerIlStatement)ilst).Method.ParentType;
+                ne.ConstructorArguments.Clear();
+                ne.ConstructorArguments.AddRange(stackItems);
+                //for (i = 0; i < ilst.StackItemsPopped; i++)
+                //{
+                //    ne.ConstructorArguments.Add(stackItems[i]);
+                //}
+
+                return ne;
+            }
+            else if (ilst is CallMethodIndirectIlStatement)
+            {
+                throw new NotImplementedException();
+            }
+            else if (ilst is LoadLocalVarAddressIlStatement)
+            {
+                if (((LoadLocalVarAddressIlStatement)ilst).LocalVar.Type is Struct)
+                {
+                    //we're doing something with boxing?
+                    return new LocalVarAccessExpression(((LoadLocalVarAddressIlStatement)ilst).LocalVar);
+                }
+
+                throw new InvalidOperationException("ldloca on a non-value-type");
+            }
+            else if (ilst is LoadArgumentAddressIlStatement)
+            {
+                if (((LoadArgumentAddressIlStatement)ilst).Parameter.Type is Struct)
+                {
+                    //we're doing something with boxing?
+                    return new ParameterAccessExpression(((LoadArgumentAddressIlStatement)ilst).Parameter);
+                }
+
+                throw new InvalidOperationException("ldarga on a non-value-type");
+            }
+
+
+            return ExpressionFromIlStatementEx(ilst, stackItems);
+        }
+
     }
 }

@@ -26,9 +26,9 @@ namespace MetaphysicsIndustries.Build
             set { _value = value; }
         }
 
-        public override void ProcessExtraBytes(byte[] extraBytes, DisassemblyManager disassemblyManager)
+        public override void ProcessOpcode(Opcode opcode, DisassemblyManager disassemblyManager)
         {
-            Value = BitConverter.ToDouble(extraBytes, 0);
+            Value = BitConverter.ToDouble(opcode.GetExtraBytes(), 0);
         }
     }
 }

@@ -47,5 +47,33 @@ namespace MetaphysicsIndustries.Build
                 }
             }
         }
+
+        private bool _isOutParameter;
+        public bool IsOutParameter
+        {
+            get { return _isOutParameter; }
+            set
+            {
+                _isOutParameter = value;
+                if (_isOutParameter)
+                {
+                    IsRefParameter = false;
+                }
+            }
+        }
+
+        private bool _isRefParameter;
+        public bool IsRefParameter
+        {
+            get { return _isRefParameter; }
+            set
+            {
+                _isRefParameter = value;
+                if (_isRefParameter)
+                {
+                    IsOutParameter = false;
+                }
+            }
+        }
 	}
 }

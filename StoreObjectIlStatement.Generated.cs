@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 22 December 2009                                         *
  *                                                                           *
  *   A class that represents a "store object".                               *
  *                                                                           *
@@ -19,14 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class StoreObjectIlStatement : IlStatement
     {
-        public override byte IlByte
+        public StoreObjectIlStatement()
         {
-            get { return 0x81; }
         }
-        public override int ExtraByteCount
-        {
-            get { return 4; }
-        }
+
         public override string AssemblerName
         {
             get { return "stobj"; }

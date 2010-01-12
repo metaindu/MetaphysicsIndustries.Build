@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 22 December 2009                                         *
  *                                                                           *
  *   A class that represents a "volatile prefix prefix".                     *
  *                                                                           *
@@ -19,14 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class VolatilePrefixIlStatement : PrefixIlStatement
     {
-        public override byte IlByte
+        public VolatilePrefixIlStatement()
         {
-            get { return 0x13; }
         }
-        public override bool IsExtended
-        {
-            get { return true; }
-        }
+
         public override string AssemblerName
         {
             get { return "volatile."; }

@@ -6,6 +6,7 @@ namespace MetaphysicsIndustries.Build
 {
     public interface ILocalVarContainerIlStatement
     {
-        ushort LocalVarNumber { get; }
+        //ushort LocalVarNumber { get; }
+        LocalVar LocalVar { get; }
     }
 }

@@ -64,10 +64,7 @@ namespace MetaphysicsIndustries.Build
 
         public virtual Build.Type Type
         {
-            get
-            {
-                return _type;
-            }
+            get { return _type; }
             set
             {
                 if (_type != value)

@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 21 December 2009                                         *
  *                                                                           *
  *   A class that represents a "branch on less8 branch8".                    *
  *                                                                           *
@@ -19,14 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class BranchOnLess8IlStatement : Branch8IlStatement
     {
-        public override byte IlByte
+        public BranchOnLess8IlStatement()
         {
-            get { return 0x32; }
         }
-        public override int ExtraByteCount
-        {
-            get { return 1; }
-        }
+
         public override string AssemblerName
         {
             get { return "blt.s"; }

@@ -1,0 +1,36 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  LoadIntNumericConstantIlStatement.Generated.cs                           *
+ *  12 April 2007                                                            *
+ *  Project: MetaphysicsIndustries.Build                                     *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2007 Metaphysics Industries, Inc.                            *
+ *  Date Generated: 22 December 2009                                         *
+ *                                                                           *
+ *   A class that represents a "load int numeric constant".                  *
+ *                                                                           *
+ *****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+
+namespace MetaphysicsIndustries.Build
+{
+    public partial class LoadIntNumericConstantIlStatement : IlStatement
+    {
+        public LoadIntNumericConstantIlStatement()
+        {
+        }
+
+        public override string AssemblerName
+        {
+            get { return "ldc"; }
+        }
+        public override int StackItemsPushed
+        {
+            get { return 1; }
+        }
+    }
+}
+

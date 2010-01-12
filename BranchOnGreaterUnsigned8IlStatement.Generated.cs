@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 21 December 2009                                         *
  *                                                                           *
  *   A class that represents a "branch on greater unsigned8 branch8".        *
  *                                                                           *
@@ -19,14 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class BranchOnGreaterUnsigned8IlStatement : Branch8IlStatement
     {
-        public override byte IlByte
+        public BranchOnGreaterUnsigned8IlStatement()
         {
-            get { return 0x35; }
         }
-        public override int ExtraByteCount
-        {
-            get { return 1; }
-        }
+
         public override string AssemblerName
         {
             get { return "bgt.un.s"; }

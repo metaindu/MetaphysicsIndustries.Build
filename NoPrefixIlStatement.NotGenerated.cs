@@ -18,7 +18,7 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class NoPrefixIlStatement : PrefixIlStatement
     {
-        public override void ProcessExtraBytes(byte[] extraBytes, DisassemblyManager disassemblyManager)
+        public override void ProcessOpcode(Opcode opcode, DisassemblyManager disassemblyManager)
         {
         }
     }

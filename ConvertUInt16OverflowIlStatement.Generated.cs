@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 22 December 2009                                         *
  *                                                                           *
  *   A class that represents a "convert u int16 overflow".                   *
  *                                                                           *
@@ -19,10 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class ConvertUInt16OverflowIlStatement : IlStatement
     {
-        public override byte IlByte
+        public ConvertUInt16OverflowIlStatement()
         {
-            get { return 0xB6; }
         }
+
         public override string AssemblerName
         {
             get { return "conv.ovf.u2"; }

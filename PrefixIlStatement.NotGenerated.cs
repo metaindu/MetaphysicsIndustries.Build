@@ -27,10 +27,10 @@ namespace MetaphysicsIndustries.Build
         {
         }
 
-        public override bool IsExtended
-        {
-            get { return true; }
-        }
+        //public override bool IsExtended
+        //{
+        //    get { return true; }
+        //}
 
         private IlStatement _ilStatement;
         public IlStatement IlStatement

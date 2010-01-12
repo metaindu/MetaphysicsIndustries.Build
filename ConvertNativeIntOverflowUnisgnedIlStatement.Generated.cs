@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 22 December 2009                                         *
  *                                                                           *
  *   A class that represents a "convert native int overflow unisgned".       *
  *                                                                           *
@@ -19,10 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class ConvertNativeIntOverflowUnisgnedIlStatement : IlStatement
     {
-        public override byte IlByte
+        public ConvertNativeIntOverflowUnisgnedIlStatement()
         {
-            get { return 0x8A; }
         }
+
         public override string AssemblerName
         {
             get { return "conv.ovf.i.un"; }

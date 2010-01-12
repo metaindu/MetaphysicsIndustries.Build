@@ -22,10 +22,13 @@ namespace MetaphysicsIndustries.Build
         {
             int offset = BitConverter.ToInt32(extraBytes, 0);
             int currentLocation = disassemblyManager.ByteOffsetsByStatement[this];
-            int size = TotalInstructionSize;
-            int targetLocation = currentLocation + size + offset;
 
-            Target = disassemblyManager.StatementsByByteOffset[targetLocation];
+            throw new NotImplementedException();
+
+            //int size = TotalInstructionSize;
+            //int targetLocation = currentLocation + size + offset;
+
+            //Target = disassemblyManager.StatementsByByteOffset[targetLocation];
         }
     }
 }

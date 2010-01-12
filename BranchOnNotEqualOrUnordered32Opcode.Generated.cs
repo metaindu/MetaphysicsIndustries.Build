@@ -1,0 +1,41 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  BranchOnNotEqualOrUnordered32Opcode.Generated.cs                         *
+ *  16 December 2009                                                         *
+ *  Project: MetaphysicsIndustries.Build                                     *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2009 Metaphysics Industries, Inc.                            *
+ *  Date Generated: 21 December 2009                                         *
+ *                                                                           *
+ *   A class that represents a "branch on not equal or unordered32           *
+ *   branch32".                                                              *
+ *                                                                           *
+ *****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+
+namespace MetaphysicsIndustries.Build
+{
+    public partial class BranchOnNotEqualOrUnordered32Opcode : Branch32Opcode
+    {
+        public BranchOnNotEqualOrUnordered32Opcode()
+        {
+        }
+
+        public override byte IlByte
+        {
+            get { return 0x40; }
+        }
+        public override int ExtraByteCount
+        {
+            get { return 4; }
+        }
+        public override string AssemblerName
+        {
+            get { return "bne.un"; }
+        }
+    }
+}
+

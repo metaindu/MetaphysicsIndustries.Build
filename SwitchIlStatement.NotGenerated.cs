@@ -18,10 +18,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class SwitchIlStatement : IlStatement
     {
-        public override int ExtraByteCount
-        {
-            get { return 4 * (int)TargetCount + 4; }
-        }
+        //public override int ExtraByteCount
+        //{
+        //    get { return 4 * (int)TargetCount + 4; }
+        //}
 
         private uint _targetCount;
         public uint TargetCount
@@ -36,20 +36,23 @@ namespace MetaphysicsIndustries.Build
             get { return _targets; }
         }
 
-        public override void ProcessExtraBytes(byte[] extraBytes, DisassemblyManager disassemblyManager)
+        public override void ProcessOpcode(Opcode opcode, DisassemblyManager disassemblyManager)
         {
             uint i;
 
             int currentLocation = disassemblyManager.ByteOffsetsByStatement[this];
-            int size = TotalInstructionSize;
 
-            for (i = 0; i < TargetCount; i++)
-            {
-                int offset = BitConverter.ToInt32(extraBytes, 4 * (int)i + 4);
-                int targetLocation = currentLocation + size + offset;
+            throw new NotImplementedException();
 
-                Targets.Add(disassemblyManager.StatementsByByteOffset[targetLocation]);
-            }
+            //int size = TotalInstructionSize;
+
+            //for (i = 0; i < TargetCount; i++)
+            //{
+            //    int offset = BitConverter.ToInt32(extraBytes, 4 * (int)i + 4);
+            //    int targetLocation = currentLocation + size + offset;
+
+            //    Targets.Add(disassemblyManager.StatementsByByteOffset[targetLocation]);
+            //}
         }
     }
 }

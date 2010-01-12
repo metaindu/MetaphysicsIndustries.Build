@@ -1,0 +1,36 @@
+
+/*****************************************************************************
+ *                                                                           *
+ *  StoreLocalVar1Opcode.Generated.cs                                        *
+ *  16 December 2009                                                         *
+ *  Project: MetaphysicsIndustries.Build                                     *
+ *  Written by: Richard Sartor                                               *
+ *  Copyright © 2009 Metaphysics Industries, Inc.                            *
+ *  Date Generated: 21 December 2009                                         *
+ *                                                                           *
+ *   A class that represents a "store local var1".                           *
+ *                                                                           *
+ *****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+
+namespace MetaphysicsIndustries.Build
+{
+    public partial class StoreLocalVar1Opcode : Opcode
+    {
+        public StoreLocalVar1Opcode()
+        {
+        }
+
+        public override byte IlByte
+        {
+            get { return 0x0B; }
+        }
+        public override string AssemblerName
+        {
+            get { return "stloc.1"; }
+        }
+    }
+}
+

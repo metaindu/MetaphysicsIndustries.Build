@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2009 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 22 December 2009                                         *
  *                                                                           *
  *   A class that represents a "switch".                                     *
  *                                                                           *
@@ -19,10 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class SwitchIlStatement : IlStatement
     {
-        public override byte IlByte
+        public SwitchIlStatement()
         {
-            get { return 0x45; }
         }
+
         public override string AssemblerName
         {
             get { return "switch"; }

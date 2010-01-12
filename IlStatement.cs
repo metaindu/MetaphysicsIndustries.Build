@@ -22,17 +22,17 @@ using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
-	public abstract partial class IlStatement : ProjectElement, IDisposable
+	public abstract partial class IlStatement : ProjectElement//, IDisposable
 	{
-		public IlStatement()
-		{
-		}
+        //public IlStatement()
+        //{
+        //}
 
-		public override void Dispose()
-		{
+        //public override void Dispose()
+        //{
 
-            base.Dispose();
-		}
+        //    base.Dispose();
+        //}
 
 	}
 }

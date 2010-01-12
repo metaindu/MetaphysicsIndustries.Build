@@ -42,10 +42,15 @@
     <Compile Include="AddIlStatement.Generated.cs" />
     <Compile Include="AdditionAssignmentExpression.cs" />
     <Compile Include="AdditionExpression.cs" />
+    <Compile Include="AddOpcode.Generated.cs" />
     <Compile Include="AddOverflowIlStatement.Generated.cs" />
+    <Compile Include="AddOverflowOpcode.Generated.cs" />
     <Compile Include="AddOverflowUnsignedIlStatement.Generated.cs" />
+    <Compile Include="AddOverflowUnsignedOpcode.Generated.cs" />
     <Compile Include="AndIlStatement.Generated.cs" />
+    <Compile Include="AndOpcode.Generated.cs" />
     <Compile Include="ArgListIlStatement.Generated.cs" />
+    <Compile Include="ArgListOpcode.Generated.cs" />
     <Compile Include="ArrayElementAccessExpression.cs" />
     <Compile Include="ArrayOfType.cs" />
     <Compile Include="AssignmentExpression.cs" />
@@ -66,50 +71,56 @@
     <Compile Include="BooleanLiteralExpression.cs" />
     <Compile Include="BoxIlStatement.Generated.cs" />
     <Compile Include="BoxIlStatement.NotGenerated.cs" />
-    <Compile Include="Branch32IlStatement.Generated.cs" />
-    <Compile Include="Branch32IlStatement.NotGenerated.cs" />
-    <Compile Include="Branch8IlStatement.Generated.cs" />
-    <Compile Include="Branch8IlStatement.NotGenerated.cs" />
+    <Compile Include="BoxOpcode.Generated.cs" />
+    <Compile Include="Branch32Opcode.Generated.cs" />
+    <Compile Include="Branch8Opcode.Generated.cs" />
+    <Compile Include="Branch8Opcode.NotGenerated.cs" />
     <Compile Include="BranchIlStatement.NotGenerated.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="BranchOnEqual32IlStatement.Generated.cs" />
-    <Compile Include="BranchOnEqual8IlStatement.Generated.cs" />
-    <Compile Include="BranchOnFalse32IlStatement.Generated.cs" />
-    <Compile Include="BranchOnFalse8IlStatement.Generated.cs" />
-    <Compile Include="BranchOnGreater32IlStatement.Generated.cs" />
-    <Compile Include="BranchOnGreater8IlStatement.Generated.cs" />
-    <Compile Include="BranchOnGreaterEqual32IlStatement.Generated.cs" />
-    <Compile Include="BranchOnGreaterEqual8IlStatement.Generated.cs" />
-    <Compile Include="BranchOnGreaterEqualUnsigned32IlStatement.Generated.cs" />
-    <Compile Include="BranchOnGreaterEqualUnsigned8IlStatement.Generated.cs" />
-    <Compile Include="BranchOnGreaterUnsigned32IlStatement.Generated.cs" />
-    <Compile Include="BranchOnGreaterUnsigned8IlStatement.Generated.cs" />
-    <Compile Include="BranchOnLess32IlStatement.Generated.cs" />
-    <Compile Include="BranchOnLess8IlStatement.Generated.cs" />
-    <Compile Include="BranchOnLessEqual32IlStatement.Generated.cs" />
-    <Compile Include="BranchOnLessEqual8IlStatement.Generated.cs" />
-    <Compile Include="BranchOnLessEqualUnsigned32IlStatement.Generated.cs" />
-    <Compile Include="BranchOnLessEqualUnsigned8IlStatement.Generated.cs" />
-    <Compile Include="BranchOnLessUnsigned32IlStatement.Generated.cs" />
-    <Compile Include="BranchOnLessUnsigned8IlStatement.Generated.cs" />
-    <Compile Include="BranchOnNotEqualOrUnordered32IlStatement.Generated.cs" />
-    <Compile Include="BranchOnNotEqualOrUnordered8IlStatement.Generated.cs" />
-    <Compile Include="BranchOnTrue32IlStatement.Generated.cs" />
-    <Compile Include="BranchOnTrue8IlStatement.Generated.cs" />
+    <Compile Include="BranchOnEqual32Opcode.Generated.cs" />
+    <Compile Include="BranchOnEqual8Opcode.Generated.cs" />
+    <Compile Include="BranchOnFalse32Opcode.Generated.cs" />
+    <Compile Include="BranchOnFalse8Opcode.Generated.cs" />
+    <Compile Include="BranchOnGreater32Opcode.Generated.cs" />
+    <Compile Include="BranchOnGreater8Opcode.Generated.cs" />
+    <Compile Include="BranchOnGreaterEqual32Opcode.Generated.cs" />
+    <Compile Include="BranchOnGreaterEqual8Opcode.Generated.cs" />
+    <Compile Include="BranchOnGreaterEqualUnsigned32Opcode.Generated.cs" />
+    <Compile Include="BranchOnGreaterEqualUnsigned8Opcode.Generated.cs" />
+    <Compile Include="BranchOnGreaterUnsigned32Opcode.Generated.cs" />
+    <Compile Include="BranchOnGreaterUnsigned8Opcode.Generated.cs" />
+    <Compile Include="BranchOnLess32Opcode.Generated.cs" />
+    <Compile Include="BranchOnLess8Opcode.Generated.cs" />
+    <Compile Include="BranchOnLessEqual32Opcode.Generated.cs" />
+    <Compile Include="BranchOnLessEqual8Opcode.Generated.cs" />
+    <Compile Include="BranchOnLessEqualUnsigned32Opcode.Generated.cs" />
+    <Compile Include="BranchOnLessEqualUnsigned8Opcode.Generated.cs" />
+    <Compile Include="BranchOnLessUnsigned32Opcode.Generated.cs" />
+    <Compile Include="BranchOnLessUnsigned8Opcode.Generated.cs" />
+    <Compile Include="BranchOnNotEqualOrUnordered32Opcode.Generated.cs" />
+    <Compile Include="BranchOnNotEqualOrUnordered8Opcode.Generated.cs" />
+    <Compile Include="BranchOnTrue32Opcode.Generated.cs" />
+    <Compile Include="BranchOnTrue8Opcode.Generated.cs" />
     <Compile Include="BreakIlStatement.Generated.cs" />
+    <Compile Include="BreakOpcode.Generated.cs" />
     <Compile Include="BreakStatement.cs" />
     <Compile Include="BreakStatement.NotGenerated.cs" />
     <Compile Include="CallMethodIlStatement.Generated.cs" />
     <Compile Include="CallMethodIlStatement.NotGenerated.cs" />
     <Compile Include="CallMethodIndirectIlStatement.Generated.cs" />
     <Compile Include="CallMethodIndirectIlStatement.NotGenerated.cs" />
+    <Compile Include="CallMethodIndirectOpcode.Generated.cs" />
+    <Compile Include="CallMethodOpcode.Generated.cs" />
     <Compile Include="CallVirtualIlStatement.Generated.cs" />
     <Compile Include="CallVirtualIlStatement.NotGenerated.cs" />
+    <Compile Include="CallVirtualOpcode.Generated.cs" />
     <Compile Include="CastClassIlStatement.Generated.cs" />
     <Compile Include="CastClassIlStatement.NotGenerated.cs" />
+    <Compile Include="CastClassOpcode.Generated.cs" />
     <Compile Include="CharLiteralExpression.cs" />
     <Compile Include="CheckFiniteIlStatement.Generated.cs" />
+    <Compile Include="CheckFiniteOpcode.Generated.cs" />
     <Compile Include="CilRenderer.cs" />
     <Compile Include="CilRenderingManager.cs" />
     <Compile Include="CilVerifier.cs" />
@@ -118,83 +129,128 @@
     <Compile Include="CodeFile.cs" />
     <Compile Include="CodeFileHeaderIncludeChildrenCollection.cs" />
     <Compile Include="CompareEqualIlStatement.Generated.cs" />
+    <Compile Include="CompareEqualOpcode.Generated.cs" />
     <Compile Include="CompareGreaterIlStatement.Generated.cs" />
+    <Compile Include="CompareGreaterOpcode.Generated.cs" />
     <Compile Include="CompareGreaterUnsignedIlStatement.Generated.cs" />
+    <Compile Include="CompareGreaterUnsignedOpcode.Generated.cs" />
     <Compile Include="CompareLessIlStatement.Generated.cs" />
+    <Compile Include="CompareLessOpcode.Generated.cs" />
     <Compile Include="CompareLessUnsignedIlStatement.Generated.cs" />
+    <Compile Include="CompareLessUnsignedOpcode.Generated.cs" />
     <Compile Include="ConstrainedPrefixIlStatement.Generated.cs" />
     <Compile Include="ConstrainedPrefixIlStatement.NotGenerated.cs" />
+    <Compile Include="ConstrainedPrefixOpcode.Generated.cs" />
     <Compile Include="ContinueStatement.cs" />
     <Compile Include="ContinueStatement.NotGenerated.cs" />
     <Compile Include="ConvertFloat32IlStatement.Generated.cs" />
+    <Compile Include="ConvertFloat32Opcode.Generated.cs" />
     <Compile Include="ConvertFloat64IlStatement.Generated.cs" />
+    <Compile Include="ConvertFloat64Opcode.Generated.cs" />
     <Compile Include="ConvertInt16IlStatement.Generated.cs" />
+    <Compile Include="ConvertInt16Opcode.Generated.cs" />
     <Compile Include="ConvertInt16OverflowIlStatement.Generated.cs" />
+    <Compile Include="ConvertInt16OverflowOpcode.Generated.cs" />
     <Compile Include="ConvertInt16OverflowUnisgnedIlStatement.Generated.cs" />
+    <Compile Include="ConvertInt16OverflowUnisgnedOpcode.Generated.cs" />
     <Compile Include="ConvertInt32IlStatement.Generated.cs" />
+    <Compile Include="ConvertInt32Opcode.Generated.cs" />
     <Compile Include="ConvertInt32OverflowIlStatement.Generated.cs" />
+    <Compile Include="ConvertInt32OverflowOpcode.Generated.cs" />
     <Compile Include="ConvertInt32OverflowUnisgnedIlStatement.Generated.cs" />
+    <Compile Include="ConvertInt32OverflowUnisgnedOpcode.Generated.cs" />
     <Compile Include="ConvertInt64IlStatement.Generated.cs" />
+    <Compile Include="ConvertInt64Opcode.Generated.cs" />
     <Compile Include="ConvertInt64OverflowIlStatement.Generated.cs" />
+    <Compile Include="ConvertInt64OverflowOpcode.Generated.cs" />
     <Compile Include="ConvertInt64OverflowUnisgnedIlStatement.Generated.cs" />
+    <Compile Include="ConvertInt64OverflowUnisgnedOpcode.Generated.cs" />
     <Compile Include="ConvertInt8IlStatement.Generated.cs" />
+    <Compile Include="ConvertInt8Opcode.Generated.cs" />
     <Compile Include="ConvertInt8OverflowIlStatement.Generated.cs" />
+    <Compile Include="ConvertInt8OverflowOpcode.Generated.cs" />
     <Compile Include="ConvertInt8OverflowUnisgnedIlStatement.Generated.cs" />
+    <Compile Include="ConvertInt8OverflowUnisgnedOpcode.Generated.cs" />
     <Compile Include="ConvertNativeIntIlStatement.Generated.cs" />
+    <Compile Include="ConvertNativeIntOpcode.Generated.cs" />
     <Compile Include="ConvertNativeIntOverflowIlStatement.Generated.cs" />
+    <Compile Include="ConvertNativeIntOverflowOpcode.Generated.cs" />
     <Compile Include="ConvertNativeIntOverflowUnisgnedIlStatement.Generated.cs" />
+    <Compile Include="ConvertNativeIntOverflowUnisgnedOpcode.Generated.cs" />
     <Compile Include="ConvertNativeUIntIlStatement.Generated.cs" />
+    <Compile Include="ConvertNativeUIntOpcode.Generated.cs" />
     <Compile Include="ConvertNativeUIntOverflowIlStatement.Generated.cs" />
+    <Compile Include="ConvertNativeUIntOverflowOpcode.Generated.cs" />
     <Compile Include="ConvertNativeUIntOverflowUnisgnedIlStatement.Generated.cs" />
+    <Compile Include="ConvertNativeUIntOverflowUnisgnedOpcode.Generated.cs" />
     <Compile Include="ConvertUInt16IlStatement.Generated.cs" />
+    <Compile Include="ConvertUInt16Opcode.Generated.cs" />
     <Compile Include="ConvertUInt16OverflowIlStatement.Generated.cs" />
+    <Compile Include="ConvertUInt16OverflowOpcode.Generated.cs" />
     <Compile Include="ConvertUInt16OverflowUnisgnedIlStatement.Generated.cs" />
+    <Compile Include="ConvertUInt16OverflowUnisgnedOpcode.Generated.cs" />
     <Compile Include="ConvertUInt32IlStatement.Generated.cs" />
+    <Compile Include="ConvertUInt32Opcode.Generated.cs" />
     <Compile Include="ConvertUInt32OverflowIlStatement.Generated.cs" />
+    <Compile Include="ConvertUInt32OverflowOpcode.Generated.cs" />
     <Compile Include="ConvertUInt32OverflowUnisgnedIlStatement.Generated.cs" />
+    <Compile Include="ConvertUInt32OverflowUnisgnedOpcode.Generated.cs" />
     <Compile Include="ConvertUInt64IlStatement.Generated.cs" />
+    <Compile Include="ConvertUInt64Opcode.Generated.cs" />
     <Compile Include="ConvertUInt64OverflowIlStatement.Generated.cs" />
+    <Compile Include="ConvertUInt64OverflowOpcode.Generated.cs" />
     <Compile Include="ConvertUInt64OverflowUnisgnedIlStatement.Generated.cs" />
+    <Compile Include="ConvertUInt64OverflowUnisgnedOpcode.Generated.cs" />
     <Compile Include="ConvertUInt8IlStatement.Generated.cs" />
+    <Compile Include="ConvertUInt8Opcode.Generated.cs" />
     <Compile Include="ConvertUInt8OverflowIlStatement.Generated.cs" />
+    <Compile Include="ConvertUInt8OverflowOpcode.Generated.cs" />
     <Compile Include="ConvertUInt8OverflowUnisgnedIlStatement.Generated.cs" />
+    <Compile Include="ConvertUInt8OverflowUnisgnedOpcode.Generated.cs" />
     <Compile Include="ConvertUIntToFloatIlStatement.Generated.cs" />
+    <Compile Include="ConvertUIntToFloatOpcode.Generated.cs" />
     <Compile Include="CopyBlockIlStatement.Generated.cs" />
+    <Compile Include="CopyBlockOpcode.Generated.cs" />
     <Compile Include="CopyObjectIlStatement.Generated.cs" />
     <Compile Include="CopyObjectIlStatement.NotGenerated.cs" />
+    <Compile Include="CopyObjectOpcode.Generated.cs" />
     <Compile Include="CSharpParser.cs" />
     <Compile Include="CSharpRenderContext.cs" />
     <Compile Include="CSharpVerifier.cs" />
-    <Compile Include="Csx Files\GenerateIlStatementClasses.cs" />
-    <Compile Include="Csx Files\GenerateIlStatementRegistration.cs" />
+    <Compile Include="Csx Files\Generate_IlStatement_Classes.cs" />
+    <Compile Include="Csx Files\GenerateOpcodeClasses.cs" />
     <Compile Include="Decompiler.cs" />
     <Compile Include="DecrementExpression.cs" />
     <Compile Include="Disassembler.cs" />
     <Compile Include="DisassemblyManager.cs" />
     <Compile Include="DivIlStatement.Generated.cs" />
+    <Compile Include="DivOpcode.Generated.cs" />
     <Compile Include="DivUnsignedIlStatement.Generated.cs" />
+    <Compile Include="DivUnsignedOpcode.Generated.cs" />
     <Compile Include="DupIlStatement.Generated.cs" />
+    <Compile Include="DupOpcode.Generated.cs" />
     <Compile Include="EnumType.cs" />
     <Compile Include="Extractor.cs" />
     <Compile Include="GenericTypeArgumentCollection.cs" />
     <Compile Include="HeaderFile.cs" />
     <Compile Include="HeaderInclude.cs" />
-    <Compile Include="IArgumentContainerIlStatement.cs" />
     <Compile Include="IFieldTokenContainerIlStatement.cs" />
     <Compile Include="IfStatement.NotGenerated.cs" />
     <Compile Include="ILocalVarContainerIlStatement.cs" />
-    <Compile Include="IlStatement.Registration.Generated.cs" />
     <Compile Include="IMethodTokenContainerIlStatement.cs" />
     <Compile Include="IncrementExpression.cs" />
     <Compile Include="InitBlockIlStatement.Generated.cs" />
+    <Compile Include="InitBlockOpcode.Generated.cs" />
     <Compile Include="InitializeObjectIlStatement.Generated.cs" />
     <Compile Include="InitializeObjectIlStatement.NotGenerated.cs" />
+    <Compile Include="InitializeObjectOpcode.Generated.cs" />
     <Compile Include="InterfaceInheritance.cs" />
     <Compile Include="IProjectElement.cs" />
     <Compile Include="IExpressionContainer.cs" />
     <Compile Include="IlStatement.NotGenerated.cs" />
     <Compile Include="IsInstanceIlStatement.Generated.cs" />
     <Compile Include="IsInstanceIlStatement.NotGenerated.cs" />
+    <Compile Include="IsInstanceOpcode.Generated.cs" />
     <Compile Include="IStatementContainerBase.cs" />
     <Compile Include="ISystemConstructor.cs" />
     <Compile Include="ISystemMethod.cs" />
@@ -203,178 +259,271 @@
     <Compile Include="ITypeTokenContainerIlStatement.cs" />
     <Compile Include="JumpIlStatement.Generated.cs" />
     <Compile Include="JumpIlStatement.NotGenerated.cs" />
-    <Compile Include="LoadArgument0IlStatement.Generated.cs" />
-    <Compile Include="LoadArgument1IlStatement.Generated.cs" />
-    <Compile Include="LoadArgument2IlStatement.Generated.cs" />
-    <Compile Include="LoadArgument3IlStatement.Generated.cs" />
+    <Compile Include="JumpOpcode.Generated.cs" />
+    <Compile Include="LoadArgument0Opcode.Generated.cs" />
+    <Compile Include="LoadArgument1Opcode.Generated.cs" />
+    <Compile Include="LoadArgument2Opcode.Generated.cs" />
+    <Compile Include="LoadArgument3Opcode.Generated.cs" />
     <Compile Include="LoadArgumentAddressIlStatement.Generated.cs" />
     <Compile Include="LoadArgumentAddressIlStatement.NotGenerated.cs" />
-    <Compile Include="LoadArgumentAddressSIlStatement.Generated.cs" />
-    <Compile Include="LoadArgumentAddressSIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadArgumentAddressOpcode.Generated.cs" />
+    <Compile Include="LoadArgumentAddressSOpcode.Generated.cs" />
     <Compile Include="LoadArgumentIlStatement.Generated.cs" />
     <Compile Include="LoadArgumentIlStatement.NotGenerated.cs" />
-    <Compile Include="LoadArgumentSIlStatement.Generated.cs" />
-    <Compile Include="LoadArgumentSIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadArgumentOpcode.Generated.cs" />
+    <Compile Include="LoadArgumentSOpcode.Generated.cs" />
     <Compile Include="LoadArrayLengthIlStatement.Generated.cs" />
+    <Compile Include="LoadArrayLengthOpcode.Generated.cs" />
     <Compile Include="LoadElementAddressIlStatement.Generated.cs" />
     <Compile Include="LoadElementAddressIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadElementAddressOpcode.Generated.cs" />
     <Compile Include="LoadElementFloat32IlStatement.Generated.cs" />
+    <Compile Include="LoadElementFloat32Opcode.Generated.cs" />
     <Compile Include="LoadElementFloat64IlStatement.Generated.cs" />
+    <Compile Include="LoadElementFloat64Opcode.Generated.cs" />
     <Compile Include="LoadElementIlStatement.Generated.cs" />
     <Compile Include="LoadElementIlStatement.NotGenerated.cs" />
     <Compile Include="LoadElementInt16IlStatement.Generated.cs" />
+    <Compile Include="LoadElementInt16Opcode.Generated.cs" />
     <Compile Include="LoadElementInt32IlStatement.Generated.cs" />
+    <Compile Include="LoadElementInt32Opcode.Generated.cs" />
     <Compile Include="LoadElementInt64IlStatement.Generated.cs" />
+    <Compile Include="LoadElementInt64Opcode.Generated.cs" />
     <Compile Include="LoadElementInt8IlStatement.Generated.cs" />
+    <Compile Include="LoadElementInt8Opcode.Generated.cs" />
     <Compile Include="LoadElementNativeIntIlStatement.Generated.cs" />
+    <Compile Include="LoadElementNativeIntOpcode.Generated.cs" />
     <Compile Include="LoadElementObjectRefIlStatement.Generated.cs" />
+    <Compile Include="LoadElementObjectRefOpcode.Generated.cs" />
+    <Compile Include="LoadElementOpcode.Generated.cs" />
     <Compile Include="LoadElementUInt16IlStatement.Generated.cs" />
+    <Compile Include="LoadElementUInt16Opcode.Generated.cs" />
     <Compile Include="LoadElementUInt32IlStatement.Generated.cs" />
+    <Compile Include="LoadElementUInt32Opcode.Generated.cs" />
     <Compile Include="LoadElementUInt8IlStatement.Generated.cs" />
+    <Compile Include="LoadElementUInt8Opcode.Generated.cs" />
     <Compile Include="LoadFieldAddressIlStatement.Generated.cs" />
     <Compile Include="LoadFieldAddressIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadFieldAddressOpcode.Generated.cs" />
     <Compile Include="LoadFieldIlStatement.Generated.cs" />
     <Compile Include="LoadFieldIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadFieldOpcode.Generated.cs" />
     <Compile Include="LoadFloat32NumericConstantIlStatement.Generated.cs" />
     <Compile Include="LoadFloat32NumericConstantIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadFloat32NumericConstantOpcode.Generated.cs" />
     <Compile Include="LoadFloat64NumericConstantIlStatement.Generated.cs" />
     <Compile Include="LoadFloat64NumericConstantIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadFloat64NumericConstantOpcode.Generated.cs" />
     <Compile Include="LoadIndirectFloat32IlStatement.Generated.cs" />
+    <Compile Include="LoadIndirectFloat32Opcode.Generated.cs" />
     <Compile Include="LoadIndirectFloat64IlStatement.Generated.cs" />
+    <Compile Include="LoadIndirectFloat64Opcode.Generated.cs" />
     <Compile Include="LoadIndirectInt16IlStatement.Generated.cs" />
+    <Compile Include="LoadIndirectInt16Opcode.Generated.cs" />
     <Compile Include="LoadIndirectInt32IlStatement.Generated.cs" />
+    <Compile Include="LoadIndirectInt32Opcode.Generated.cs" />
     <Compile Include="LoadIndirectInt64IlStatement.Generated.cs" />
+    <Compile Include="LoadIndirectInt64Opcode.Generated.cs" />
     <Compile Include="LoadIndirectInt8IlStatement.Generated.cs" />
+    <Compile Include="LoadIndirectInt8Opcode.Generated.cs" />
     <Compile Include="LoadIndirectNativeIntIlStatement.Generated.cs" />
+    <Compile Include="LoadIndirectNativeIntOpcode.Generated.cs" />
     <Compile Include="LoadIndirectObjectRefIlStatement.Generated.cs" />
+    <Compile Include="LoadIndirectObjectRefOpcode.Generated.cs" />
     <Compile Include="LoadIndirectUInt16IlStatement.Generated.cs" />
+    <Compile Include="LoadIndirectUInt16Opcode.Generated.cs" />
     <Compile Include="LoadIndirectUInt32IlStatement.Generated.cs" />
+    <Compile Include="LoadIndirectUInt32Opcode.Generated.cs" />
     <Compile Include="LoadIndirectUInt8IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstant0IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstant1IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstant2IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstant3IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstant4IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstant5IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstant6IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstant7IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstant8IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstantM1IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstantS32IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstantS32IlStatement.NotGenerated.cs" />
-    <Compile Include="LoadIntNumericConstantS64IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstantS64IlStatement.NotGenerated.cs" />
-    <Compile Include="LoadIntNumericConstantS8IlStatement.Generated.cs" />
-    <Compile Include="LoadIntNumericConstantS8IlStatement.NotGenerated.cs" />
-    <Compile Include="LoadLocalVar0IlStatement.Generated.cs" />
-    <Compile Include="LoadLocalVar1IlStatement.Generated.cs" />
-    <Compile Include="LoadLocalVar2IlStatement.Generated.cs" />
-    <Compile Include="LoadLocalVar3IlStatement.Generated.cs" />
+    <Compile Include="LoadIndirectUInt8Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstant0Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstant1Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstant2Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstant3Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstant4Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstant5Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstant6Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstant7Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstant8Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstantM1Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstantS32Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstantS64Opcode.Generated.cs" />
+    <Compile Include="LoadIntNumericConstantS8Opcode.Generated.cs" />
+    <Compile Include="LoadLocalVar0Opcode.Generated.cs" />
+    <Compile Include="LoadLocalVar1Opcode.Generated.cs" />
+    <Compile Include="LoadLocalVar2Opcode.Generated.cs" />
+    <Compile Include="LoadLocalVar3Opcode.Generated.cs" />
     <Compile Include="LoadLocalVarAddressIlStatement.Generated.cs" />
     <Compile Include="LoadLocalVarAddressIlStatement.NotGenerated.cs" />
-    <Compile Include="LoadLocalVarAddressSIlStatement.Generated.cs" />
-    <Compile Include="LoadLocalVarAddressSIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadLocalVarAddressOpcode.Generated.cs" />
+    <Compile Include="LoadLocalVarAddressSOpcode.Generated.cs" />
     <Compile Include="LoadLocalVarIlStatement.Generated.cs" />
     <Compile Include="LoadLocalVarIlStatement.NotGenerated.cs" />
-    <Compile Include="LoadLocalVarSIlStatement.Generated.cs" />
-    <Compile Include="LoadLocalVarSIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadLocalVarOpcode.Generated.cs" />
+    <Compile Include="LoadLocalVarSOpcode.Generated.cs" />
     <Compile Include="LoadMethodPointerIlStatement.Generated.cs" />
     <Compile Include="LoadMethodPointerIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadMethodPointerOpcode.Generated.cs" />
     <Compile Include="LoadNullIlStatement.Generated.cs" />
+    <Compile Include="LoadNullOpcode.Generated.cs" />
     <Compile Include="LoadObjectIlStatement.Generated.cs" />
     <Compile Include="LoadObjectIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadObjectOpcode.Generated.cs" />
     <Compile Include="LoadStaticFieldAddressIlStatement.Generated.cs" />
     <Compile Include="LoadStaticFieldAddressIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadStaticFieldAddressOpcode.Generated.cs" />
     <Compile Include="LoadStaticFieldIlStatement.Generated.cs" />
     <Compile Include="LoadStaticFieldIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadStaticFieldOpcode.Generated.cs" />
     <Compile Include="LoadStringIlStatement.Generated.cs" />
     <Compile Include="LoadStringIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadStringOpcode.Generated.cs" />
     <Compile Include="LoadVirtualMethodPointerIlStatement.Generated.cs" />
     <Compile Include="LoadVirtualMethodPointerIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadVirtualMethodPointerOpcode.Generated.cs" />
     <Compile Include="LocalVar.cs" />
     <Compile Include="LocalVarAccessExpression.cs" />
     <Compile Include="LoopStatement.cs" />
     <Compile Include="MakeRefAnyIlStatement.Generated.cs" />
     <Compile Include="MakeRefAnyIlStatement.NotGenerated.cs" />
+    <Compile Include="MakeRefAnyOpcode.Generated.cs" />
     <Compile Include="MethodLocalVarChildrenCollection.cs" />
     <Compile Include="MulIlStatement.Generated.cs" />
+    <Compile Include="MulOpcode.Generated.cs" />
     <Compile Include="MulOverflowIlStatement.Generated.cs" />
+    <Compile Include="MulOverflowOpcode.Generated.cs" />
     <Compile Include="MulOverflowUnsignedIlStatement.Generated.cs" />
+    <Compile Include="MulOverflowUnsignedOpcode.Generated.cs" />
     <Compile Include="NegateIlStatement.Generated.cs" />
+    <Compile Include="NegateOpcode.Generated.cs" />
     <Compile Include="NewArrayExpression.cs" />
     <Compile Include="NewArrayIlStatement.Generated.cs" />
     <Compile Include="NewArrayIlStatement.NotGenerated.cs" />
+    <Compile Include="NewArrayOpcode.Generated.cs" />
     <Compile Include="NewExpression.cs" />
     <Compile Include="NewObjectIlStatement.Generated.cs" />
     <Compile Include="NewObjectIlStatement.NotGenerated.cs" />
+    <Compile Include="NewObjectOpcode.Generated.cs" />
     <Compile Include="NopIlStatement.Generated.cs" />
+    <Compile Include="NopOpcode.Generated.cs" />
     <Compile Include="NoPrefixIlStatement.Generated.cs" />
     <Compile Include="NoPrefixIlStatement.NotGenerated.cs" />
+    <Compile Include="NoPrefixOpcode.Generated.cs" />
     <Compile Include="NotIlStatement.Generated.cs" />
+    <Compile Include="NotOpcode.Generated.cs" />
     <Compile Include="NullExpression.cs" />
     <Compile Include="ObjectiveCRenderer.cs" />
+    <Compile Include="Opcode.NotGenerated.cs" />
     <Compile Include="OrIlStatement.Generated.cs" />
+    <Compile Include="OrOpcode.Generated.cs" />
+    <Compile Include="ParameterCollectionEditorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ParameterCollectionEditorForm.Designer.cs">
+      <DependentUpon>ParameterCollectionEditorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ParameterEditorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ParameterEditorForm.Designer.cs">
+      <DependentUpon>ParameterEditorForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="PopIlStatement.Generated.cs" />
+    <Compile Include="PopOpcode.Generated.cs" />
     <Compile Include="PrefixIlStatement.NotGenerated.cs" />
+    <Compile Include="PrefixOpcode.NotGenerated.cs" />
     <Compile Include="ProjectElement.cs" />
     <Compile Include="ProjectElementProjectElementChildrenCollection.cs" />
     <Compile Include="ProjectInterlinkingParentChildrenCollection.cs" />
     <Compile Include="ReadOnlyPrefixIlStatement.Generated.cs" />
+    <Compile Include="ReadOnlyPrefixOpcode.Generated.cs" />
     <Compile Include="RemIlStatement.Generated.cs" />
+    <Compile Include="RemOpcode.Generated.cs" />
     <Compile Include="RemUnsignedIlStatement.Generated.cs" />
+    <Compile Include="RemUnsignedOpcode.Generated.cs" />
     <Compile Include="RethrowIlStatement.Generated.cs" />
+    <Compile Include="RethrowOpcode.Generated.cs" />
     <Compile Include="ReturnIlStatement.Generated.cs" />
+    <Compile Include="ReturnOpcode.Generated.cs" />
     <Compile Include="ReturnStatement.cs" />
     <Compile Include="ShiftLeftIlStatement.Generated.cs" />
+    <Compile Include="ShiftLeftOpcode.Generated.cs" />
     <Compile Include="ShiftRightIlStatement.Generated.cs" />
+    <Compile Include="ShiftRightOpcode.Generated.cs" />
     <Compile Include="ShiftRightUnsignedIlStatement.Generated.cs" />
+    <Compile Include="ShiftRightUnsignedOpcode.Generated.cs" />
     <Compile Include="SizeOfIlStatement.Generated.cs" />
     <Compile Include="SizeOfIlStatement.NotGenerated.cs" />
+    <Compile Include="SizeOfOpcode.Generated.cs" />
     <Compile Include="SourceFile.cs" />
     <Compile Include="Statement.NotGenerated.cs" />
     <Compile Include="StatementContainerStatement.cs" />
     <Compile Include="StoreArgumentIlStatement.Generated.cs" />
     <Compile Include="StoreArgumentIlStatement.NotGenerated.cs" />
-    <Compile Include="StoreArgumentSIlStatement.Generated.cs" />
-    <Compile Include="StoreArgumentSIlStatement.NotGenerated.cs" />
+    <Compile Include="StoreArgumentOpcode.Generated.cs" />
+    <Compile Include="StoreArgumentSOpcode.Generated.cs" />
     <Compile Include="StoreElementFloat32IlStatement.Generated.cs" />
+    <Compile Include="StoreElementFloat32Opcode.Generated.cs" />
     <Compile Include="StoreElementFloat64IlStatement.Generated.cs" />
+    <Compile Include="StoreElementFloat64Opcode.Generated.cs" />
     <Compile Include="StoreElementIlStatement.Generated.cs" />
     <Compile Include="StoreElementIlStatement.NotGenerated.cs" />
     <Compile Include="StoreElementInt16IlStatement.Generated.cs" />
+    <Compile Include="StoreElementInt16Opcode.Generated.cs" />
     <Compile Include="StoreElementInt32IlStatement.Generated.cs" />
+    <Compile Include="StoreElementInt32Opcode.Generated.cs" />
     <Compile Include="StoreElementInt64IlStatement.Generated.cs" />
+    <Compile Include="StoreElementInt64Opcode.Generated.cs" />
     <Compile Include="StoreElementInt8IlStatement.Generated.cs" />
+    <Compile Include="StoreElementInt8Opcode.Generated.cs" />
     <Compile Include="StoreElementNativeIntIlStatement.Generated.cs" />
+    <Compile Include="StoreElementNativeIntOpcode.Generated.cs" />
     <Compile Include="StoreElementObjectRefIlStatement.Generated.cs" />
+    <Compile Include="StoreElementObjectRefOpcode.Generated.cs" />
+    <Compile Include="StoreElementOpcode.Generated.cs" />
     <Compile Include="StoreFieldIlStatement.Generated.cs" />
     <Compile Include="StoreFieldIlStatement.NotGenerated.cs" />
+    <Compile Include="StoreFieldOpcode.Generated.cs" />
     <Compile Include="StoreIndirectFloat32IlStatement.Generated.cs" />
+    <Compile Include="StoreIndirectFloat32Opcode.Generated.cs" />
     <Compile Include="StoreIndirectFloat64IlStatement.Generated.cs" />
+    <Compile Include="StoreIndirectFloat64Opcode.Generated.cs" />
     <Compile Include="StoreIndirectInt16IlStatement.Generated.cs" />
+    <Compile Include="StoreIndirectInt16Opcode.Generated.cs" />
     <Compile Include="StoreIndirectInt32IlStatement.Generated.cs" />
+    <Compile Include="StoreIndirectInt32Opcode.Generated.cs" />
     <Compile Include="StoreIndirectInt64IlStatement.Generated.cs" />
+    <Compile Include="StoreIndirectInt64Opcode.Generated.cs" />
     <Compile Include="StoreIndirectInt8IlStatement.Generated.cs" />
+    <Compile Include="StoreIndirectInt8Opcode.Generated.cs" />
     <Compile Include="StoreIndirectNativeIntIlStatement.Generated.cs" />
+    <Compile Include="StoreIndirectNativeIntOpcode.Generated.cs" />
     <Compile Include="StoreIndirectObjectRefIlStatement.Generated.cs" />
-    <Compile Include="StoreLocalVar0IlStatement.Generated.cs" />
-    <Compile Include="StoreLocalVar1IlStatement.Generated.cs" />
-    <Compile Include="StoreLocalVar2IlStatement.Generated.cs" />
-    <Compile Include="StoreLocalVar3IlStatement.Generated.cs" />
+    <Compile Include="StoreIndirectObjectRefOpcode.Generated.cs" />
+    <Compile Include="StoreLocalVar0Opcode.Generated.cs" />
+    <Compile Include="StoreLocalVar1Opcode.Generated.cs" />
+    <Compile Include="StoreLocalVar2Opcode.Generated.cs" />
+    <Compile Include="StoreLocalVar3Opcode.Generated.cs" />
     <Compile Include="StoreLocalVarIlStatement.Generated.cs" />
     <Compile Include="StoreLocalVarIlStatement.NotGenerated.cs" />
-    <Compile Include="StoreLocalVarSIlStatement.Generated.cs" />
-    <Compile Include="StoreLocalVarSIlStatement.NotGenerated.cs" />
+    <Compile Include="StoreLocalVarOpcode.Generated.cs" />
+    <Compile Include="StoreLocalVarSOpcode.Generated.cs" />
     <Compile Include="StoreObjectIlStatement.Generated.cs" />
     <Compile Include="StoreObjectIlStatement.NotGenerated.cs" />
+    <Compile Include="StoreObjectOpcode.Generated.cs" />
     <Compile Include="StoreStaticFieldIlStatement.Generated.cs" />
     <Compile Include="StoreStaticFieldIlStatement.NotGenerated.cs" />
+    <Compile Include="StoreStaticFieldOpcode.Generated.cs" />
     <Compile Include="Struct.cs" />
     <Compile Include="SubIlStatement.Generated.cs" />
+    <Compile Include="SubOpcode.Generated.cs" />
     <Compile Include="SubOverflowIlStatement.Generated.cs" />
+    <Compile Include="SubOverflowOpcode.Generated.cs" />
     <Compile Include="SubOverflowUnsignedIlStatement.Generated.cs" />
+    <Compile Include="SubOverflowUnsignedOpcode.Generated.cs" />
     <Compile Include="SwitchIlStatement.Generated.cs" />
     <Compile Include="SwitchIlStatement.NotGenerated.cs" />
+    <Compile Include="SwitchOpcode.Generated.cs" />
     <Compile Include="SystemClass.cs" />
     <Compile Include="SystemConstructor.cs" />
     <Compile Include="SystemEnum.cs" />
@@ -393,7 +542,9 @@
     <Compile Include="SystemValueType.cs" />
     <Compile Include="SystemVariable.cs" />
     <Compile Include="TailPrefixIlStatement.Generated.cs" />
+    <Compile Include="TailPrefixOpcode.Generated.cs" />
     <Compile Include="ThrowIlStatement.Generated.cs" />
+    <Compile Include="ThrowOpcode.Generated.cs" />
     <Compile Include="TypeConstructorChildrenCollection.cs" />
     <Compile Include="TypeConverter.cs" />
     <Compile Include="TypeFieldChildrenCollection.cs" />
@@ -485,11 +636,14 @@
     <Compile Include="TypeVisibility.cs" />
     <Compile Include="UnalignedPrefixIlStatement.Generated.cs" />
     <Compile Include="UnalignedPrefixIlStatement.NotGenerated.cs" />
+    <Compile Include="UnalignedPrefixOpcode.Generated.cs" />
     <Compile Include="UnaryOperationExpression.cs" />
     <Compile Include="UnboxAnyIlStatement.Generated.cs" />
     <Compile Include="UnboxAnyIlStatement.NotGenerated.cs" />
+    <Compile Include="UnboxAnyOpcode.Generated.cs" />
     <Compile Include="UnboxIlStatement.Generated.cs" />
     <Compile Include="UnboxIlStatement.NotGenerated.cs" />
+    <Compile Include="UnboxOpcode.Generated.cs" />
     <Compile Include="ValueExpression.cs" />
     <Compile Include="Variable.cs" />
     <Compile Include="VerificationReport.cs" />
@@ -497,25 +651,126 @@
     <Compile Include="Verifier.cs" />
     <Compile Include="Verifier.Generated.cs" />
     <Compile Include="VolatilePrefixIlStatement.Generated.cs" />
+    <Compile Include="VolatilePrefixOpcode.Generated.cs" />
     <Compile Include="WhileStatement.cs" />
     <Compile Include="XorIlStatement.Generated.cs" />
+    <Compile Include="XorOpcode.Generated.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="AutoClasses.pl" />
     <None Include="autogen.pl" />
+    <Compile Include="Branch32Opcode.NotGenerated.cs" />
+    <Compile Include="BranchOnEqualIlStatement.Generated.cs" />
+    <Compile Include="BranchOnEqualIlStatement.NotGenerated.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BranchOnFalseIlStatement.NotGenerated.cs" />
+    <Compile Include="BranchOnFalseIlStatement.Generated.cs" />
+    <Compile Include="BranchOnGreaterEqualIlStatement.Generated.cs" />
+    <Compile Include="BranchOnGreaterEqualIlStatement.NotGenerated.cs" />
+    <Compile Include="BranchOnGreaterEqualUnsignedIlStatement.Generated.cs" />
+    <Compile Include="BranchOnGreaterEqualUnsignedIlStatement.NotGenerated.cs" />
+    <Compile Include="BranchOnGreaterIlStatement.Generated.cs" />
+    <Compile Include="BranchOnGreaterIlStatement.NotGenerated.cs" />
+    <Compile Include="BranchOnGreaterUnsignedIlStatement.Generated.cs" />
+    <Compile Include="BranchOnGreaterUnsignedIlStatement.NotGenerated.cs" />
+    <Compile Include="BranchOnLessEqualIlStatement.Generated.cs" />
+    <Compile Include="BranchOnLessEqualIlStatement.NotGenerated.cs" />
+    <Compile Include="BranchOnLessEqualUnsignedIlStatement.Generated.cs" />
+    <Compile Include="BranchOnLessEqualUnsignedIlStatement.NotGenerated.cs" />
+    <Compile Include="BranchOnLessIlStatement.Generated.cs" />
+    <Compile Include="BranchOnLessIlStatement.NotGenerated.cs" />
+    <Compile Include="BranchOnLessUnsignedIlStatement.Generated.cs" />
+    <Compile Include="BranchOnLessUnsignedIlStatement.NotGenerated.cs" />
+    <Compile Include="BranchOnNotEqualOrUnorderedIlStatement.Generated.cs" />
+    <Compile Include="BranchOnNotEqualOrUnorderedIlStatement.NotGenerated.cs" />
+    <Compile Include="BranchOnTrueIlStatement.Generated.cs" />
+    <Compile Include="BranchOnTrueIlStatement.NotGenerated.cs" />
+    <Compile Include="BranchOpcode.NotGenerated.cs" />
+    <Compile Include="BranchUnconditionalIlStatement.Generated.cs" />
+    <Compile Include="BranchUnconditionalIlStatement.NotGenerated.cs" />
+    <Compile Include="Csx Files\Generate_IlStatement_Opcode_Conversion.cs" />
+    <Compile Include="Csx Files\Generate_Opcode_Registration.cs" />
+    <Compile Include="Csx Files\Generate_Statement_IlStatement_Conversion.cs" />
+    <Compile Include="Decompiler.StatementConversion.Generated.cs" />
+    <Compile Include="DecompilerJewel.BranchPath.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.Designer.cs">
+      <DependentUpon>DecompilerJewel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DecompilerJewel.Entities.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.JewelElement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.JewelElementReceiverOrderedParentChildrenCollection.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.JewelPath.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.Menu.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="IlStatement.OpcodeConversion.Generated.cs" />
+    <Compile Include="IParameterContainerIlStatement.cs" />
+    <Compile Include="LoadIndirectIntIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadIndirectUIntIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadIntNumericConstantIlStatement.Generated.cs" />
+    <Compile Include="LoadIntNumericConstantIlStatement.NotGenerated.cs" />
+    <Compile Include="MethodSelectionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MethodSelectionForm.Designer.cs">
+      <DependentUpon>MethodSelectionForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Opcode.Registration.Generated.cs" />
+    <Compile Include="DecompilerJewel.Receiver.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.ReceiverSourceNeighborCollection.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.Source.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.SourceReceiverNeighborCollection.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="StoreIndirectIntIlStatement.NotGenerated.cs" />
     <None Include="Build.cd" />
     <None Include="Csx Files\csx.bat" />
+    <Content Include="Csx Files\Opcodes.txt" />
     <None Include="Key.snk" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="AutoClasses.pl.txt" />
     <Content Include="autogen.txt" />
+    <Content Include="Csx Files\IlStatement_from_Opcode.txt" />
+    <Content Include="Csx Files\IlStatement_Table.txt" />
     <Content Include="Csx Files\IlStatement_OpcodeDescriptions.txt" />
-    <Content Include="Csx Files\IlStatement_OpcodeTable.txt" />
+    <Content Include="Csx Files\Statement_from_IlStatement.txt" />
     <Content Include="ProposedChangesToPerlModule.txt" />
     <Content Include="todo.txt" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="MethodSelectionForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>MethodSelectionForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ParameterCollectionEditorForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ParameterCollectionEditorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ParameterEditorForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ParameterEditorForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="TypeSelectionForm.resx">
       <DependentUpon>TypeSelectionForm.cs</DependentUpon>
       <SubType>Designer</SubType>
@@ -525,13 +780,25 @@
     <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\MetaphysicsIndustries.Algorithms\MetaphysicsIndustries.Algorithms.csproj">
+      <Project>{111A77F9-C8A6-4CEA-9FE6-421391D18A49}</Project>
+      <Name>MetaphysicsIndustries.Algorithms</Name>
+    </ProjectReference>
     <ProjectReference Include="..\MetaphysicsIndustries.Collections\MetaphysicsIndustries.Collections.csproj">
       <Project>{FF2B8A90-E8D2-4CF6-81E6-4A7BCE1FF900}</Project>
       <Name>MetaphysicsIndustries.Collections</Name>
     </ProjectReference>
+    <ProjectReference Include="..\MetaphysicsIndustries.Crystalline\MetaphysicsIndustries.Crystalline.csproj">
+      <Project>{A2EA7ECC-F70D-40F4-BAEB-8E21608DCDDA}</Project>
+      <Name>MetaphysicsIndustries.Crystalline</Name>
+    </ProjectReference>
     <ProjectReference Include="..\MetaphysicsIndustries.Serialization\MetaphysicsIndustries.Serialization.csproj">
       <Project>{486F1C93-4C96-436A-860D-D77DC7F48FB9}</Project>
       <Name>MetaphysicsIndustries.Serialization</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MetaphysicsIndustries.Utilities\MetaphysicsIndustries.Utilities.csproj">
+      <Project>{221A3FBA-E14C-4F05-A099-42508116E910}</Project>
+      <Name>MetaphysicsIndustries.Utilities</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />

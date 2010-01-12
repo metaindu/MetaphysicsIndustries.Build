@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 10 December 2009                                         *
+ *  Date Generated: 21 December 2009                                         *
  *                                                                           *
  *   A class that represents a "store local var1".                           *
  *                                                                           *
@@ -19,10 +19,10 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class StoreLocalVar1IlStatement : IlStatement
     {
-        public override byte IlByte
+        public StoreLocalVar1IlStatement()
         {
-            get { return 0x0B; }
         }
+
         public override string AssemblerName
         {
             get { return "stloc.1"; }

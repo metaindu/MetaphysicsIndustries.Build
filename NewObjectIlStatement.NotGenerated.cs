@@ -26,9 +26,9 @@ namespace MetaphysicsIndustries.Build
             set { _ctor = value; }
         }
 
-        public override void ProcessExtraBytes(byte[] extraBytes, DisassemblyManager disassemblyManager)
+        public override void ProcessOpcode(Opcode opcode, DisassemblyManager disassemblyManager)
         {
-            Ctor = (Constructor)disassemblyManager.ResolveMethod(extraBytes);
+            Ctor = (Constructor)disassemblyManager.ResolveMethod(opcode.GetExtraBytes());
         }
 
         #region IMethodTokenContainerIlStatement Members

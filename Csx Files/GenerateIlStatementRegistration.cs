@@ -59,7 +59,7 @@ namespace csx
                 {
                     Console.WriteLine("    {0}", inst.ClassName);
 
-                    lines.Add(string.Format("            RegisterIlStatementType<{0}>();", inst.ClassName));
+                    lines.Add(string.Format("            Register{2}IlStatementType<{0}>(0x{1});", inst.ClassName, inst.Opcode.ToString("X2"), (inst.IsExtended ? "Extended" : string.Empty)));
                 }
 
 
