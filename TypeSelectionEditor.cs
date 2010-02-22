@@ -91,7 +91,7 @@ namespace MetaphysicsIndustries.Build
 
         //private void GatherTypes(Namespace ns, Set<MetaphysicsIndustries.Build.Type> types)
         //{
-        //    foreach (Build.Type type in ns.Types)
+        //    foreach (Build.Type type in ns.TypeIndexes)
         //    {
         //        types.Add(type);
         //    }

@@ -241,7 +241,7 @@ namespace MetaphysicsIndustries.Build
         //    Properties.Clear();
         //    Events.Clear();
         //    Fields.Clear();
-        //    GenericTypeArguments.Clear();
+        //    TypeArguments.Clear();
 
         //    Name = lines.GetNext();
         //    Description = lines.GetNext();
@@ -577,20 +577,20 @@ namespace MetaphysicsIndustries.Build
         //    {
         //        args.Add((Type)des.GetObjectFromId(int.Parse(lines.GetNext())));
         //    }
-        //    GenericTypeArguments.Clear();
+        //    TypeArguments.Clear();
         //    foreach (Type arg in args)
         //    {
-        //        GenericTypeArguments.Add(arg);
+        //        TypeArguments.Add(arg);
         //    }
         //}
 
         //protected virtual void SerializeGenericTypeParameters(SerializationContext ser)
         //{
-        //    ser.WriteLine(GenericTypeArguments.Count.ToString());
+        //    ser.WriteLine(TypeArguments.Count.ToString());
         //    int i;
-        //    for (i = 0; i < GenericTypeArguments.Count; i++)
+        //    for (i = 0; i < TypeArguments.Count; i++)
         //    {
-        //        ser.WriteLine(ser.GetIdFromObject(GenericTypeArguments[i]).ToString());
+        //        ser.WriteLine(ser.GetIdFromObject(TypeArguments[i]).ToString());
         //    }
         //}
 

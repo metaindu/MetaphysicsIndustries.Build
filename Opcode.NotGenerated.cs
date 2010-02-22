@@ -119,11 +119,27 @@ namespace MetaphysicsIndustries.Build
             if (byte1 == 0xFE)
             {
                 //extended
-                type = _extendedOpcodeTypes[byte2];
+                try
+                {
+                    type = _extendedOpcodeTypes[byte2];
+                }
+                catch (KeyNotFoundException ex)
+                {
+                    System.Diagnostics.Debug.WriteLine(string.Format("Failed to decode extended opcode \"{0:X2} {1:X2}\"", byte1, byte2));
+                    throw ex;
+                }
             }
             else
             {
-                type = _opcodeTypes[byte1];
+                try
+                {
+                    type = _opcodeTypes[byte1];
+                }
+                catch (KeyNotFoundException ex)
+                {
+                    System.Diagnostics.Debug.WriteLine(string.Format("Failed to decode opcode \"{0:X2}\"", byte1));
+                    throw ex;
+                }
             }
             return type;
         }

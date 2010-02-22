@@ -9,7 +9,7 @@
  *                                                                           *
  *  Converted from C++ to C# on 4 August 2007                                *
  *                                                                           *
- *  An unordered collection of Namespace objects.                            *
+ *  An unordered collection of Namespace graph.                            *
  *                                                                           *
  *****************************************************************************/
 

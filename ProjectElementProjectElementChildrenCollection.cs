@@ -7,7 +7,7 @@
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
  *                                                                           *
- *  An unordered collection of ProjectElement objects for the                *
+ *  An unordered collection of ProjectElement graph for the                *
  *    controller/controllee system.                                          *
  *                                                                           *
  *****************************************************************************/

@@ -6,7 +6,7 @@
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2009 Metaphysics Industries, Inc.                            *
  *                                                                           *
- *  An ordered collection of Receiver objects.                               *
+ *  An ordered collection of Receiver graph.                               *
  *                                                                           *
  *****************************************************************************/
 

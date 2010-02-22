@@ -16,7 +16,7 @@ using System.Collections.Generic;
 
 namespace MetaphysicsIndustries.Build
 {
-    public partial class IsInstanceIlStatement : IlStatement
+    public partial class IsInstanceIlStatement : IlStatement, ITypeTokenContainerIlStatement
     {
         private Type _type;
         public Type Type

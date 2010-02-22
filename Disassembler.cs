@@ -8,7 +8,7 @@
  *  Copyright © 2009 Metaphysics Industries, Inc.                            *
  *                                                                           *
  *  This class disassembles compiled CIL code into an array of IlStatement   *
- *    objects.                                                               *
+ *    graph.                                                               *
  *                                                                           *
  *****************************************************************************/
 
@@ -18,6 +18,7 @@ using System.Text;
 using System.Reflection;
 using System.Diagnostics;
 using System.Text.RegularExpressions;
+using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
@@ -81,15 +82,16 @@ namespace MetaphysicsIndustries.Build
                     extraBytes[2] = ilBytes[i + 3];
                     extraBytes[3] = ilBytes[i + 4];
 
-                    uint targetCount = BitConverter.ToUInt32(extraBytes, 0);
-                    if ((4 * (int)targetCount + 4) < 0 || (4 * (long)targetCount + 4) > int.MaxValue)
-                    {
-                        //actually, this may be unnecessary
-                        //check the CIL docs to see if switch can have more than 65535 jump targets
-                        throw new InvalidOperationException("The switch statement has too many jump targets.");
-                    }
+                    //NOTE: CLI spec, partition 3, says that the target count for a 
+                    //      switch is a 32-bit unsigned integer. However, that many
+                    //      jump targets would result in a method of astronomical 
+                    //      size. Since it's all but impossible that we'll ever 
+                    //      encounter such a thing, we're just going to say it's a 
+                    //      signed int and pretend.
 
-                    extraByteCount = 4 * (int)targetCount + 4;
+                    int targetCount = BitConverter.ToInt32(extraBytes, 0);
+
+                    extraByteCount = 4 * targetCount + 4;
                 }
 
                 if (extraByteCount > ilBytes.Length - i - 1)
@@ -109,30 +111,32 @@ namespace MetaphysicsIndustries.Build
             return opcodes.ToArray();
         }
 
-        public IlStatement[] Disassemble(MethodInfo methodInfo)
+        public IlStatement[] Disassemble(MethodBase methodBase)
         {
             DisassemblyManager man = null;
 
-            return Disassemble(methodInfo, out man);
+            return Disassemble(methodBase, out man);
         }
-        public IlStatement[] Disassemble(MethodInfo methodInfo, out DisassemblyManager disassemblyManager)
+        public IlStatement[] Disassemble(MethodBase methodBase, out DisassemblyManager disassemblyManager)
         {
-            Opcode[] opcodes = Disassemble(methodInfo.GetMethodBody().GetILAsByteArray());
+            MethodBody body = methodBase.GetMethodBody();
+            byte[] ilbytes = body.GetILAsByteArray();
+            Opcode[] opcodes = Disassemble(ilbytes);
 
-            return Disassemble(methodInfo, opcodes, out disassemblyManager);
+            return Disassemble(methodBase, opcodes, out disassemblyManager);
         }
-        public IlStatement[] Disassemble(MethodInfo methodInfo, Opcode[] opcodes)
+        public IlStatement[] Disassemble(MethodBase methodBase, Opcode[] opcodes)
         {
             DisassemblyManager man = null;
 
-            return Disassemble(methodInfo, opcodes, out man);
+            return Disassemble(methodBase, opcodes, out man);
         }
-        public IlStatement[] Disassemble(MethodInfo methodInfo, Opcode[] opcodes, out DisassemblyManager disassemblyManager)
+        public IlStatement[] Disassemble(MethodBase methodBase, Opcode[] opcodes, out DisassemblyManager disassemblyManager)
         {
-            MethodBody methodBody = methodInfo.GetMethodBody();
-            DisassemblyManager man = new DisassemblyManager(methodInfo);
+            MethodBody methodBody = methodBase.GetMethodBody();
+            DisassemblyManager man = new DisassemblyManager(methodBase);
 
-            byte[] ilBytes = methodBody.GetILAsByteArray();
+            //byte[] ilBytes = methodBody.GetILAsByteArray();
 
             int i;
             int j;
@@ -162,6 +166,13 @@ namespace MetaphysicsIndustries.Build
 
                 k += op.TotalInstructionSize;
             }
+
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            foreach (KeyValuePair<int, IlStatement> pair in man.StatementsByByteOffset)
+            {
+                sb.AppendLine(string.Format("{0}, {1}", pair.Key.ToString("X4"), pair.Value.GetType().Name));
+            }
+
 
             //connect prefixes here
             for (i = 0; i < man.IlStatements.Count; i++)
@@ -217,9 +228,9 @@ namespace MetaphysicsIndustries.Build
         public static string RenderOpcode(Opcode op, int offset)
         {
             return string.Format(
-                            " IL_{0,X4}: {1,-12} {2}", 
-                            offset, 
-                            op.AssemblerName, 
+                            " IL_{0,X4}: {1,-12} {2}",
+                            offset,
+                            op.AssemblerName,
                             BitConverter.ToString(op.GetExtraBytes()));
         }
 
@@ -227,28 +238,48 @@ namespace MetaphysicsIndustries.Build
         {
             StringBuilder sb = new StringBuilder();
 
-            sb.Append(RenderDisassemblyHeader(man));
-            sb.Append(RenderDisassemblyBody(man));
-            sb.Append(RenderDisassemblyFooter(man));
+            foreach (string line in RenderDisassemblyLines(man))
+            {
+                sb.AppendLine(line);
+            }
 
-            string content = sb.ToString();
+            return sb.ToString();
+        }
+        public static string[] RenderDisassemblyLines(DisassemblyManager man)
+        {
+            List<string> lines = new List<string>();
 
-            return content;
+            lines.AddRange(RenderDisassemblyHeaderLines(man));
+            lines.AddRange(RenderDisassemblyBodyLines(man));
+            lines.AddRange(RenderDisassemblyFooterLines(man));
+
+            return lines.ToArray();
         }
 
         public static string RenderDisassemblyHeader(DisassemblyManager man)
         {
+            StringBuilder sb = new StringBuilder();
+            string[] lines = RenderDisassemblyHeaderLines(man);
+            foreach (string line in lines)
+            {
+                sb.AppendLine(line);
+            }
+
+            return sb.ToString();
+        }
+        public static string[] RenderDisassemblyHeaderLines(DisassemblyManager man)
+        {
             int i;
             MethodBase methodBase = man.MethodBase;
-            StringBuilder sb = new StringBuilder();
+            List<string> lines = new List<string>();
 
             byte[] ilBytes = methodBase.GetMethodBody().GetILAsByteArray();
 
-            sb.AppendLine(".method");
-            sb.AppendFormat("        {0}(", methodBase.Name);
+            lines.Add(".method");
 
             bool first = true;
             string indent = new string(' ', 9 + methodBase.Name.Length);
+            string str = string.Format("        {0}(", methodBase.Name);
 
             foreach (Parameter p in man.Parameters)
             {
@@ -258,19 +289,18 @@ namespace MetaphysicsIndustries.Build
                 }
                 else
                 {
-                    sb.Append(",");
-                    sb.AppendLine();
-                    sb.Append(indent);
+                    str += ",";
+                    lines.Add(str);
+                    str = indent;
                 }
-                sb.AppendFormat("{0} {1}", RenderTypeName(p.Type), p.Name);
+                str += string.Format("{0} {1}", RenderTypeName(p.Type), p.Name);
             }
-            sb.AppendLine(") cil managed");
-            sb.AppendLine("{");
-            sb.AppendFormat("  .param [{0}]", man.Parameters.Count);
-            sb.AppendLine();
+            str += ") cil managed";
+            lines.Add(str);
+            lines.Add("{");
+            lines.Add(string.Format("  .param [{0}]", man.Parameters.Count));
             //attributes
-            sb.AppendFormat("  // Code size {0,9} (0x{1})", ilBytes.Length, ilBytes.Length.ToString("x"));
-            sb.AppendLine();
+            lines.Add(string.Format("  // Code size {0,9} (0x{1})", ilBytes.Length, ilBytes.Length.ToString("x")));
 
             int maxstack = 0;
             int stackCount = 0;
@@ -284,146 +314,218 @@ namespace MetaphysicsIndustries.Build
                 }
             }
 
-            sb.AppendFormat("  .maxstack  {0}", maxstack);
-            sb.AppendLine();
-            sb.Append("  .locals init (");
-            first = true;
+            lines.Add(string.Format("  .maxstack  {0}", maxstack));
+
+            lines.AddRange(RenderDisassemblyLocalsLines(man));
+
+            return lines.ToArray();
+        }
+
+        public static string[] RenderDisassemblyLocalsLines(DisassemblyManager man)
+        {
+            List<string> lines = new List<string>();
+
+            string str = "  .locals init (";
+
+            int i;
             for (i = 0; i < man.LocalVars.Count; i++)
             {
                 LocalVar lv = man.LocalVars[i];
-                if (first)
+                if (i>0)
                 {
-                    first = false;
+                    str += ",";
+                    lines.Add(str);
+                    str = "           ";
                 }
-                else
-                {
-                    sb.Append(",");
-                    sb.AppendLine();
-                    sb.Append("           ");
-                }
-                sb.AppendFormat("[{0}] {1} {2}", i, RenderTypeName(lv.Type), lv.Name);
+                str += string.Format("[{0}] {1} {2}", i, RenderTypeName(lv.Type), lv.Name);
             }
-            sb.AppendLine(")");
+            lines.Add(str + ")");
 
-            return sb.ToString();
+            return lines.ToArray();
         }
 
         public static string RenderDisassemblyFooter(DisassemblyManager man)
         {
             StringBuilder sb = new StringBuilder();
-
-            sb.Append("} // end of method DisassemblerTestMethodContainerClass::TestMethod");//, methodInfo.DeclaringType.Name, methodInfo.Name);
-            sb.AppendLine();
-            sb.AppendLine();
+            string[] lines = RenderDisassemblyFooterLines(man);
+            foreach (string line in lines)
+            {
+                sb.AppendLine(line);
+            }
 
             return sb.ToString();
         }
-
+        public static string[] RenderDisassemblyFooterLines(DisassemblyManager man)
+        {
+            return new string[] {
+                string.Format("} // end of method {0}::{1}", man.MethodBase.ReflectedType.FullName, man.MethodBase.Name),
+                string.Empty,
+                string.Empty,
+            };
+        }
 
         public static string RenderDisassemblyBody(DisassemblyManager man)
         {
+            StringBuilder sb = new StringBuilder();
+            string[] lines = RenderDisassemblyBodyLines(man);
+            foreach (string line in lines)
+            {
+                sb.AppendLine(line);
+            }
+
+            return sb.ToString();
+        }
+        public static string[] RenderDisassemblyBodyLines(DisassemblyManager man)
+        {
+            List<string> lines = new List<string>();
             int i;
             //int stackCount = 0;
-
-            StringBuilder sb = new StringBuilder();
 
             for (i = 0; i < man.IlStatements.Count; i++)
             {
                 IlStatement st = man.IlStatements[i];
-                sb.Append("  IL_");
-                sb.Append(man.ByteOffsetsByStatement[st].ToString("x4"));
+                List<string> temp = new List<string>(RenderDisassemblyStatementLines(man, st, true, true));
+                lines.Add(string.Format("  IL_{0}:  {1}",
+                        man.ByteOffsetsByStatement[st].ToString("x4"),
+                        temp[0]
+                    ));
 
-                sb.Append(":  ");
-
-                RenderDisassemblyStatement(man, sb, st, true, true);
-
-                sb.AppendLine();
+                temp.RemoveAt(0);
+                lines.AddRange(temp);
             }
 
-            return sb.ToString();
+            return lines.ToArray();
         }
 
+        //public static string RenderDisassemblyStatement(DisassemblyManager man, IlStatement st, bool newLines, bool tabs)
+        //{
+        //    StringBuilder sb = new StringBuilder();
+        //    RenderDisassemblyStatement(man, sb, st, newLines, tabs);
+        //    return sb.ToString();
+        //}
         public static void RenderDisassemblyStatement(DisassemblyManager man, StringBuilder sb, IlStatement st, bool newLines, bool tabs)
         {
+            string[] lines = RenderDisassemblyStatementLines(man, st, newLines, tabs);
+            foreach (string line in lines)
+            {
+                sb.AppendLine(line);
+            }
+        }
+        public static string[] RenderDisassemblyStatementLines(DisassemblyManager man, IlStatement st, bool newLines, bool tabs)
+        {
+            List<string> lines = new List<string>();
+            string str = string.Empty;
+
             if (tabs)
             {
-                sb.AppendFormat("{0,-10} ", st.AssemblerName);
+                str += string.Format("{0,-10} ", st.AssemblerName);
             }
             else
             {
-                sb.AppendFormat("{0} ", st.AssemblerName);
+                str += string.Format("{0} ", st.AssemblerName);
             }
-
-            //stackCount += st.StackItemsPushed-st.StackItemsPopped;
-            //sb.AppendFormat("Stack = {0,3} {1,3} {2,3} {3,3} ", st.StackItemsPopped, st.StackItemsPushed, st.StackItemsPushed - st.StackItemsPopped, stackCount);
 
             if (st is BranchIlStatement)
             {
-                //sb.Append(new string(' ', 11 - st.AssemblerName.Length));
                 int target = man.ByteOffsetsByStatement[((BranchIlStatement)st).Target];
 
-                sb.Append("IL_");
-                sb.Append(target.ToString("x4"));
-                //sb.Append(" ");
+                str += "IL_" + target.ToString("x4");
             }
             else if (st is LoadStringIlStatement)
             {
-                //sb.Append(new string(' ', 11 - st.AssemblerName.Length));
-                string escape = Regex.Replace((st as LoadStringIlStatement).Value, "([\\\\\\\"?])", EscapeString);
-                sb.AppendFormat("\"{0}\"", escape);
+                string escape = (st as LoadStringIlStatement).Value;
+
+                Set<char> set = new Set<char>(escape.ToCharArray());
+                if (set.Contains('\\') ||
+                    set.Contains('"') ||
+                    set.Contains('\r') ||
+                    set.Contains('\n') ||
+                    set.Contains('\t'))
+                {
+                    List<char> chs = new List<char>(set.Count);
+                    foreach (char ch in escape)
+                    {
+                        if (ch == '\\' ||
+                            ch == '"')
+                        {
+                            chs.Add('\\');
+                            chs.Add(ch);
+                        }
+                        else if (ch == '\r')
+                        {
+                            chs.Add('\\');
+                            chs.Add('r');
+                        }
+                        else if (ch == '\n')
+                        {
+                            chs.Add('\\');
+                            chs.Add('n');
+                        }
+                        else if (ch == '\t')
+                        {
+                            chs.Add('\\');
+                            chs.Add('t');
+                        }
+                        else
+                        {
+                            chs.Add(ch);
+                        }
+                    }
+
+                    escape = new string(chs.ToArray());
+                }
+
+                str += string.Format("\"{0}\"", escape);
             }
             else if (st is IParameterContainerIlStatement)
             {
                 Parameter p = ((IParameterContainerIlStatement)st).Parameter;
 
-                sb.AppendFormat("{0}", p.Name);
+                str += string.Format("{0}", p.Name);
             }
             else if (st is ILocalVarContainerIlStatement)
             {
-                //sb.Append(new string(' ', 11 - st.AssemblerName.Length));
-
                 LocalVar localVar = ((ILocalVarContainerIlStatement)st).LocalVar;
 
-                sb.AppendFormat("{0}", localVar.Name);
+                str += string.Format("{0}", localVar.Name);
             }
             else if (st is IMethodTokenContainerIlStatement)
             {
-                //sb.Append(new string(' ', 11 - st.AssemblerName.Length));
                 Method method = ((IMethodTokenContainerIlStatement)st).Method;
 
                 int linelen = 23;
 
                 if (method.IsStatic)
                 {
-                    sb.Append("static");
+                    str += ("static");
                     linelen += 6;
                 }
                 else
                 {
-                    sb.Append("instance");
+                    str += ("instance");
                     linelen += 8;
                 }
-                sb.Append(" ");
+                str += (" ");
                 string s = RenderTypeName(method.ReturnType);
-                sb.Append(s);
+                str += (s);
                 linelen += s.Length;
-                sb.Append(" ");
+                str += (" ");
                 s = RenderTypeName2(method.ParentType);
-                sb.Append(s);
+                str += (s);
                 linelen += s.Length;
-                sb.Append("::");
+                str += ("::");
                 linelen += 4;
                 if (method is Constructor)
                 {
-                    sb.Append(".ctor");
+                    str += (".ctor");
                     linelen += 5;
                 }
                 else
                 {
-                    sb.Append(method.Name);
+                    str += (method.Name);
                     linelen += method.Name.Length;
                 }
-                sb.Append("(");
+                str += ("(");
                 linelen += 1;
                 bool first = true;
                 string indent;
@@ -436,63 +538,51 @@ namespace MetaphysicsIndustries.Build
                     }
                     else
                     {
-                        sb.Append(",");
+                        str += (",");
                         if (newLines)
                         {
-                            sb.AppendLine();
-                            sb.Append(indent);
+                            lines.Add(str);
+                            str = (indent);
                         }
                         else
                         {
-                            sb.Append(" ");
+                            str += (" ");
                         }
                     }
-                    sb.Append(RenderTypeName(p.Type));
+                    str += (RenderTypeName(p.Type));
                 }
-                sb.Append(")");
+                str += (")");
             }
             else if (st is IFieldTokenContainerIlStatement)
             {
-                //sb.Append(new string(' ', 11 - st.AssemblerName.Length));
-
                 Field field = (st as IFieldTokenContainerIlStatement).Field;
 
-                sb.AppendFormat("{0} {1}::{2}", RenderTypeName(field.FieldType), RenderTypeName2(field.ParentType), field.Name);
+                str += string.Format("{0} {1}::{2}", RenderTypeName(field.FieldType), RenderTypeName2(field.ParentType), field.Name);
             }
             else if (st is ITypeTokenContainerIlStatement)
             {
-                //sb.Append(new string(' ', 11 - st.AssemblerName.Length));
-
-                sb.Append(RenderTypeName2((st as ITypeTokenContainerIlStatement).Type));
+                str += (RenderTypeName2((st as ITypeTokenContainerIlStatement).Type));
             }
             else if (st is LoadIntNumericConstantIlStatement)
             {
-                sb.Append((st as LoadIntNumericConstantIlStatement).Value);
+                str += ((st as LoadIntNumericConstantIlStatement).Value);
             }
             else if (st is LoadFloat32NumericConstantIlStatement)
             {
-                sb.Append((st as LoadFloat32NumericConstantIlStatement).Value);
+                str += ((st as LoadFloat32NumericConstantIlStatement).Value);
             }
             else if (st is LoadFloat64NumericConstantIlStatement)
             {
-                sb.Append((st as LoadFloat64NumericConstantIlStatement).Value);
+                str += ((st as LoadFloat64NumericConstantIlStatement).Value);
             }
             else
             {
                 //sb.Append("        ");
             }
 
-            //if (st.IsExtended)
-            //{
-            //    sb.Append(st.ExtendedByte.ToString("X2"));
-            //    sb.Append("-");
-            //}
-            //sb.Append(st.IlByte.ToString("X2"));
-            //if (st.ExtraByteCount > 0)
-            //{
-            //    sb.Append("-");
-            //    sb.Append(BitConverter.ToString(extraBytesByStatement[st]));
-            //}
+            lines.Add(str);
+
+            return lines.ToArray();
         }
 
         private static string EscapeString(Match match)
@@ -500,20 +590,35 @@ namespace MetaphysicsIndustries.Build
             StringBuilder sb = new StringBuilder();
             foreach (char ch in match.Captures[0].Value)
             {
-                byte x = (byte)ch;
+                if (ch == '\r')
+                {
+                    sb.Append("\\r");
+                }
+                if (ch == '\n')
+                {
+                    sb.Append("\\n");
+                }
+                if (ch == '\t')
+                {
+                    sb.Append("\\t");
+                }
+                else
+                {
+                    byte x = (byte)ch;
 
-                //if (x > 255)
-                //{
-                //    sb.Append("\\");
-                //    sb.Append((x & 0xc000) >> 14);
-                //    sb.Append((x & 0x3800) >> 11);
-                //    sb.Append((x & 0x0700) >> 8);
-                //}
-                sb.Append("\\");
-                //sb.Append((x & 0xc0) >> 6);
-                //sb.Append((x & 0x38) >> 3);
-                //sb.Append((x & 0x07) >> 0);
-                sb.Append(ch.ToString());
+                    //if (x > 255)
+                    //{
+                    //    sb.Append("\\");
+                    //    sb.Append((x & 0xc000) >> 14);
+                    //    sb.Append((x & 0x3800) >> 11);
+                    //    sb.Append((x & 0x0700) >> 8);
+                    //}
+                    sb.Append("\\");
+                    //sb.Append((x & 0xc0) >> 6);
+                    //sb.Append((x & 0x38) >> 3);
+                    //sb.Append((x & 0x07) >> 0);
+                    sb.Append(ch.ToString());
+                }
             }
 
             return sb.ToString();
@@ -527,7 +632,8 @@ namespace MetaphysicsIndustries.Build
             }
             else if (type is ArrayOfType)
             {
-                return string.Format("{0}[]", RenderTypeName((type as ArrayOfType).ElementType));
+                ArrayOfType arrayType = (type as ArrayOfType);
+                return string.Format("{0}[{1}]", RenderTypeName(arrayType.ElementType), new string(',', arrayType.Rank - 1));
             }
             else if (type == SystemTypes.Single)
             {
@@ -537,7 +643,7 @@ namespace MetaphysicsIndustries.Build
             {
                 return "float64";
             }
-            else if (type.IsPrimitive || type == SystemTypes.String || type == SystemTypes.Void|| type == SystemTypes.Object)
+            else if (type.IsPrimitive || type == SystemTypes.String || type == SystemTypes.Void || type == SystemTypes.Object)
             {
                 return type.Name.ToLower();
             }
@@ -584,8 +690,5 @@ namespace MetaphysicsIndustries.Build
 
             return string.Format("{0}{1}.{2}", assembly, type.NamespaceName, type.Name);
         }
-
-
-
     }
 }

@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 22 December 2009                                         *
+ *  Date Generated: 8 February 2010                                          *
  *                                                                           *
  *   A class that represents a "store indirect int64".                       *
  *                                                                           *

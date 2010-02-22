@@ -37,7 +37,7 @@ namespace MetaphysicsIndustries.Build
             {
                 Build.Type elementType = GetSystemType(type.GetElementType());
 
-                ret = ArrayOfType.GetArrayOfType(elementType);
+                ret = ArrayOfType.GetArrayOfType(elementType, type.GetArrayRank());
             }
             else if (type.IsGenericParameter)
             {

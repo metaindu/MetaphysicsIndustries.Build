@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2009 Metaphysics Industries, Inc.                            *
- *  DateGenerated: 21 December 2009                                          *
+ *  DateGenerated: 8 February 2010                                           *
  *                                                                           *
  *   This file contains a single static method that is called by the         *
  *   IlStatement static initializer to register all of the conversions       *
@@ -80,7 +80,7 @@ namespace MetaphysicsIndustries.Build
             RegisterOpcodeConversion<BranchOnGreaterUnsigned8Opcode, BranchOnGreaterUnsignedIlStatement>();
             RegisterOpcodeConversion<BranchOnLessEqualUnsigned8Opcode, BranchOnLessEqualUnsignedIlStatement>();
             RegisterOpcodeConversion<BranchOnLessUnsigned8Opcode, BranchOnLessUnsignedIlStatement>();
-            RegisterOpcodeConversion<Branch32Opcode, BranchIlStatement>();
+            RegisterOpcodeConversion<Branch32Opcode, BranchUnconditionalIlStatement>();
             RegisterOpcodeConversion<BranchOnFalse32Opcode, BranchOnFalseIlStatement>();
             RegisterOpcodeConversion<BranchOnTrue32Opcode, BranchOnTrueIlStatement>();
             RegisterOpcodeConversion<BranchOnEqual32Opcode, BranchOnEqualIlStatement>();
@@ -198,6 +198,7 @@ namespace MetaphysicsIndustries.Build
             RegisterOpcodeConversion<ConvertUInt64OverflowOpcode, ConvertUInt64OverflowIlStatement>();
             RegisterOpcodeConversion<CheckFiniteOpcode, CheckFiniteIlStatement>();
             RegisterOpcodeConversion<MakeRefAnyOpcode, MakeRefAnyIlStatement>();
+            RegisterOpcodeConversion<LoadTokenOpcode, LoadTokenIlStatement>();
             RegisterOpcodeConversion<ConvertUInt16Opcode, ConvertUInt16IlStatement>();
             RegisterOpcodeConversion<ConvertUInt8Opcode, ConvertUInt8IlStatement>();
             RegisterOpcodeConversion<ConvertNativeIntOpcode, ConvertNativeIntIlStatement>();
@@ -209,6 +210,9 @@ namespace MetaphysicsIndustries.Build
             RegisterOpcodeConversion<MulOverflowUnsignedOpcode, MulOverflowUnsignedIlStatement>();
             RegisterOpcodeConversion<SubOverflowOpcode, SubOverflowIlStatement>();
             RegisterOpcodeConversion<SubOverflowUnsignedOpcode, SubOverflowUnsignedIlStatement>();
+            RegisterOpcodeConversion<EndFinallyOpcode, EndFinallyIlStatement>();
+            RegisterOpcodeConversion<LeaveOpcode, LeaveIlStatement>();
+            RegisterOpcodeConversion<LeaveSOpcode, LeaveIlStatement>();
             RegisterOpcodeConversion<StoreIndirectNativeIntOpcode, StoreIndirectNativeIntIlStatement>();
             RegisterOpcodeConversion<ConvertNativeUIntOpcode, ConvertNativeUIntIlStatement>();
             RegisterOpcodeConversion<ArgListOpcode, ArgListIlStatement>();

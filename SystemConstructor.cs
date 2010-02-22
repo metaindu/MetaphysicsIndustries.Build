@@ -37,7 +37,7 @@ namespace MetaphysicsIndustries.Build
             //Properties = null;
             //Events = null;
             //Fields = null;
-            ////GenericTypeArguments = null;
+            ////TypeArguments = null;
             //base.BaseClass = null;
             //InheritedInterfaces = null;
             //Constructors = null;

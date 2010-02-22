@@ -69,14 +69,14 @@ namespace MetaphysicsIndustries.Build
         //    ser.WriteLine(FormatMethodName((ParentType as ISystemType).InternalType, InternalMethod));
         //}
 
-        //public string FormatMethodName(System.Type parentType, MethodInfo methodInfo)
+        //public string FormatMethodName(System.Type parentType, MethodInfo methodBase)
         //{
         //    StringBuilder sb = new StringBuilder();
         //    sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(parentType, ProjectElement.DecideAssemblyVersion)));
         //    sb.Append(",");
-        //    sb.Append(Serializer.MakeHex(methodInfo.Name));
+        //    sb.Append(Serializer.MakeHex(methodBase.Name));
         //    sb.Append(",");
-        //    foreach (ParameterInfo pi in methodInfo.GetParameters())
+        //    foreach (ParameterInfo pi in methodBase.GetParameters())
         //    {
         //        sb.Append(Serializer.MakeHex(Serializer.FormatTypeName(pi.ParameterType, ProjectElement.DecideAssemblyVersion)));
         //        sb.Append(",");

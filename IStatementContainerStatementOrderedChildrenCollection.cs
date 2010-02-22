@@ -9,7 +9,7 @@
  *                                                                           *
  *  Converted from C++ to C# on 4 August 2007                                *
  *                                                                           *
- *  An ordered collection of Statement objects.                              *
+ *  An ordered collection of Statement graph.                              *
  *                                                                           *
  *****************************************************************************/
 

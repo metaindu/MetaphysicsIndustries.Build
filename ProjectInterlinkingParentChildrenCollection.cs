@@ -7,7 +7,7 @@
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
  *                                                                           *
- *  An unordered collection of Interlinking objects.                         *
+ *  An unordered collection of Interlinking graph.                         *
  *                                                                           *
  *****************************************************************************/
 

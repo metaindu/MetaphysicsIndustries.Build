@@ -38,21 +38,22 @@ namespace MetaphysicsIndustries.Build
 
         public override void ProcessOpcode(Opcode opcode, DisassemblyManager disassemblyManager)
         {
-            uint i;
+            SwitchOpcode op2 = (SwitchOpcode)opcode;
+            byte[] extraBytes = op2.GetExtraBytes();
 
             int currentLocation = disassemblyManager.ByteOffsetsByStatement[this];
+            int size = opcode.TotalInstructionSize;
 
-            throw new NotImplementedException();
+            Targets.Clear();
 
-            //int size = TotalInstructionSize;
+            int i;
+            for (i = 0; i < op2.TargetCount; i++)
+            {
+                int offset = BitConverter.ToInt32(extraBytes, 4 * i + 4);
+                int targetLocation = currentLocation + size + offset;
 
-            //for (i = 0; i < TargetCount; i++)
-            //{
-            //    int offset = BitConverter.ToInt32(extraBytes, 4 * (int)i + 4);
-            //    int targetLocation = currentLocation + size + offset;
-
-            //    Targets.Add(disassemblyManager.StatementsByByteOffset[targetLocation]);
-            //}
+                Targets.Add(disassemblyManager.StatementsByByteOffset[targetLocation]);
+            }
         }
     }
 }

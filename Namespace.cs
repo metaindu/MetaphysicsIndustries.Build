@@ -71,7 +71,7 @@ namespace MetaphysicsIndustries.Build
         //    StringEnumerator	lines = des.GetLines();
 
         //    Namespaces.Clear();
-        //    Types.Clear();
+        //    TypeIndexes.Clear();
 
         //    Name = lines.GetNext();
 
@@ -208,7 +208,7 @@ namespace MetaphysicsIndustries.Build
 
         //protected virtual void SerializeTypes(SerializationContext ser)
         //{
-        //    ser.WriteCollection(Types);
+        //    ser.WriteCollection(TypeIndexes);
         //}
 
         //protected virtual void SerializeNamespaces(SerializationContext ser)
@@ -236,7 +236,7 @@ namespace MetaphysicsIndustries.Build
         //    j = int.Parse(lines.GetNext());
         //    for (i = 0; i < j; i++)
         //    {
-        //        Types.Add((Type)(tr.GetObjectFromId(int.Parse(lines.GetNext()))));
+        //        TypeIndexes.Add((Type)(tr.GetObjectFromId(int.Parse(lines.GetNext()))));
         //    }
         //}
 

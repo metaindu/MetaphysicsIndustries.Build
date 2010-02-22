@@ -693,6 +693,9 @@
     <Compile Include="Csx Files\Generate_Opcode_Registration.cs" />
     <Compile Include="Csx Files\Generate_Statement_IlStatement_Conversion.cs" />
     <Compile Include="Decompiler.StatementConversion.Generated.cs" />
+    <Compile Include="DecompilerFlow.cs" />
+    <Compile Include="DecompilerFlowDecompilerFlowNeighborSourcesCollection.cs" />
+    <Compile Include="DecompilerFlowDecompilerFlowNeighborTargetsCollection.cs" />
     <Compile Include="DecompilerJewel.BranchPath.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -717,12 +720,20 @@
     <Compile Include="DecompilerJewel.Menu.cs">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="EndFinallyIlStatement.Generated.cs" />
+    <Compile Include="EndFinallyOpcode.Generated.cs" />
     <Compile Include="IlStatement.OpcodeConversion.Generated.cs" />
     <Compile Include="IParameterContainerIlStatement.cs" />
+    <Compile Include="LeaveIlStatement.Generated.cs" />
+    <Compile Include="LeaveIlStatement.NotGenerated.cs" />
+    <Compile Include="LeaveOpcode.Generated.cs" />
+    <Compile Include="LeaveSOpcode.Generated.cs" />
     <Compile Include="LoadIndirectIntIlStatement.NotGenerated.cs" />
     <Compile Include="LoadIndirectUIntIlStatement.NotGenerated.cs" />
     <Compile Include="LoadIntNumericConstantIlStatement.Generated.cs" />
     <Compile Include="LoadIntNumericConstantIlStatement.NotGenerated.cs" />
+    <Compile Include="LoadTokenIlStatement.Generated.cs" />
+    <Compile Include="LoadTokenOpcode.Generated.cs" />
     <Compile Include="MethodSelectionForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -743,6 +754,7 @@
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="StoreIndirectIntIlStatement.NotGenerated.cs" />
+    <Compile Include="SwitchOpcode.NotGenerated.cs" />
     <None Include="Build.cd" />
     <None Include="Csx Files\csx.bat" />
     <Content Include="Csx Files\Opcodes.txt" />

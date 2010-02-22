@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2009 Metaphysics Industries, Inc.                            *
- *  DateGenerated: 21 December 2009                                          *
+ *  DateGenerated: 8 February 2010                                           *
  *                                                                           *
  *   This file contains a single static method that is called by the Opcode  *
  *   static initializer to register all of the classes that inherit from     *
@@ -197,6 +197,7 @@ namespace MetaphysicsIndustries.Build
             RegisterOpcodeType<ConvertUInt64OverflowOpcode>(0xBA);
             RegisterOpcodeType<CheckFiniteOpcode>(0xC3);
             RegisterOpcodeType<MakeRefAnyOpcode>(0xC6);
+            RegisterOpcodeType<LoadTokenOpcode>(0xD0);
             RegisterOpcodeType<ConvertUInt16Opcode>(0xD1);
             RegisterOpcodeType<ConvertUInt8Opcode>(0xD2);
             RegisterOpcodeType<ConvertNativeIntOpcode>(0xD3);
@@ -208,6 +209,9 @@ namespace MetaphysicsIndustries.Build
             RegisterOpcodeType<MulOverflowUnsignedOpcode>(0xD9);
             RegisterOpcodeType<SubOverflowOpcode>(0xDA);
             RegisterOpcodeType<SubOverflowUnsignedOpcode>(0xDB);
+            RegisterOpcodeType<EndFinallyOpcode>(0xDC);
+            RegisterOpcodeType<LeaveOpcode>(0xDD);
+            RegisterOpcodeType<LeaveSOpcode>(0xDE);
             RegisterOpcodeType<StoreIndirectNativeIntOpcode>(0xDF);
             RegisterOpcodeType<ConvertNativeUIntOpcode>(0xE0);
             RegisterExtendedOpcodeType<ArgListOpcode>(0x00);

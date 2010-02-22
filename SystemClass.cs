@@ -50,7 +50,7 @@ namespace MetaphysicsIndustries.Build
             Properties = null;
             Events = null;
             Fields = null;
-            //GenericTypeArguments = null;
+            //TypeArguments = null;
             base.BaseClass = null;
             InheritedInterfaces = null;
             Constructors = null;
@@ -154,7 +154,7 @@ namespace MetaphysicsIndustries.Build
                 if (base.GenericTypeArguments == null)
                 {
                     GenericTypeArguments = new GenericTypeArgumentCollection();
-                    //GenericTypeArguments.re
+                    //TypeArguments.re
                     SystemType.ExtractGenericTypeArguments(this);
                 }
                 return base.GenericTypeArguments;

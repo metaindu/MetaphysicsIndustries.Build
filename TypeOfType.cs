@@ -9,7 +9,7 @@
  *                                                                           *
  *  Converted from C++ to C# on 4 August 2007                                *
  *                                                                           *
- *  A Type subclass that references other Type objects.                      *
+ *  A Type subclass that references other Type graph.                      *
  *                                                                           *
  *****************************************************************************/
 

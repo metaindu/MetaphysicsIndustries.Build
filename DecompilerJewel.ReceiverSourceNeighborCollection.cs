@@ -6,7 +6,7 @@
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2009 Metaphysics Industries, Inc.                            *
  *                                                                           *
- *  An unordered collection of Source objects.                               *
+ *  An unordered collection of Source graph.                               *
  *                                                                           *
  *****************************************************************************/
 

@@ -62,7 +62,7 @@ namespace MetaphysicsIndustries.Build
 
             foreach (CodeTypeReference typeRef in codeType.BaseTypes)
             {
-                //if (typeRef.
+                //if (__.
             }
             foreach (CodeTypeMember member in codeType.Members)
             {

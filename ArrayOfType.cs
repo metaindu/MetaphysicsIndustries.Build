@@ -15,105 +15,78 @@
 
 using System;
 using System.Collections.Generic;
-using MetaphysicsIndustries.Collections;
 
 namespace MetaphysicsIndustries.Build
 {
 	public class ArrayOfType : Build.Type
 	{
-        //public static ArrayOfType GetArrayOfType(System.Type type)
-        //{
-        //    Build.Type buildType = SystemType.GetSystemType2(type);
-
-        //    return GetArrayOfType(buildType);
-        //}
-
         public static ArrayOfType GetArrayOfType(Build.Type type)
         {
-            if (ArrayOfTypes.ContainsKey(type))
+            return GetArrayOfType(type, 1);
+        }
+        public static ArrayOfType GetArrayOfType(Build.Type type, int rank)
+        {
+            if (type == null) { throw new ArgumentNullException("type"); }
+            if (rank < 1) { throw new ArgumentOutOfRangeException("rank"); }
+
+            if (!ArrayOfTypes.ContainsKey(rank))
             {
-                return ArrayOfTypes[type];
+                ArrayOfTypes[rank] = new Dictionary<Build.Type,ArrayOfType>();
             }
 
-            return new ArrayOfType(type);
+            Dictionary<Build.Type,ArrayOfType> temp = ArrayOfTypes[rank];
+
+            if (temp.ContainsKey(type))
+            {
+                return temp[type];
+            }
+
+            return new ArrayOfType(type, rank);
         }
 
-        private static Dictionary<Build.Type, ArrayOfType> _arrayOfTypes = new Dictionary<Type, ArrayOfType>();
-        protected static Dictionary<Build.Type, ArrayOfType> ArrayOfTypes
+        private static Dictionary<int,Dictionary<Build.Type,ArrayOfType>> _arrayOfTypes = new Dictionary<int,Dictionary<Build.Type,ArrayOfType>>();
+        protected static Dictionary<int,Dictionary<Build.Type,ArrayOfType>> ArrayOfTypes
         {
             get { return _arrayOfTypes; }
         }
 
-
-        public ArrayOfType()
+        protected ArrayOfType(Build.Type elementType)
+            : this(elementType, 1)
         {
-            _elementType = null;
         }
-
-		protected ArrayOfType(Build.Type elementType)
+		protected ArrayOfType(Build.Type elementType, int rank)
 		{
+            if (elementType == null) { throw new ArgumentNullException("elementType"); }
+            if (rank < 1) { throw new ArgumentOutOfRangeException("rank"); }
+
 			_elementType = elementType;
+            _rank = rank;
 		}
 
-        //public override ProjectElement BeginClone()
-        //{
-        //    return new ArrayOfType();
-        //}
         public override ProjectElement Clone()
         {
-            return GetArrayOfType((Type)ElementType.Clone());
-            //return base.Clone();
+            return GetArrayOfType((Type)ElementType.Clone(),Rank);
         }
 
         public override string Name
 		{
 			get
 			{
-                return ElementType.Name + "[]";
+                return string.Format("{0}[{1}]", ElementType.Name, new string(',', Rank - 1));
 			}
 		}
-
-        //public override string NameForDeclaration
-        //{
-        //    get
-        //    {
-        //        return NameForRvalue + "";
-        //    }
-        //}
-
-		public virtual Type ElementType
-		{
-			get
-			{
-				return _elementType;
-			}
-			set
-			{
-                if (_elementType != value)
-				{
-                    _elementType = value;
-				}
-			}
-		}
-
-        //public override string NamespaceName
-        //{
-        //    get
-        //    {
-        //        return "cli";
-        //    }
-        //}
 
 		private  Type _elementType;
+        public virtual Type ElementType
+        {
+            get { return _elementType; }
+            set { _elementType = value; }
+        }
 
-        //protected override void InternalSerialize(MetaphysicsIndustries.Serialization.SerializationContext ser)
-        //{
-        //    ser.WriteLineId(ElementType);
-        //}
-
-        //protected override void InternalDeserialize(MetaphysicsIndustries.Serialization.DeserializationContext des, StringEnumerator lines)
-        //{
-        //    ElementType = (Type)des.GetObjectFromId(lines.GetNext());
-        //}
+        private int _rank;
+        public int Rank
+        {
+            get { return _rank; }
+        }
 	}
 }

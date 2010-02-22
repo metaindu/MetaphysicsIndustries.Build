@@ -177,7 +177,7 @@ BA`0`0`1`1`conv.ovf.u8`ConvertUInt64OverflowOpcode``16 December 2009
 C2`0`0`1`1`refanyval`
 C3`0`0`1`1`ckfinite`CheckFiniteOpcode``16 December 2009
 C6`0`4`1`1`mkrefany`MakeRefAnyOpcode``16 December 2009
-D0`0`0`0`1`ldtoken`
+D0`0`4`0`1`ldtoken`LoadTokenOpcode``8 February 2010
 D1`0`0`1`1`conv.u2`ConvertUInt16Opcode``16 December 2009
 D2`0`0`1`1`conv.u1`ConvertUInt8Opcode``16 December 2009
 D3`0`0`1`1`conv.i`ConvertNativeIntOpcode``16 December 2009
@@ -189,9 +189,9 @@ D8`0`0`2`1`mul.ovf`MulOverflowOpcode``16 December 2009
 D9`0`0`2`1`mul.ovf.un`MulOverflowUnsignedOpcode``16 December 2009
 DA`0`0`2`1`sub.ovf`SubOverflowOpcode``16 December 2009
 DB`0`0`2`1`sub.ovf.un`SubOverflowUnsignedOpcode``16 December 2009
-DC`0`0`0`0`endfinally`
-DD`0`0`0`-1`leave`
-DE`0`0`0`-1`leave.s`
+DC`0`0`0`0`endfinally`EndFinallyOpcode``16 December 2009
+DD`0`0`0`-1`leave`LeaveOpcode`Branch32Opcode`8 February 2010
+DE`0`0`0`-1`leave.s`LeaveSOpcode`Branch8Opcode`8 February 2010
 DF`0`0`2`0`stind.i`StoreIndirectNativeIntOpcode``16 December 2009
 E0`0`0`1`1`conv.u`ConvertNativeUIntOpcode``16 December 2009
 00`1`0`0`1`arglist`ArgListOpcode``16 December 2009

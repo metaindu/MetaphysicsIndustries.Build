@@ -80,6 +80,8 @@ namespace MetaphysicsIndustries.Build
             int size = opcode.TotalInstructionSize;
             int targetLocation = currentLocation + size + offset;
 
+
+
             Target = disassemblyManager.StatementsByByteOffset[targetLocation];
         }
     }

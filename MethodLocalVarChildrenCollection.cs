@@ -9,7 +9,7 @@
  *                                                                           *
  *  Converted from C++ to C# on 1 September 2007                             *
  *                                                                           *
- *  An unordered collection of LocalVar objects.                             *
+ *  An unordered collection of LocalVar graph.                             *
  *                                                                           *
  *****************************************************************************/
 

@@ -9,7 +9,7 @@
  *                                                                           *
  *  Converted from C++ to C# on 4 August 2007                                *
  *                                                                           *
- *  A interface for classes whose objects convert a project tree into some   *
+ *  A interface for classes whose graph convert a project tree into some   *
  *    form of source code or other output.                                   *
  *                                                                           *
  *****************************************************************************/

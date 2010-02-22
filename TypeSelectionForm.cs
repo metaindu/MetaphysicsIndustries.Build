@@ -367,7 +367,7 @@ namespace MetaphysicsIndustries.Build
             int j = _constructedSelection.GenericTypeArguments.Count;
             for (i = 0; i < j; i++)
             {
-                //if (!this.ConfirmValidParameterConstraints(_constructedSelection.GenericTypeArguments[i], _constructedParameters[i]))
+                //if (!this.ConfirmValidParameterConstraints(_constructedSelection.TypeArguments[i], _constructedParameters[i]))
                 //{
                 //    return false;
                 //}

@@ -141,7 +141,7 @@ BA`0`0`1`1`conv.ovf.u8`ConvertUInt64OverflowIlStatement``12 April 2007
 C2`0`0`1`1`refanyval`
 C3`0`0`1`1`ckfinite`CheckFiniteIlStatement``12 April 2007
 C6`0`4`1`1`mkrefany`MakeRefAnyIlStatement``12 April 2007
-D0`0`0`0`1`ldtoken`
+D0`0`0`0`1`ldtoken`LoadTokenIlStatement``8 February 2010
 D1`0`0`1`1`conv.u2`ConvertUInt16IlStatement``12 April 2007
 D2`0`0`1`1`conv.u1`ConvertUInt8IlStatement``12 April 2007
 D3`0`0`1`1`conv.i`ConvertNativeIntIlStatement``12 April 2007
@@ -153,9 +153,9 @@ D8`0`0`2`1`mul.ovf`MulOverflowIlStatement``12 April 2007
 D9`0`0`2`1`mul.ovf.un`MulOverflowUnsignedIlStatement``12 April 2007
 DA`0`0`2`1`sub.ovf`SubOverflowIlStatement``12 April 2007
 DB`0`0`2`1`sub.ovf.un`SubOverflowUnsignedIlStatement``12 April 2007
-DC`0`0`0`0`endfinally`
-DD`0`0`0`-1`leave`
-DE`0`0`0`-1`leave.s`
+DC`0`0`0`0`endfinally`EndFinallyIlStatement``8 February 2010
+DD`0`4`-1`0`leave`LeaveIlStatement``8 February 2010
+DE`0`1`-1`0`leave.s`LeaveIlStatement``8 February 2010
 DF`0`0`2`0`stind.i`StoreIndirectNativeIntIlStatement``12 April 2007
 E0`0`0`1`1`conv.u`ConvertNativeUIntIlStatement``12 April 2007
 00`1`0`0`1`arglist`ArgListIlStatement``12 April 2007
