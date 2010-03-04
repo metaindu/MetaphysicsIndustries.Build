@@ -6,7 +6,7 @@
  *  Project: MetaphysicsIndustries.Build                                     *
  *  Written by: Richard Sartor                                               *
  *  Copyright © 2007 Metaphysics Industries, Inc.                            *
- *  Date Generated: 8 February 2010                                          *
+ *  Date Generated: 2 March 2010                                             *
  *                                                                           *
  *   A class that represents a "load array length".                          *
  *                                                                           *

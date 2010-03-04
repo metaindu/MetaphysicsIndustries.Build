@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using MetaphysicsIndustries.Crystalline;
+using MetaphysicsIndustries.Utilities;
 
 namespace MetaphysicsIndustries.Build
 {
@@ -17,12 +18,12 @@ namespace MetaphysicsIndustries.Build
             {
                 if (From != null && To != null)
                 {
-                    PointF start = From.GetOutboundConnectionPoint(this);
-                    PointF end = To.GetOutboundConnectionPoint(this);
+                    Vector start = From.GetOutboundConnectionPoint(this);
+                    Vector end = To.GetOutboundConnectionPoint(this);
                     float d = (float)(2*Math.Ceiling(5*Math.Log10(Math.Abs(start.Y - end.Y))));
                     int sign = (start.Y > end.Y ? -1 : 1);
-                    PointF s1 = new PointF(100 - d, start.Y + d * sign);
-                    PointF e1 = new PointF(100 - d, end.Y - d * sign);
+                    Vector s1 = new Vector(100 - d, start.Y + d * sign);
+                    Vector e1 = new Vector(100 - d, end.Y - d * sign);
 
                     g.DrawLines(pen, new PointF[] { start, s1, e1, end });
 

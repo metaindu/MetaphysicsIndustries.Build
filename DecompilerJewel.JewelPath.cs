@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using MetaphysicsIndustries.Crystalline;
+using MetaphysicsIndustries.Utilities;
 
 namespace MetaphysicsIndustries.Build
 {
@@ -44,8 +45,8 @@ namespace MetaphysicsIndustries.Build
                 if (ToReceiver!=null&&FromSource!=null)
                 {
                     int index = ToReceiver.ParentJewelElement.Receivers.IndexOf(ToReceiver);
-                    PointF start = From.GetOutboundConnectionPoint(this);
-                    PointF end = To.GetInboundConnectionPoint(this);
+                    Vector start = From.GetOutboundConnectionPoint(this);
+                    Vector end = To.GetInboundConnectionPoint(this);
                     float left = start.X - 10 * (ToReceiver.ParentJewelElement.Receivers.Count - index);
                     float bottom = end.Y - 10 * index - 10;
                     PointF[] pts = new PointF[] { start, new PointF(left,start.Y),new PointF(left,bottom),new PointF(end.X,bottom),end};

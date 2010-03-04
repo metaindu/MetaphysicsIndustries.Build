@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using MetaphysicsIndustries.Crystalline;
+using MetaphysicsIndustries.Utilities;
 
 namespace MetaphysicsIndustries.Build
 {
@@ -41,7 +42,7 @@ namespace MetaphysicsIndustries.Build
 
             protected void CalcSize()
             {
-                Size = new SizeF(60 + Receivers.Count * 30, 30);
+                Size = new SizeV(60 + Receivers.Count * 30, 30);
             }
 
             private static Disassembler _dis = new Disassembler();
@@ -107,7 +108,7 @@ namespace MetaphysicsIndustries.Build
                 set { }
             }
 
-            protected override void RenderShape(Graphics g, Pen pen, Brush fillBrush, RectangleF rect)
+            protected override void RenderShape(Graphics g, Pen pen, Brush fillBrush, RectangleV rect)
             {
                 base.RenderShape(g, pen, fillBrush, rect);
 
@@ -122,7 +123,7 @@ namespace MetaphysicsIndustries.Build
                 }
             }
 
-            public override PointF GetInboundConnectionPoint(Path path)
+            public override Vector GetInboundConnectionPoint(Path path)
             {
                 if (path is JewelPath)
                 {
@@ -130,7 +131,7 @@ namespace MetaphysicsIndustries.Build
                     if (p2.ToReceiver != null && Receivers.Contains(p2.ToReceiver))
                     {
                         int index = Receivers.IndexOf(p2.ToReceiver);
-                        return new PointF(Left + 75 + 30 * index, Top);
+                        return new Vector(Left + 75 + 30 * index, Top);
                     }
                 }
                 else if (path is BranchPath)
@@ -141,15 +142,15 @@ namespace MetaphysicsIndustries.Build
                 return base.GetInboundConnectionPoint(path);
             }
 
-            public override PointF GetOutboundConnectionPoint(Path path)
+            public override Vector GetOutboundConnectionPoint(Path path)
             {
                 if (path is JewelPath)
                 {
-                    return new PointF(Left, Top + Height / 2);
+                    return new Vector(Left, Top + Height / 2);
                 }
                 else if (path is BranchPath)
                 {
-                    return new PointF(Left, Bottom);
+                    return new Vector(Left, Bottom);
                 }
                 else
                 {

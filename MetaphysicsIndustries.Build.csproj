@@ -756,7 +756,7 @@
     <Compile Include="StoreIndirectIntIlStatement.NotGenerated.cs" />
     <Compile Include="SwitchOpcode.NotGenerated.cs" />
     <None Include="Build.cd" />
-    <None Include="Csx Files\csx.bat" />
+    <None Include="Csx Files\_prebuild.bat" />
     <Content Include="Csx Files\Opcodes.txt" />
     <None Include="Key.snk" />
   </ItemGroup>
@@ -823,8 +823,7 @@
   -->
   <PropertyGroup>
     <PreBuildEvent>cd ../..
-perl -W "autogen.pl"
-"Csx Files/csx.bat"</PreBuildEvent>
+"Csx Files/_prebuild.bat"</PreBuildEvent>
     <PostBuildEvent>perl -W "C:\Metaphysics Industries\Projects\Publish\publish.pl" $(ConfigurationName) "$(TargetPath)"</PostBuildEvent>
   </PropertyGroup>
 </Project>

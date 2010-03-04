@@ -46,158 +46,166 @@ namespace csx
 
             Environment.CurrentDirectory = "C:\\Metaphysics Industries\\Projects\\MetaphysicsIndustries.Build\\";
 
-            foreach (Instruction inst in instructions)
+            string lastgen = "Csx Files\\lastgen.txt";
+            if (File.Exists(lastgen) && changeTime < File.GetLastWriteTime(lastgen))
             {
-                string className = inst.ClassName;
-                string filename = className + ".Generated.cs";
-
-                if (!File.Exists(filename) || File.GetLastWriteTime(filename) < changeTime)
+                Console.WriteLine("    No changes since last build; skipping execution");
+            }
+            else
+            {
+                foreach (Instruction inst in instructions)
                 {
-                    Console.WriteLine("    Generating {0}", filename);
+                    string className = inst.ClassName;
+                    string filename = className + ".Generated.cs";
 
-                    DateTime date;
-                    if (!string.IsNullOrEmpty(inst.CreationDate))
+                    if (!File.Exists(filename) || File.GetLastWriteTime(filename) < changeTime)
                     {
-                        date = DateTime.Parse(inst.CreationDate);
-                    }
-                    else
-                    {
-                        date = DateTime.Today;
-                    }
+                        Console.WriteLine("    Generating {0}", filename);
+
+                        DateTime date;
+                        if (!string.IsNullOrEmpty(inst.CreationDate))
+                        {
+                            date = DateTime.Parse(inst.CreationDate);
+                        }
+                        else
+                        {
+                            date = DateTime.Today;
+                        }
 
 
 
-                    string classDesc = GenerateClassDescription(className, inst.BaseClass);
+                        string classDesc = GenerateClassDescription(className, inst.BaseClass);
 
-                    string generatedDate = "Date Generated: " + Project.GenerateDate(DateTime.Today);
+                        string generatedDate = "Date Generated: " + Project.GenerateDate(DateTime.Today);
 
-                    string[] headerLines = Project.GenerateHeader(filename, "MetaphysicsIndustries.Build", "Richard Sartor", "Metaphysics Industries, Inc.", classDesc, date, generatedDate);
+                        string[] headerLines = Project.GenerateHeader(filename, "MetaphysicsIndustries.Build", "Richard Sartor", "Metaphysics Industries, Inc.", classDesc, date, generatedDate);
 
-                    List<string> lines = new List<string>();
+                        List<string> lines = new List<string>();
 
-                    lines.Add(string.Empty);
-                    lines.AddRange(headerLines);
-                    lines.Add(string.Empty);
+                        lines.Add(string.Empty);
+                        lines.AddRange(headerLines);
+                        lines.Add(string.Empty);
 
-                    lines.Add("using System;");
-                    lines.Add("using System.Collections.Generic;");
-                    lines.Add(string.Empty);
-                    lines.Add("namespace MetaphysicsIndustries.Build");
-                    lines.Add("{");
-                    lines.Add(string.Format("    public partial class {0} : {1}", className, inst.BaseClass));
-                    lines.Add("    {");
+                        lines.Add("using System;");
+                        lines.Add("using System.Collections.Generic;");
+                        lines.Add(string.Empty);
+                        lines.Add("namespace MetaphysicsIndustries.Build");
+                        lines.Add("{");
+                        lines.Add(string.Format("    public partial class {0} : {1}", className, inst.BaseClass));
+                        lines.Add("    {");
 
-                    //lines.Add(string.Format("        public {0}(byte byte1, byte byte2)", className));
-                    //lines.Add("            : base(byte1, byte2)");
-                    lines.Add(string.Format("        public {0}()", className));
-                    lines.Add("        {");
-                    lines.Add("        }");
-                    lines.Add(string.Empty);
-
-                    //if (inst.OpcodeField)
-                    //{
-                    //    lines.Add("        private byte _ilByte;");
-                    //}
-                    //lines.Add("        public override byte IlByte");
-                    //lines.Add("        {");
-                    //if (inst.OpcodeField)
-                    //{
-                    //    lines.Add("            get {{ return _ilByte; }}");
-                    //}
-                    //else
-                    //{
-                    //    lines.Add(string.Format("            get {{ return 0x{0}; }}", inst.Opcode.ToString("X2")));
-                    //}
-                    //lines.Add("        }");
-
-                    //if (inst.IsExtended || inst.OpcodeField)
-                    //{
-                    //    lines.Add("        public override bool IsExtended");
-                    //    lines.Add("        {");
-                    //    lines.Add(string.Format("            get {{ return {0}; }}", inst.IsExtended.ToString().ToLower()));
-                    //    lines.Add("        }");
-                    //}
-
-                    //if (inst.ExtraBytes > 0)
-                    //{
-                    //    lines.Add("        public override int ExtraByteCount");
-                    //    lines.Add("        {");
-                    //    lines.Add(string.Format("            get {{ return {0}; }}", inst.ExtraBytes.ToString()));
-                    //    lines.Add("        }");
-                    //}
-
-                    if (!string.IsNullOrEmpty(inst.AssemblerName))
-                    {
-                        lines.Add("        public override string AssemblerName");
+                        //lines.Add(string.Format("        public {0}(byte byte1, byte byte2)", className));
+                        //lines.Add("            : base(byte1, byte2)");
+                        lines.Add(string.Format("        public {0}()", className));
                         lines.Add("        {");
-                        lines.Add(string.Format("            get {{ return \"{0}\"; }}", inst.AssemblerName)); //may need to escape it, if it has backslashes or double-quotes in it.
                         lines.Add("        }");
+                        lines.Add(string.Empty);
+
+                        //if (inst.OpcodeField)
+                        //{
+                        //    lines.Add("        private byte _ilByte;");
+                        //}
+                        //lines.Add("        public override byte IlByte");
+                        //lines.Add("        {");
+                        //if (inst.OpcodeField)
+                        //{
+                        //    lines.Add("            get {{ return _ilByte; }}");
+                        //}
+                        //else
+                        //{
+                        //    lines.Add(string.Format("            get {{ return 0x{0}; }}", inst.Opcode.ToString("X2")));
+                        //}
+                        //lines.Add("        }");
+
+                        //if (inst.IsExtended || inst.OpcodeField)
+                        //{
+                        //    lines.Add("        public override bool IsExtended");
+                        //    lines.Add("        {");
+                        //    lines.Add(string.Format("            get {{ return {0}; }}", inst.IsExtended.ToString().ToLower()));
+                        //    lines.Add("        }");
+                        //}
+
+                        //if (inst.ExtraBytes > 0)
+                        //{
+                        //    lines.Add("        public override int ExtraByteCount");
+                        //    lines.Add("        {");
+                        //    lines.Add(string.Format("            get {{ return {0}; }}", inst.ExtraBytes.ToString()));
+                        //    lines.Add("        }");
+                        //}
+
+                        if (!string.IsNullOrEmpty(inst.AssemblerName))
+                        {
+                            lines.Add("        public override string AssemblerName");
+                            lines.Add("        {");
+                            lines.Add(string.Format("            get {{ return \"{0}\"; }}", inst.AssemblerName)); //may need to escape it, if it has backslashes or double-quotes in it.
+                            lines.Add("        }");
+                        }
+
+                        if (inst.StackItemsPopped != 0)
+                        {
+                            lines.Add("        public override int StackItemsPopped");
+                            lines.Add("        {");
+                            lines.Add(string.Format("            get {{ return {0}; }}", inst.StackItemsPopped));
+                            lines.Add("        }");
+                        }
+
+                        if (inst.StackItemsPushed != 0)
+                        {
+                            lines.Add("        public override int StackItemsPushed");
+                            lines.Add("        {");
+                            lines.Add(string.Format("            get {{ return {0}; }}", inst.StackItemsPushed));
+                            lines.Add("        }");
+                        }
+
+                        lines.Add("    }");
+                        lines.Add("}");
+                        lines.Add(string.Empty);
+
+
+
+                        File.WriteAllLines(filename, lines.ToArray());
+
+                        //if (inst.ExtraBytes > 0)
+                        //{
+                        //    List<string> lines2 = new List<string>();
+
+                        //    string filename2 = className + ".NotGenerated.cs";
+                        //    string[] headerLines2 =
+                        //        Project.GenerateHeader(
+                        //            filename2,
+                        //            "MetaphysicsIndustries.Build",
+                        //            "Richard Sartor",
+                        //            "Metaphysics Industries, Inc.",
+                        //            classDesc,
+                        //            DateTime.Today);
+
+                        //    lines2.Add(string.Empty);
+                        //    lines2.AddRange(headerLines2);
+                        //    lines2.Add(string.Empty);
+
+                        //    lines2.Add("using System;");
+                        //    lines2.Add("using System.Collections.Generic;");
+                        //    lines2.Add(string.Empty);
+                        //    lines2.Add("namespace MetaphysicsIndustries.Build");
+                        //    lines2.Add("{");
+                        //    lines2.Add(string.Format("    public partial class {0} : {1}", className, inst.BaseClass));
+                        //    lines2.Add("    {");
+
+                        //    lines2.Add("        public override void ProcessExtraBytes(byte[] extraBytes)");
+                        //    lines2.Add("        {");
+                        //    lines2.Add("        }");
+
+                        //    lines2.Add("    }");
+                        //    lines2.Add("}");
+                        //    lines2.Add(string.Empty);
+
+                        //    File.WriteAllLines(filename2, lines2.ToArray());
+                        //}
                     }
-                    
-                    if (inst.StackItemsPopped != 0)
+                    else if (File.Exists(filename))
                     {
-                        lines.Add("        public override int StackItemsPopped");
-                        lines.Add("        {");
-                        lines.Add(string.Format("            get {{ return {0}; }}", inst.StackItemsPopped));
-                        lines.Add("        }");
+                        Console.WriteLine("    {0} is up to date", filename);
                     }
-
-                    if (inst.StackItemsPushed != 0)
-                    {
-                        lines.Add("        public override int StackItemsPushed");
-                        lines.Add("        {");
-                        lines.Add(string.Format("            get {{ return {0}; }}", inst.StackItemsPushed));
-                        lines.Add("        }");
-                    }
-
-                    lines.Add("    }");
-                    lines.Add("}");
-                    lines.Add(string.Empty);
-
-
-
-                    File.WriteAllLines(filename, lines.ToArray());
-
-                    //if (inst.ExtraBytes > 0)
-                    //{
-                    //    List<string> lines2 = new List<string>();
-
-                    //    string filename2 = className + ".NotGenerated.cs";
-                    //    string[] headerLines2 =
-                    //        Project.GenerateHeader(
-                    //            filename2,
-                    //            "MetaphysicsIndustries.Build",
-                    //            "Richard Sartor",
-                    //            "Metaphysics Industries, Inc.",
-                    //            classDesc,
-                    //            DateTime.Today);
-
-                    //    lines2.Add(string.Empty);
-                    //    lines2.AddRange(headerLines2);
-                    //    lines2.Add(string.Empty);
-
-                    //    lines2.Add("using System;");
-                    //    lines2.Add("using System.Collections.Generic;");
-                    //    lines2.Add(string.Empty);
-                    //    lines2.Add("namespace MetaphysicsIndustries.Build");
-                    //    lines2.Add("{");
-                    //    lines2.Add(string.Format("    public partial class {0} : {1}", className, inst.BaseClass));
-                    //    lines2.Add("    {");
-
-                    //    lines2.Add("        public override void ProcessExtraBytes(byte[] extraBytes)");
-                    //    lines2.Add("        {");
-                    //    lines2.Add("        }");
-
-                    //    lines2.Add("    }");
-                    //    lines2.Add("}");
-                    //    lines2.Add(string.Empty);
-
-                    //    File.WriteAllLines(filename2, lines2.ToArray());
-                    //}
-                }
-                else if (File.Exists(filename))
-                {
-                    Console.WriteLine("    {0} is up to date", filename);
                 }
             }
             Console.WriteLine("Ending csx.GenerateIlStatementClasses.Main()");

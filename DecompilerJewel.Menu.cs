@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using System.Reflection;
+using MetaphysicsIndustries.Utilities;
 
 namespace MetaphysicsIndustries.Build
 {
@@ -59,7 +60,7 @@ namespace MetaphysicsIndustries.Build
                 JewelElement elem = new JewelElement();
                 elem.IlStatement = ilst;
                 elem.DisassemblyManager = man;
-                elem.Location = new PointF(100, lasty + 50 + 10 * (elem.Receivers.Count + 1));
+                elem.Location = new Vector(100, lasty + 50 + 10 * (elem.Receivers.Count + 1));
                 matchup[ilst] = elem;
                 lasty = elem.Y;
                 this.Elements.Add(elem);
