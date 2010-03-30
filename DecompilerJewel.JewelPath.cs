@@ -52,14 +52,14 @@ namespace MetaphysicsIndustries.Build
                     PointF[] pts = new PointF[] { start, new PointF(left,start.Y),new PointF(left,bottom),new PointF(end.X,bottom),end};
 
                     g.DrawLines(pen, pts);
-                    if (renderPathJoints)
-                    {
-                        int i;
-                        for (i = 1; i < pts.Length - 1; i++)
-                        {
-                            PathJoint.RenderPathJoint(g, pen, brush, font, pts[i]);
-                        }
-                    }
+                    //if (renderPathJoints)
+                    //{
+                    //    int i;
+                    //    for (i = 1; i < pts.Length - 1; i++)
+                    //    {
+                    //        PathJoint.RenderPathJoint(g, pen, brush, font, pts[i]);
+                    //    }
+                    //}
                     if (renderArrow)
                     {
                         RenderArrow(g, pen, brush, font, pts[pts.Length - 2], end);

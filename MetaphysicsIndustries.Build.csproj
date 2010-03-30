@@ -755,6 +755,9 @@
     </Compile>
     <Compile Include="StoreIndirectIntIlStatement.NotGenerated.cs" />
     <Compile Include="SwitchOpcode.NotGenerated.cs" />
+    <Compile Include="SwitchStatement.cs" />
+    <Compile Include="ThrowStatement.cs" />
+    <Compile Include="TypeTypeParentChildrenCollection.cs" />
     <None Include="Build.cd" />
     <None Include="Csx Files\_prebuild.bat" />
     <Content Include="Csx Files\Opcodes.txt" />

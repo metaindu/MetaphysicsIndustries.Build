@@ -25,8 +25,13 @@ namespace MetaphysicsIndustries.Build
 	{
 		public Property()
 		{
-            _propertyType = SystemType.GetSystemType(typeof(object));
 		}
+
+        public Property(Type type, string name)
+        {
+            _propertyType = type;
+            _name = name;
+        }
 
         public override void Dispose()
         {
@@ -378,7 +383,7 @@ namespace MetaphysicsIndustries.Build
 		}
 
         private string _name;
-        private Build.Type _propertyType;
+        private Build.Type _propertyType = SystemTypes.Object;
         private Type _parentType;
         private PropertyAccessor _getAccessor;
         private PropertyAccessor _setAccessor;

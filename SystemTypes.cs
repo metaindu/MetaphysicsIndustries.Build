@@ -32,5 +32,9 @@ namespace MetaphysicsIndustries.Build
 
         private static Class _enum = (Class)SystemType.GetSystemType(typeof(System.Enum));
         public static Class Enum { get { return _enum; } }
+
+        private static Struct _char = (Struct)SystemType.GetSystemType(typeof(System.Char));
+        public static Struct Char { get { return _char; } }
+
     }
 }

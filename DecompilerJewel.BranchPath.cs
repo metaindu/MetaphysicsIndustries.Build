@@ -27,11 +27,11 @@ namespace MetaphysicsIndustries.Build
 
                     g.DrawLines(pen, new PointF[] { start, s1, e1, end });
 
-                    if (renderPathJoints)
-                    {
-                        PathJoint.RenderPathJoint(g, pen, brush, font, s1);
-                        PathJoint.RenderPathJoint(g, pen, brush, font, e1);
-                    }
+                    //if (renderPathJoints)
+                    //{
+                    //    PathJoint.RenderPathJoint(g, pen, brush, font, s1);
+                    //    PathJoint.RenderPathJoint(g, pen, brush, font, e1);
+                    //}
                     if (renderArrow)
                     {
                         RenderArrow(g, pen, brush, font, e1, end);

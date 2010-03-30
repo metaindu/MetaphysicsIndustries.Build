@@ -172,7 +172,7 @@ namespace MetaphysicsIndustries.Build
             systemMethod.SetIsStatic(internalMethodBase.IsStatic);
 
             //IsSealed
-            systemMethod.SetIsStatic(internalMethodBase.IsFinal);
+            systemMethod.SetIsSealed(internalMethodBase.IsFinal);
 
             //IsVirtual
             systemMethod.SetIsVirtual(internalMethodBase.IsVirtual);

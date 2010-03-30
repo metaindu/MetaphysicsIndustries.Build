@@ -26,8 +26,7 @@ using System.Diagnostics;
 namespace MetaphysicsIndustries.Build
 {
     [Browsable(true)]
-    [Editor("MetaphysicsIndustries.Build.TypeSelectionEditor",
-                     typeof(System.Drawing.Design.UITypeEditor))]
+    [Editor("MetaphysicsIndustries.Build.TypeSelectionEditor", typeof(System.Drawing.Design.UITypeEditor))]
     [TypeConverterAttribute("MetaphysicsIndustries.Build.TypeConverter")]
     public abstract class Type : ProjectElement, IComparable<Type>, IDisposable//, ISerializable
     {
@@ -124,6 +123,8 @@ namespace MetaphysicsIndustries.Build
             _fields = new TypeFieldChildrenCollection(this);
 
             _constructors = new TypeConstructorChildrenCollection(this);
+
+            _nestedTypes = new TypeTypeParentChildrenCollection(this);
         }
 
         public override void Dispose()
@@ -769,5 +770,34 @@ namespace MetaphysicsIndustries.Build
         }
 
         #endregion
+
+        private TypeTypeParentChildrenCollection _nestedTypes;
+        public TypeTypeParentChildrenCollection NestedTypes
+        {
+            get { return _nestedTypes; }
+        }
+
+        private Type _parentType;
+        public Type ParentType
+        {
+            get { return _parentType; }
+            set
+            {
+                if (value != _parentType)
+                {
+                    if (_parentType != null)
+                    {
+                        _parentType.NestedTypes.Remove(this);
+                    }
+
+                    _parentType = value;
+
+                    if (_parentType != null)
+                    {
+                        _parentType.NestedTypes.Add(this);
+                    }
+                }
+            }
+        }
     }
 }

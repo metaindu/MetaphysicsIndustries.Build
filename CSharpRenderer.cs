@@ -143,13 +143,31 @@ namespace MetaphysicsIndustries.Build
                 indent = DefaultIndent;
             }
 
+            //render attributes here?
+
+            RenderTypeCommon(type, indent, context, sb);
+
+            if (type.ParentNamespace != null && !string.IsNullOrEmpty(type.NamespaceName))
+            {
+                sb.AppendLine("}");
+            }
+
+            sb.AppendLine();
+            sb.AppendLine();
+
+            return sb.ToString();
+        }
+
+        private void RenderTypeCommon(Type type, string indent, CSharpRenderContext context, StringBuilder sb)
+        {
             if (type is Class)
             {
                 sb.Append(RenderTypeCommon(type, "class", indent, context));
             }
-            //else if (type is Build.Enum)
-            //{
-            //}
+            else if (type is Build.EnumType)
+            {
+                sb.Append(RenderTypeCommon(type, "enum", indent, context));
+            }
             else if (type is Struct)
             {
                 sb.Append(RenderTypeCommon(type, "struct", indent, context));
@@ -165,16 +183,6 @@ namespace MetaphysicsIndustries.Build
             {
                 throw new InvalidOperationException("Unknown kind of object: " + type.ToString());
             }
-
-            if (type.ParentNamespace != null && !string.IsNullOrEmpty(type.NamespaceName))
-            {
-                sb.AppendLine("}");
-            }
-
-            sb.AppendLine();
-            sb.AppendLine();
-
-            return sb.ToString();
         }
 
         protected virtual string RenderTypeCommon(Type type, string kind, string indent, CSharpRenderContext context)
@@ -229,92 +237,116 @@ namespace MetaphysicsIndustries.Build
             sb.Append(indent);
             sb.AppendLine("{");
 
+            if (type is EnumType)
+            {
+                foreach (Field field in type.Fields)
+                {
+                    sb.Append(indent);
+                    sb.Append("    ");
+                    sb.Append(field.Name);
 
-            MemberAccessibility[] accesses =
-                new MemberAccessibility[]{ MemberAccessibility.Public,
+                    Expression init = field.Initialization;
+                    if (init != null && init is IntegerLiteralExpression)
+                    {
+                        sb.Append(" = ");
+                        RenderExpression(init, sb, context);
+                    }
+                    sb.AppendLine(",");
+                }
+            }
+            else
+            {
+                foreach (Type nest in type.NestedTypes)
+                {
+                    RenderTypeCommon(nest, indent + "    ", context, sb);
+                }
+
+
+                MemberAccessibility[] accesses =
+                    new MemberAccessibility[]{ MemberAccessibility.Public,
                                             MemberAccessibility.PublicProtected,
                                             MemberAccessibility.Protected,
                                             MemberAccessibility.Internal,
                                             MemberAccessibility.ProtectedPrivate,
                                             MemberAccessibility.Private};
 
-            //bool processed;
-            //processed = false;
+                //bool processed;
+                //processed = false;
 
-            first = true;
+                first = true;
 
-            foreach (MemberAccessibility access in accesses)
-            {
-                //if (processed) { sb.AppendLine(); processed = false; }
-                foreach (Constructor constructor in type.Constructors)
+                foreach (MemberAccessibility access in accesses)
                 {
-                    if (constructor.Accessibility == access)
+                    //if (processed) { sb.AppendLine(); processed = false; }
+                    foreach (Constructor constructor in type.Constructors)
                     {
-                        if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderMethod(constructor, sb, indent + DefaultIndent, context);
-                        //processed = true;
+                        if (constructor.Accessibility == access)
+                        {
+                            if (first) { first = false; } else { sb.AppendLine(); }
+                            RenderMethod(constructor, sb, indent + DefaultIndent, context);
+                            //processed = true;
+                        }
                     }
-                }
 
-                //if (processed) { sb.AppendLine(); processed = false; }
-                foreach (Method method in type.Methods)
-                {
-                    if (method.Accessibility == access)
+                    //if (processed) { sb.AppendLine(); processed = false; }
+                    foreach (Method method in type.Methods)
                     {
-                        if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderMethod(method, sb, indent + DefaultIndent, context);
-                        //processed = true;
+                        if (method.Accessibility == access)
+                        {
+                            if (first) { first = false; } else { sb.AppendLine(); }
+                            RenderMethod(method, sb, indent + DefaultIndent, context);
+                            //processed = true;
+                        }
                     }
-                }
 
-                //if (processed) { sb.AppendLine(); processed = false; }
-                foreach (Property prop in type.Properties)
-                {
-                    if (prop.Accessibility == access)
+                    //if (processed) { sb.AppendLine(); processed = false; }
+                    foreach (Property prop in type.Properties)
                     {
-                        if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderProperty(prop, sb, indent + DefaultIndent, context);
-                        //processed = true;
+                        if (prop.Accessibility == access)
+                        {
+                            if (first) { first = false; } else { sb.AppendLine(); }
+                            RenderProperty(prop, sb, indent + DefaultIndent, context);
+                            //processed = true;
+                        }
                     }
-                }
 
-                //if (processed) { sb.AppendLine(); processed = false; }
-                foreach (Event ev in type.Events)
-                {
-                    if (ev.Accessibility == access)
+                    //if (processed) { sb.AppendLine(); processed = false; }
+                    foreach (Event ev in type.Events)
                     {
-                        if (first) { first = false; } else { sb.AppendLine(); }
-                        RenderEvent(ev, sb, context);
-                        //processed = true;
+                        if (ev.Accessibility == access)
+                        {
+                            if (first) { first = false; } else { sb.AppendLine(); }
+                            RenderEvent(ev, sb, context);
+                            //processed = true;
+                        }
                     }
-                }
 
 
 
-                //if (processed) { sb.AppendLine(); processed = false; }
-                Field accessField = null;
-                foreach (Field field in type.Fields)
-                {
-                    if (field.Accessibility == access)
-                    {
-                        accessField = field;
-                        break;
-                    }
-                }
-                if (accessField != null)
-                {
-                    if (first) { first = false; } else { sb.AppendLine(); }
-
+                    //if (processed) { sb.AppendLine(); processed = false; }
+                    Field accessField = null;
                     foreach (Field field in type.Fields)
                     {
                         if (field.Accessibility == access)
                         {
-                            RenderField(field, sb, context);
-                            //processed = true;
+                            accessField = field;
+                            break;
+                        }
+                    }
+                    if (accessField != null)
+                    {
+                        if (first) { first = false; } else { sb.AppendLine(); }
+
+                        foreach (Field field in type.Fields)
+                        {
+                            if (field.Accessibility == access)
+                            {
+                                RenderField(field, sb, context);
+                                //processed = true;
+                            }
                         }
                     }
                 }
-
             }
 
 
@@ -840,6 +872,14 @@ namespace MetaphysicsIndustries.Build
                 {
                     RenderNopStatement(method, statement as NopStatement, sb, indent);
                 }
+                else if (statement is ThrowStatement)
+                {
+                    RenderThrowStatement(method, statement as ThrowStatement, sb, indent, context);
+                }
+                else if (statement is SwitchStatement)
+                {
+                    RenderSwitchStatement(method, statement as SwitchStatement, sb, indent, context);
+                }
                 else
                 {
                     throw new InvalidOperationException("Unknown kind of statement: " + statement.ToString());
@@ -849,6 +889,73 @@ namespace MetaphysicsIndustries.Build
             {
                 context.CurrentStatement = prevContextStatement;
             }
+        }
+
+        private void RenderSwitchStatement(Method method, SwitchStatement switchStatement, StringBuilder sb, string indent, CSharpRenderContext context)
+        {
+            string indent2 = indent + "    ";
+            string indent3 = indent2 + "    ";
+            sb.Append(indent);
+            sb.Append("switch (");
+            RenderExpression(switchStatement.Condition, sb, context);
+            sb.AppendLine(")");
+            sb.Append(indent);
+            sb.AppendLine("{");
+
+            bool first = true;
+            foreach (SwitchCase swc in switchStatement.Cases)
+            {
+                if (first)
+                {
+                    first = false;
+                }
+                else
+                {
+                    sb.AppendLine();
+                }
+
+                foreach (Expression caselabel in swc.CaseLabels)
+                {
+                    sb.Append(indent2);
+                    sb.Append("case ");
+                    RenderExpression(caselabel, sb, context);
+                    sb.AppendLine(":");
+                }
+                foreach (Statement st in swc.Statements)
+                {
+                    RenderStatement(method, st, sb, indent3, context);
+                }
+            }
+
+            if (switchStatement.Default != null && switchStatement.Default.Statements.Count > 0)
+            {
+                if (!first)
+                {
+                    sb.AppendLine();
+                }
+
+                sb.Append(indent);
+                sb.AppendLine("default:");
+                foreach (Statement st in switchStatement.Default.Statements)
+                {
+                    RenderStatement(method, st, sb, indent3, context);
+                }
+            }
+
+            sb.Append(indent);
+            sb.AppendLine("}");
+        }
+
+        private void RenderThrowStatement(Method method, ThrowStatement throwStatement, StringBuilder sb, string indent, CSharpRenderContext context)
+        {
+            sb.Append(indent);
+            sb.Append("throw");
+            if (throwStatement.Value != null)
+            {
+                sb.Append(" ");
+                RenderExpression(throwStatement.Value, sb, context);
+            }
+            sb.AppendLine(";");
         }
 
         private void RenderContinueStatement(Method method, ContinueStatement continueStatement, StringBuilder sb, string indent)
@@ -1299,29 +1406,40 @@ namespace MetaphysicsIndustries.Build
 
         public virtual void RenderFieldAccessExpression(FieldAccessExpression fae, StringBuilder sb, int prec, CSharpRenderContext context)
         {
-
-            if (!(fae.Value is ThisExpression))
+            if (fae.MemberField.IsStatic || fae.MemberField.ParentType is EnumType)
             {
-                int prec2;
-                prec2 = GetExpressionPrecedence(fae.Value);
-                if (prec > prec2)
-                {
-                    sb.Append("(");
-                }
-                RenderExpression(fae.Value, sb, context);
-                if (prec > prec2)
-                {
-                    sb.Append(")");
-                }
+                RenderTypeReference(fae.MemberField.ParentType, sb, context);
                 sb.Append(".");
+            }
+            else
+            {
+                if (!(fae.Value is ThisExpression))
+                {
+                    int prec2;
+                    prec2 = GetExpressionPrecedence(fae.Value);
+                    if (prec > prec2)
+                    {
+                        sb.Append("(");
+                    }
+                    RenderExpression(fae.Value, sb, context);
+                    if (prec > prec2)
+                    {
+                        sb.Append(")");
+                    }
+                    sb.Append(".");
+                }
             }
             sb.Append(fae.MemberField.Name);
         }
 
         public virtual void RenderMethodCallExpression(MethodCallExpression mce, StringBuilder sb, int prec, CSharpRenderContext context)
         {
-
-            if (!(mce.Value is ThisExpression))
+            if (mce.MemberMethod.IsStatic)
+            {
+                RenderTypeReference(mce.MemberMethod.ParentType, sb, context);
+                sb.Append(".");
+            }
+            else if (!(mce.Value is ThisExpression))
             {
                 int prec2;
 
@@ -1356,6 +1474,15 @@ namespace MetaphysicsIndustries.Build
             int i;
             for (i = 0; i < args.Count; i++)
             {
+                if (mce.MemberMethod.Parameters[i].IsOutParameter)
+                {
+                    sb.Append("out ");
+                }
+                else if (mce.MemberMethod.Parameters[i].IsRefParameter)
+                {
+                    sb.Append("ref ");
+                }
+
                 RenderExpression(args[i], sb, context);
                 if (i < args.Count - 1)
                 {
@@ -1535,8 +1662,12 @@ namespace MetaphysicsIndustries.Build
 
         public virtual string RenderParameter(Parameter param, CSharpRenderContext context)
         {
+            string str = RenderVariable(param, context);
 
-            return RenderVariable(param, context);
+            if (param.IsOutParameter) str = "out " + str;
+            if (param.IsRefParameter) str = "ref " + str;
+
+            return str;
         }
 
         protected virtual Set<Type> GatherTypes(Namespace ns)

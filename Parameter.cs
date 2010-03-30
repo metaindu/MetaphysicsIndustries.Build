@@ -25,9 +25,17 @@ namespace MetaphysicsIndustries.Build
 		{
 		}
 
-		public Parameter(Type type, string name) : base(type, name)
+		public Parameter(Type type, string name) 
+            : base(type, name)
 		{
 		}
+
+        public Parameter(Type type, string name, bool isOutParameter, bool isRefParameter)
+            :this(type,name)
+        {
+            IsOutParameter = isOutParameter;
+            IsRefParameter = isRefParameter;
+        }
 
         public override Method ParentMethod
         {

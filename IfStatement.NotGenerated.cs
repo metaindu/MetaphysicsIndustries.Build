@@ -25,6 +25,12 @@ namespace MetaphysicsIndustries.Build
 {
     public partial class IfStatement : StatementContainerStatement, IExpressionContainer
     {
+        public IfStatement(Expression condition, params Statement[] statements)
+            : this(condition)
+        {
+            Statements.AddRange(statements);
+        }
+
         public class ElseBlock : ProjectElement, IStatementContainer
         {
             public ElseBlock(IfStatement parent)
