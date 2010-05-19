@@ -44,8 +44,6 @@ namespace MetaphysicsIndustries.Build
         private void ShowDisassembly(MethodInfo mi)
         {
             Entities.Clear();
-            Elements.Clear();
-            Paths.Clear();
 
             Disassembler dis = new Disassembler();
             DisassemblyManager man;
@@ -63,7 +61,7 @@ namespace MetaphysicsIndustries.Build
                 elem.Location = new Vector(100, lasty + 50 + 10 * (elem.Receivers.Count + 1));
                 matchup[ilst] = elem;
                 lasty = elem.Y;
-                this.Elements.Add(elem);
+                this.Entities.Add(elem);
                 k++;
             }
 
@@ -83,7 +81,7 @@ namespace MetaphysicsIndustries.Build
                     path.To = elem;
                     path.FromSource = from.Source;
                     path.ToReceiver = elem.Receivers[i];
-                    Paths.Add(path);
+                    Entities.Add(path);
                 }
                 for (i = 0; i < ilst.StackItemsPushed; i++)
                 {
@@ -100,7 +98,7 @@ namespace MetaphysicsIndustries.Build
 
                     path.From = elem;
                     path.To = target;
-                    Paths.Add(path);
+                    Entities.Add(path);
                 }
             }
         }
