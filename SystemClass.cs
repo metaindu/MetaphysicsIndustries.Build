@@ -24,10 +24,10 @@ namespace MetaphysicsIndustries.Build
                 return SystemClasses[type];
             }
 
-            if (type.IsGenericType && !type.IsGenericTypeDefinition)
-            {
-                return (SystemClass)SystemType.GetSystemType(type);
-            }
+            //if (type.IsGenericType && !type.IsGenericTypeDefinition)
+            //{
+            //    return (SystemClass)SystemType.GetSystemType(type);
+            //}
 
             return new SystemClass(type);
         }
@@ -50,7 +50,7 @@ namespace MetaphysicsIndustries.Build
             Properties = null;
             Events = null;
             Fields = null;
-            //TypeArguments = null;
+            GenericTypeArguments = null;
             base.BaseClass = null;
             InheritedInterfaces = null;
             Constructors = null;
@@ -155,11 +155,11 @@ namespace MetaphysicsIndustries.Build
                 {
                     GenericTypeArguments = new GenericTypeArgumentCollection();
                     //TypeArguments.re
-                    SystemType.ExtractGenericTypeArguments(this);
+                    base.GenericTypeArguments.AddRange(SystemType.ExtractGenericTypeArguments(this));
                 }
                 return base.GenericTypeArguments;
             }
-            protected set { }
+            //protected set { }
         }
 
         private bool _baseClassInitialized = false;

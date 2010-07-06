@@ -200,16 +200,20 @@ namespace MetaphysicsIndustries.Build
 
             foreach (ParameterInfo pi in parameterInfos)
             {
-                Parameter prop = new Parameter(SystemType.GetSystemType(pi.ParameterType), pi.Name);
+                Parameter prop = 
+                    new Parameter(
+                        SystemType.GetSystemType(pi.ParameterType), 
+                        pi.Name,
+                        (pi.Attributes == ParameterAttributes.Out),
+                        pi.ParameterType.IsByRef);
                 parameters.Add(prop);
             }
 
         }
 
-        private static void ExtractReturnType(ISystemMethod systemMethod)
+        private static Type ExtractReturnType(ISystemMethod systemMethod)
         {
-            systemMethod.SetReturnType(SystemTypes.Void);
-            systemMethod.SetReturnType(SystemType.GetSystemType(systemMethod.InternalMethod.ReturnType));
+            return SystemType.GetSystemType(systemMethod.InternalMethod.ReturnType);
         }
 
         public static void ExtractMethodBody(ISystemMethodBase systemMethod)
@@ -366,7 +370,7 @@ namespace MetaphysicsIndustries.Build
             {
                 if (base.ReturnType == null)
                 {
-                    ExtractReturnType(this);
+                    base.ReturnType = ExtractReturnType(this);
                 }
 
                 return base.ReturnType;

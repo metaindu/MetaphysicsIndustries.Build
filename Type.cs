@@ -79,6 +79,30 @@ namespace MetaphysicsIndustries.Build
                 throw new InvalidOperationException("incorrect number of generic type arguments");
             }
 
+            if (genericTypeDefinition is ISystemType)
+            {
+                bool system = true;
+                foreach (Type arg in genericTypeArguments)
+                {
+                    if (!(arg is ISystemType))
+                    {
+                        system = false;
+                        break;
+                    }
+                }
+
+                if (system)
+                {
+                    List<System.Type> args = new List<System.Type>();
+                    foreach (Type arg in genericTypeArguments)
+                    {
+                        args.Add(((ISystemType)arg).InternalType);
+                    }
+
+                    return SystemType.GetSystemType(((ISystemType)genericTypeDefinition).InternalType.MakeGenericType(args.ToArray()));
+                }
+            }
+
             Type t = null;
 
             //throw new NotImplementedException();

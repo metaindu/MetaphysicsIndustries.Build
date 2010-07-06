@@ -935,7 +935,7 @@ namespace MetaphysicsIndustries.Build
                 }
 
                 sb.Append(indent);
-                sb.AppendLine("default:");
+                sb.AppendLine("    default:");
                 foreach (Statement st in switchStatement.Default.Statements)
                 {
                     RenderStatement(method, st, sb, indent3, context);
@@ -1348,6 +1348,26 @@ namespace MetaphysicsIndustries.Build
                 {
                     RenderNewArrayExpression(expression as NewArrayExpression, sb, context);
                 }
+                else if (expression is CastExpression)
+                {
+                    sb.Append("(");
+                    RenderTypeReference(((CastExpression)expression).Type, sb, context);
+                    sb.Append(")(");
+                    RenderExpression(((CastExpression)expression).Value, sb, context);
+                    sb.Append(")");
+                }
+                else if (expression is MethodReferenceExpression)
+                {
+                    MethodReferenceExpression mre = (MethodReferenceExpression)expression;
+
+                    if (mre.Value != null)
+                    {
+                        RenderExpression(mre.Value, sb, context);
+                        sb.Append(".");
+                    }
+
+                    sb.Append(mre.Method.Name);
+                }
                 else
                 {
                     throw new InvalidOperationException("Unknown kind of expression: \r\n" + expression.ToString());
@@ -1704,6 +1724,7 @@ namespace MetaphysicsIndustries.Build
                 expression is ParameterAccessExpression ||
                 expression is LocalVarAccessExpression ||
                 expression is ValueExpression ||
+                expression is CastExpression ||
                 false)
             {
                 return 1600;
@@ -1719,6 +1740,7 @@ namespace MetaphysicsIndustries.Build
                 expression is DecrementExpression ||
                 expression is NewExpression ||
                 expression is NewArrayExpression ||
+                expression is MethodReferenceExpression ||
                 false)
             {
                 return 1500;

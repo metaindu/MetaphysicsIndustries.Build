@@ -45,7 +45,7 @@ namespace MetaphysicsIndustries.Build
             Properties = null;
             Events = null;
             Fields = null;
-            //TypeArguments = null;
+            GenericTypeArguments = null;
             base.BaseClass = null;
             InheritedInterfaces = null;
             Constructors = null;
@@ -142,19 +142,21 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        //public override GenericTypeArgumentCollection TypeArguments
-        //{
-        //    get
-        //    {
-        //        if (base.TypeArguments == null)
-        //        {
-        //            TypeArguments = new GenericTypeArgumentCollection();
-        //            SystemType.ExtractGenericTypeArguments(this);
-        //        }
-        //        return base.TypeArguments;
-        //    }
-        //    protected set { }
-        //}
+        public override GenericTypeArgumentCollection GenericTypeArguments
+        {
+            get
+            {
+                if (base.GenericTypeArguments == null)
+                {
+                    GenericTypeArguments = new GenericTypeArgumentCollection();
+                    //TypeArguments.re
+                    Type[] args = SystemType.ExtractGenericTypeArguments(this);
+                    base.GenericTypeArguments.AddRange(args);
+                }
+                return base.GenericTypeArguments;
+            }
+            //protected set { }
+        }
 
         private bool _baseClassInitialized = false;
         public override Class BaseClass

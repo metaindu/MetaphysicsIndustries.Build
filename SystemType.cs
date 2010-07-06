@@ -45,41 +45,43 @@ namespace MetaphysicsIndustries.Build
             }
             else
             {
-                if (type.IsGenericType)
-                {
-                    List<Type> genericTypeArguments = new List<Type>();
+                //if (type.IsGenericType)
+                //{
+                //    List<Type> genericTypeArguments = new List<Type>();
 
-                    System.Type[] args = type.GetGenericArguments();
-                    foreach (System.Type arg in args)
-                    {
-                        genericTypeArguments.Add(SystemType.GetSystemType(arg));
-                    }
+                //    System.Type[] args = type.GetGenericArguments();
+                //    foreach (System.Type arg in args)
+                //    {
+                //        genericTypeArguments.Add(SystemType.GetSystemType(arg));
+                //    }
 
-                    if (type.IsGenericTypeDefinition)
-                    {
-                        ret = GetSystemTypeByKind(type);
+                //    if (type.IsGenericTypeDefinition)
+                //    {
+                //        ret = GetSystemTypeByKind(type);
 
-                        ret.GenericTypeArguments.AddRange(genericTypeArguments);
-                    }
-                    else
-                    {
-                        System.Type genTypeDef = type.GetGenericTypeDefinition();
+                //        //ret.GenericTypeArguments.AddRange(genericTypeArguments);
+                //    }
+                //    else
+                //    {
+                //        System.Type genTypeDef = type.GetGenericTypeDefinition();
 
-                        Build.Type buildGenTypeDef = SystemType.GetSystemType(genTypeDef);
+                //        Build.Type buildGenTypeDef = SystemType.GetSystemType(genTypeDef);
 
-                        ret = Build.Type.MakeConstructedType(buildGenTypeDef, genericTypeArguments);
-                    }
-                }
-                else
-                {
+                //        ret = Build.Type.MakeConstructedType(buildGenTypeDef, genericTypeArguments);
+                //    }
+                //}
+                //else
+                //{
                     ret = GetSystemTypeByKind(type);
-                }
+                //}
             }
 
             SystemTypeCache[type] = ret;
 
             return ret;
         }
+
+
 
         private static Build.Type GetSystemTypeByKind(System.Type type)
         {
@@ -170,16 +172,19 @@ namespace MetaphysicsIndustries.Build
             }
         }
 
-        public static void ExtractGenericTypeArguments(ISystemType type)
+        public static Type[] ExtractGenericTypeArguments(ISystemType type)
         {
             //throw new NotImplementedException();
 
             System.Type[] args = type.InternalType.GetGenericArguments();
+            List<Type> args2 = new List<Type>();
 
             foreach (System.Type t in args)
             {
-                type.GenericTypeArguments.Add(SystemType.GetSystemType(t));
+                args2.Add(SystemType.GetSystemType(t));
             }
+
+            return args2.ToArray();
         }
 
         public static void ExtractTypeInfo(ISystemType type)

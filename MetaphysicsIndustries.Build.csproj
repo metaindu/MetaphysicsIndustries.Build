@@ -124,6 +124,7 @@
     <Compile Include="CastClassIlStatement.Generated.cs" />
     <Compile Include="CastClassIlStatement.NotGenerated.cs" />
     <Compile Include="CastClassOpcode.Generated.cs" />
+    <Compile Include="CastExpression.cs" />
     <Compile Include="CharLiteralExpression.cs" />
     <Compile Include="CheckFiniteIlStatement.Generated.cs" />
     <Compile Include="CheckFiniteOpcode.Generated.cs" />
@@ -394,6 +395,7 @@
     <Compile Include="MakeRefAnyIlStatement.NotGenerated.cs" />
     <Compile Include="MakeRefAnyOpcode.Generated.cs" />
     <Compile Include="MethodLocalVarChildrenCollection.cs" />
+    <Compile Include="MethodReferenceExpression.cs" />
     <Compile Include="MulIlStatement.Generated.cs" />
     <Compile Include="MulOpcode.Generated.cs" />
     <Compile Include="MulOverflowIlStatement.Generated.cs" />
