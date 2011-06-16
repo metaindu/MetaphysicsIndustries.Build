@@ -834,7 +834,7 @@
   -->
   <PropertyGroup>
     <PreBuildEvent>cd ../..
-"Csx Files/_prebuild.bat"</PreBuildEvent>
-    <PostBuildEvent>perl -W "C:\Metaphysics Industries\Projects\Publish\publish.pl" $(ConfigurationName) "$(TargetPath)"</PostBuildEvent>
+"Csx Files/_prebuild.bat" $(SolutionDir)</PreBuildEvent>
+    <PostBuildEvent>perl -W "$(SolutionDir)\Publish\publish.pl" $(ConfigurationName) "$(TargetPath)" $(ConfigurationName) "$(TargetPath)"</PostBuildEvent>
   </PropertyGroup>
 </Project>

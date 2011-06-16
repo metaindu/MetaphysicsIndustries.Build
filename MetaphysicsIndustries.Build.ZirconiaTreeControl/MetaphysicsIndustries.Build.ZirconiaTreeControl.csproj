@@ -255,6 +255,6 @@
   -->
   <PropertyGroup>
     <PreBuildEvent>"C:\Program Files\Perl\bin\perl.exe" -W "../../Perl Files/autogen.pl"</PreBuildEvent>
-    <PostBuildEvent>perl -W "C:\Metaphysics Industries\Projects\Publish\publish.pl" $(ConfigurationName) "$(TargetPath)"</PostBuildEvent>
+    <PostBuildEvent>perl -W "$(SolutionDir)\Publish\publish.pl" $(ConfigurationName) "$(TargetPath)" $(ConfigurationName) "$(TargetPath)"</PostBuildEvent>
   </PropertyGroup>
 </Project>
