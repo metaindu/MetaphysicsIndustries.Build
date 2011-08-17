@@ -6,16 +6,23 @@ echo csxcsxcsx MetaphysicsIndustries.Build
 cd
 cd "csx files"
 cd
-"%1\Publish\Assembly\Debug\csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll" "/r%1\Publish\Assembly\Debug\MetaphysicsIndustries.Build.dll"   /mcsx.GenerateIlStatementClasses Generate_IlStatement_Classes.cs
 
-"%1\Publish\Assembly\Debug\csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll" "/r%1\Publish\Assembly\Debug\MetaphysicsIndustries.Build.dll"   /mcsx.GenerateOpcodeClasses GenerateOpcodeClasses.cs
+echo ====================================
+echo "%1\..\MetaphysicsIndustries.Build\bin\Debug\MetaphysicsIndustries.Build.dll"
+dir "%1\..\MetaphysicsIndustries.Build\bin\Debug\MetaphysicsIndustries.Build.dll"
+echo ====================================
 
-"%1\Publish\Assembly\Debug\csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll" "/r%1\Publish\Assembly\Debug\MetaphysicsIndustries.Build.dll"   /mcsx.GenerateOpcodeRegistration Generate_Opcode_Registration.cs
+echo "csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\..\MetaphysicsIndustries.Collections\bin\Debug\MetaphysicsIndustries.Collections.dll" /mcsx.GenerateIlStatementClasses Generate_IlStatement_Classes.cs ..\HeaderServices.cs Instruction.cs
+"csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\..\MetaphysicsIndustries.Collections\bin\Debug\MetaphysicsIndustries.Collections.dll" /mcsx.GenerateIlStatementClasses Generate_IlStatement_Classes.cs ..\HeaderServices.cs Instruction.cs
 
-"%1\Publish\Assembly\Debug\csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll" "/r%1\Publish\Assembly\Debug\MetaphysicsIndustries.Build.dll"   /mcsx.GenerateIlStatementOpcodeConversion Generate_IlStatement_Opcode_Conversion.cs
+"csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\..\MetaphysicsIndustries.Collections\bin\Debug\MetaphysicsIndustries.Collections.dll"   /mcsx.GenerateOpcodeClasses GenerateOpcodeClasses.cs ..\HeaderServices.cs Instruction.cs
 
-"%1\Publish\Assembly\Debug\csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll" "/r%1\Publish\Assembly\Debug\MetaphysicsIndustries.Build.dll"   /mcsx.Generate_Statement_IlStatement_Conversion Generate_Statement_IlStatement_Conversion.cs
+"csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\..\MetaphysicsIndustries.Collections\bin\Debug\MetaphysicsIndustries.Collections.dll"   /mcsx.GenerateOpcodeRegistration Generate_Opcode_Registration.cs ..\HeaderServices.cs Instruction.cs
 
-rem - "%1\Publish\Assembly\Debug\csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\Publish\Assembly\Debug\MetaphysicsIndustries.Collections.dll" "/r%1\Publish\Assembly\Debug\MetaphysicsIndustries.Build.dll"   /mcsx.GenerateClassesforStatementsandExpressions Generate_Classes_for_Statements_and_Expressions.cs
+"csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\..\MetaphysicsIndustries.Collections\bin\Debug\MetaphysicsIndustries.Collections.dll"   /mcsx.GenerateIlStatementOpcodeConversion Generate_IlStatement_Opcode_Conversion.cs ..\HeaderServices.cs
+
+"csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\..\MetaphysicsIndustries.Collections\bin\Debug\MetaphysicsIndustries.Collections.dll"   /mcsx.Generate_Statement_IlStatement_Conversion Generate_Statement_IlStatement_Conversion.cs ..\HeaderServices.cs
+
+rem - "csx.exe" /rSystem.dll /rSystem.Data.dll /rSystem.Design.dll /rSystem.Drawing.dll /rSystem.Windows.Forms.dll /rSystem.Xml.dll "/r%1\..\MetaphysicsIndustries.Collections\bin\Debug\MetaphysicsIndustries.Collections.dll"    /mcsx.GenerateClassesforStatementsandExpressions Generate_Classes_for_Statements_and_Expressions.cs ..\HeaderServices.cs
 
 (date /t && time /t) >lastgen.txt

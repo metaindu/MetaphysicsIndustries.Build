@@ -29,14 +29,14 @@ namespace csx
 
                 List<string> lines = new List<string>();
 
-                string[] headerLines = Project.GenerateHeader(
+                string[] headerLines = HeaderServices.GenerateHeader(
                     "Opcode.Registration.Generated.cs",
                     "MetaphysicsIndustries.Build",
                     "Richard Sartor",
                     "Metaphysics Industries, Inc.",
                     "This file contains a single static method that is called by the Opcode static initializer to register all of the classes that inherit from Opcode. This information is then used in the CIL disassembly process. This file is generated from a csx script.",
                     new DateTime(2009, 12, 21),
-                    string.Format("DateGenerated: {0}", Project.GenerateDate(DateTime.Today)));
+                    string.Format("DateGenerated: {0}", HeaderServices.GenerateDate(DateTime.Today)));
 
                 lines.Add(string.Empty);
                 lines.AddRange(headerLines);
@@ -54,7 +54,7 @@ namespace csx
 
                 Console.WriteLine("Generating registration code:");
 
-                Instruction[] instructions = GenerateOpcodeClasses.GetInstructions();
+                Instruction[] instructions = Instruction.GetInstructions();
                 foreach (Instruction inst in instructions)
                 {
                     Console.WriteLine("    {0}", inst.ClassName);

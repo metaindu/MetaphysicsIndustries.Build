@@ -29,14 +29,14 @@ namespace csx
 
                 List<string> lines = new List<string>();
 
-                string[] headerLines = Project.GenerateHeader(
+                string[] headerLines = HeaderServices.GenerateHeader(
                     "IlStatement.OpcodeConversion.Generated.cs",
                     "MetaphysicsIndustries.Build",
                     "Richard Sartor",
                     "Metaphysics Industries, Inc.",
                     "This file contains a single static method that is called by the IlStatement static initializer to register all of the conversions from Opcode classes to their associated IlStatement classes. This information is then used in the CIL disassembly process. This file is generated from a csx script.",
                     new DateTime(2009, 12, 21),
-                    string.Format("DateGenerated: {0}", Project.GenerateDate(DateTime.Today)));
+                    string.Format("DateGenerated: {0}", HeaderServices.GenerateDate(DateTime.Today)));
 
                 lines.Add(string.Empty);
                 lines.AddRange(headerLines);

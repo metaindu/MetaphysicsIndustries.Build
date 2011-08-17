@@ -226,6 +226,7 @@
     <Compile Include="CSharpVerifier.cs" />
     <Compile Include="Csx Files\Generate_IlStatement_Classes.cs" />
     <Compile Include="Csx Files\GenerateOpcodeClasses.cs" />
+    <Compile Include="Csx Files\Instruction.cs" />
     <Compile Include="Decompiler.cs" />
     <Compile Include="DecrementExpression.cs" />
     <Compile Include="Disassembler.cs" />
@@ -241,6 +242,7 @@
     <Compile Include="GenericTypeArgumentCollection.cs" />
     <Compile Include="HeaderFile.cs" />
     <Compile Include="HeaderInclude.cs" />
+    <Compile Include="HeaderServices.cs" />
     <Compile Include="IFieldTokenContainerIlStatement.cs" />
     <Compile Include="IfStatement.NotGenerated.cs" />
     <Compile Include="ILocalVarContainerIlStatement.cs" />
@@ -834,7 +836,8 @@
   -->
   <PropertyGroup>
     <PreBuildEvent>cd ../..
-"Csx Files/_prebuild.bat" $(SolutionDir)</PreBuildEvent>
-    <PostBuildEvent>perl -W "$(SolutionDir)\Publish\publish.pl" $(ConfigurationName) "$(TargetPath)" $(ConfigurationName) "$(TargetPath)"</PostBuildEvent>
+"Csx Files/_prebuild.bat" $(ProjectDir)</PreBuildEvent>
+    <PostBuildEvent>
+    </PostBuildEvent>
   </PropertyGroup>
 </Project>
