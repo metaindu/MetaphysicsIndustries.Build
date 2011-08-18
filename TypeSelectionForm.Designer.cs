@@ -66,6 +66,7 @@ namespace MetaphysicsIndustries.Build
             this.gtpRadio = new System.Windows.Forms.RadioButton();
             this.arrayOfRadio = new System.Windows.Forms.RadioButton();
             this.constructedTypeRadio = new System.Windows.Forms.RadioButton();
+            this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.panel1.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.simplePage.SuspendLayout();
@@ -144,7 +145,7 @@ namespace MetaphysicsIndustries.Build
             this.simpleTypeListBox.FormattingEnabled = true;
             this.simpleTypeListBox.Location = new System.Drawing.Point(3, 3);
             this.simpleTypeListBox.Name = "simpleTypeListBox";
-            this.simpleTypeListBox.Size = new System.Drawing.Size(466, 394);
+            this.simpleTypeListBox.Size = new System.Drawing.Size(466, 400);
             this.simpleTypeListBox.TabIndex = 0;
             this.simpleTypeListBox.SelectedIndexChanged += new System.EventHandler(this.simpleTypeListBox_SelectedIndexChanged);
             // 
@@ -165,7 +166,7 @@ namespace MetaphysicsIndustries.Build
             this.projectTypeListBox.FormattingEnabled = true;
             this.projectTypeListBox.Location = new System.Drawing.Point(3, 3);
             this.projectTypeListBox.Name = "projectTypeListBox";
-            this.projectTypeListBox.Size = new System.Drawing.Size(466, 394);
+            this.projectTypeListBox.Size = new System.Drawing.Size(466, 400);
             this.projectTypeListBox.TabIndex = 0;
             this.projectTypeListBox.SelectedIndexChanged += new System.EventHandler(this.projectTypeListBox_SelectedIndexChanged);
             // 
@@ -516,6 +517,10 @@ namespace MetaphysicsIndustries.Build
             this.constructedTypeRadio.UseVisualStyleBackColor = true;
             this.constructedTypeRadio.CheckedChanged += new System.EventHandler(this.constructedTypeRadio_CheckedChanged);
             // 
+            // openFileDialog1
+            // 
+            this.openFileDialog1.Filter = "Assembly files (*.dll; *.exe)|*.dll;*.exe|All files (*.*)|*.*";
+            // 
             // TypeSelectionForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -581,5 +586,6 @@ namespace MetaphysicsIndustries.Build
         private System.Windows.Forms.RadioButton constructedTypeRadio;
         private System.Windows.Forms.TabPage cachePage;
         private System.Windows.Forms.TabPage namedPage;
+        private System.Windows.Forms.OpenFileDialog openFileDialog1;
     }
 }

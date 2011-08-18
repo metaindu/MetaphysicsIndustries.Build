@@ -472,7 +472,20 @@ namespace MetaphysicsIndustries.Build
 
         private void browseButton_Click(object sender, EventArgs e)
         {
-
+            if (openFileDialog1.ShowDialog(this) == System.Windows.Forms.DialogResult.OK)
+            {
+                try
+                {
+                    Assembly a = Assembly.LoadFile(openFileDialog1.FileName);
+                    foreach (System.Type t in a.GetTypes())
+                    {
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this, "There was an error: \r\n" + ex.ToString());
+                }
+            }
         }
 
         private void arraySelectButton_Click(object sender, EventArgs e)
