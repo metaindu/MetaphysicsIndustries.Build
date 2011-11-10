@@ -836,7 +836,7 @@
   -->
   <PropertyGroup>
     <PreBuildEvent Condition=" '$(OS)' == 'Windows_NT' ">cd ../..
-"Csx Files/_prebuild.bat" $(ProjectDir)</PreBuildEvent>
+"Csx Files/_prebuild.bat" "$(ProjectDir)"</PreBuildEvent>
     <PostBuildEvent>
     </PostBuildEvent>
   </PropertyGroup>
