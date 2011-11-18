@@ -706,16 +706,30 @@
     <Compile Include="DecompilerFlow.cs" />
     <Compile Include="DecompilerFlowDecompilerFlowNeighborSourcesCollection.cs" />
     <Compile Include="DecompilerFlowDecompilerFlowNeighborTargetsCollection.cs" />
-    <Compile Include="DecompilerJewel.BranchPath.cs" />
-    <Compile Include="DecompilerJewel.cs" />
+    <Compile Include="DecompilerJewel.BranchPath.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="DecompilerJewel.Designer.cs">
       <DependentUpon>DecompilerJewel.cs</DependentUpon>
     </Compile>
-    <Compile Include="DecompilerJewel.Entities.cs" />
-    <Compile Include="DecompilerJewel.JewelElement.cs" />
-    <Compile Include="DecompilerJewel.JewelElementReceiverOrderedParentChildrenCollection.cs" />
-    <Compile Include="DecompilerJewel.JewelPath.cs" />
-    <Compile Include="DecompilerJewel.Menu.cs" />
+    <Compile Include="DecompilerJewel.Entities.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.JewelElement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.JewelElementReceiverOrderedParentChildrenCollection.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.JewelPath.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.Menu.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="EndFinallyIlStatement.Generated.cs" />
     <Compile Include="EndFinallyOpcode.Generated.cs" />
     <Compile Include="IlStatement.OpcodeConversion.Generated.cs" />
@@ -737,10 +751,18 @@
       <DependentUpon>MethodSelectionForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Opcode.Registration.Generated.cs" />
-    <Compile Include="DecompilerJewel.Receiver.cs" />
-    <Compile Include="DecompilerJewel.ReceiverSourceNeighborCollection.cs" />
-    <Compile Include="DecompilerJewel.Source.cs" />
-    <Compile Include="DecompilerJewel.SourceReceiverNeighborCollection.cs" />
+    <Compile Include="DecompilerJewel.Receiver.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.ReceiverSourceNeighborCollection.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.Source.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DecompilerJewel.SourceReceiverNeighborCollection.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="StoreIndirectIntIlStatement.NotGenerated.cs" />
     <Compile Include="SwitchOpcode.NotGenerated.cs" />
     <Compile Include="SwitchStatement.cs" />
